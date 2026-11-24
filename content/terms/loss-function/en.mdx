@@ -1,0 +1,22 @@
+---
+short: A function that sums up how wrong a model's predictions are in a single number, which training then tries to make small.
+---
+
+A loss function measures how far a model's predictions are from the right answers and sums that up in one number, the loss. For each example it compares the prediction with the target and gives a penalty: zero or close to zero for a good prediction, larger for a worse one. The loss over a batch is the average of those penalties.
+
+Training is the search for parameters that make this number small. [[gradient-descent|Gradient descent]] works out how the loss changes with each parameter and moves them to reduce it, in steps whose size the [[learning-rate|learning rate]] sets. That is why a loss function has to be smooth enough for this rate of change to exist almost everywhere, and why models are trained on a loss such as cross-entropy rather than directly on accuracy.
+
+The choice of loss defines what the model learns. Classification usually uses cross-entropy, regression uses mean squared error, and many papers add extra terms that reward or penalize particular behaviour. When a paper introduces a new method, its loss function is often the clearest statement of what the method is trying to achieve.
+
+## Intuition
+
+A teacher marking a test who takes off points for every mistake, more for bigger ones, while the student studies to lose as few points as possible.
+
+## Heard in the wild
+
+— A: Their architecture looks standard. Where does the gain come from?
+— B: Look at the loss. They added a term that punishes overconfident predictions.
+
+## Avoid
+
+Treating "loss" and "accuracy" as if they always move together. The loss can keep falling while accuracy stays flat, and accuracy is not what training optimizes.
