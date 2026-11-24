@@ -1,0 +1,18 @@
+---
+short: Señal que se añade al vector de cada token para indicar al modelo en qué posición está, de modo que no se pierda el orden.
+---
+
+La codificación posicional (*positional encoding*) da a un [[transformer|Transformer]] noción del orden. La [[self-attention|autoatención]], por sí sola, trata su entrada como un conjunto sin orden: si dos palabras se intercambian, cada una sigue produciendo la misma salida, solo que en el otro hueco. Para resolverlo, el modelo añade a cada token una señal que depende de su posición, normalmente sumando un vector de posición al [[embedding|embedding]] del token antes de la primera capa.
+
+El Transformer original usaba codificaciones sinusoidales fijas. Cada dimensión del vector de posición es un seno o un coseno de la posición, con una frecuencia que cambia de una dimensión a otra, desde muy rápida hasta muy lenta, de modo que cada posición recibe un patrón propio y las posiciones cercanas reciben patrones parecidos. Muchos modelos posteriores aprenden en su lugar un vector por posición, como un parámetro más. Los métodos más recientes codifican la distancia relativa en vez de la posición absoluta: los embeddings rotatorios (RoPE) giran las consultas y las claves de la [[attention|atención]] un ángulo que crece con la posición, y ALiBi rebaja cada puntuación de atención en proporción a la distancia entre los dos tokens.
+
+La elección pesa sobre todo en la longitud de las secuencias. Un modelo con posiciones absolutas aprendidas no tiene ningún vector para las posiciones que superan la secuencia más larga que vio durante el entrenamiento. Los esquemas relativos se defienden mejor, y por eso los artículos que amplían la ventana de contexto de un modelo suelen centrarse en cómo se codifican las posiciones.
+
+## Intuition
+
+Numerar las páginas de un manuscrito antes de dejarlas sueltas en un montón, para que quien las recoja sepa en qué orden van.
+
+## Heard in the wild
+
+— A: Lo entrenamos con 2k de contexto y a 8k se desmorona. ¿Por qué?
+— B: Con RoPE, los ángulos más allá de 2k le pillan de nuevas. Prueba a interpolar posiciones antes de reentrenar.

@@ -1,0 +1,22 @@
+---
+short: "Dos redes que se entrenan una contra otra: una fabrica muestras falsas y la otra intenta distinguirlas de los datos reales."
+---
+
+La red generativa antagónica (*generative adversarial network*, GAN) entrena dos [[neural-network|redes neuronales]] que compiten entre sí. El generador recibe ruido aleatorio y lo convierte en una muestra, por ejemplo una imagen. El discriminador recibe o bien un ejemplo real del conjunto de datos o bien uno del generador, y devuelve la probabilidad de que sea real. Al discriminador se le entrena para acertar y al generador para hacerle fallar, de modo que cada avance de uno se convierte en un problema más difícil para el otro.
+
+Las dos redes aprenden por [[backpropagation|retropropagación]], normalmente con [[adam|Adam]], y se van turnando: una actualización para el discriminador y luego otra para el generador, con gradientes que llegan a través del discriminador. Terminado el entrenamiento, el discriminador suele descartarse y el generador produce muestras nuevas él solo en una única pasada, por lo que generar es rápido. Su entrada aleatoria funciona como un [[latent-space|espacio latente]]: al recorrerlo de forma suave, la salida también cambia de forma suave.
+
+Durante varios años, las GAN dieron las imágenes generadas más nítidas, de DCGAN a StyleGAN. También son difíciles de entrenar. Si una red se adelanta demasiado, la otra deja de recibir gradientes útiles, y el generador puede caer en el colapso de modos: produce solo unos pocos tipos de salida que casualmente engañan al discriminador. Gran parte de la literatura sobre GAN trata de pérdidas y trucos para mantener la competición equilibrada. Desde entonces, los [[diffusion-model|modelos de difusión]] se han hecho con casi toda la generación de imágenes.
+
+## Intuition
+
+Un falsificador y un perito de arte que se afinan mutuamente: el falsificador pinta copias, el perito aprende a cazarlas y cada copia rechazada le dice al falsificador qué debe corregir.
+
+## Heard in the wild
+
+— A: Todas las caras que saca el generador son el mismo tío con distinto pelo.
+— B: Colapso de modos. El discriminador gana con demasiada facilidad. Frénalo o métele spectral norm.
+
+## Avoid
+
+Confundir las GAN con los «ejemplos adversarios». Un ejemplo adversario es una entrada retocada para engañar a un clasificador ya entrenado; en una GAN, el adversario es una segunda red que se entrena a la vez que el generador.
