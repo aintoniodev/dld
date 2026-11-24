@@ -1,0 +1,18 @@
+---
+short: A neural network architecture made of stacked blocks of self-attention and small per-token networks, with no recurrence.
+---
+
+The Transformer is a [[neural-network|neural network]] architecture that processes a whole sequence at once through a stack of identical blocks. Its input is a sequence of tokens, the pieces produced by [[tokenization|tokenization]], each turned into an [[embedding|embedding]], with [[positional-encoding|positional encoding]] added so that order is not lost. Each block has two parts: a [[self-attention|self-attention]] layer, where every token gathers information from the others, and a small [[multilayer-perceptron|multilayer perceptron]] applied to each token on its own. Each part is wrapped in a [[residual-connection|residual connection]] and a layer normalization, which rescales every token's vector to keep its values in a stable range. The output is one vector per token, which a final layer turns into a prediction.
+
+The original design, from the 2017 paper Attention Is All You Need, had an encoder that reads the input and a decoder that writes the output while consulting the encoder through [[attention|cross-attention]]. Later models often keep only one half: encoder-only models such as BERT build representations for tasks like classification, and decoder-only models such as GPT generate text one token at a time.
+
+Transformers displaced [[recurrent-neural-network|recurrent networks]] for most sequence tasks because they train in parallel across positions and keep improving as data and compute grow. When a paper describes its model as a standard Transformer, the details worth checking are the number of layers, the width, the number of heads and where the normalization sits.
+
+## Intuition
+
+A newsroom polishing a story in rounds: in each round every reporter reads everyone's notes, then revises their own paragraph alone, and the story gets sharper with each round.
+
+## Heard in the wild
+
+— A: For the summarizer, encoder-decoder or a decoder-only Transformer?
+— B: Decoder-only. One stack is easier to scale, and the document goes in as part of the prompt.

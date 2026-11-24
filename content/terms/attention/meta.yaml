@@ -1,0 +1,3 @@
+name: Attention
+section: attention-transformers
+formula: '\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d}}\right) V'

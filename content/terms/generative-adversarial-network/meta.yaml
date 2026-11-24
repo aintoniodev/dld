@@ -1,0 +1,3 @@
+name: Generative adversarial network
+section: generative-models
+formula: '\min_G \max_D \; \mathbb{E}_{x}\big[\log D(x)\big] + \mathbb{E}_{z}\big[\log\big(1 - D(G(z))\big)\big]'
