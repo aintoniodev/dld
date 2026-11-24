@@ -1,0 +1,22 @@
+---
+short: "Measures how surprised a language model is by a text: the exponential of its average negative log-probability per token."
+---
+
+Perplexity scores a language model by how well it predicts a text it did not train on. The model reads the text one token at a time and, at each position, gives a probability to the token that actually comes next. Perplexity takes the average of the negative logarithms of those probabilities, which is the cross-entropy [[loss-function|loss]], and raises e to that power. A lower number means the model found the text less surprising.
+
+It has a handy reading: a perplexity of 20 means the model is, on average, as unsure as if it were choosing uniformly among 20 tokens. A perfect model would score 1. Because it is a direct transform of the training loss, it is computed on a [[validation-set|validation set]] during training to track progress, and reported on fixed test corpora such as WikiText or Penn Treebank as a [[benchmark|benchmark]] for language models.
+
+Perplexity numbers compare only under the same conditions. A model with a different [[tokenization|tokenization]] splits the same text into a different number of tokens, so its per-token perplexity measures something else; papers that compare across tokenizers often report bits per character or per byte instead. Perplexity also says little on its own about whether generated text is useful, factual or safe, so recent papers pair it with task-based evaluations. Even so, a falling perplexity is still the most common sign that a language model is learning.
+
+## Intuition
+
+Guessing how a friend will finish their sentences. With someone you know well, you hesitate between a couple of options; with a stranger, between dozens. The fewer options you hesitate between, the better you know them.
+
+## Heard in the wild
+
+— A: Train perplexity keeps dropping, but validation perplexity has been rising since epoch three.
+— B: Textbook overfitting. Keep the checkpoint with the best validation number and stop there.
+
+## Avoid
+
+Comparing perplexities from models with different tokenizers as if they shared one scale. Per-token perplexity depends on how the text is split, so only same-tokenizer numbers line up.

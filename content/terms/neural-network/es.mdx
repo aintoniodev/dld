@@ -1,0 +1,22 @@
+---
+short: Modelo formado por capas de unidades sencillas; cada una calcula una suma ponderada de sus entradas y le aplica una función no lineal.
+---
+
+Una red neuronal (*neural network*) es un modelo que convierte una entrada en una salida haciéndola pasar por una serie de capas apiladas. Cada capa contiene un conjunto de unidades, también llamadas neuronas. Cada unidad multiplica sus entradas por unos pesos aprendidos, las suma junto con un sesgo y aplica al resultado una [[activation-function|función de activación]]. Lo que sale de una capa entra en la siguiente, y la última da la predicción: una probabilidad por clase, un solo número o una puntuación para cada palabra que podría venir después.
+
+Los pesos empiezan siendo aleatorios y se aprenden a partir de los datos. Una [[loss-function|función de pérdida]] puntúa las predicciones, la [[backpropagation|retropropagación]] calcula cómo influye cada peso en esa puntuación y el [[gradient-descent|descenso de gradiente]] ajusta los pesos para reducirla. La disposición más sencilla, en la que cada unidad se conecta con todas las de la capa siguiente, es el [[multilayer-perceptron|perceptrón multicapa]]. Otras familias cambian el cableado: las [[convolutional-neural-network|redes convolucionales]] comparten pesos entre las posiciones de una imagen, las [[recurrent-neural-network|redes recurrentes]] los reutilizan paso a paso en el tiempo y el [[transformer|Transformer]] combina posiciones mediante [[attention|atención]].
+
+Sin la función de activación, cualquier pila de capas se reduciría a una sola transformación lineal y la profundidad no aportaría nada. Con ella, una red lo bastante ancha o profunda puede aproximar una enorme variedad de funciones. El deep learning estudia las redes con muchas capas, y casi todos los modelos de sus artículos son redes neuronales de un tipo u otro. El nombre viene de una analogía vaga con las neuronas del cerebro; las redes actuales le deben poco a la biología.
+
+## Intuition
+
+Una cadena de oficinistas: cada uno lee las notas que le llegan de la mesa anterior, da más importancia a unas que a otras y pasa un breve resumen a la siguiente. Cada vez que el resultado final sale mal, todos corrigen cuánto se fían de cada nota.
+
+## Heard in the wild
+
+— A: La red no aprende nada, la loss está plana desde el principio.
+— B: Te has dejado la ReLU entre capas. Ahora es una sola capa lineal, solo que más cara.
+
+## Avoid
+
+Decir que una red neuronal «funciona como el cerebro». Toma prestada la palabra neurona, pero es una pila de sumas ponderadas y funciones sencillas que se ajustan con descenso de gradiente.

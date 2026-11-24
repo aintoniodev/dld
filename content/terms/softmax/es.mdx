@@ -1,0 +1,22 @@
+---
+short: Convierte un vector de puntuaciones cualesquiera en probabilidades positivas que suman uno, sin alterar su orden.
+---
+
+La softmax es una función que recibe un vector de números reales, a menudo llamados logits, y lo convierte en una distribución de probabilidad. Eleva el número e a cada puntuación, con lo que todos los valores pasan a ser positivos, y luego divide cada resultado entre la suma de todos, de modo que las salidas suman uno. La puntuación más alta se lleva la probabilidad más alta, y las diferencias se exageran: una puntuación que saca unos pocos puntos al resto se queda con casi toda la probabilidad.
+
+Suele ir al final de un clasificador, tras la última capa de una [[neural-network|red neuronal]], para dar una probabilidad por clase; después, una [[loss-function|pérdida]] de entropía cruzada compara esas probabilidades con la clase correcta. Los modelos de lenguaje la usan igual para puntuar cada posible token siguiente. Dentro del [[transformer|Transformer]], la softmax también convierte las puntuaciones de similitud de la [[attention|atención]] en pesos que indican cuánto aporta cada posición. A diferencia de una [[activation-function|función de activación]] como la [[relu|ReLU]], que trata cada número por su cuenta, la softmax mira el vector entero: si una puntuación sube, las probabilidades de las demás bajan.
+
+En los artículos es habitual dividir las puntuaciones entre una temperatura antes de aplicarla. Una temperatura menor que uno concentra la distribución en la opción principal; una mayor que uno la aplana, y así el texto generado sale más variado. En el código se calcula restando antes la puntuación máxima a todas, lo que da el mismo resultado pero evita desbordamientos. El nombre alude a una versión suave de quedarse con el máximo.
+
+## Intuition
+
+Repartir un bote entre concursantes según su puntuación, de forma que cada punto de más multiplica su parte en lugar de sumarle algo, y el que va primero se lleva casi todo el dinero.
+
+## Heard in the wild
+
+— A: ¿Para qué restas el máximo antes de la softmax? ¿Eso no cambia la salida?
+— B: Sale lo mismo. Si no, un logit de 1000 te desborda y te comes los NaN.
+
+## Avoid
+
+Leer la salida de la softmax como «la confianza del modelo». Suma uno por construcción, y las redes entrenadas suelen estar más seguras de lo que justifica su exactitud.

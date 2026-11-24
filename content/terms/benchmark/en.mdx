@@ -1,0 +1,22 @@
+---
+short: A fixed dataset and scoring rule that many groups use to measure models on the same task, so their results can be compared.
+---
+
+A benchmark is a fixed task with a fixed dataset, a held-out test split and an agreed way of scoring, which lets different research groups measure their models under the same conditions. A team runs its model on the benchmark's test examples, computes the metric, such as accuracy, F1 or [[perplexity|perplexity]], and reports the number. Because everyone uses the same data and the same metric, a paper can place its result in a table next to earlier work.
+
+Benchmarks come at the end of the pipeline, after training and after tuning on a [[validation-set|validation set]]. Well-known examples include ImageNet for image classification, GLUE and SuperGLUE for language understanding, and MMLU for broad knowledge in large language models. Many have public leaderboards, and some keep their test labels private, so results must be submitted to be scored. Suites bundle many benchmarks together to give a wider picture of a model.
+
+Benchmarks steer much of the field: a new state of the art on a popular one is often what makes a paper stand out. They also have known failure modes. Once a benchmark has been used for years, methods start to fit its quirks through repeated tuning, a slow form of [[overfitting|overfitting]] across a whole research community. Test examples can leak into the huge web datasets used to train large models, a problem called contamination. Benchmarks also saturate: when top models all score near the ceiling, the benchmark stops telling them apart, and a harder one replaces it.
+
+## Intuition
+
+A national fitness test that every school runs the same way, with the same exercises and the same stopwatch, so pupils from different towns can be compared, until schools start drilling pupils on those exact exercises.
+
+## Heard in the wild
+
+— A: They beat the state of the art by 0.3 points. Is that real?
+— B: No seeds, no error bars? On a benchmark that saturated, that's noise.
+
+## Avoid
+
+Saying a model "is better" because it tops a benchmark. It scored higher on that test set, which may look nothing like the task you care about.
