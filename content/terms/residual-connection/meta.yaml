@@ -1,0 +1,3 @@
+name: Residual connection
+section: architectures
+formula: 'x_{l+1} = x_l + F(x_l)'

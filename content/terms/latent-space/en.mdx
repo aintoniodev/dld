@@ -1,0 +1,18 @@
+---
+short: The space of internal vectors a model uses to describe its inputs, where position encodes what the model has learned about them.
+---
+
+A latent space is the space of vectors a model uses internally to describe its data. "Latent" means hidden: these coordinates are not measured in the data but worked out by the model. An encoder, the part of a network that compresses its input, maps each input, say an image, to a point in this space, which usually has far fewer dimensions than the input. A decoder maps points back. Each point is a compact description that keeps what the model needs and drops the rest.
+
+Generative models depend on it most. A [[variational-autoencoder|variational autoencoder]] shapes its latent space so that nearby points decode to similar outputs and random points decode to plausible ones, which is what makes sampling work. A [[generative-adversarial-network|generative adversarial network]] turns random latent vectors into images, and latent [[diffusion-model|diffusion models]] remove noise in a learned latent space instead of on pixels, which is much cheaper. An [[embedding|embedding]] is one point in such a space.
+
+When a paper interpolates between two images, edits an attribute by moving along a direction, or clusters its inputs, it is working in a latent space. How well organised that space is, smooth and with meaningful directions, often decides how controllable the model's outputs are.
+
+## Intuition
+
+Mixing paint from a handful of base pigments: every colour in the shop is a recipe of a few amounts, and nudging the recipe a little gives a nearby shade.
+
+## Heard in the wild
+
+— A: How do they morph the cat into the dog so smoothly?
+— B: They interpolate between the two latents and decode each step. Blending pixels directly would just give a ghostly overlay.

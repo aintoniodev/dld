@@ -1,0 +1,22 @@
+---
+short: Splits raw text into a sequence of tokens from a fixed vocabulary and maps each token to an integer the model can look up.
+---
+
+Tokenization is the step that cuts raw text into tokens, the units a language model actually reads, and gives each one a number. A token can be a whole word, part of a word, a single character or a byte. Each token's number picks out a row in an [[embedding|embedding]] table, so the text becomes a sequence of vectors the model can process. At the output, the model predicts token numbers, and the tokenizer turns them back into text.
+
+Most current models use subword tokenization, such as byte-pair encoding. Starting from single characters or bytes, the algorithm keeps merging the pair that appears most often in a training corpus until the vocabulary reaches a chosen size, often between 30,000 and 200,000 entries. Common words become one token; rare words split into several familiar pieces, so no input is ever unknown. The tokenizer is built before the model is trained and stays fixed afterwards.
+
+Many quirks of language models trace back to this step. A model that sees "strawberry" as two or three tokens struggles to count its letters. Languages that are rare in the corpus break into more tokens, which costs more compute and fills the context window sooner. Metrics depend on it too: [[perplexity|perplexity]] is measured per token, so it cannot be compared directly between models with different tokenizers.
+
+## Intuition
+
+Printing text with a box of rubber stamps: common words have a stamp of their own, while a rare word has to be pieced together from several stamps for its parts.
+
+## Heard in the wild
+
+— A: Why does the same prompt cost almost double in Spanish?
+— B: The tokenizer was trained mostly on English. Spanish words get chopped into far more tokens.
+
+## Avoid
+
+Treating "token" and "word" as the same thing. A token is often a piece of a word, and an English word averages more than one token.
