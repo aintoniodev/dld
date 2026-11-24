@@ -1,0 +1,24 @@
+---
+import type { Lang, Term } from "../content/index.ts";
+import { UI } from "../site/i18n.ts";
+import { renderFormula, renderProse } from "../site/prose.ts";
+
+interface Props {
+  term: Term;
+  termsBySlug: ReadonlyMap<string, Term>;
+  lang: Lang;
+}
+const { term, termsBySlug, lang } = Astro.props;
+const { short, definition } = term.content[lang];
+---
+
+<article class="term" id={term.slug} aria-labelledby={`${term.slug}-name`}>
+  <h3 id={`${term.slug}-name`}>{term.name}</h3>
+  <p class="term-short">{short}</p>
+  <div class="term-definition" set:html={renderProse(definition, termsBySlug)} />
+  {
+    term.formula && (
+      <div class="term-formula" role="group" aria-label={UI[lang].formula} set:html={renderFormula(term.formula)} />
+    )
+  }
+</article>
