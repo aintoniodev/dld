@@ -13,6 +13,7 @@ export interface UiStrings {
   mainNavigation: string;
   dictionary: string;
   papers: string;
+  paper: string;
   readPaper: string;
   terms: string;
   authors: string;
@@ -63,6 +64,7 @@ export const UI: Record<Lang, UiStrings> = {
     notFoundText: "La página que buscas no existe. Vuelve al diccionario.",
     mainNavigation: "Principal",
     dictionary: "Diccionario",
+    paper: "Artículo",
     papers: "Artículos",
     readPaper: "Leer el artículo",
     terms: "Términos",
@@ -110,6 +112,7 @@ export const UI: Record<Lang, UiStrings> = {
     notFoundText: "The page you are looking for does not exist. Go back to the dictionary.",
     mainNavigation: "Main",
     dictionary: "Dictionary",
+    paper: "Paper",
     papers: "Papers",
     readPaper: "Read the Paper",
     terms: "Terms",
