@@ -1,0 +1,22 @@
+---
+short: An activation function that passes positive inputs through unchanged and turns every negative input into zero.
+---
+
+ReLU, short for rectified linear unit, is an [[activation-function|activation function]] that returns its input when the input is positive and zero otherwise. It acts on each number separately: a unit's weighted sum goes in, and either that same value or zero comes out. Its gradient is equally plain: one for positive inputs and zero for negative ones.
+
+In a [[neural-network|neural network]], ReLU usually follows each linear layer, in [[multilayer-perceptron|multilayer perceptrons]] and [[convolutional-neural-network|convolutional networks]] alike. It is cheap to compute and, for positive inputs, it passes the gradient back unchanged during [[backpropagation|backpropagation]], so the signal survives many layers. Variants change what happens below zero: Leaky ReLU keeps a small slope there, while GELU and SiLU replace the sharp corner with a smooth curve. Most recent [[transformer|Transformers]] use one of these.
+
+ReLU became the default around 2012, when it helped deep image models train much faster than with the sigmoid and tanh functions used before, which flatten out and shrink gradients. Its known weakness is the dead unit: if a unit's weighted sum turns negative for every input, its output and its gradient are always zero, and it stops learning for good. A [[learning-rate|learning rate]] set too high is a common cause. When a paper mentions a "nonlinearity" without naming it, ReLU is the usual guess.
+
+## Intuition
+
+A one-way valve on a water pipe: pressure pushing forward flows through at full strength, while pressure pushing backward is stopped completely.
+
+## Heard in the wild
+
+— A: Half the units in layer three output zero on every batch.
+— B: Dead ReLUs. That learning rate pushed their biases negative. Add a warm-up or try Leaky ReLU.
+
+## Avoid
+
+Calling ReLU "linear" because it is made of straight pieces. The bend at zero is what makes it nonlinear, and that bend is the reason to use it.

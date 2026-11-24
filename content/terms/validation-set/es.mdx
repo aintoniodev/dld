@@ -1,0 +1,22 @@
+---
+short: Parte de los datos que se deja fuera del entrenamiento para ajustar opciones y elegir el mejor modelo, distinta del conjunto de prueba.
+---
+
+El conjunto de validación (*validation set*) es una parte de los datos etiquetados con la que el modelo nunca entrena y que sirve para tomar decisiones durante el desarrollo. Lo habitual es dividir los datos en tres: un conjunto de entrenamiento del que aprende el modelo, uno de validación para comprobar el progreso y elegir opciones, y uno de prueba que se reserva para el resultado final. El conjunto de validación se evalúa con regularidad, por ejemplo al final de cada época, con la misma [[loss-function|pérdida]] o métrica que se usa en el resto del proceso.
+
+Cumple dos funciones. La primera es detectar el [[overfitting|sobreajuste]]: si la pérdida de entrenamiento sigue bajando mientras la de validación empieza a subir, el modelo está memorizando sus ejemplos en lugar de aprender patrones que se generalicen. La parada temprana conserva la versión del modelo con mejor resultado en validación. La segunda es ajustar los hiperparámetros, las opciones que el entrenamiento no aprende por sí mismo, como la [[learning-rate|tasa de aprendizaje]], la cantidad de [[dropout|dropout]] o el tamaño del modelo: se entrena cada candidato, se evalúa en validación y gana el mejor.
+
+Cada decisión que se toma con el conjunto de validación filtra un poco de información sobre él hacia el modelo, así que, tras muchos ajustes, su resultado peca de optimista. Por eso existe el conjunto de prueba, y por eso solo debería usarse una vez, al final. A veces los artículos dan resultados sobre la partición de validación de un [[benchmark|benchmark]] cuando las etiquetas de prueba están ocultas, y conviene tomarse esas cifras como un poco infladas. Cuando hay pocos datos, la validación cruzada va rotando qué parte hace de conjunto de validación.
+
+## Intuition
+
+Los simulacros que hace un alumno antes de la selectividad: le dicen si su forma de estudiar funciona y cuál le va mejor, pero como se va adaptando a ellos, solo el examen de verdad mide lo que sabe.
+
+## Heard in the wild
+
+— A: El learning rate, el schedule y la arquitectura los hemos elegido mirando validación. ¿Publicamos ese número?
+— B: Ni de broma, con tanto ajuste está inflado. Pasa el test una sola vez y publica ese.
+
+## Avoid
+
+Usar «conjunto de validación» y «conjunto de prueba» como sinónimos. El de validación guía las decisiones durante el desarrollo; el de prueba se reserva para medir el modelo final una sola vez.

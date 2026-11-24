@@ -1,0 +1,22 @@
+---
+short: A model built from layers of simple units, each taking a weighted sum of its inputs and passing it through a nonlinear function.
+---
+
+A neural network is a model that turns an input into an output by passing it through a stack of layers. Each layer holds a set of units, sometimes called neurons. A unit multiplies its inputs by learned weights, adds them up together with a bias, and passes the result through an [[activation-function|activation function]]. The outputs of one layer become the inputs of the next, and the last layer produces the prediction: a probability for each class, a single number, or a score for every word that could come next.
+
+The weights start random and are learned from data. A [[loss-function|loss function]] scores the predictions, [[backpropagation|backpropagation]] works out how each weight affects that score, and [[gradient-descent|gradient descent]] adjusts the weights to lower it. The simplest arrangement, where every unit connects to every unit in the next layer, is the [[multilayer-perceptron|multilayer perceptron]]. Other families change the wiring: [[convolutional-neural-network|convolutional networks]] share weights across positions in an image, [[recurrent-neural-network|recurrent networks]] reuse them across time steps, and the [[transformer|Transformer]] mixes positions with [[attention|attention]].
+
+Without the activation function, any stack of layers would collapse into a single linear map, and depth would add nothing. With it, a network that is wide or deep enough can approximate a very broad range of functions. Deep learning is the study of networks with many layers, and almost every model in its papers is a neural network of some kind. The name comes from a loose analogy with neurons in the brain; modern networks owe little to biology.
+
+## Intuition
+
+An assembly line of clerks: each reads the notes from the previous row, gives more weight to some than others, and passes a short summary forward. After every mistake at the end of the line, each clerk adjusts how much they trust each note.
+
+## Heard in the wild
+
+— A: The network learns nothing. Loss is flat from the first step.
+— B: You dropped the activation between the layers. It's one expensive linear layer now.
+
+## Avoid
+
+Saying a neural network "works like the brain". It borrows the word neuron, but it is a stack of weighted sums and simple functions tuned by gradient descent.
