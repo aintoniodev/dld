@@ -1,0 +1,18 @@
+---
+short: Amplía un conjunto de entrenamiento con copias modificadas de sus ejemplos, como imágenes volteadas, que conservan la misma etiqueta.
+---
+
+El aumento de datos (*data augmentation*) crea ejemplos de entrenamiento nuevos aplicando a los que ya existen cambios que no deberían alterar la respuesta correcta. La foto de un gato volteada de izquierda a derecha, un poco recortada o algo más oscura sigue siendo un gato. Cada vez que se carga un ejemplo durante el entrenamiento se le aplica una combinación aleatoria de esos cambios, así que el modelo casi nunca ve dos veces exactamente la misma entrada. La etiqueta no cambia; solo varía la entrada.
+
+Actúa en la carga de datos, antes de que la [[neural-network|red neuronal]] reciba nada, y ni el modelo ni la [[loss-function|pérdida]] cambian. Las transformaciones adecuadas dependen del dominio: volteos, recortes y cambios de color en imágenes; ruido añadido, cambios de velocidad y bandas de frecuencia enmascaradas en audio; en texto, sinónimos o retrotraducción, que consiste en traducir una frase a otro idioma y de vuelta, porque ahí una edición pequeña cambia el significado con más facilidad. Algunos métodos mezclan dos ejemplos y sus etiquetas en cierta proporción. Al evaluar en el [[validation-set|conjunto de validación]] se desactiva.
+
+El aumento de datos combate el [[overfitting|sobreajuste]] enseñando al modelo qué diferencias no importan, y suele salir más barato que reunir más datos. En visión es central: buena parte de la exactitud de una [[convolutional-neural-network|red neuronal convolucional]] puede deberse a su receta de aumento, y por eso los artículos la describen con detalle. También impulsa los métodos autosupervisados, que aprenden de imágenes sin etiquetar comparando dos versiones aumentadas de la misma imagen.
+
+## Intuition
+
+Aprender a reconocer a un amigo viéndolo al sol, a la sombra, de perfil y con gorra, hasta que lo distingues en cualquier parte.
+
+## Heard in the wild
+
+— A: El clasificador de dígitos no para de confundir el 6 con el 9.
+— B: Revisa el data augmentation. Alguien metió rotaciones aleatorias de 180 grados y las etiquetas ya no cuadran.

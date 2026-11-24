@@ -1,0 +1,22 @@
+---
+short: An optimizer that scales each parameter's step using running averages of its recent gradients and of their squares.
+---
+
+Adam is an optimizer that adapts the step size for every parameter separately. Like [[stochastic-gradient-descent|stochastic gradient descent]], it works from the gradient of the [[loss-function|loss]] on each batch. But it keeps two running averages per parameter: one of the recent gradients, which acts as momentum and smooths out noise, and one of the recent squared gradients, which tracks how large they usually are. The update divides the first by the square root of the second, then multiplies by the [[learning-rate|learning rate]]. Parameters with large, erratic gradients take smaller steps; parameters with small, steady ones take relatively larger steps.
+
+Both averages start at zero, so in the first steps they come out too small. Adam corrects this bias, which is part of why it trains reliably from the start. Its other settings rarely need changing, and a common learning rate is 0.001 or lower. The name comes from adaptive moment estimation: the two averages estimate the first and second moments of the gradient.
+
+Adam, together with its variant AdamW, which handles [[weight-decay|weight decay]] separately, is the default optimizer for training a [[transformer|Transformer]] and most other large models. It converges quickly with little tuning. The price is memory: it stores two extra numbers per parameter, so its state takes twice as much space as the weights themselves.
+
+## Intuition
+
+Hiking with two notes in your pocket: which way you have been heading lately, and how bumpy the ground has been. On rough ground you take careful steps; on smooth, steady ground you lengthen your stride.
+
+## Heard in the wild
+
+— A: Fine-tuning with Adam runs out of memory, but inference fits easily.
+— B: Adam keeps two extra copies of every weight. Shrink the batch or try an 8-bit optimizer.
+
+## Avoid
+
+Assuming Adam needs no learning rate tuning because it is "adaptive". It adapts the steps of parameters relative to each other, but the overall scale is still the learning rate you set.
