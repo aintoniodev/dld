@@ -1,8 +1,13 @@
-import { useEffect, useRef, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { syncLanguageLinks } from "../site/language-links.ts";
+import { AboutDialog } from "./AboutDialog.tsx";
 import { GraphView } from "./GraphView.tsx";
 import { adjacentSlug } from "./model.ts";
+import { pagePreferences } from "./preferences.ts";
+import { sectionColours } from "./sections.ts";
+import { sounds } from "./sounds.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
+import { Toolbar } from "./Toolbar.tsx";
 import { TermPanel } from "./TermPanel.tsx";
 import type { GraphData } from "./types.ts";
 
@@ -12,6 +17,9 @@ const isTyping = (target: EventTarget | null) =>
 /** The main view: the graph, and beside it (or over it, on a phone) the open Term's panel. */
 export function Explorer({ data }: { data: GraphData }) {
   const { selected, highlight } = useSyncExternalStore(subscribeToExplorer, getExplorerState);
+  const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
+  const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
+  const [aboutOpen, setAboutOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
 
@@ -20,6 +28,7 @@ export function Explorer({ data }: { data: GraphData }) {
     if (!selected) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || isTyping(event.target)) return;
+      if (document.querySelector("dialog[open]")) return; // the About panel owns Esc and the arrows while it is open
       if (event.key === "Escape") closeTerm();
       else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
         const target = adjacentSlug(data.order, selected, event.key === "ArrowRight" ? 1 : -1);
@@ -32,6 +41,14 @@ export function Explorer({ data }: { data: GraphData }) {
     addEventListener("keydown", onKeyDown);
     return () => removeEventListener("keydown", onKeyDown);
   }, [selected, data.order]);
+
+  // A sound when the open Term changes. Not on load: a deep link isn't a reader action.
+  const heardTerm = useRef(selected);
+  useEffect(() => {
+    if (heardTerm.current === selected) return;
+    heardTerm.current = selected;
+    sounds.play(selected ? "open" : "close");
+  }, [selected]);
 
   // Focus: into the panel when it opens, back to the Term's node when it closes.
   useEffect(() => {
@@ -46,9 +63,11 @@ export function Explorer({ data }: { data: GraphData }) {
   useEffect(() => syncLanguageLinks(), [selected]);
 
   return (
-    <div className={selected ? "explorer has-panel" : "explorer"} ref={root}>
-      <GraphView data={data} selected={selected} highlight={highlight} onSelect={openTerm} />
+    <div className={`explorer${selected ? " has-panel" : ""}${preferences.colourBySection ? " by-section" : ""}`} ref={root}>
+      <Toolbar data={data} preferences={preferences} onAbout={() => setAboutOpen(true)} />
+      <GraphView data={data} selected={selected} highlight={highlight} colours={colours} onSelect={openTerm} />
       {selected && <TermPanel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
+      {aboutOpen && <AboutDialog ui={data.ui} onClose={() => setAboutOpen(false)} />}
     </div>
   );
 }

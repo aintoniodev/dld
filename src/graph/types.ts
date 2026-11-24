@@ -30,6 +30,8 @@ export interface PanelTerm {
   avoidHtml: string | undefined;
   connectsTo: { slug: string; name: string; href: string }[];
   papers: { slug: string; title: string; year: number; href: string }[];
+  /** The whole entry as Markdown, for "copy as Markdown". Term links are still `[[slug|label]]` (see `markdown.ts`). */
+  markdown: string;
 }
 
 export interface GraphData {
