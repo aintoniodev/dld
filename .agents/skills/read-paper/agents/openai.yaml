@@ -1,0 +1,3 @@
+interface:
+  display_name: "Read Paper"
+  short_description: "Turn a Paper into Candidates and open one PR for Review"
