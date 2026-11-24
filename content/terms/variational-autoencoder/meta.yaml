@@ -1,0 +1,3 @@
+name: Variational autoencoder
+section: generative-models
+formula: '\mathrm{ELBO}(x) = \mathbb{E}_{q_\phi(z \mid x)}\big[\log p_\theta(x \mid z)\big] - D_{\mathrm{KL}}\big(q_\phi(z \mid x) \,\|\, p(z)\big)'

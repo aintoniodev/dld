@@ -1,0 +1,18 @@
+---
+short: Modelo generativo que codifica cada entrada como una distribución sobre un código corto y aprende a decodificar códigos muestreados.
+---
+
+El autocodificador variacional (*variational autoencoder*, VAE) es un modelo generativo formado por dos [[neural-network|redes neuronales]]. El codificador recibe una entrada, por ejemplo una imagen, y devuelve una distribución sobre un código corto en un [[latent-space|espacio latente]], normalmente una gaussiana definida por una media y una dispersión para cada dimensión. De esa distribución se muestrea un código, y el decodificador lo transforma de nuevo en algo con la forma de la entrada. Para crear datos nuevos se prescinde del codificador: se saca un código de una gaussiana estándar y se decodifica.
+
+El entrenamiento minimiza una [[loss-function|pérdida]] con dos términos. Uno premia al decodificador por reconstruir bien la entrada. El otro es una divergencia KL, una medida de lo distintas que son dos distribuciones, y empuja cada distribución codificada hacia la gaussiana estándar para que el espacio latente quede suave y sin huecos. Juntos forman la cota inferior de la evidencia (ELBO), una cantidad que queda por debajo de la probabilidad que el modelo asigna a los datos. Como el muestreo cortaría el paso de los gradientes, el truco de reparametrización escribe la muestra como la media más la dispersión por un ruido aleatorio fijo, y así la [[backpropagation|retropropagación]] llega hasta el codificador.
+
+Los VAE se entrenan de forma estable, pero sus muestras suelen salir más borrosas que las de una [[generative-adversarial-network|GAN]] o un [[diffusion-model|modelo de difusión]]. Hoy se usan a menudo como pieza de otros sistemas: los modelos de difusión latente, como Stable Diffusion, emplean un VAE para comprimir las imágenes antes de que empiece la difusión.
+
+## Intuition
+
+Un dibujante de retratos robot que dibuja caras a partir de la descripción vaga de un testigo y que, tras practicar con miles de caras, puede inventarse una nueva y creíble con cualquier puñado de rasgos sueltos.
+
+## Heard in the wild
+
+— A: Las reconstrucciones del VAE salen nítidas, pero lo que muestreo del prior es un churro.
+— B: Tienes el peso de la KL muy bajo. Los códigos se alejan de la gaussiana y las muestras caen en zonas vacías.
