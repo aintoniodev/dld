@@ -1,0 +1,31 @@
+import type { Lang } from "../content/index.ts";
+
+export const LANGUAGE_STORAGE_KEY = "dld-language";
+
+export interface UiStrings {
+  siteTitle: string;
+  description: string;
+  languageLabel: string;
+  formula: string;
+  skipToContent: string;
+}
+
+export const UI: Record<Lang, UiStrings> = {
+  es: {
+    siteTitle: "Diccionario de Deep Learning",
+    description: "Vocabulario de deep learning explicado en lenguaje claro, término a término.",
+    languageLabel: "Idioma",
+    formula: "Fórmula",
+    skipToContent: "Saltar al contenido",
+  },
+  en: {
+    siteTitle: "Deep Learning Dictionary",
+    description: "Deep learning vocabulary explained in plain language, one term at a time.",
+    languageLabel: "Language",
+    formula: "Formula",
+    skipToContent: "Skip to content",
+  },
+};
+
+/** How each language names itself, in its own language. */
+export const LANGUAGE_NAMES: Record<Lang, string> = { es: "Español", en: "English" };
