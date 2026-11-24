@@ -1,5 +1,6 @@
 import { useEffect, useRef, type MouseEvent } from "react";
 import { adjacentSlug, positionOf } from "./model.ts";
+import { TermActions } from "./TermActions.tsx";
 import type { GraphData } from "./types.ts";
 
 interface Props {
@@ -58,6 +59,7 @@ export function TermPanel({ data, slug, onOpen, onClose }: Props) {
 
       <h2 className="panel-name">{term.name}</h2>
       <p className="panel-short">{term.short}</p>
+      <TermActions ui={ui} term={term} />
       <div className="panel-definition" dangerouslySetInnerHTML={{ __html: term.definitionHtml }} />
 
       <section>
