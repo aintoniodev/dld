@@ -1,3 +1,4 @@
 name: Attention
 section: attention-transformers
+papers: [attention-is-all-you-need]
 formula: '\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d}}\right) V'
