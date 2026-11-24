@@ -6,7 +6,7 @@ La normalización por lotes (*batch normalization*) es una capa que estandariza 
 
 Suele colocarse entre una capa lineal o convolucional y la [[activation-function|función de activación]] que la sigue, y es una pieza habitual de las [[convolutional-neural-network|redes neuronales convolucionales]]. En inferencia puede haber un único ejemplo, así que las estadísticas del lote no tienen sentido. En su lugar, la capa usa medias móviles de la media y la varianza recogidas durante el entrenamiento. Esa diferencia entre los dos modos es una fuente clásica de errores.
 
-Añadirla permite entrenar con [[learning-rate|tasas de aprendizaje]] más altas y hace que la red dependa menos de cómo se inicializan los pesos, así que los modelos profundos convergen en menos pasos. Su dependencia del lote es también su punto débil: con lotes pequeños las estadísticas salen ruidosas, y encaja mal con secuencias de longitud variable. Por eso el [[transformer|Transformer]] usa en su lugar la normalización por capas, que normaliza sobre las características de cada ejemplo por separado.
+Añadirla permite entrenar con [[learning-rate|tasas de aprendizaje]] más altas y hace que la red dependa menos de cómo se inicializan los pesos, así que los modelos profundos convergen en menos pasos. Su dependencia del lote es también su punto débil: con lotes pequeños las estadísticas salen ruidosas, y encaja mal con secuencias de longitud variable. Por eso el [[transformer|Transformer]] usa en su lugar la normalización de capa, que normaliza sobre las características de cada ejemplo por separado.
 
 ## Intuition
 
