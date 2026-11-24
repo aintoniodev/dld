@@ -29,6 +29,14 @@ export interface UiStrings {
   heardInTheWild: string;
   avoid: string;
   connectsTo: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  searchResultsLabel: string;
+  /** Exactly one match. */
+  searchCountOne: string;
+  /** Several matches; `{count}` is replaced by the number. */
+  searchCountMany: string;
+  searchNone: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -59,6 +67,12 @@ export const UI: Record<Lang, UiStrings> = {
     heardInTheWild: "Se oye por ahí",
     avoid: "Ojo con",
     connectsTo: "Conecta con",
+    searchLabel: "Buscar términos",
+    searchPlaceholder: "Por nombre o definición",
+    searchResultsLabel: "Resultados de la búsqueda",
+    searchCountOne: "1 resultado",
+    searchCountMany: "{count} resultados",
+    searchNone: "Sin resultados",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -87,6 +101,12 @@ export const UI: Record<Lang, UiStrings> = {
     heardInTheWild: "Heard in the wild",
     avoid: "Avoid",
     connectsTo: "Connects to",
+    searchLabel: "Search Terms",
+    searchPlaceholder: "By name or definition",
+    searchResultsLabel: "Search results",
+    searchCountOne: "1 result",
+    searchCountMany: "{count} results",
+    searchNone: "No results",
   },
 };
 

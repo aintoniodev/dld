@@ -1,4 +1,5 @@
 import { useEffect, useRef, useSyncExternalStore } from "react";
+import { syncLanguageLinks } from "../site/language-links.ts";
 import { GraphView } from "./GraphView.tsx";
 import { adjacentSlug } from "./model.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
@@ -41,15 +42,8 @@ export function Explorer({ data }: { data: GraphData }) {
     lastOpened.current = selected;
   }, [selected]);
 
-  // The language toggle is a plain link; keep the open Term in it so switching language keeps the entry open.
-  useEffect(() => {
-    for (const link of document.querySelectorAll<HTMLAnchorElement>("a[data-language]")) {
-      const base = (link.dataset["baseHref"] ??= link.getAttribute("href") ?? "");
-      const url = new URL(base, location.href);
-      if (selected) url.searchParams.set("term", selected);
-      link.setAttribute("href", url.pathname + url.search + url.hash);
-    }
-  }, [selected]);
+  // The language toggle is a plain link; keep the open Term (and the search) in it so switching language keeps them.
+  useEffect(() => syncLanguageLinks(), [selected]);
 
   return (
     <div className={selected ? "explorer has-panel" : "explorer"} ref={root}>
