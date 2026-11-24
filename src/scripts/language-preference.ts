@@ -28,5 +28,5 @@ const { defaultLanguage, language } = document.documentElement.dataset;
 const stored = read();
 if (language === defaultLanguage && stored && stored !== language) {
   const target = links.find((link) => link.dataset["language"] === stored);
-  if (target) location.replace(target.href + location.hash);
+  if (target) location.replace(target.href.split("?")[0] + location.search + location.hash);
 }
