@@ -1,0 +1,18 @@
+---
+short: A shortcut that adds a block's input to its output, so the block only has to learn a change to what it receives.
+---
+
+A residual connection, also called a skip connection, adds the input of a block of layers straight to that block's output. The block computes some function of its input, and the network passes on the input plus that result. The layers therefore learn a residual: the correction to apply, rather than a whole new representation. If the best a block can do is leave things as they are, it only has to push its output towards zero.
+
+The shortcut also helps training. During [[backpropagation|backpropagation]] the gradient flows back through the addition unchanged, so it reaches early layers without fading away after passing through dozens of weight matrices. Residual connections appear in ResNet, the [[convolutional-neural-network|convolutional neural network]] that introduced them in 2015, and around every [[attention|attention]] block and feed-forward block of the [[transformer|Transformer]], usually paired with a normalization layer.
+
+Before residual connections, adding layers beyond about twenty often made a network worse, even on its own training data, because the optimizer could not find good weights. With them, networks of a hundred or even a thousand layers train reliably. When a figure in a paper shows an arrow that bypasses a block and rejoins it at a plus sign, that arrow is a residual connection.
+
+## Intuition
+
+Editing a draft with tracked changes instead of rewriting it: each reviewer adds corrections on top of the text, and a reviewer with nothing to add leaves it untouched.
+
+## Heard in the wild
+
+— A: The 50-layer version trains worse than the 20-layer one. Makes no sense.
+— B: Did you keep the skip connections? Without them the gradient barely reaches the bottom layers.
