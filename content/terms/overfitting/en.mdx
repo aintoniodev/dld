@@ -1,0 +1,22 @@
+---
+short: Fitting the training data so closely, noise and quirks included, that the model does worse on data it has not seen.
+---
+
+Overfitting is what happens when a model learns the particular examples it was trained on instead of the pattern behind them. It fits the noise and accidents of the training set along with the real signal, so its [[loss-function|loss]] on the training data keeps falling while its performance on new data stalls or gets worse. The usual way to spot it is to hold out a [[validation-set|validation set]] and watch the two curves drift apart.
+
+It becomes likely when a model has many parameters relative to the amount of data, or when training goes on for too long. A large [[neural-network|neural network]] can memorize a dataset outright, even one whose labels were assigned at random. The opposite failure, underfitting, is a model too simple or trained too briefly to capture the pattern at all.
+
+The techniques grouped under regularization, which push a model towards simpler solutions, exist to fight it: [[dropout|dropout]], [[weight-decay|weight decay]], [[data-augmentation|data augmentation]], and stopping training early once the validation loss turns upwards. More data remains the most reliable cure. For the same reason papers report results on held-out data, and a [[benchmark|benchmark]] score is only trustworthy if its test examples never leaked into training.
+
+## Intuition
+
+Memorizing the answers to last year's exam instead of learning the subject: perfect marks on those exact questions, lost on any new ones.
+
+## Heard in the wild
+
+— A: Training loss is almost zero, but validation loss has been climbing since epoch 12.
+— B: Textbook overfitting. Keep the epoch-12 checkpoint and add some augmentation before the next run.
+
+## Avoid
+
+Calling a model overfit just because its training loss is low. Overfitting is the gap between training and held-out performance, not either number on its own.
