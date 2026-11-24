@@ -11,7 +11,7 @@ test.describe("language toggle", () => {
 
     await expect(page).toHaveURL(`${BASE}/en/`);
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    const term = page.getByRole("region", { name: "Training & Optimization" }).getByRole("article", { name: "Gradient descent" });
+    const term = page.getByRole("region", { name: "Training & Optimization" }).getByRole("article", { name: "Gradient descent", exact: true });
     await expect(term).toContainText("Repeatedly nudges a model's parameters");
     await expect(term).toContainText("Gradient descent trains a model");
 
