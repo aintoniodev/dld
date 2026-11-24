@@ -9,10 +9,10 @@ test.describe("dictionary page", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
 
     const section = page.getByRole("region", { name: "Entrenamiento y optimización" });
-    const term = section.getByRole("article", { name: "Gradient descent" });
+    const term = section.getByRole("article", { name: "Gradient descent", exact: true });
     await expect(term).toBeVisible();
     await expect(term).toContainText("Mueve los parámetros de un modelo");
-    await expect(term).toContainText("El descenso de gradiente entrena un modelo");
+    await expect(term).toContainText("El descenso de gradiente (gradient descent) entrena un modelo");
   });
 });
 
@@ -22,7 +22,7 @@ test.describe("formulas", () => {
     const page = await context.newPage();
     await page.goto(`${BASE}/`);
 
-    const formula = page.getByRole("article", { name: "Gradient descent" }).getByRole("group", { name: "Fórmula" });
+    const formula = page.getByRole("article", { name: "Gradient descent", exact: true }).getByRole("group", { name: "Fórmula" });
     await expect(formula.locator(".katex-html")).toBeVisible();
     await expect(formula.locator("annotation")).toHaveText("\\theta \\leftarrow \\theta - \\eta \\, \\nabla_\\theta \\mathcal{L}(\\theta)");
     await context.close();

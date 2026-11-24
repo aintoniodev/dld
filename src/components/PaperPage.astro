@@ -1,0 +1,43 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Lang } from "../content/index.ts";
+import Base from "../layouts/Base.astro";
+import { loadSiteDictionary } from "../site/dictionary.ts";
+import { UI } from "../site/i18n.ts";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const ui = UI[lang];
+
+const { papers, terms } = await loadSiteDictionary();
+const paper = papers.find((candidate) => candidate.slug === slug)!;
+const paperTerms = paper.terms.map((termSlug) => terms.find((term) => term.slug === termSlug)!);
+---
+
+<Base lang={lang} path={`papers/${slug}/`} title={paper.title}>
+  <h1>{paper.title}</h1>
+  <p class="paper-meta">
+    {paper.authors.join(", ")} · {paper.year} · {ui.added}
+    <time datetime={paper.added}>{paper.added}</time>
+  </p>
+  <p><a href={paper.url} rel="noopener">{ui.readPaper}</a></p>
+  {
+    paperTerms.length > 0 && (
+      <section aria-labelledby="paper-terms">
+        <h2 id="paper-terms">{ui.terms}</h2>
+        <ul class="paper-terms">
+          {paperTerms.map((term) => (
+            <li>
+              <a href={`${getRelativeLocaleUrl(lang)}?term=${encodeURIComponent(term.slug)}`}>{term.name}</a>
+              {" — "}
+              {term.content[lang].short}
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+</Base>
