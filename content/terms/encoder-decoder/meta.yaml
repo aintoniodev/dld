@@ -1,0 +1,3 @@
+name: Encoder-decoder
+section: architectures
+papers: [attention-is-all-you-need]

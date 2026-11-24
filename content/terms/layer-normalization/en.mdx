@@ -1,0 +1,22 @@
+---
+short: Rescales each example's vector to zero mean and unit variance, then applies a learned scale and shift.
+---
+
+Layer normalization rescales the vector of values that a layer produces for one example, such as one token. It computes the mean and the spread of that vector's own values, subtracts the mean, and divides by the spread, so the values end up centred on zero with a typical size of one. Two learned vectors then scale and shift each dimension, so the model can undo the normalization where that helps. Each example is handled on its own, with no reference to the rest of the batch.
+
+It appears throughout the [[transformer|Transformer]], once beside every [[residual-connection|residual connection]]. The original Transformer normalized after adding a sub-layer's output to its input. Most later models normalize at the start of each side branch instead, an arrangement called pre-norm, which trains more stably in deep stacks and tolerates a larger [[learning-rate|learning rate]]. Many recent language models use a cheaper variant that skips the mean and only divides by the size of the values.
+
+Without normalization, the values flowing through a deep network can drift to very large or very small sizes from layer to layer, and training becomes slow or unstable. Batch normalization, an earlier technique, normalizes each feature across the examples in a batch. That works well for images but poorly for sequences of varying length and for small batches. Layer normalization avoids that dependence, which is why sequence models adopted it.
+
+## Intuition
+
+Levelling the volume of every song in a playlist so each track plays at about the same loudness, whatever level it was recorded at. An equalizer afterwards can still boost the bands that matter.
+
+## Heard in the wild
+
+— A: Training diverges as soon as we go past 48 layers.
+— B: Are you still on post-norm like the original paper? Move the layer norm to the start of each block.
+
+## Avoid
+
+Calling layer normalization "batch norm for Transformers". It averages over the features of one example, not over the examples in a batch.

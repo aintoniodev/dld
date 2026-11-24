@@ -1,0 +1,22 @@
+---
+short: Ejecuta varias operaciones de atención en paralelo sobre proyecciones distintas de la entrada y después combina sus salidas.
+---
+
+La atención multicabeza (*multi-head attention*) ejecuta en paralelo varias operaciones de [[attention|atención]], llamadas cabezas, sobre la misma entrada. Cada cabeza tiene sus propias matrices de pesos aprendidas, que proyectan las consultas, las claves y los valores a un espacio más pequeño, y calcula allí la atención por su cuenta. Las salidas de todas las cabezas se concatenan y pasan por una última matriz de pesos, que las vuelve a mezclar en un vector del tamaño habitual del modelo. Como cada cabeza trabaja con una fracción del tamaño completo, el coste total se queda cerca del de una sola cabeza de tamaño completo.
+
+Es la forma que adopta la atención dentro del [[transformer|Transformer]], tanto en la [[self-attention|autoatención]] como en el paso en el que el decodificador de un modelo [[encoder-decoder|codificador-decodificador]] lee la salida del codificador. El Transformer original usaba ocho cabezas por capa; los modelos más grandes usan decenas. El número de cabezas y el tamaño de cada una están entre los primeros ajustes que da un artículo al describir su arquitectura.
+
+Se usan varias cabezas porque un único patrón de atención tiene que resumirlo todo en un solo conjunto de pesos. Con varias, una cabeza puede seguir a qué sustantivo se refiere un pronombre mientras otra se fija en el orden de las palabras o une un verbo con su complemento. El artículo del Transformer comprobó que una sola cabeza funcionaba claramente peor que ocho. Trabajos posteriores mostraron que muchas cabezas se pueden quitar después del entrenamiento sin que la calidad se resienta apenas, así que no todas se ganan su sitio.
+
+## Intuition
+
+Un equipo de correctores que revisa el mismo manuscrito, cada uno con un encargo distinto: uno mira la ortografía, otro los datos y otro la trama. Al final, sus notas se grapan en un único informe.
+
+## Heard in the wild
+
+— A: ¿Por qué peta la config si pongo 12 heads con un hidden size de 1000?
+— B: El hidden size tiene que repartirse a partes iguales entre las heads. Pon 768 o cambia el número de heads.
+
+## Avoid
+
+Añadir cabezas «para hacer el modelo más grande». Con la anchura del modelo fija, las cabezas se reparten esa misma anchura y el número de parámetros no cambia.

@@ -1,0 +1,22 @@
+---
+short: Runs several attention operations side by side on different projections of the input, then combines their outputs.
+---
+
+Multi-head attention runs several [[attention|attention]] operations, called heads, in parallel over the same input. Each head has its own learned weight matrices that project the queries, keys and values into a smaller space, and it computes attention there on its own. The outputs of all heads are joined end to end and passed through one more weight matrix, which mixes them back into a vector of the model's usual size. Because each head works in a fraction of the full size, the total cost stays close to that of a single full-size head.
+
+It is the form attention takes inside the [[transformer|Transformer]], both for [[self-attention|self-attention]] and for the step in which the decoder of an [[encoder-decoder|encoder-decoder]] model reads the encoder's output. The original Transformer used eight heads per layer; larger models use dozens. The number of heads and the size of each one are among the first settings a paper lists when it describes its architecture.
+
+Several heads exist because a single attention pattern has to fold everything into one set of weights. With several, one head can track which noun a pronoun refers to while another follows word order or ties a verb to its object. The Transformer paper found that one head did clearly worse than eight. Later work showed that many heads can be removed after training with little harm to quality, so not every head earns its place.
+
+## Intuition
+
+A panel of editors reviewing the same manuscript, each told to look for something different: one checks the grammar, one the facts, one the plot. Their notes are stapled together into a single report.
+
+## Heard in the wild
+
+— A: Why does the config crash when I set 12 heads with a hidden size of 1000?
+— B: The hidden size has to split evenly across the heads. Use 768, or change the head count.
+
+## Avoid
+
+Adding heads "to make the model bigger". With the model width fixed, the heads share that same width, so the parameter count does not change.

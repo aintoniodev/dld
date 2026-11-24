@@ -1,2 +1,3 @@
 name: Learning rate
 section: training-optimization
+papers: [attention-is-all-you-need]
