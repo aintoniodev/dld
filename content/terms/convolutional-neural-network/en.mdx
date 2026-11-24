@@ -1,0 +1,22 @@
+---
+short: A neural network that slides small learned filters across its input, so the same pattern detector works at every position.
+---
+
+A convolutional neural network, or CNN, is a [[neural-network|neural network]] built around the convolution: a small grid of weights, called a filter or kernel, that slides across the input and computes a weighted sum at each position. On an image, a 3-by-3 filter looks at one small patch at a time and writes one number per patch. The result is a feature map that shows where the filter's pattern appears. A layer holds many filters, each learning its own pattern, and their maps stack up to form the next layer's input.
+
+Because the same filter is reused everywhere, a CNN needs far fewer weights than a [[multilayer-perceptron|multilayer perceptron]] for the same image, and a pattern learned in one corner is recognised in any other. Early layers pick up edges and textures. Later layers see wider regions, because pooling shrinks each map by summarising small patches, and they respond to object parts and whole objects. An [[activation-function|activation function]] such as [[relu|ReLU]] follows each convolution, often with [[batch-normalization|batch normalization]] in between.
+
+CNNs drove the leap in image recognition after AlexNet won the ImageNet challenge in 2012, and [[residual-connection|residual connections]] later let them pass a hundred layers. Vision [[transformer|Transformers]] now compete with them, but convolutions remain common in vision, in audio and in the denoising networks of [[diffusion-model|diffusion models]].
+
+## Intuition
+
+Sweeping a magnifying glass across a large photo, row by row, hunting for one small shape and marking every spot where it turns up, while a team of friends does the same, each hunting for a different shape.
+
+## Heard in the wild
+
+— A: Why do they still use a CNN backbone instead of a ViT?
+— B: Tiny dataset. Convolutions already assume local patterns matter, so they need far fewer images to learn.
+
+## Avoid
+
+Calling a CNN "translation invariant". Convolutions are translation equivariant: shift the input and the feature map shifts with it. Only pooling and the final layers add some invariance.

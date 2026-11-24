@@ -1,0 +1,22 @@
+---
+short: Vector de números aprendido que representa un elemento discreto, como una palabra o un usuario, y sitúa cerca los que se parecen.
+---
+
+Un embedding es un vector, una lista de números, que un modelo aprende para representar un elemento discreto: una palabra, un [[tokenization|token]], un producto o un usuario. El modelo guarda una tabla con una fila por cada elemento posible. Al consultar un elemento se obtiene su fila, y ese vector es con lo que trabaja el resto de la [[neural-network|red neuronal]]. Las filas empiezan con valores aleatorios y se ajustan con la [[backpropagation|retropropagación]], como cualquier otro peso.
+
+El entrenamiento acerca entre sí los elementos que se comportan de forma parecida, de modo que las distancias y las direcciones empiezan a tener significado: las palabras que aparecen en contextos similares acaban con vectores similares. Las tablas de embeddings están a la entrada de casi todos los modelos de texto, donde cada token se convierte en un vector antes de llegar a las capas del [[transformer|Transformer]]. La palabra también se usa en un sentido más amplio para cualquier vector que una red calcula para resumir una entrada, como una frase entera o una imagen. El espacio en el que viven estos vectores es una forma de [[latent-space|espacio latente]].
+
+Los embeddings son la manera en que las redes neuronales tratan lo que no son números. Convierten un vocabulario de decenas de miles de símbolos sin relación entre sí en puntos de unos cientos de dimensiones, donde el parecido se puede medir. Eso es lo que hace posible la búsqueda por significado: se codifica la consulta y se recuperan los vectores guardados que quedan más cerca.
+
+## Intuition
+
+Ordenar una librería enorme fijándose en qué libros se compran juntos y cambiándolos de sitio hasta que los que se venden a la vez acaban en estanterías vecinas.
+
+## Heard in the wild
+
+— A: ¿Por qué a los productos nuevos les salen siempre recomendaciones absurdas?
+— B: Porque sus embeddings siguen siendo aleatorios. No han aparecido nunca en el entrenamiento y nadie los ha movido.
+
+## Avoid
+
+Decir que cada dimensión de un embedding «significa» algo, como el género o el tamaño. Casi nunca es así: el significado está en distancias y direcciones que mezclan muchas dimensiones.

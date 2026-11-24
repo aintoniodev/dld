@@ -1,0 +1,22 @@
+---
+short: Red neuronal que desliza pequeños filtros aprendidos por su entrada, de modo que el mismo detector de patrones actúa en cada posición.
+---
+
+Una red neuronal convolucional (*convolutional neural network*), o CNN, es una [[neural-network|red neuronal]] construida en torno a la convolución: una pequeña rejilla de pesos, llamada filtro o kernel, que se desliza por la entrada y calcula una suma ponderada en cada posición. En una imagen, un filtro de 3 por 3 mira un trocito cada vez y escribe un número por cada trocito. El resultado es un mapa de características que indica dónde aparece el patrón del filtro. Cada capa tiene muchos filtros, cada uno aprende su propio patrón, y sus mapas se apilan para formar la entrada de la capa siguiente.
+
+Como el mismo filtro se reutiliza en todas partes, una CNN necesita muchos menos pesos que un [[multilayer-perceptron|perceptrón multicapa]] para la misma imagen, y un patrón aprendido en una esquina se reconoce en cualquier otra. Las primeras capas captan bordes y texturas. Las siguientes abarcan zonas más amplias, porque el pooling encoge cada mapa resumiendo pequeñas regiones, y reaccionan a partes de objetos y a objetos enteros. Tras cada convolución va una [[activation-function|función de activación]] como la [[relu|ReLU]], y a menudo se intercala una [[batch-normalization|normalización por lotes]].
+
+Las CNN impulsaron el gran salto del reconocimiento de imágenes después de que AlexNet ganara el concurso ImageNet en 2012, y más tarde las [[residual-connection|conexiones residuales]] les permitieron superar las cien capas. Hoy los [[transformer|Transformers]] de visión les hacen la competencia, pero las convoluciones siguen siendo habituales en visión, en audio y en las redes que quitan el ruido en los [[diffusion-model|modelos de difusión]].
+
+## Intuition
+
+Recorrer una lámina enorme con una lupa, fila a fila, buscando una figura concreta y marcando cada sitio donde aparece, mientras un grupo de amigos hace lo mismo, cada uno buscando una figura distinta.
+
+## Heard in the wild
+
+— A: ¿Por qué siguen con una CNN de backbone y no con un ViT?
+— B: Porque tienen cuatro imágenes mal contadas. La convolución ya da por hecho que lo importante es local, y así aprende con muchos menos datos.
+
+## Avoid
+
+Decir que una CNN es «invariante a traslaciones». Las convoluciones son equivariantes: si desplazas la entrada, el mapa de características se desplaza con ella. Solo el pooling y las capas finales añaden cierta invariancia.
