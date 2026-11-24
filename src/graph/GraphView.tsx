@@ -58,7 +58,8 @@ export function GraphView({ data, selected, highlight, onSelect }: Props) {
 
   const focus = useMemo(() => highlight ?? (selected ? new Set([selected]) : new Set<string>()), [highlight, selected]);
   const lit = useMemo(() => emphasis(focus, data.edges), [focus, data.edges]);
-  const filtering = focus.size > 0;
+  // A search with no matches still dims everything, so the graph shows that nothing matched.
+  const filtering = highlight !== null || focus.size > 0;
 
   const onKeyDown = (event: KeyboardEvent, slug: string) => {
     if (event.key === "Enter" || event.key === " ") {
