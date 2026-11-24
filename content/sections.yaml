@@ -1,0 +1,17 @@
+# The 8 fixed Sections, in dictionary order. A new Section arrives only as a reviewed Candidate.
+- slug: fundamentals
+  title: { es: Fundamentos, en: Fundamentals }
+- slug: training-optimization
+  title: { es: Entrenamiento y optimización, en: Training & Optimization }
+- slug: regularization
+  title: { es: Regularización, en: Regularization }
+- slug: architectures
+  title: { es: Arquitecturas, en: Architectures }
+- slug: attention-transformers
+  title: { es: Atención y Transformers, en: Attention & Transformers }
+- slug: generative-models
+  title: { es: Modelos generativos, en: Generative Models }
+- slug: representations-embeddings
+  title: { es: Representaciones y embeddings, en: Representations & Embeddings }
+- slug: evaluation
+  title: { es: Evaluación, en: Evaluation }

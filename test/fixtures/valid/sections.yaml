@@ -1,0 +1,6 @@
+- slug: fundamentals
+  title: { es: Fundamentos, en: Fundamentals }
+- slug: regularization
+  title: { es: Regularización, en: Regularization }
+- slug: attention-transformers
+  title: { es: Atención y Transformers, en: Attention & Transformers }

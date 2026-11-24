@@ -1,0 +1,18 @@
+---
+short: Repeatedly nudges a model's parameters a small step against the gradient of the loss, so the loss goes down.
+---
+
+Gradient descent trains a model by computing how the loss changes with respect to every parameter, then moving each parameter a small step in the opposite direction. The step size is the learning rate. Repeating this over many batches walks the parameters towards a region where the loss is low.
+
+## Intuition
+
+Walking down a foggy hill by feeling which way the ground slopes under your feet and taking a small step downhill, again and again.
+
+## Heard in the wild
+
+— A: Why is the loss bouncing around so much?
+— B: Learning rate's too high. Gradient descent keeps overshooting the valley.
+
+## Avoid
+
+Saying gradient descent "finds the minimum". It finds a low point near where it started, with no guarantee it is the lowest.
