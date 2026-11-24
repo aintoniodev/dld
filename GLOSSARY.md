@@ -29,7 +29,7 @@ A research publication that the Editor gives to an agent so it can extract Candi
 _Avoid_: Source, article, document
 
 **Candidate**:
-A proposed new Term, Section, or change to an existing Term that is waiting for Review. Every addition starts as a Candidate, whether the Editor asked for it directly or an agent extracted it from a Paper.
+A proposed new Term, Section or Paper, or a change to an existing Term, that is waiting for Review. Every addition starts as a Candidate, whether the Editor asked for it directly or an agent extracted it from a Paper.
 _Avoid_: Draft, suggestion, proposal
 
 **Review**:
