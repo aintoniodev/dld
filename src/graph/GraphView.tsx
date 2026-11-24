@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createLayout, type Layout } from "./layout.ts";
 import { edgeId, emphasis, nodeRadius } from "./model.ts";
 import type { GraphData } from "./types.ts";
@@ -7,13 +7,15 @@ interface Props {
   data: GraphData;
   selected: string | null;
   highlight: ReadonlySet<string> | null;
+  /** Section slug → CSS colour; `site.css` applies it only while the explorer is coloured by Section. */
+  colours: Readonly<Record<string, string>>;
   onSelect(slug: string): void;
 }
 
 const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /** The animated graph: one labelled node per Term, one edge per Connection. */
-export function GraphView({ data, selected, highlight, onSelect }: Props) {
+export function GraphView({ data, selected, highlight, colours, onSelect }: Props) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const nodeEls = useRef(new Map<string, SVGGElement>());
@@ -102,6 +104,7 @@ export function GraphView({ data, selected, highlight, onSelect }: Props) {
                 className={`node ${state} ${node.slug === selected ? "is-selected" : ""}`}
                 data-term={node.slug}
                 data-section={node.section}
+                style={{ "--node-colour": colours[node.section] } as CSSProperties}
                 role="button"
                 tabIndex={0}
                 aria-label={node.name}

@@ -1,6 +1,7 @@
 import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Dictionary, Lang } from "../content/index.ts";
 import type { GraphData, PanelTerm } from "../graph/types.ts";
+import { labelTermLinks, termToMarkdown } from "../graph/markdown.ts";
 import { UI } from "./i18n.ts";
 import { renderDialogue, renderFormula, renderProse } from "./prose.ts";
 
@@ -17,14 +18,17 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
   const sectionTitles = new Map(sections.map((section) => [section.slug, section.title[lang]]));
   const href = (slug: string) => termHref(lang, slug);
 
+  const ui = UI[lang];
+  const nameOf = (slug: string) => termsBySlug.get(slug)?.name ?? slug;
   const panelTerms: Record<string, PanelTerm> = {};
   for (const term of terms) {
     const content = term.content[lang];
+    const sectionTitle = sectionTitles.get(term.section) ?? term.section;
     panelTerms[term.slug] = {
       slug: term.slug,
       name: term.name,
       section: term.section,
-      sectionTitle: sectionTitles.get(term.section) ?? term.section,
+      sectionTitle,
       short: content.short,
       definitionHtml: renderProse(content.definition, termsBySlug, href),
       intuitionHtml: renderProse(content.intuition, termsBySlug, href),
@@ -36,12 +40,31 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
         const paper = papersBySlug.get(slug);
         return paper ? [{ slug, title: paper.title, year: paper.year, href: getRelativeLocaleUrl(lang, `papers/${slug}/`) }] : [];
       }),
+      markdown: termToMarkdown(
+        {
+          slug: term.slug,
+          name: term.name,
+          sectionTitle,
+          short: content.short,
+          definition: labelTermLinks(content.definition, nameOf),
+          intuition: labelTermLinks(content.intuition, nameOf),
+          formula: term.formula,
+          heardInTheWild: labelTermLinks(content.heardInTheWild, nameOf),
+          avoid: content.avoid ? labelTermLinks(content.avoid, nameOf) : undefined,
+          connectsTo: term.connectsTo.map((slug) => ({ slug, name: termsBySlug.get(slug)?.name ?? slug })),
+          papers: term.papers.flatMap((slug) => {
+            const paper = papersBySlug.get(slug);
+            return paper ? [{ title: paper.title, year: paper.year, url: paper.url }] : [];
+          }),
+        },
+        ui,
+      ),
     };
   }
 
   return {
     lang,
-    ui: UI[lang],
+    ui,
     sections: sections.map((section) => section.slug),
     order: terms.map((term) => term.slug),
     nodes: terms.map((term) => ({ slug: term.slug, name: term.name, section: term.section, degree: term.connectsTo.length })),

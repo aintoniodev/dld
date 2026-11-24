@@ -18,6 +18,19 @@ export interface UiStrings {
   authors: string;
   year: string;
   added: string;
+  colourBySection: string;
+  sectionLegend: string;
+  mute: string;
+  about: string;
+  aboutIntro: string;
+  aboutHow: string;
+  /** Contains `{link}`, where the link to the AI Coding Dictionary goes. */
+  aboutInspiration: string;
+  share: string;
+  copyMarkdown: string;
+  linkCopied: string;
+  markdownCopied: string;
+  copyFailed: string;
   graphLabel: string;
   graphHint: string;
   allTerms: string;
@@ -48,6 +61,19 @@ export const UI: Record<Lang, UiStrings> = {
     authors: "Autores",
     year: "Año",
     added: "Añadido",
+    colourBySection: "Colorear por sección",
+    sectionLegend: "Leyenda de secciones",
+    mute: "Silenciar",
+    about: "Acerca de",
+    aboutIntro:
+      "Un diccionario personal de vocabulario de deep learning, escrito mientras leo artículos. Cada término se explica en español y en inglés, y el grafo muestra cómo se relacionan: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
+    aboutHow: "Los agentes redactan borradores, pero solo entra en el diccionario lo que reviso y acepto.",
+    aboutInspiration: "Está inspirado en {link}, que sirvió de modelo para su estructura y sus interacciones. La identidad visual y los textos son propios.",
+    share: "Compartir",
+    copyMarkdown: "Copiar como Markdown",
+    linkCopied: "Enlace copiado",
+    markdownCopied: "Markdown copiado",
+    copyFailed: "No se pudo copiar",
     graphLabel: "Grafo de términos",
     graphHint: "Cada nodo es un término; las líneas son conexiones. Pulsa un nodo para abrir su entrada.",
     allTerms: "Todos los términos, en texto",
@@ -76,6 +102,19 @@ export const UI: Record<Lang, UiStrings> = {
     authors: "Authors",
     year: "Year",
     added: "Added",
+    colourBySection: "Colour by Section",
+    sectionLegend: "Section legend",
+    mute: "Mute",
+    about: "About",
+    aboutIntro:
+      "A personal dictionary of deep learning vocabulary, written while reading papers. Every Term is explained in Spanish and English, and the graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
+    aboutHow: "Agents draft the entries, but only what I review and accept goes into the dictionary.",
+    aboutInspiration: "It is inspired by the {link}, which served as the model for its structure and interactions. The visual identity and the text are its own.",
+    share: "Share",
+    copyMarkdown: "Copy as Markdown",
+    linkCopied: "Link copied",
+    markdownCopied: "Markdown copied",
+    copyFailed: "Could not copy",
     graphLabel: "Graph of Terms",
     graphHint: "Each node is a Term; lines are Connections. Select a node to open its entry.",
     allTerms: "All Terms, as text",
@@ -89,6 +128,9 @@ export const UI: Record<Lang, UiStrings> = {
     connectsTo: "Connects to",
   },
 };
+
+/** The AI Coding Dictionary, which this dictionary is modelled on (credited in the About panel). */
+export const INSPIRATION = { name: "AI Coding Dictionary", url: "https://aicodingdictionary.com" } as const;
 
 /** How each language names itself, in its own language. */
 export const LANGUAGE_NAMES: Record<Lang, string> = { es: "Español", en: "English" };
