@@ -19,7 +19,7 @@ Run `pnpm validate` after the Candidates are written. It checks every Term, link
 
 ## Commit and push
 
-Stage only `content/` and commit with a message that names the Terms, for example `Add Terms: learning rate, loss function`. Then push the run's branch:
+Stage only `content/` and commit with the PR's title as the message, for example `Add Terms: learning rate, loss function` or `Read paper: Attention Is All You Need`. Then push the run's branch:
 
 ```sh
 git push -u origin <branch>
@@ -53,8 +53,8 @@ Title: `Add Terms: <name>, <name>` or `Read paper: <paper title>`. Body:
 `pnpm validate` passes.
 ```
 
-- **Candidate:** one row per Term or Section the run touches, keyed by slug.
-- **Kind:** exactly one of `new Term`, `change to Term` or `new Section`.
+- **Candidate:** one row per Paper, Section or Term the run touches, keyed by slug.
+- **Kind:** exactly one of `new Paper`, `new Section`, `new Term` or `change to Term`.
 - **Rationale:** one line saying why this Candidate earns a place, or what the change fixes.
 - **Notes for Review:** leave the heading out when there is nothing to note.
 
