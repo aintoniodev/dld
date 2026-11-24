@@ -1,0 +1,18 @@
+---
+short: Enlarges a training set with altered copies of its examples, such as flipped images, that keep the same label.
+---
+
+Data augmentation creates new training examples by applying changes to existing ones that should not alter the correct answer. A photo of a cat flipped left to right, cropped a little or made slightly darker is still a cat. Each time an example is loaded during training, a random mix of such changes is applied, so the model rarely sees exactly the same input twice. The label stays fixed; only the input varies.
+
+It runs while the data is loaded, before the [[neural-network|neural network]] sees anything, and neither the model nor the [[loss-function|loss]] changes. The right transformations depend on the domain: flips, crops and colour shifts for images; added noise, speed changes and masked frequency bands for audio; synonym swaps or back-translation, translating a sentence into another language and back, for text, where small edits change meaning more easily. Some methods blend two examples and their labels in proportion. It is switched off for evaluation on the [[validation-set|validation set]].
+
+Augmentation fights [[overfitting|overfitting]] by teaching the model which differences do not matter, and it is often cheaper than collecting more data. In vision it is central: much of the accuracy of a [[convolutional-neural-network|convolutional neural network]] can come from its augmentation recipe, so papers describe it in detail. It also drives self-supervised methods, which learn from unlabelled images by comparing two augmented views of the same one.
+
+## Intuition
+
+Learning to recognize a friend by seeing them in sunlight, in shade, from the side and wearing a hat, until you would know them anywhere.
+
+## Heard in the wild
+
+— A: Our digit classifier keeps mixing up 6 and 9.
+— B: Check the augmentation. Someone added random 180-degree rotations, so the labels stopped matching the images.

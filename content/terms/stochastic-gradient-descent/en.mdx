@@ -1,0 +1,22 @@
+---
+short: Updates a model's parameters using the loss gradient on a small random batch of examples instead of the whole dataset.
+---
+
+Stochastic gradient descent, or SGD, is [[gradient-descent|gradient descent]] with the gradient estimated from a small random sample of the training data; "stochastic" means random. At each step it draws a batch of examples, often between 32 and a few thousand, computes the average [[loss-function|loss]] on that batch, and uses [[backpropagation|backpropagation]] to get the gradient of that loss. Every parameter then moves against its gradient by a step that the [[learning-rate|learning rate]] scales. One full pass through the dataset in this way is called an epoch.
+
+Because each batch is a different sample, the gradient wobbles from step to step around the true one, and the loss curve looks jagged. The batch size trades cost against noise: larger batches give smoother estimates but need more memory per step. Most practical versions add momentum, a running average of past gradients that damps the zig-zagging and speeds progress along directions that stay consistent. Optimizers such as [[adam|Adam]] go further and adapt the step for each parameter.
+
+SGD made training on very large datasets possible, since a step no longer needs a pass over all the data. It remains a common choice for image models, where it often reaches better test accuracy than adaptive optimizers. Some work suggests the noise itself helps, steering training towards flatter regions of the loss that hold up better on new data.
+
+## Intuition
+
+Tasting a spoonful of soup to decide how much salt to add, instead of drinking the whole pot each time: quick, a little unreliable, and good enough over many tastes.
+
+## Heard in the wild
+
+— A: We doubled the batch size and the run got worse. Same everything else.
+— B: With SGD the learning rate usually scales with the batch. Bigger batch, bigger step.
+
+## Avoid
+
+Reading "SGD" as one example per step. In papers it nearly always means SGD on mini-batches, usually with momentum.

@@ -1,0 +1,3 @@
+name: Batch normalization
+section: training-optimization
+formula: 'y = \gamma \, \frac{x - \mathbb{E}_B[x]}{\sqrt{\mathrm{Var}_B[x] + \epsilon}} + \beta'

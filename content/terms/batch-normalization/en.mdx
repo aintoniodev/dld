@@ -1,0 +1,22 @@
+---
+short: Rescales each feature in a layer to zero mean and unit variance over the current batch, then applies a learned scale and shift.
+---
+
+Batch normalization is a layer that standardizes the values flowing through a [[neural-network|neural network]] during training. For each feature, it takes that feature's values across the examples in the current batch, subtracts their mean and divides by their standard deviation, so the feature ends up centred on zero with a spread of about one. It then multiplies by a learned scale and adds a learned shift, so the network can undo the normalization wherever that helps.
+
+It usually sits between a linear or convolutional layer and the [[activation-function|activation function]] that follows, and it is a standard part of the [[convolutional-neural-network|convolutional neural network]]. At inference there may be a single example, so statistics over the batch make no sense. The layer instead uses running averages of the mean and variance gathered during training. That split between the two modes is a classic source of bugs.
+
+Adding it lets networks train with higher [[learning-rate|learning rates]] and makes them less sensitive to how the weights are initialized, so deep models converge in fewer steps. Its reliance on the batch is also its weakness: with small batches the statistics get noisy, and it fits poorly with sequences of varying length. That is why the [[transformer|Transformer]] uses layer normalization instead, which normalizes across the features of each example on its own.
+
+## Intuition
+
+Setting every microphone on a mixing desk to the same level before recording, then letting the sound engineer turn each channel up or down to taste.
+
+## Heard in the wild
+
+— A: Predictions change depending on what else is in the batch. How is that possible?
+— B: You never switched to eval mode. Batch norm is still using the batch's own statistics.
+
+## Avoid
+
+Claiming batch normalization works because it removes "internal covariate shift", as the original paper argued. Later studies point mainly to a smoother loss surface, and the explanation is still debated.

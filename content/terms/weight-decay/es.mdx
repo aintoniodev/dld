@@ -1,0 +1,22 @@
+---
+short: Encoge un poco cada peso hacia cero en cada actualización, de modo que el modelo prefiere pesos pequeños a pesos grandes.
+---
+
+El decaimiento de pesos (*weight decay*) es una técnica contra el [[overfitting|sobreajuste]] que acerca un poco a cero los pesos del modelo en cada paso del entrenamiento. Además de la actualización habitual que dicta el gradiente de la [[loss-function|pérdida]], cada peso pierde una pequeña fracción de su valor actual, fijada por un coeficiente que en los modelos grandes suele estar entre 0,01 y 0,1. Los pesos grandes son los que más encogen. Un peso solo se mantiene grande si el gradiente de la pérdida vuelve a empujarlo hacia arriba, es decir, si se gana su tamaño.
+
+Con el [[stochastic-gradient-descent|descenso de gradiente estocástico]] sin más, equivale a sumar a la pérdida la suma de los pesos al cuadrado multiplicada por el coeficiente, lo que se conoce como regularización L2. Con optimizadores adaptativos como [[adam|Adam]] las dos cosas dejan de ser equivalentes, porque Adam reescala ese término extra del gradiente junto con todo lo demás. AdamW lo resuelve aplicando el decaimiento directamente a los pesos, al margen del paso del gradiente, y hoy es la opción estándar.
+
+Con pesos pequeños, la función que calcula una [[neural-network|red neuronal]] es más suave, así que reacciona menos a las rarezas de los datos de entrenamiento y sobreajusta menos. Casi todas las recetas de entrenamiento actuales incluyen algo de decaimiento de pesos. Los artículos suelen dejar fuera los sesgos y los parámetros de la [[batch-normalization|normalización por lotes]] y de capas parecidas, y su interacción con la programación de la [[learning-rate|tasa de aprendizaje]] pesa más de lo que su pequeño valor hace pensar.
+
+## Intuition
+
+Pagar una pequeña cuota al mes por cada trasto que guardas en el trastero: solo compensa conservar lo que de verdad usas, y lo demás acaba fuera.
+
+## Heard in the wild
+
+— A: He pasado de Adam con L2 a AdamW con el mismo coeficiente y ahora apenas regulariza.
+— B: Los números no son comparables. AdamW lo multiplica por el learning rate; prueba con algo tipo 0,05.
+
+## Avoid
+
+Usar «weight decay» y «regularización L2» como sinónimos. Solo coinciden con SGD sin más; con Adam se comportan distinto, y por eso existe AdamW.

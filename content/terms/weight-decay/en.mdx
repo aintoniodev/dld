@@ -1,0 +1,22 @@
+---
+short: Shrinks every weight slightly towards zero at each update, so the model favours small weights over large ones.
+---
+
+Weight decay is a technique against [[overfitting|overfitting]] that pulls a model's weights a little towards zero at every training step. Alongside the usual update from the gradient of the [[loss-function|loss]], each weight loses a small fraction of its current value, set by a coefficient that is often between 0.01 and 0.1 for large models. Big weights shrink the most. A weight stays large only if the loss gradient keeps pushing it back up, that is, only if it earns its size.
+
+With plain [[stochastic-gradient-descent|stochastic gradient descent]], this is equivalent to adding the sum of the squared weights, times the coefficient, to the loss, which is known as L2 regularization. With adaptive optimizers such as [[adam|Adam]] the two stop being equivalent, because Adam rescales that extra gradient term along with the rest. AdamW fixes this by applying the decay to the weights directly, apart from the gradient step, and it is now the standard choice.
+
+Small weights make the function a [[neural-network|neural network]] computes smoother, so it reacts less to quirks of the training data and overfits less. Nearly every modern training recipe includes some weight decay. Papers often exclude biases and the parameters of [[batch-normalization|batch normalization]] and similar layers, and its interplay with the [[learning-rate|learning rate]] schedule matters more than its small value suggests.
+
+## Intuition
+
+Paying a small monthly fee on everything you keep in a storage unit: only the things you actually use are worth holding on to, and the rest gets cleared out.
+
+## Heard in the wild
+
+— A: I moved from Adam with L2 to AdamW, same coefficient, and now it barely regularizes.
+— B: The numbers aren't comparable. AdamW multiplies it by the learning rate, so try something like 0.05.
+
+## Avoid
+
+Treating "weight decay" and "L2 regularization" as synonyms. They match only for plain SGD; with Adam they behave differently, which is why AdamW exists.

@@ -1,0 +1,22 @@
+---
+short: Ajustarse tanto a los datos de entrenamiento, con su ruido y sus rarezas, que el modelo rinde peor con datos que no ha visto.
+---
+
+El sobreajuste (*overfitting*) ocurre cuando un modelo aprende los ejemplos concretos con los que se entrena en lugar del patrón que hay detrás. Se ajusta al ruido y a las casualidades del conjunto de entrenamiento junto con la señal real, así que su [[loss-function|pérdida]] en los datos de entrenamiento sigue bajando mientras su rendimiento con datos nuevos se estanca o empeora. Lo habitual para detectarlo es reservar un [[validation-set|conjunto de validación]] y observar cómo se separan las dos curvas.
+
+Se vuelve probable cuando el modelo tiene muchos parámetros en relación con la cantidad de datos, o cuando el entrenamiento se alarga demasiado. Una [[neural-network|red neuronal]] grande es capaz de memorizar un conjunto de datos entero, incluso uno cuyas etiquetas se asignaron al azar. El fallo contrario, el subajuste, es el de un modelo demasiado simple o entrenado demasiado poco para captar el patrón.
+
+Las técnicas de regularización, que empujan al modelo hacia soluciones más sencillas, existen para combatirlo: el [[dropout|dropout]], el [[weight-decay|decaimiento de pesos]], el [[data-augmentation|aumento de datos]] y la parada temprana, que corta el entrenamiento cuando la pérdida de validación empieza a subir. Conseguir más datos sigue siendo el remedio más fiable. Por eso mismo los artículos dan sus resultados sobre datos reservados, y la puntuación en un [[benchmark|benchmark]] solo es de fiar si sus ejemplos de prueba nunca se han colado en el entrenamiento.
+
+## Intuition
+
+Aprenderse de memoria las respuestas del examen del año pasado en vez de estudiar la asignatura: sacas un diez en esas preguntas y te pierdes con cualquiera nueva.
+
+## Heard in the wild
+
+— A: La loss de train está casi a cero, pero la de validación lleva subiendo desde la época 12.
+— B: Overfitting de libro. Quédate con el checkpoint de la 12 y mete algo de augmentation en el siguiente run.
+
+## Avoid
+
+Decir que un modelo está sobreajustado solo porque su pérdida de entrenamiento es baja. El sobreajuste es la distancia entre el rendimiento en entrenamiento y en datos reservados, no ninguna de las dos cifras por separado.
