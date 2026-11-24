@@ -1,0 +1,13 @@
+---
+import PaperPage from "../../components/PaperPage.astro";
+import { loadSiteDictionary } from "../../site/dictionary.ts";
+
+export async function getStaticPaths() {
+  const { papers } = await loadSiteDictionary();
+  return papers.map((paper) => ({ params: { slug: paper.slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<PaperPage lang="es" slug={slug!} />

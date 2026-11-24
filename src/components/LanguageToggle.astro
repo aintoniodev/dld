@@ -5,8 +5,10 @@ import { LANGUAGE_NAMES, UI } from "../site/i18n.ts";
 
 interface Props {
   lang: Lang;
+  /** Page to link to in the other language, relative to the language root; the home page by default. */
+  path?: string;
 }
-const { lang } = Astro.props;
+const { lang, path = "" } = Astro.props;
 ---
 
 <nav aria-label={UI[lang].languageLabel}>
@@ -15,7 +17,7 @@ const { lang } = Astro.props;
       LANGS.map((target) => (
         <li>
           <a
-            href={getRelativeLocaleUrl(target)}
+            href={getRelativeLocaleUrl(target, path)}
             lang={target}
             hreflang={target}
             data-language={target}

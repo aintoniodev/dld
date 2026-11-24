@@ -10,6 +10,14 @@ export interface UiStrings {
   skipToContent: string;
   notFoundTitle: string;
   notFoundText: string;
+  mainNavigation: string;
+  dictionary: string;
+  papers: string;
+  readPaper: string;
+  terms: string;
+  authors: string;
+  year: string;
+  added: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -21,6 +29,14 @@ export const UI: Record<Lang, UiStrings> = {
     skipToContent: "Saltar al contenido",
     notFoundTitle: "Página no encontrada",
     notFoundText: "La página que buscas no existe. Vuelve al diccionario.",
+    mainNavigation: "Principal",
+    dictionary: "Diccionario",
+    papers: "Artículos",
+    readPaper: "Leer el artículo",
+    terms: "Términos",
+    authors: "Autores",
+    year: "Año",
+    added: "Añadido",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -30,6 +46,14 @@ export const UI: Record<Lang, UiStrings> = {
     skipToContent: "Skip to content",
     notFoundTitle: "Page not found",
     notFoundText: "The page you are looking for does not exist. Go back to the dictionary.",
+    mainNavigation: "Main",
+    dictionary: "Dictionary",
+    papers: "Papers",
+    readPaper: "Read the Paper",
+    terms: "Terms",
+    authors: "Authors",
+    year: "Year",
+    added: "Added",
   },
 };
 
