@@ -2,7 +2,11 @@
 short: Mueve los parámetros de un modelo, paso a paso, en contra del gradiente de la pérdida para que esta baje.
 ---
 
-El descenso de gradiente entrena un modelo calculando cómo cambia la pérdida respecto a cada parámetro y moviendo cada uno un pequeño paso en la dirección contraria. El tamaño del paso es la tasa de aprendizaje. Al repetirlo durante muchos lotes, los parámetros se acercan a una zona donde la pérdida es baja.
+El descenso de gradiente (*gradient descent*) entrena un modelo ajustando sus parámetros una y otra vez para que la pérdida baje. En cada paso calcula el gradiente: para cada parámetro, cuánto cambiaría la pérdida si ese parámetro se moviera un poco. Después mueve cada parámetro un pequeño paso en la dirección contraria, que es hacia donde la pérdida cae más deprisa. La tasa de aprendizaje fija el tamaño de ese paso.
+
+En la práctica, el gradiente se obtiene con la retropropagación y se calcula sobre un lote pequeño de ejemplos, no sobre todo el conjunto de datos. Así cada paso sale barato y algo ruidoso, y esta variante se llama descenso de gradiente estocástico. Optimizadores como Adam refinan el mismo bucle: siguen bajando por el gradiente, pero ajustan el paso de cada parámetro por separado.
+
+Casi todos los modelos de los artículos de deep learning se entrenan así, por eso las decisiones que lo rodean (tasa de aprendizaje, tamaño de lote, optimizador) aparecen en casi todas las secciones de experimentos. Cuando el entrenamiento diverge o se estanca, lo primero que conviene revisar es el tamaño del paso.
 
 ## Intuition
 

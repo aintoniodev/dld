@@ -1,0 +1,38 @@
+---
+name: add-term
+description: "Draft one or more Terms in Spanish and English and open a single PR for Review. Usage: /add-term <name>[, <name>...]"
+disable-model-invocation: true
+---
+
+Turns a list of names into Candidates for the dictionary and hands them to the Editor in one PR. Read [`docs/style-guide.md`](../../../docs/style-guide.md) in full before drafting. It is the brief for every word you write here. The branch, validation and PR conventions are in [`docs/agents/candidate-pr.md`](../../../docs/agents/candidate-pr.md).
+
+## 1. Parse the names
+
+Split the argument on commas and trim each name. For each one, work out the name and slug the style guide prescribes. The list is ready when every name has a proposed slug and no two share one.
+
+## 2. Check the dictionary
+
+Read every `content/terms/*/meta.yaml`, every English definition and `content/sections.yaml`. For each requested name, decide which case it is:
+
+- **Already a Term:** the name or slug matches an existing Term (case-insensitive), or an existing Term covers the same concept under another name (an acronym, a spelling variant). Leave it out of the run. If the user's request shows something the existing Term lacks, draft that as a `change to Term` Candidate instead.
+- **New:** draft it as a `new Term` Candidate.
+
+Then list the link targets for the new Terms: every existing Term each one's definition will mention, plus the other new Terms in this run. Finally, find existing Terms whose English definition mentions a new Term in plain text. Each becomes a `change to Term` Candidate that turns that first mention into a link, in both languages.
+
+The check is done when each requested name is marked new, change or skipped with a reason. When nothing is left to draft, tell the user why and stop; a run with no Candidates opens no PR.
+
+## 3. Branch
+
+Create the run's branch as `docs/agents/candidate-pr.md` describes.
+
+## 4. Draft the Candidates
+
+For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, following the style guide section by section. Write the Spanish from the concept, after the English, as the guide's Spanish section describes. Apply each `change to Term` Candidate as a minimal edit to the existing files.
+
+When several Terms are drafted at once, keep them consistent with each other: the same renderings, the same notation, and links between them wherever one mentions another.
+
+Drafting is done when every box in the style guide's self-check is ticked for every Candidate.
+
+## 5. Validate, commit, push, open the PR
+
+Follow `docs/agents/candidate-pr.md` from Validate to PR. The run ends with exactly one open PR and its URL given to the user.

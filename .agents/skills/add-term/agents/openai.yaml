@@ -1,0 +1,3 @@
+interface:
+  display_name: "Add Term"
+  short_description: "Draft Terms in ES and EN and open one PR for Review"

@@ -2,7 +2,11 @@
 short: Repeatedly nudges a model's parameters a small step against the gradient of the loss, so the loss goes down.
 ---
 
-Gradient descent trains a model by computing how the loss changes with respect to every parameter, then moving each parameter a small step in the opposite direction. The step size is the learning rate. Repeating this over many batches walks the parameters towards a region where the loss is low.
+Gradient descent trains a model by adjusting its parameters again and again so that the loss gets smaller. At each step it computes the gradient: for every parameter, how much the loss would change if that parameter moved a little. It then moves each parameter a small step in the opposite direction, which is the direction in which the loss falls fastest. The learning rate sets the size of that step.
+
+In practice the gradient comes from backpropagation, and it is computed on a small batch of examples rather than on the whole dataset. That makes each step cheap and a little noisy, and this variant is called stochastic gradient descent. Optimizers such as Adam refine the same loop: they still follow the gradient downhill, but they scale the step separately for each parameter.
+
+Nearly every model in deep learning papers is trained this way, so the choices around it (learning rate, batch size, optimizer) show up in almost every experiments section. When training diverges or stalls, the step size is the first thing to check.
 
 ## Intuition
 
