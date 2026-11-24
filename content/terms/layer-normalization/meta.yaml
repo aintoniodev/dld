@@ -1,0 +1,4 @@
+name: Layer normalization
+section: architectures
+papers: [attention-is-all-you-need]
+formula: '\mathrm{LayerNorm}(x) = \frac{x - \mathbb{E}[x]}{\sqrt{\mathrm{Var}[x] + \epsilon}} \odot \gamma + \beta'

@@ -1,0 +1,18 @@
+---
+short: A model split in two, where one part reads the input into vectors and the other produces the output from them.
+---
+
+An encoder-decoder is a model split into two parts. The encoder reads the whole input, such as a sentence in French, and turns it into internal vectors that capture its meaning. The decoder then produces the output, such as the English translation, one token at a time, using those vectors and the tokens it has already written. The two parts are trained together, end to end, on pairs of inputs and outputs.
+
+The design suits tasks where the input and the output are different sequences: translation, summarization, speech recognition. Early versions used recurrent networks and squeezed the whole input into a single vector, which lost detail on long sentences. Adding [[attention|attention]] let the decoder look back at every encoder vector at each step instead. The original [[transformer|Transformer]] is an encoder-decoder: its encoder uses [[self-attention|self-attention]], and its decoder adds a second attention step, often called cross-attention, in which the decoder's queries read the encoder's outputs.
+
+When a paper says it uses a Transformer, check which half it means. Encoder-only models read text and produce representations for tasks such as classification. Decoder-only models generate text, and most large language models today are built that way. Full encoder-decoder models such as T5 remain common for translation and other tasks that map one sequence to another.
+
+## Intuition
+
+An interpreter at a conference who listens to the whole sentence first, holds its meaning in mind, and then says it in the other language, glancing back at their notes as they go.
+
+## Heard in the wild
+
+— A: For the summarizer, do we fine-tune a decoder-only model or an encoder-decoder?
+— B: Encoder-decoder. The encoder sees the whole article in both directions, and the summaries are short.

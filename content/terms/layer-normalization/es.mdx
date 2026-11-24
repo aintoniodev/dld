@@ -1,0 +1,22 @@
+---
+short: Reescala el vector de cada ejemplo para que tenga media cero y varianza uno, y luego le aplica una escala y un desplazamiento aprendidos.
+---
+
+La normalización de capa (*layer normalization*) reescala el vector de valores que produce una capa para un solo ejemplo, por ejemplo un token. Calcula la media y la dispersión de los propios valores de ese vector, resta la media y divide por la dispersión, de modo que los valores quedan centrados en cero con un tamaño típico de uno. Después, dos vectores aprendidos escalan y desplazan cada dimensión, para que el modelo pueda deshacer la normalización donde le convenga. Cada ejemplo se trata por separado, sin mirar al resto del lote.
+
+Aparece por todo el [[transformer|Transformer]], una vez junto a cada [[residual-connection|conexión residual]]. El Transformer original normalizaba después de sumar la salida de cada subcapa a su entrada. La mayoría de los modelos posteriores normalizan al principio de cada rama lateral, una disposición llamada *pre-norm* que entrena de forma más estable en pilas profundas y admite una [[learning-rate|tasa de aprendizaje]] mayor. Muchos modelos de lenguaje recientes usan una variante más barata que se salta la media y solo divide por el tamaño de los valores.
+
+Sin normalización, los valores que recorren una red profunda pueden irse haciendo muy grandes o muy pequeños de una capa a otra, y el entrenamiento se vuelve lento o inestable. La normalización por lotes (*batch normalization*), una técnica anterior, normaliza cada característica a lo largo de los ejemplos de un lote. Eso funciona bien con imágenes, pero mal con secuencias de longitud variable y con lotes pequeños. La normalización de capa evita esa dependencia, y por eso la adoptaron los modelos de secuencias.
+
+## Intuition
+
+Igualar el volumen de las canciones de una lista para que todas suenen más o menos igual de fuerte, se grabaran al nivel que se grabaran. Luego, el ecualizador aún puede realzar las frecuencias que importan.
+
+## Heard in the wild
+
+— A: El entrenamiento diverge en cuanto pasamos de 48 capas.
+— B: ¿Sigues con post-norm como en el paper original? Pasa la layer norm al principio de cada bloque.
+
+## Avoid
+
+Llamar a la normalización de capa «la batch norm de los Transformers». Promedia sobre las características de un solo ejemplo, no sobre los ejemplos de un lote.
