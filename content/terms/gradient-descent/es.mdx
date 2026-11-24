@@ -1,0 +1,18 @@
+---
+short: Mueve los parámetros de un modelo, paso a paso, en contra del gradiente de la pérdida para que esta baje.
+---
+
+El descenso de gradiente entrena un modelo calculando cómo cambia la pérdida respecto a cada parámetro y moviendo cada uno un pequeño paso en la dirección contraria. El tamaño del paso es la tasa de aprendizaje. Al repetirlo durante muchos lotes, los parámetros se acercan a una zona donde la pérdida es baja.
+
+## Intuition
+
+Bajar una colina con niebla tanteando hacia dónde se inclina el suelo y dando un pequeño paso cuesta abajo, una y otra vez.
+
+## Heard in the wild
+
+— A: ¿Por qué la pérdida da tantos saltos?
+— B: La tasa de aprendizaje es demasiado alta. El descenso de gradiente se pasa del valle una y otra vez.
+
+## Avoid
+
+Decir que el descenso de gradiente «encuentra el mínimo». Encuentra un punto bajo cerca de donde empezó, sin garantía de que sea el más bajo.
