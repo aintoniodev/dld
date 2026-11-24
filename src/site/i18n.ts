@@ -18,6 +18,17 @@ export interface UiStrings {
   authors: string;
   year: string;
   added: string;
+  graphLabel: string;
+  graphHint: string;
+  allTerms: string;
+  panelLabel: string;
+  close: string;
+  previous: string;
+  next: string;
+  intuition: string;
+  heardInTheWild: string;
+  avoid: string;
+  connectsTo: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -37,6 +48,17 @@ export const UI: Record<Lang, UiStrings> = {
     authors: "Autores",
     year: "Año",
     added: "Añadido",
+    graphLabel: "Grafo de términos",
+    graphHint: "Cada nodo es un término; las líneas son conexiones. Pulsa un nodo para abrir su entrada.",
+    allTerms: "Todos los términos, en texto",
+    panelLabel: "Entrada del término",
+    close: "Cerrar",
+    previous: "Término anterior",
+    next: "Término siguiente",
+    intuition: "Intuición",
+    heardInTheWild: "Se oye por ahí",
+    avoid: "Ojo con",
+    connectsTo: "Conecta con",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -54,6 +76,17 @@ export const UI: Record<Lang, UiStrings> = {
     authors: "Authors",
     year: "Year",
     added: "Added",
+    graphLabel: "Graph of Terms",
+    graphHint: "Each node is a Term; lines are Connections. Select a node to open its entry.",
+    allTerms: "All Terms, as text",
+    panelLabel: "Term entry",
+    close: "Close",
+    previous: "Previous Term",
+    next: "Next Term",
+    intuition: "Intuition",
+    heardInTheWild: "Heard in the wild",
+    avoid: "Avoid",
+    connectsTo: "Connects to",
   },
 };
 
