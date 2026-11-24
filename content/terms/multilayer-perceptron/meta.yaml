@@ -1,0 +1,3 @@
+name: Multilayer perceptron
+section: architectures
+formula: 'f_\theta(x) = W_2 \, \sigma(W_1 x + b_1) + b_2'
