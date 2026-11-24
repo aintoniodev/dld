@@ -1,0 +1,45 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Lang } from "../content/index.ts";
+import Base from "../layouts/Base.astro";
+import { loadSiteDictionary } from "../site/dictionary.ts";
+import { UI } from "../site/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = UI[lang];
+
+const { papers } = await loadSiteDictionary();
+---
+
+<Base lang={lang} path="papers/" title={ui.papers}>
+  <h1>{ui.papers}</h1>
+  <table class="papers-table">
+    <thead>
+      <tr>
+        <th scope="col">Paper</th>
+        <th scope="col">{ui.authors}</th>
+        <th scope="col">{ui.year}</th>
+        <th scope="col">{ui.added}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        papers.map((paper) => (
+          <tr>
+            <th scope="row">
+              <a href={getRelativeLocaleUrl(lang, `papers/${paper.slug}/`)}>{paper.title}</a>
+            </th>
+            <td>{paper.authors.join(", ")}</td>
+            <td>{paper.year}</td>
+            <td>
+              <time datetime={paper.added}>{paper.added}</time>
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</Base>

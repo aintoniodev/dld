@@ -8,6 +8,14 @@ export interface UiStrings {
   languageLabel: string;
   formula: string;
   skipToContent: string;
+  mainNavigation: string;
+  dictionary: string;
+  papers: string;
+  readPaper: string;
+  terms: string;
+  authors: string;
+  year: string;
+  added: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -17,6 +25,14 @@ export const UI: Record<Lang, UiStrings> = {
     languageLabel: "Idioma",
     formula: "Fórmula",
     skipToContent: "Saltar al contenido",
+    mainNavigation: "Principal",
+    dictionary: "Diccionario",
+    papers: "Artículos",
+    readPaper: "Leer el artículo",
+    terms: "Términos",
+    authors: "Autores",
+    year: "Año",
+    added: "Añadido",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -24,6 +40,14 @@ export const UI: Record<Lang, UiStrings> = {
     languageLabel: "Language",
     formula: "Formula",
     skipToContent: "Skip to content",
+    mainNavigation: "Main",
+    dictionary: "Dictionary",
+    papers: "Papers",
+    readPaper: "Read the Paper",
+    terms: "Terms",
+    authors: "Authors",
+    year: "Year",
+    added: "Added",
   },
 };
 

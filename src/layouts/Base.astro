@@ -8,8 +8,11 @@ import { UI } from "../site/i18n.ts";
 
 interface Props {
   lang: Lang;
+  /** This page's path relative to the language root, so the other language's link and `hreflang` point at the same page. */
+  path?: string;
+  title?: string;
 }
-const { lang } = Astro.props;
+const { lang, path = "", title } = Astro.props;
 const ui = UI[lang];
 const defaultLang = LANGS[0];
 ---
@@ -19,12 +22,12 @@ const defaultLang = LANGS[0];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{ui.siteTitle}</title>
+    <title>{title ? `${title} · ${ui.siteTitle}` : ui.siteTitle}</title>
     <meta name="description" content={ui.description} />
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
     {
       LANGS.map((target) => (
-        <link rel="alternate" hreflang={target} href={new URL(getRelativeLocaleUrl(target), Astro.url)} />
+        <link rel="alternate" hreflang={target} href={new URL(getRelativeLocaleUrl(target, path), Astro.url)} />
       ))
     }
   </head>
@@ -32,7 +35,13 @@ const defaultLang = LANGS[0];
     <a class="skip-link" href="#content">{ui.skipToContent}</a>
     <header class="site-header">
       <p class="site-title">{ui.siteTitle}</p>
-      <LanguageToggle lang={lang} />
+      <nav aria-label={ui.mainNavigation}>
+        <ul class="main-nav">
+          <li><a href={getRelativeLocaleUrl(lang)}>{ui.dictionary}</a></li>
+          <li><a href={getRelativeLocaleUrl(lang, "papers/")}>{ui.papers}</a></li>
+        </ul>
+      </nav>
+      <LanguageToggle lang={lang} path={path} />
     </header>
     <main id="content">
       <slot />
