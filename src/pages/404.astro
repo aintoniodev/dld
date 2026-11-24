@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { UI } from "../site/i18n.ts";
+
+// Spanish, like the rest of the site's default. The Worker serves this page, with a 404 status, for any unknown path.
+const ui = UI.es;
+---
+
+<Base lang="es">
+  <h1>{ui.notFoundTitle}</h1>
+  <p>{ui.notFoundText}</p>
+  <p><a href={import.meta.env.BASE_URL}>{ui.siteTitle}</a></p>
+</Base>

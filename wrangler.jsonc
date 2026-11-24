@@ -1,0 +1,20 @@
+{
+  // The dictionary is its own Worker (ADR 0002). The aintonio.dev Worker proxies
+  // /deeplearningdictionary and /deeplearningdictionary/* to it through a service binding, so this
+  // Worker sees the full path, base included.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "deeplearningdictionary",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "assets": {
+    // `astro build` output. Files live at the root of dist/; the Worker strips the base path.
+    "directory": "./dist",
+    "binding": "ASSETS",
+    // The Worker runs first so that every response, including 404s, gets the security headers.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true }
+}

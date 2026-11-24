@@ -9,7 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "node scripts/serve-dist.ts",
+    "preview": "wrangler dev",
     "validate": "node src/content/cli.ts content",
     "test": "vitest run",
     "test:e2e": "playwright test",
@@ -26,6 +26,7 @@
     "@types/katex": "^0.16.8",
     "@types/node": "^26.6.6",
     "typescript": "^7.0.2",
-    "vitest": "^5.1.1"
+    "vitest": "^5.1.1",
+    "wrangler": "^4.167.0"
   }
 }

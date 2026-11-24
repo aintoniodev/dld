@@ -8,6 +8,8 @@ export interface UiStrings {
   languageLabel: string;
   formula: string;
   skipToContent: string;
+  notFoundTitle: string;
+  notFoundText: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -17,6 +19,8 @@ export const UI: Record<Lang, UiStrings> = {
     languageLabel: "Idioma",
     formula: "Fórmula",
     skipToContent: "Saltar al contenido",
+    notFoundTitle: "Página no encontrada",
+    notFoundText: "La página que buscas no existe. Vuelve al diccionario.",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -24,6 +28,8 @@ export const UI: Record<Lang, UiStrings> = {
     languageLabel: "Language",
     formula: "Formula",
     skipToContent: "Skip to content",
+    notFoundTitle: "Page not found",
+    notFoundText: "The page you are looking for does not exist. Go back to the dictionary.",
   },
 };
 
