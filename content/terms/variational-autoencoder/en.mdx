@@ -1,0 +1,18 @@
+---
+short: A generative model that encodes each input as a distribution over a short code and learns to decode sampled codes into data.
+---
+
+A variational autoencoder (VAE) is a generative model made of two [[neural-network|neural networks]]. The encoder takes an input, such as an image, and outputs a distribution over a short code in a [[latent-space|latent space]], usually a Gaussian described by a mean and a spread for each dimension. A code is sampled from that distribution, and the decoder turns it back into something shaped like the input. To create new data, the encoder is skipped: a code is drawn from a standard Gaussian and decoded.
+
+Training minimizes a [[loss-function|loss]] with two terms. One rewards the decoder for rebuilding the input well. The other is a KL divergence, a measure of how different two distributions are, and it pulls each encoded distribution towards the standard Gaussian so that the latent space stays smooth and free of gaps. Together they form the evidence lower bound (ELBO), a quantity that sits below how likely the model finds the data. Sampling would block gradients, so the reparameterization trick writes the sample as the mean plus the spread times fixed random noise, which lets [[backpropagation|backpropagation]] reach the encoder.
+
+VAEs train stably, but their samples tend to look blurrier than those of a [[generative-adversarial-network|GAN]] or a [[diffusion-model|diffusion model]]. Today they often serve as a component: latent diffusion models such as Stable Diffusion use a VAE to compress images before the diffusion process runs.
+
+## Intuition
+
+A police sketch artist who draws faces from a witness's vague description and, after practising on thousands of faces, can invent a believable new one from any loose set of features.
+
+## Heard in the wild
+
+— A: Reconstructions from the VAE are crisp, but samples from the prior are mush.
+— B: KL weight's too low. The codes wander off the Gaussian, so random draws land in empty space.

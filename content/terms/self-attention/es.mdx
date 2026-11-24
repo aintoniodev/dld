@@ -1,0 +1,22 @@
+---
+short: Atención dentro de una misma secuencia, de modo que cada elemento se actualiza con información reunida de todos los demás.
+---
+
+La autoatención (*self-attention*) es una [[attention|atención]] en la que las consultas, las claves y los valores salen de la misma secuencia. Cada elemento, por ejemplo el [[embedding|embedding]] de un token, se proyecta de tres maneras con matrices de pesos aprendidas. Su consulta se compara con la clave de todos los elementos, incluida la suya, y su nueva representación es la suma de sus valores ponderada por esas comparaciones. A la salida queda una secuencia de la misma longitud en la que cada elemento ya lleva contexto del resto.
+
+En un [[transformer|Transformer]], cada capa ejecuta en paralelo varias operaciones de autoatención, llamadas cabezas, cada una con sus propias proyecciones, y une sus resultados. Por sí sola, la autoatención no tiene en cuenta el orden: si se barajan las entradas, las salidas salen barajadas de la misma forma y, por lo demás, idénticas. Por eso el modelo añade [[positional-encoding|codificación posicional]]. En los modelos que generan texto de izquierda a derecha, una máscara causal oculta las posiciones posteriores para que cada token solo pueda mirar las anteriores.
+
+Frente a una [[recurrent-neural-network|red recurrente]], la autoatención conecta dos posiciones cualesquiera en un solo paso y trata toda la secuencia en paralelo, algo que encaja muy bien con las GPU. El precio es que cada elemento puntúa a todos los demás, así que la memoria y el cálculo crecen con el cuadrado de la longitud de la secuencia. Buena parte del trabajo sobre contextos largos intenta reducir ese coste o esquivarlo.
+
+## Intuition
+
+Una reunión de equipo en la que cada persona oye a todos los presentes, presta más oído a quienes trabajan en algo cercano a lo suyo y después pone al día sus propias notas.
+
+## Heard in the wild
+
+— A: La loss de entrenamiento del modelo nuevo está bajísima. Demasiado bonito para ser verdad.
+— B: Revisa la máscara causal. Si la autoatención ve los tokens de después, se limita a copiar la siguiente palabra.
+
+## Avoid
+
+Llamar «autoatención» a cualquier capa de atención. En un modelo codificador-decodificador, la capa del decodificador que lee la salida del codificador es atención cruzada, porque sus consultas y sus claves vienen de secuencias distintas.

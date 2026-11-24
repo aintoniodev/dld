@@ -1,0 +1,22 @@
+---
+short: A generative model that learns to undo gradual noising, and creates data by turning pure noise into a sample step by step.
+---
+
+A diffusion model generates data by learning to reverse a process that destroys it. In the forward process, a training example such as an image is corrupted over many steps by adding a little Gaussian noise each time, until only noise is left. A [[neural-network|neural network]] is trained on the reverse direction: given a noisy version and the step number, it predicts the noise that was added, and the [[loss-function|loss]] is the squared difference between the predicted noise and the real one. To generate, the model starts from pure noise and removes a little at each step, often hundreds of times, until a clean sample appears.
+
+The denoising network is usually a U-Net, a [[convolutional-neural-network|convolutional network]] that shrinks the image and then expands it back, or more recently a [[transformer|Transformer]]. A text prompt can steer generation by feeding into the network through [[attention|attention]] layers. Latent diffusion runs the whole process in the compressed [[latent-space|latent space]] of a [[variational-autoencoder|variational autoencoder]], which makes it far cheaper.
+
+Diffusion models replaced [[generative-adversarial-network|GANs]] as the standard for image generation because they train stably and cover the full variety of the data instead of collapsing onto a few outputs. Their weakness is speed, since each sample needs many passes through the network, and many papers in the area are about sampling well in fewer steps.
+
+## Intuition
+
+A sculptor who has watched many statues crumble into gravel and learned to run the film backwards, shaping a heap of rubble into a new statue one small chip at a time.
+
+## Heard in the wild
+
+— A: Samples look great, but each image takes twenty seconds.
+— B: You're running a thousand denoising steps. A better sampler gets you most of the way in fifty.
+
+## Avoid
+
+Describing generation as "cleaning up a noisy image". There is no hidden original underneath the noise: each step invents detail that fits what the model learned from its training data.

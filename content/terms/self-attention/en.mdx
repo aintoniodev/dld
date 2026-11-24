@@ -1,0 +1,22 @@
+---
+short: Attention within a single sequence, so that every element is updated with information gathered from all the others.
+---
+
+Self-attention is [[attention|attention]] in which the queries, keys and values all come from the same sequence. Each element, for example the [[embedding|embedding]] of a token, is projected three ways by learned weight matrices. Its query is compared with the key of every element, itself included, and its new representation is the weighted sum of their values. The output is a sequence of the same length in which every element now carries context from the rest.
+
+In a [[transformer|Transformer]], each layer runs several self-attention operations side by side, called heads, each with its own projections, and joins their results. Self-attention ignores order: shuffle the inputs and the outputs come out shuffled the same way, otherwise unchanged. That is why the model adds [[positional-encoding|positional encoding]]. In models that generate text from left to right, a causal mask hides later positions, so each token can only look at earlier ones.
+
+Compared with a [[recurrent-neural-network|recurrent network]], self-attention connects any two positions in a single step and handles the whole sequence in parallel, which suits GPUs well. The price is that every element scores every other one, so memory and compute grow with the square of the sequence length. Much of the work on long contexts tries to cut or work around that cost.
+
+## Intuition
+
+A team meeting where each person hears everyone in the room, listens most closely to those whose work overlaps with theirs, and then updates their own notes.
+
+## Heard in the wild
+
+— A: Training loss is suspiciously low on the new language model. Like, too good.
+— B: Check the causal mask. If self-attention can see later tokens, it copies the next word straight from the input.
+
+## Avoid
+
+Calling every attention layer "self-attention". In an encoder-decoder model, the decoder layer that reads the encoder's output is cross-attention, because its queries and its keys come from different sequences.
