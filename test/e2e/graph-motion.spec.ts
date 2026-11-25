@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { canvas, panel, picture } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
@@ -6,39 +6,53 @@ import { BASE } from "./helpers.ts";
 // These drive the real WebGL canvas (software rendering in CI). Tagged @webgl so they can be skipped
 // with `--grep-invert @webgl` if software GL proves flaky on a runner.
 
+/**
+ * Opens `url` with the page's clock under the test's control, then pauses it. The scene's animation then only moves
+ * when the test advances the clock (`page.clock.runFor`), so what a picture shows doesn't depend on how fast the
+ * software renderer is.
+ */
+async function frozenAt(page: Page, url: string) {
+  await page.clock.install();
+  await page.goto(url);
+  await expect(canvas(page)).toBeVisible();
+  await page.clock.pauseAt(new Date(Date.now() + 2000));
+}
+
 test.describe("motion", () => {
   test.describe("by default", () => {
     test.use({ reducedMotion: "no-preference" });
 
     test("the graph turns slowly by itself", { tag: "@webgl" }, async ({ page }) => {
-      await page.goto(`${BASE}/`);
-      await expect(canvas(page)).toBeVisible();
+      await frozenAt(page, `${BASE}/`);
 
       const first = await picture(page);
-      await expect.poll(async () => (await picture(page)).equals(first), { timeout: 8_000 }).toBe(false);
+      await page.clock.runFor(3000);
+
+      expect((await picture(page)).equals(first)).toBe(false);
     });
 
     test("glides to the next Term when browsing with the arrow keys", { tag: "@webgl" }, async ({ page }) => {
-      await page.goto(`${BASE}/?term=attention`);
+      await frozenAt(page, `${BASE}/?term=attention`);
       await expect(panel(page)).toBeVisible();
-      await page.waitForTimeout(1500);
+      await page.clock.runFor(2000);
 
       await page.keyboard.press("ArrowRight");
       await expect(panel(page).getByRole("heading", { level: 2 })).not.toHaveText("Attention");
+      await page.clock.runFor(100);
       const first = await picture(page);
-      await page.waitForTimeout(1500);
-      // The camera was still travelling to the next Term when the first picture was taken.
+      await page.clock.runFor(2000);
+
+      // The camera was still travelling to the next Term 100ms in.
       expect((await picture(page)).equals(first)).toBe(false);
     });
 
     test("stops turning while a Term is open", { tag: "@webgl" }, async ({ page }) => {
-      await page.goto(`${BASE}/?term=attention`);
+      await frozenAt(page, `${BASE}/?term=attention`);
       await expect(panel(page)).toBeVisible();
-      // Let the camera finish travelling to the Term, then it should hold still.
-      await page.waitForTimeout(1500);
+      await page.clock.runFor(2000);
 
       const first = await picture(page);
-      await page.waitForTimeout(1000);
+      await page.clock.runFor(3000);
       expect((await picture(page)).equals(first)).toBe(true);
     });
   });
@@ -57,15 +71,15 @@ test.describe("motion", () => {
     });
 
     test("browsing to the next Term does not move the camera", { tag: "@webgl" }, async ({ page }) => {
-      await page.goto(`${BASE}/?term=attention`);
+      await frozenAt(page, `${BASE}/?term=attention`);
       await expect(panel(page)).toBeVisible();
-      await page.waitForTimeout(1500);
+      await page.clock.runFor(2000);
 
       await page.keyboard.press("ArrowRight");
       await expect(panel(page).getByRole("heading", { level: 2 })).not.toHaveText("Attention");
-      await page.waitForTimeout(150);
+      await page.clock.runFor(100);
       const first = await picture(page);
-      await page.waitForTimeout(250);
+      await page.clock.runFor(2000);
       expect((await picture(page)).equals(first)).toBe(true);
     });
 

@@ -125,6 +125,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   let disposed = false;
   let userHasZoomed = false;
   let firstUpdate = true;
+  let onScreen = true; // the graph scrolled out of view needs no frames
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const animates = () => !reducedMotion.matches;
 
@@ -214,7 +215,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     drawLabels();
     renderer.render(scene, camera);
     // Keep drawing while something moves (or is about to start rotating); otherwise rest until the next change.
-    if (travel || spinnable) frameId = requestAnimationFrame(frame);
+    if ((travel || spinnable) && onScreen) frameId = requestAnimationFrame(frame);
   }
   let lastFrame = performance.now();
 
@@ -238,6 +239,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   };
   const observer = new ResizeObserver(resize);
   observer.observe(container);
+  const visibility = new IntersectionObserver((entries) => {
+    onScreen = entries.at(-1)?.isIntersecting ?? true;
+    if (onScreen) invalidate();
+  });
+  visibility.observe(container);
 
   // --- pointer: drag rotates, a click without a drag selects ---------------------------------
   let pressed: { id: number; x: number; y: number; dragged: boolean } | null = null;
@@ -342,6 +348,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       disposed = true;
       cancelAnimationFrame(frameId);
       observer.disconnect();
+      visibility.disconnect();
       themeObserver.disconnect();
       scheme.removeEventListener("change", refreshPalette);
       reducedMotion.removeEventListener("change", invalidate);
