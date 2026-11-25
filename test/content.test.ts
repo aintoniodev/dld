@@ -13,15 +13,12 @@ async function loadValid(): Promise<Dictionary> {
 }
 
 describe("a valid content directory", () => {
-  it("loads Sections in file order with both titles", async () => {
+  it("loads Sections in file order, each with one English name", async () => {
     const d = await loadValid();
     expect(d.sections).toEqual([
-      { slug: "fundamentals", title: { es: "Fundamentos", en: "Fundamentals" } },
-      { slug: "regularization", title: { es: "Regularización", en: "Regularization" } },
-      {
-        slug: "attention-transformers",
-        title: { es: "Atención y Transformers", en: "Attention & Transformers" },
-      },
+      { slug: "fundamentals", name: "Fundamentals" },
+      { slug: "regularization", name: "Regularization" },
+      { slug: "attention-transformers", name: "Attention & Transformers" },
     ]);
   });
 
@@ -169,6 +166,56 @@ describe("an invalid content directory", () => {
     ]);
   });
 
+  it("reports a Spanish link whose text lacks the target Term's English name, naming file, link and name", async () => {
+    const errors = await errorsAfter(() =>
+      edit("terms/softmax/es.mdx", (t) => t.replace("[[attention|attention]]", "[[attention|atención]]")),
+    );
+    expect(errors).toEqual([
+      {
+        file: "terms/softmax/es.mdx",
+        message:
+          'Link [[attention|atención]] must contain the English name of the Term it links to: "Attention"',
+      },
+    ]);
+  });
+
+  it("checks every Spanish prose field for link text, not just the definition", async () => {
+    const errors = await errorsAfter(() =>
+      edit("terms/dropout/es.mdx", (t) =>
+        t.replace("## Intuition\n\n", "## Intuition\n\nComo [[softmax|probabilidades]]. "),
+      ),
+    );
+    expect(errors).toEqual([
+      {
+        file: "terms/dropout/es.mdx",
+        message:
+          'Link [[softmax|probabilidades]] must contain the English name of the Term it links to: "Softmax"',
+      },
+    ]);
+  });
+
+  it.each([
+    ["a bare link", "[[attention]]"],
+    ["the exact name", "[[attention|Attention]]"],
+    ["the name in another case", "[[attention|ATTENTION]]"],
+    ["an inflected form of the name", "[[attention|attention heads]]"],
+    ["a plural", "[[attention|attentions]]"],
+  ])("accepts a Spanish link with %s", async (_label, link) => {
+    dir = await mkdtemp(join(tmpdir(), "dld-content-"));
+    await cp(VALID, dir, { recursive: true });
+    await edit("terms/softmax/es.mdx", (t) => t.replace("[[attention|attention]]", link));
+    const result = await loadDictionary(dir);
+    expect(result.ok).toBe(true);
+  });
+
+  it("applies the link text rule to Spanish only: English links may have any text", async () => {
+    dir = await mkdtemp(join(tmpdir(), "dld-content-"));
+    await cp(VALID, dir, { recursive: true });
+    await edit("terms/softmax/en.mdx", (t) => t.replace("[[attention|attention layers]]", "[[attention|focus]]"));
+    const result = await loadDictionary(dir);
+    expect(result.ok).toBe(true);
+  });
+
   it("reports a Term that references a Paper that doesn't exist", async () => {
     const errors = await errorsAfter(() =>
       edit("terms/softmax/meta.yaml", (t) => t.replace("attention-is-all-you-need", "bert")),
@@ -250,13 +297,11 @@ describe("an invalid content directory", () => {
 
   it("reports malformed and repeated Sections", async () => {
     const errors = await errorsAfter(() =>
-      edit("sections.yaml", (t) =>
-        t + "- slug: fundamentals\n  title: { es: Otra, en: Other }\n- slug: evaluation\n  title: { es: Evaluación }\n",
-      ),
+      edit("sections.yaml", (t) => t + "- slug: fundamentals\n  name: Other\n- slug: evaluation\n"),
     );
     expect(errors).toEqual([
       { file: "sections.yaml", message: 'Duplicate Section "fundamentals"' },
-      { file: "sections.yaml", message: 'Section "evaluation" is missing its English (en) title' },
+      { file: "sections.yaml", message: 'Section "evaluation" is missing its name' },
     ]);
   });
 

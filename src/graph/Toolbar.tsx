@@ -36,7 +36,7 @@ export function Toolbar({ data, preferences, onAbout }: Props) {
           {legend.map((entry) => (
             <li key={entry.slug}>
               <span className="legend-swatch" style={{ background: entry.colour }} aria-hidden="true" />
-              {entry.title}
+              {entry.name}
             </li>
           ))}
         </ul>

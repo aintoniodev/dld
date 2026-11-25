@@ -76,7 +76,7 @@ export const UI: Record<Lang, UiStrings> = {
     mute: "Silenciar",
     about: "Acerca de",
     aboutIntro:
-      "Un diccionario personal de vocabulario de deep learning, escrito mientras leo artículos. Cada término se explica en español y en inglés, y el grafo muestra cómo se relacionan: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
+      "Un diccionario personal de vocabulario de deep learning, escrito mientras leo artículos. Los nombres de los términos y de las secciones van siempre en inglés; cada definición se explica en español y en inglés. El grafo muestra cómo se relacionan los términos: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
     aboutHow: "Los agentes redactan borradores, pero solo entra en el diccionario lo que reviso y acepto.",
     aboutInspiration: "Está inspirado en {link}, que sirvió de modelo para su estructura y sus interacciones. La identidad visual y los textos son propios.",
     share: "Compartir",
@@ -124,7 +124,7 @@ export const UI: Record<Lang, UiStrings> = {
     mute: "Mute",
     about: "About",
     aboutIntro:
-      "A personal dictionary of deep learning vocabulary, written while reading papers. Every Term is explained in Spanish and English, and the graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
+      "A personal dictionary of deep learning vocabulary, written while reading papers. Terms and Sections are named in English on both sites; every definition is written in Spanish and English. The graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
     aboutHow: "Agents draft the entries, but only what I review and accept goes into the dictionary.",
     aboutInspiration: "It is inspired by the {link}, which served as the model for its structure and interactions. The visual identity and the text are its own.",
     share: "Share",

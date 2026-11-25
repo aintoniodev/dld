@@ -21,7 +21,7 @@ export interface PanelTerm {
   slug: string;
   name: string;
   section: string;
-  sectionTitle: string;
+  sectionName: string;
   short: string;
   definitionHtml: string;
   intuitionHtml: string;

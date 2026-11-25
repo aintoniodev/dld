@@ -8,7 +8,7 @@ test.describe("dictionary page", () => {
 
     await expect(page.locator("html")).toHaveAttribute("lang", "es");
 
-    const section = page.getByRole("region", { name: "Entrenamiento y optimización" });
+    const section = page.getByRole("region", { name: "Training & Optimization" });
     const term = section.getByRole("article", { name: "Gradient descent", exact: true });
     await expect(term).toBeVisible();
     await expect(term).toContainText("Mueve los parámetros de un modelo");
