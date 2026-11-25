@@ -21,9 +21,10 @@ const { lang, path = "" } = Astro.props;
             lang={target}
             hreflang={target}
             data-language={target}
+            aria-label={LANGUAGE_NAMES[target]}
             aria-current={target === lang ? "page" : undefined}
           >
-            {LANGUAGE_NAMES[target]}
+            {target.toUpperCase()}
           </a>
         </li>
       ))

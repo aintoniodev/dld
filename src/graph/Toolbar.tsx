@@ -1,6 +1,6 @@
 import { legendEntries } from "./sections.ts";
-import { pagePreferences, type Preferences } from "./preferences.ts";
-import { sounds } from "./sounds.ts";
+import { SettingsMenu } from "./SettingsMenu.tsx";
+import type { Preferences } from "./preferences.ts";
 import type { GraphData } from "./types.ts";
 
 interface Props {
@@ -9,25 +9,10 @@ interface Props {
   onAbout(): void;
 }
 
-/** Over the graph's corner: the Section legend (while colouring), and the colour, mute and About controls. */
+/** Over the graph's corner: the Section legend (while colouring) and the settings menu. */
 export function Toolbar({ data, preferences, onAbout }: Props) {
   const { ui } = data;
-  const store = pagePreferences();
   const legend = preferences.colourBySection ? legendEntries(data.sections, data.terms) : [];
-
-  const toggleColour = () => {
-    store.setColourBySection(!preferences.colourBySection);
-    sounds.play("toggle");
-  };
-  const toggleMute = () => {
-    // Unmuting plays the confirmation; muting is silent, so the click itself is the last sound heard.
-    store.setMuted(!preferences.muted);
-    sounds.play("toggle");
-  };
-  const openAbout = () => {
-    sounds.play("toggle");
-    onAbout();
-  };
 
   return (
     <div className="graph-tools">
@@ -41,17 +26,7 @@ export function Toolbar({ data, preferences, onAbout }: Props) {
           ))}
         </ul>
       )}
-      <div className="toolbar">
-        <button type="button" aria-pressed={preferences.colourBySection} onClick={toggleColour}>
-          {ui.colourBySection}
-        </button>
-        <button type="button" aria-pressed={preferences.muted} onClick={toggleMute}>
-          {ui.mute}
-        </button>
-        <button type="button" aria-haspopup="dialog" onClick={openAbout}>
-          {ui.about}
-        </button>
-      </div>
+      <SettingsMenu ui={ui} preferences={preferences} onAbout={onAbout} />
     </div>
   );
 }

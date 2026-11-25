@@ -8,6 +8,7 @@ const LANGUAGES = [
   {
     code: "es",
     path: "",
+    settings: "Ajustes",
     colour: "Colorear por sección",
     mute: "Silenciar",
     about: "Acerca de",
@@ -20,11 +21,12 @@ const LANGUAGES = [
     dropoutSection: "Regularization",
     intuition: "## Intuición",
     close: "Cerrar",
-    inspiration: /Está inspirado en AI Coding Dictionary/,
+    inspiration: /El diseño está copiado, con crédito, de The AI Coding Dictionary, de Matt Pocock \/ AI Hero\. Los textos son del propio autor\./,
   },
   {
     code: "en",
     path: "/en",
+    settings: "Settings",
     colour: "Colour by Section",
     mute: "Mute",
     about: "About",
@@ -37,7 +39,7 @@ const LANGUAGES = [
     dropoutSection: "Regularization",
     intuition: "## Intuition",
     close: "Close",
-    inspiration: /It is inspired by the AI Coding Dictionary/,
+    inspiration: /The design is a credited copy of The AI Coding Dictionary, by Matt Pocock \/ AI Hero\. The texts are the author's own\./,
   },
 ] as const;
 
@@ -46,6 +48,13 @@ const panel = (page: Page) => page.getByRole("complementary");
 const dotFill = (page: Page, slug: string) =>
   page.locator(`[data-term="${slug}"] .node-dot`).evaluate((el) => getComputedStyle(el).fill);
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
+
+/** The settings menu's button, after making sure the menu is open (it closes on Esc, outside clicks and About). */
+async function setting(page: Page, lang: { settings: string }, name: string) {
+  const trigger = page.getByRole("button", { name: lang.settings, exact: true });
+  if ((await trigger.getAttribute("aria-expanded")) !== "true") await trigger.click();
+  return page.getByRole("group", { name: lang.settings, exact: true }).getByRole("button", { name, exact: true });
+}
 
 /** Counts every oscillator the page starts, so a test can tell whether a sound played. */
 async function listenForSounds(page: Page) {
@@ -74,7 +83,7 @@ for (const lang of LANGUAGES) {
   test.describe(`${lang.code}: Section colours`, () => {
     test("the toggle recolours nodes by Section and shows a legend", async ({ page }) => {
       await page.goto(`${BASE}${lang.path}/`);
-      const toggle = page.getByRole("button", { name: lang.colour });
+      const toggle = await setting(page, lang, lang.colour);
       await expect(toggle).toHaveAttribute("aria-pressed", "false");
       await expect(page.getByRole("list", { name: lang.legend })).toHaveCount(0);
       const plain = await dotFill(page, "attention");
@@ -106,11 +115,11 @@ for (const lang of LANGUAGES) {
 
     test("the colour choice survives a reload", async ({ page }) => {
       await page.goto(`${BASE}${lang.path}/`);
-      await page.getByRole("button", { name: lang.colour }).click();
+      await (await setting(page, lang, lang.colour)).click();
 
       await page.reload();
 
-      await expect(page.getByRole("button", { name: lang.colour })).toHaveAttribute("aria-pressed", "true");
+      await expect(await setting(page, lang, lang.colour)).toHaveAttribute("aria-pressed", "true");
       await expect(page.getByRole("list", { name: lang.legend })).toBeVisible();
     });
   });
@@ -119,29 +128,29 @@ for (const lang of LANGUAGES) {
     test("play on key interactions, and mute silences them, and mute is remembered", async ({ page }) => {
       await listenForSounds(page);
       await page.goto(`${BASE}${lang.path}/`);
-      await expect(page.getByRole("button", { name: lang.mute })).toHaveAttribute("aria-pressed", "false");
+      await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "false");
       expect(await tones(page)).toBe(0); // nothing plays on load
 
       await node(page, "Attention").click();
       await expect(panel(page)).toBeVisible();
       expect(await tones(page)).toBeGreaterThan(0);
 
-      await page.getByRole("button", { name: lang.mute }).click();
-      await expect(page.getByRole("button", { name: lang.mute })).toHaveAttribute("aria-pressed", "true");
+      await (await setting(page, lang, lang.mute)).click();
+      await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       const heard = await tones(page);
       await node(page, "Softmax").click();
       await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
-      await page.getByRole("button", { name: lang.colour }).click();
+      await (await setting(page, lang, lang.colour)).click();
       expect(await tones(page)).toBe(heard);
 
       await page.reload();
-      await expect(page.getByRole("button", { name: lang.mute })).toHaveAttribute("aria-pressed", "true");
+      await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       const afterReload = await tones(page);
       await node(page, "Dropout").click();
       await expect(panel(page)).toBeVisible();
       expect(await tones(page)).toBe(afterReload);
 
-      await page.getByRole("button", { name: lang.mute }).click();
+      await (await setting(page, lang, lang.mute)).click();
       await node(page, "Attention").click();
       await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
       expect(await tones(page)).toBeGreaterThan(afterReload);
@@ -159,12 +168,11 @@ for (const lang of LANGUAGES) {
       page.on("pageerror", (error) => errors.push(error.message));
 
       await page.goto(`${BASE}${lang.path}/`);
-      await page.getByRole("button", { name: lang.colour }).click();
-      await page.getByRole("button", { name: lang.mute }).click();
+      await (await setting(page, lang, lang.colour)).click();
+      await (await setting(page, lang, lang.mute)).click();
+      await expect(await setting(page, lang, lang.colour)).toHaveAttribute("aria-pressed", "true");
+      await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       await node(page, "Attention").click();
-
-      await expect(page.getByRole("button", { name: lang.colour })).toHaveAttribute("aria-pressed", "true");
-      await expect(page.getByRole("button", { name: lang.mute })).toHaveAttribute("aria-pressed", "true");
       await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
       expect(errors).toEqual([]);
     });
@@ -231,21 +239,22 @@ for (const lang of LANGUAGES) {
     test("opens, credits the AI Coding Dictionary, and closes with the button, Escape and the backdrop", async ({ page }) => {
       const violations = watchCsp(page);
       await page.goto(`${BASE}${lang.path}/?term=attention`);
-      const openButton = page.getByRole("button", { name: lang.about });
+      const openButton = page.getByRole("button", { name: lang.settings, exact: true });
       await expect(page.getByRole("dialog")).toHaveCount(0);
 
-      await openButton.click();
+      await (await setting(page, lang, lang.about)).click();
 
       const dialog = page.getByRole("dialog", { name: lang.about });
       await expect(dialog).toBeVisible();
       await expect(dialog).toContainText(lang.inspiration);
-      await expect(dialog.getByRole("link", { name: "AI Coding Dictionary" })).toHaveAttribute("href", "https://aicodingdictionary.com");
+      await expect(dialog).toContainText(lang.code === "es" ? "Los textos son del propio autor" : "The texts are the author's own");
+      await expect(dialog.getByRole("link", { name: "The AI Coding Dictionary" })).toHaveAttribute("href", "https://aicodingdictionary.com");
 
       await dialog.getByRole("button", { name: lang.close }).click();
       await expect(dialog).toHaveCount(0);
       await expect(openButton).toBeFocused();
 
-      await openButton.click();
+      await (await setting(page, lang, lang.about)).click();
       await expect(dialog).toBeVisible();
       await page.keyboard.press("Escape");
       await expect(dialog).toHaveCount(0);
@@ -253,7 +262,7 @@ for (const lang of LANGUAGES) {
       await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
       await expect(page).toHaveURL(`${BASE}${lang.path}/?term=attention`);
 
-      await openButton.click();
+      await (await setting(page, lang, lang.about)).click();
       await page.mouse.click(5, 5);
       await expect(dialog).toHaveCount(0);
       expect(violations()).toEqual([]);
@@ -266,16 +275,16 @@ test.describe("phone width", () => {
 
   test("the controls, legend and About fit the screen", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await page.getByRole("button", { name: "Colorear por sección" }).click();
+    await (await setting(page, { settings: "Ajustes" }, "Colorear por sección")).click();
 
     for (const control of ["Colorear por sección", "Silenciar", "Acerca de"]) {
-      const box = await page.getByRole("button", { name: control }).boundingBox();
+      const box = await (await setting(page, { settings: "Ajustes" }, control)).boundingBox();
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(375);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-    await page.getByRole("button", { name: "Acerca de" }).click();
+    await (await setting(page, { settings: "Ajustes" }, "Acerca de")).click();
     const box = await page.getByRole("dialog").boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(375);
