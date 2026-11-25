@@ -88,13 +88,20 @@ export async function picture(page: Page, options: { maskTools?: boolean } = {})
   await expect(canvas(page)).toBeVisible();
   // The labels are drawn in the page's fonts: a picture taken before they load would differ from one taken after.
   await page.evaluate(() => document.fonts.ready);
+  // The panel's slide and reveal run on the browser's own animation clock, not the page's (fakeable) one, and they cover
+  // part of the canvas: let them finish so two pictures differ only by what the scene itself did.
+  await page.evaluate(() => Promise.all(document.getAnimations().map((animation) => animation.finished)));
   // Let the search pill fold back up (it opens while hovered or focused), so the same area is masked every time.
   await page.mouse.move(0, 0);
   await page.evaluate(() => {
     window.scrollTo(0, 0);
     if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
   });
-  return canvas(page).screenshot({
+  // A page screenshot of the canvas's box, not `canvas.screenshot()`: that one waits for the element to be "stable" with
+  // animation frames, which never come while a test holds the page's clock still.
+  const box = (await canvas(page).boundingBox())!;
+  return page.screenshot({
+    clip: box,
     mask: [
       // The pill is the one thing with no user-facing handle of its own: its form is zero-height (the pill floats), so
       // the form's role has no box to mask, and the input inside it is clipped away while the pill is folded.
