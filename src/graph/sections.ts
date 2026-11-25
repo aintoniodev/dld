@@ -14,21 +14,21 @@ export function sectionColours(sections: readonly string[]): Record<string, stri
 
 export interface LegendEntry {
   slug: string;
-  title: string;
+  name: string;
   colour: string;
 }
 
-/** The legend: every Section that has at least one Term, in dictionary order, with its title and colour. */
+/** The legend: every Section that has at least one Term, in dictionary order, with its name and colour. */
 export function legendEntries(
   sections: readonly string[],
-  terms: Readonly<Record<string, { section: string; sectionTitle: string }>>,
+  terms: Readonly<Record<string, { section: string; sectionName: string }>>,
 ): LegendEntry[] {
-  const titles = new Map<string, string>();
-  for (const { section, sectionTitle } of Object.values(terms)) titles.set(section, sectionTitle);
+  const names = new Map<string, string>();
+  for (const { section, sectionName } of Object.values(terms)) names.set(section, sectionName);
   const colours = sectionColours(sections);
   return sections.flatMap((slug) => {
-    const title = titles.get(slug);
+    const name = names.get(slug);
     const colour = colours[slug];
-    return title !== undefined && colour !== undefined ? [{ slug, title, colour }] : [];
+    return name !== undefined && colour !== undefined ? [{ slug, name, colour }] : [];
   });
 }

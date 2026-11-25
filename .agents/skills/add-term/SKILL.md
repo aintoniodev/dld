@@ -1,6 +1,6 @@
 ---
 name: add-term
-description: "Draft one or more Terms in Spanish and English and open a single PR for Review. Usage: /add-term <name>[, <name>...]"
+description: "Draft one or more Terms (English names, Spanish and English definitions) and open a single PR for Review. Usage: /add-term <name>[, <name>...]"
 disable-model-invocation: true
 ---
 
@@ -27,11 +27,11 @@ Create the run's branch as `docs/agents/candidate-pr.md` describes.
 
 ## 4. Draft the Candidates
 
-For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, following the style guide section by section. Write the Spanish from the concept, after the English, as the guide's Spanish section describes. Apply each `change to Term` Candidate as a minimal edit to the existing files.
+For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, following the style guide section by section. Write the Spanish from the concept, after the English, as the guide's Spanish section describes: the Term's name stays in English (never write a Spanish name for it), Terms and would-be Terms stay in English with a Gloss on first use unless linked, and each Spanish link's text contains the target Term's English name. Apply each `change to Term` Candidate as a minimal edit to the existing files.
 
-When several Terms are drafted at once, keep them consistent with each other: the same renderings, the same notation, and links between them wherever one mentions another.
+When several Terms are drafted at once, keep them consistent with each other: the same Glosses for shared jargon, the same notation, and links between them wherever one mentions another.
 
-Drafting is done when every box in the style guide's self-check is ticked for every Candidate.
+Drafting is done when every box in the style guide's self-check is ticked for every Candidate. Note in the PR any would-be Term the Spanish text glosses, so the Editor can ask for it.
 
 ## 5. Validate, commit, push, open the PR
 

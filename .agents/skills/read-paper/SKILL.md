@@ -1,6 +1,6 @@
 ---
 name: read-paper
-description: "Read a Paper, add its Paper record and propose the Terms it warrants, in one PR for Review. Usage: /read-paper <arXiv URL | arXiv id | PDF path>"
+description: "Read a Paper, add its Paper record and propose the Terms it warrants (English names, Spanish and English definitions), in one PR for Review. Usage: /read-paper <arXiv URL | arXiv id | PDF path>"
 disable-model-invocation: true
 ---
 
@@ -65,12 +65,12 @@ url: https://arxiv.org/abs/1706.03762
 added: 2026-11-24
 ```
 
-For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, from the notes and the style guide section by section. Write the Spanish from the concept, after the English, as the guide's Spanish section describes. A definition may name the Paper in passing when the Paper introduced the concept. Apply each `change to Term` Candidate and any new Section as a minimal edit to the existing files.
+For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, from the notes and the style guide section by section. Write the Spanish from the concept, after the English, as the guide's Spanish section describes: the Term's name stays in English (never write a Spanish name for it), Terms and would-be Terms stay in English with a Gloss on first use unless linked, and each Spanish link's text contains the target Term's English name. A definition may name the Paper in passing when the Paper introduced the concept. Apply each `change to Term` Candidate and any new Section as a minimal edit to the existing files.
 
-Keep the new Terms consistent with each other: the same renderings, the same notation, and links between them wherever one mentions another.
+Keep the new Terms consistent with each other: the same Glosses for shared jargon, the same notation, and links between them wherever one mentions another.
 
 Writing is done when every box in the style guide's self-check is ticked for every Term written or changed.
 
 ## 6. Validate, commit, push, open the PR
 
-Follow `docs/agents/candidate-pr.md` from Validate to PR. List the Paper first in the Candidates table, then any new Section, the new Terms and the changes. Under Notes for Review, name the concepts you weighed and skipped, so the Editor can ask for them with `/add-term`. The run ends with exactly one open PR and its URL given to the user.
+Follow `docs/agents/candidate-pr.md` from Validate to PR. List the Paper first in the Candidates table, then any new Section, the new Terms and the changes. Under Notes for Review, name the concepts you weighed and skipped, and the would-be Terms the Spanish text glosses, so the Editor can ask for them with `/add-term`. The run ends with exactly one open PR and its URL given to the user.
