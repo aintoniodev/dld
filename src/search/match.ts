@@ -1,4 +1,4 @@
-// Pure search over the Terms' names and definitions, and the `?q=` URL state. No DOM, no React.
+// Pure search over the Terms' names and definitions, No DOM, no React.
 // The same code builds nothing at runtime: the index itself is built at deploy time (`src/site/search-index.ts`).
 
 /** One Term in a language's search index: its name, and its short and full definition as plain text. */
@@ -30,18 +30,4 @@ export function search(entries: readonly SearchEntry[], query: string): string[]
     ranked.push({ slug, rank: words.every((word) => inName.includes(word)) ? 0 : 1, index });
   });
   return ranked.sort((a, b) => a.rank - b.rank || a.index - b.index).map(({ slug }) => slug);
-}
-
-/** The search text in a query string (`?q=`); "" when absent or blank. */
-export function readQueryParam(search: string): string {
-  return new URLSearchParams(search).get("q")?.trim() ?? "";
-}
-
-/** The query string with `q` set to `query` (or removed when blank); other parameters such as `term` are left alone. */
-export function withQueryParam(search: string, query: string): string {
-  const params = new URLSearchParams(search);
-  if (query.trim() === "") params.delete("q");
-  else params.set("q", query);
-  const text = params.toString();
-  return text ? `?${text}` : "";
 }

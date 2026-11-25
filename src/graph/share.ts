@@ -1,9 +1,10 @@
 // Sharing a Term: the native share sheet where there is one, otherwise the clipboard.
+import { withTermParam } from "../site/url-state.ts";
 
 /** The Term's deep link in the current language (same page, only `?term=` kept). */
 export function termShareUrl(pageUrl: string, slug: string): string {
   const url = new URL(pageUrl);
-  url.search = `?term=${encodeURIComponent(slug)}`;
+  url.search = withTermParam("", slug);
   url.hash = "";
   return url.toString();
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { adjacentSlug, edgeId, emphasis, nodeRadius, positionOf } from "../src/graph/model.ts";
-import { readTermParam, withTermParam } from "../src/graph/url.ts";
+import { readTermParam, withTermParam } from "../src/site/url-state.ts";
 
 const order = ["softmax", "dropout", "attention"];
 

@@ -26,7 +26,7 @@ Created in [T3 Code](https://t3.codes).
 - `src/site/`: what the site does with the Dictionary: loading it for the build (`dictionary.ts`), rendering prose and formulas (`prose.ts`), UI strings (`i18n.ts`).
 - `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
 - `worker/`: the Cloudflare Worker (`worker/index.ts`), configured by `wrangler.jsonc`.
-- `src/graph/`: the graph and Term panel (React + d3-force). `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); `url.ts` owns `?term=`. Built from `/data/<lang>.json` (`src/pages/data/`).
+- `src/graph/`: the graph and Term panel (React + d3-force). `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); URL state (`?term=`, `?q=`) lives in `src/site/url-state.ts`. Built from `/data/<lang>.json` (`src/pages/data/`).
 - `src/search/`: search. `match.ts` is the pure matching (name and definition, accent-insensitive) and the `?q=` helpers; `box.ts` wires the search form to the graph through `setHighlight`/`openTerm`. The index is built per language at build time (`src/site/search-index.ts`, served at `/data/search/<lang>.json`).
 - `src/scripts/`: the only client-side entry points (language preference, mounting the explorer). No inline scripts.
 - `test/e2e/`: Playwright specs. Vitest ignores them.

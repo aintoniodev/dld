@@ -2,7 +2,8 @@
 // (`setHighlight`) and keeps the query in `?q=`. Plain DOM, so it works whether or not the graph has mounted.
 import { openTerm, setHighlight } from "../graph/store.ts";
 import { syncLanguageLinks } from "../site/language-links.ts";
-import { readQueryParam, search, withQueryParam, type SearchEntry } from "./match.ts";
+import { readQueryParam, withQueryParam } from "../site/url-state.ts";
+import { search, type SearchEntry } from "./match.ts";
 
 /** Wires up the server-rendered search form `form` (see `SearchBox.astro`). Hides it again if the index can't be loaded. */
 export async function mountSearch(form: HTMLFormElement) {

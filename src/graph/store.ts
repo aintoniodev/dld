@@ -1,6 +1,6 @@
 // The explorer's shared state and the public hooks other features (search, share, ...) build on.
 // It is a module-level singleton, so every script on the page that imports it sees the same Term.
-import { readTermParam, withTermParam } from "./url.ts";
+import { readTermParam, withTermParam } from "../site/url-state.ts";
 
 export interface ExplorerState {
   /** Slug of the Term open in the panel, or null for the plain graph. */

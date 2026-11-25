@@ -1,8 +1,7 @@
 // The language toggle is a plain link. These helpers keep the reader's state (open Term, search) in it,
 // so switching language keeps both. Client-side only.
 
-/** Query parameters that follow the reader from one language to the other. */
-const CARRIED = ["term", "q"] as const;
+import { URL_STATE_PARAMS as CARRIED } from "./url-state.ts";
 
 /** `href` with the carried parameters of `search` (the current query string) applied; its other parameters are kept. */
 export function carryParams(href: string, search: string, origin = "http://localhost"): string {
