@@ -18,8 +18,8 @@ const GraphView = lazy(() => import("./GraphView.tsx").then((module) => ({ defau
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
-/** The main view: the full-screen graph, and the open Term's panel sliding in over it. */
-export function Explorer({ data }: { data: GraphData }) {
+/** The main view: the full-screen graph, and the open Term's panel sliding in over it. `onGraphSettled` fires once the graph is drawn, or known to be unavailable. */
+export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSettled?(): void }) {
   const { selected, highlight } = useSyncExternalStore(subscribeToExplorer, getExplorerState);
   const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
   const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
@@ -53,12 +53,13 @@ export function Explorer({ data }: { data: GraphData }) {
     return () => removeEventListener("keydown", onKeyDown);
   }, [selected, data.order, arrowHint.dismiss]);
 
-  // A sound when the open Term changes. Not on load: a deep link isn't a reader action.
+  // A sound when the open Term changes: selecting one, moving to another, or closing. Not on load: a deep link isn't a reader action.
   const heardTerm = useRef(selected);
   useEffect(() => {
     if (heardTerm.current === selected) return;
+    const before = heardTerm.current;
     heardTerm.current = selected;
-    sounds.play(selected ? "open" : "close");
+    sounds.play(!selected ? "close" : before ? "move" : "select");
   }, [selected]);
 
   // Focus: into the panel when it opens, back to the graph when it closes (the nodes themselves aren't focusable).
@@ -88,7 +89,11 @@ export function Explorer({ data }: { data: GraphData }) {
             colours={colours}
             colourBySection={preferences.colourBySection}
             onSelect={openTerm}
-            onUnavailable={() => setGraphAvailable(false)}
+            onReady={() => onGraphSettled?.()}
+            onUnavailable={() => {
+              setGraphAvailable(false);
+              onGraphSettled?.();
+            }}
           />
         </Suspense>
       )}

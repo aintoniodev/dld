@@ -22,7 +22,13 @@ const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
 <Base lang={lang}>
   <h1 class="page-title">{titleBefore}<em>{ui.siteTitleAccent}</em>{titleAfter}</h1>
   <SearchBox lang={lang} />
-  <div id="explorer" class="explorer-mount" data-src={`${import.meta.env.BASE_URL}data/${lang}.json`}></div>
+  <div
+    id="explorer"
+    class="explorer-mount"
+    data-src={`${import.meta.env.BASE_URL}data/${lang}.json`}
+    data-title={ui.siteTitle}
+    data-loading={ui.loading}
+  ></div>
   <div class="text-list">
   <p class="text-list-label">{UI[lang].allTerms}</p>
   {

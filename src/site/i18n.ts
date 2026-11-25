@@ -68,6 +68,8 @@ export interface UiStrings {
   termNavigation: string;
   /** The panel's one-time hint that ← → browse Terms. */
   arrowHint: string;
+  /** Accessible name of the loading screen while the graph loads. */
+  loading: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -129,6 +131,7 @@ export const UI: Record<Lang, UiStrings> = {
     viewInGraph: "Ver en el grafo",
     termNavigation: "Navegación entre términos",
     arrowHint: "Usa ← → para ir de un término a otro",
+    loading: "Cargando",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -188,6 +191,7 @@ export const UI: Record<Lang, UiStrings> = {
     viewInGraph: "View in the graph",
     termNavigation: "Term navigation",
     arrowHint: "Use ← → to move between Terms",
+    loading: "Loading",
   },
 };
 

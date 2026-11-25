@@ -3,7 +3,7 @@
 # DLD
 
 A bilingual (Spanish/English) Deep Learning Dictionary, served at `aintonio.dev/deeplearningdictionary`.
-See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it.
+See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it. The origin of the interface sounds is in `docs/sounds.md`.
 
 Created in [T3 Code](https://t3.codes).
 

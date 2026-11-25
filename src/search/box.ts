@@ -1,5 +1,6 @@
 // The search box: reads the language's index, filters as the reader types, lights the matches in the graph
 // (`setHighlight`) and keeps the query in `?q=`. Plain DOM, so it works whether or not the graph has mounted.
+import { sounds } from "../graph/sounds.ts";
 import { openTerm, setHighlight } from "../graph/store.ts";
 import { syncLanguageLinks } from "../site/language-links.ts";
 import { readQueryParam, search, withQueryParam, type SearchEntry } from "./match.ts";
@@ -46,6 +47,7 @@ export async function mountSearch(form: HTMLFormElement) {
 
   input.value = readQueryParam(location.search);
   input.addEventListener("input", () => {
+    sounds.play("type");
     writeUrl();
     apply();
   });

@@ -11,11 +11,12 @@ interface Props {
   colours: Readonly<Record<string, string>>;
   colourBySection: boolean;
   onSelect(slug: string): void;
+  onReady(): void;
   onUnavailable(): void;
 }
 
 /** The home page's graph: every Term as a node in 3D, grouped by Section, every Connection as a line. */
-export function GraphView({ data, selected, highlight, colours, colourBySection, onSelect, onUnavailable }: Props) {
+export function GraphView({ data, selected, highlight, colours, colourBySection, onSelect, onReady, onUnavailable }: Props) {
   const layout = useMemo(() => layoutGraph(data.nodes, data.edges, data.sections), [data]);
   const names = useMemo(() => Object.fromEntries(data.nodes.map((node) => [node.slug, node.name])), [data]);
   return (
@@ -29,6 +30,7 @@ export function GraphView({ data, selected, highlight, colours, colourBySection,
       highlight={highlight}
       colourBySection={colourBySection}
       onSelect={onSelect}
+      onReady={onReady}
       onUnavailable={onUnavailable}
     />
   );
