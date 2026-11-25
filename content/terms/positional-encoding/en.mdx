@@ -1,0 +1,18 @@
+---
+short: A signal added to each token's vector that tells the model where the token sits, so that word order is not lost.
+---
+
+Positional encoding gives a [[transformer|Transformer]] a sense of order. [[self-attention|Self-attention]] on its own treats its input as an unordered set: if two words swap places, each still produces the same output, only in the other slot. To fix this, the model attaches to every token a signal that depends on where the token sits, usually by adding a position vector to the token's [[embedding|embedding]] before the first layer.
+
+The original Transformer used fixed sinusoidal encodings. Each dimension of the position vector is a sine or a cosine of the position, at a frequency that changes from dimension to dimension, from fast to very slow, so every position gets a distinct pattern and nearby positions get similar ones. Many later models learn one vector per position as ordinary parameters instead. More recent methods encode relative distance rather than absolute position: rotary embeddings (RoPE) rotate the [[attention|attention]] queries and keys by an angle that grows with position, and ALiBi lowers each attention score in proportion to the distance between the two tokens.
+
+The choice matters most for sequence length. A model with learned absolute positions has no vector at all for positions beyond the longest sequence it saw in training. Relative schemes cope better, which is why papers that extend a model's context window often focus on how positions are encoded.
+
+## Intuition
+
+Numbering the pages of a manuscript before dropping them loose into a pile, so that whoever picks them up can still tell which page comes first.
+
+## Heard in the wild
+
+— A: We trained at 2k context and it falls apart at 8k. Why?
+— B: Rotary angles past 2k are new to it. Try position interpolation before you retrain anything.

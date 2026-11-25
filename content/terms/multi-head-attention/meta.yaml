@@ -1,0 +1,4 @@
+name: Multi-head attention
+section: attention-transformers
+papers: [attention-is-all-you-need]
+formula: '\mathrm{MultiHead}(Q, K, V) = \mathrm{Concat}(\mathrm{head}_1, \ldots, \mathrm{head}_h) \, W^O'

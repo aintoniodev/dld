@@ -1,0 +1,4 @@
+name: Attention
+section: attention-transformers
+papers: [attention-is-all-you-need]
+formula: '\mathrm{softmax}\left(\frac{QK^\top}{\sqrt{d_k}}\right)V'

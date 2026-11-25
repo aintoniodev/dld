@@ -1,0 +1,22 @@
+---
+short: A neural network of fully connected layers in sequence, each a matrix product followed by an activation function.
+---
+
+A multilayer perceptron, or MLP, is a [[neural-network|neural network]] made of fully connected layers stacked one after another. Each layer takes a vector, multiplies it by a weight matrix, adds a bias and passes every entry of the result through an [[activation-function|activation function]] such as [[relu|ReLU]]. The output of one layer is the input of the next, and the last layer gives the prediction. "Fully connected" means that every input number reaches every output number through a weight of its own.
+
+Without the activation functions, the whole stack would collapse into a single linear map, however many layers it had. The nonlinearity between layers is what lets an MLP bend its decision boundaries and approximate complicated functions. Its weights are learned with [[backpropagation|backpropagation]] and [[gradient-descent|gradient descent]].
+
+The name comes from the perceptron, a one-unit classifier from the late 1950s; stacking many such units in layers gives the multilayer version. On its own, an MLP sees its input as a flat list of numbers, with no idea which pixels are neighbours or which word comes first. That is why images and text usually go to other architectures. Yet MLPs live inside those architectures too: the feed-forward block in every layer of a [[transformer|Transformer]] and the classification head on top of a [[convolutional-neural-network|convolutional neural network]] are both small MLPs.
+
+## Intuition
+
+A relay of committees: each one reads every note from the committee before it, weighs each note by how much it trusts the author, keeps only the conclusions that clear a bar, and hands its own notes to the next.
+
+## Heard in the wild
+
+— A: I dropped the ReLU between the two linear layers. It didn't seem to do anything.
+— B: Then your MLP is one linear layer written twice. Put it back.
+
+## Avoid
+
+Reading the "perceptron" in the name literally. The original perceptron used a hard on-off step with no useful gradient; MLP units use smooth or piecewise-linear activations so the network can be trained.

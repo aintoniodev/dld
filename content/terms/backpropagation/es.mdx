@@ -1,0 +1,22 @@
+---
+short: Calcula el gradiente de la pérdida para cada peso aplicando la regla de la cadena hacia atrás, desde la capa de salida hasta la entrada.
+---
+
+La backpropagation (propagar el error hacia atrás por la red) es el algoritmo que calcula cómo cambia la [[loss-function|loss function]] con respecto a cada peso de una [[neural-network|neural network]]. Primero hace el forward pass (la pasada hacia delante): la entrada atraviesa las capas y la red guarda cada resultado intermedio. Después recorre el camino al revés, empezando por la pérdida. En cada capa aplica la regla de la cadena: multiplica el gradiente que llega de la capa superior por las derivadas locales de la propia capa, y así obtiene el gradiente de sus pesos y el que tiene que pasar a la capa de abajo.
+
+La backpropagation solo calcula gradientes; no cambia los pesos. De eso se encarga el optimizador, ya sea el [[gradient-descent|gradient descent]] clásico, el [[stochastic-gradient-descent|stochastic gradient descent]] o [[adam]], que usa esos gradientes para dar un paso. Por eso cada paso de entrenamiento consta de un forward pass, un backward pass (la pasada hacia atrás) y una actualización. Los frameworks de deep learning implementan la backpropagation como automatic differentiation (cálculo automático de derivadas): registran las operaciones mientras se ejecuta el modelo y las recorren en orden inverso, así que casi nadie la programa a mano.
+
+Un backward pass cuesta más o menos el doble que un forward pass y, aun así, da el gradiente de todos los pesos a la vez, no de uno en uno. Esa eficiencia permite entrenar redes con miles de millones de parámetros. También explica varios fallos que los artículos intentan corregir. En una pila profunda, los gradientes se multiplican capa a capa, así que pueden tender a cero o dispararse. La elección de la [[activation-function|activation function]], las [[residual-connection|residual connections]] y la [[batch-normalization|batch normalization]] ayudan a que los gradientes aguanten el viaje de vuelta.
+
+## Intuition
+
+Repartir la culpa en la cocina de un restaurante cuando devuelven un plato: el jefe de cocina calcula cuánto aportó cada partida al fallo, y cada partida traslada su parte a quien le pasó los ingredientes.
+
+## Heard in the wild
+
+— A: En entrenamiento se queda sin memoria, pero la inferencia va bien en la misma GPU.
+— B: El backward necesita todas las activaciones del forward. Mete gradient checkpointing o baja el batch.
+
+## Avoid
+
+Decir que un modelo «se entrena con backpropagation» como si eso fuera todo el método. La backpropagation calcula los gradientes; un optimizador como el gradient descent los usa para actualizar los pesos.

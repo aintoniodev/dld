@@ -1,0 +1,3 @@
+name: Diffusion model
+section: generative-models
+formula: '\mathcal{L}(\theta) = \mathbb{E}_{x_0, \epsilon, t}\big[\lVert \epsilon - \epsilon_\theta(x_t, t) \rVert^2\big]'

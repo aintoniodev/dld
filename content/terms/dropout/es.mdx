@@ -1,0 +1,22 @@
+---
+short: Apaga al azar una parte de las neuronas de una red en cada paso de entrenamiento, para que ninguna se apoye en una compañera concreta.
+---
+
+El dropout (apagado aleatorio de neuronas durante el entrenamiento) es una técnica que, en cada paso del entrenamiento, pone a cero una fracción aleatoria de las unidades de una capa, es decir, de sus neuronas individuales. Cada unidad se descarta de forma independiente con una probabilidad fija, a menudo entre 0,1 y 0,5, y en cada batch (lote de ejemplos) se sortea un patrón nuevo. Los valores que sobreviven se amplifican para compensar los que faltan, de modo que la salida de la capa conserva la misma media. En inferencia el dropout se desactiva y todas las unidades participan.
+
+Es una capa en sí misma: se coloca tras la [[activation-function|activation function]] en las partes totalmente conectadas de una [[neural-network|neural network]], y sobre los pesos de [[attention|attention]] y las ramas de las [[residual-connection|residual connections]] de un [[transformer|transformer]]. Como la red nunca sabe qué unidades estarán presentes, ninguna puede llegar a depender de una compañera concreta, y la información útil tiene que repartirse entre muchas. Una forma de verlo es como entrenar una colección enorme de redes más pequeñas que comparten pesos y promediarlas a la hora de evaluar.
+
+El dropout fue una de las primeras defensas sencillas y eficaces contra el [[overfitting|overfitting]] en redes grandes. Los artículos suelen dar su tasa como un ajuste que se fija antes de entrenar. Los modelos muy grandes entrenados con cantidades enormes de datos suelen usarlo poco o nada, porque ven cada ejemplo una o dos veces y tienen menos ocasión de memorizar.
+
+## Intuition
+
+Llevar una cocina en la que cada día faltan al azar unos cuantos cocineros, de modo que cada plato tiene que saber hacerlo más de una persona.
+
+## Heard in the wild
+
+— A: Subimos el dropout a 0,5 y la brecha se cerró, pero la accuracy en validación también bajó.
+— B: Te has pasado. Has cambiado overfitting por underfitting. Prueba con 0,2 y entrena más tiempo.
+
+## Avoid
+
+Decir que el dropout «elimina» neuronas del modelo. Solo las silencia durante el entrenamiento; la red completa se conserva y se usa en inferencia.

@@ -1,0 +1,22 @@
+---
+short: Two networks trained against each other, one making fake samples and the other trying to tell them apart from real data.
+---
+
+A generative adversarial network (GAN) trains two [[neural-network|neural networks]] in competition. The generator takes random noise and turns it into a sample, such as an image. The discriminator receives either a real example from the dataset or one from the generator, and outputs the probability that it is real. The discriminator is trained to be right and the generator is trained to make it wrong, so each one's progress becomes the other's harder problem.
+
+Both networks learn by [[backpropagation|backpropagation]], usually with [[adam|Adam]], taking turns: one update for the discriminator, then one for the generator using gradients that flow back through the discriminator. After training, the discriminator is usually thrown away and the generator alone produces new samples in a single pass, which makes generation fast. Its random input works as a [[latent-space|latent space]]: moving smoothly through it changes the output smoothly.
+
+For several years GANs made the sharpest generated images, from DCGAN to StyleGAN. They are also hard to train. If one network gets far ahead, the other stops receiving useful gradients, and the generator can fall into mode collapse, producing only a few kinds of output that happen to fool the discriminator. Much of the GAN literature is about losses and tricks that keep the contest balanced. [[diffusion-model|Diffusion models]] have since taken over most image generation.
+
+## Intuition
+
+A forger and an art expert sharpening each other: the forger paints fakes, the expert learns to spot them, and every rejected fake tells the forger what to fix next.
+
+## Heard in the wild
+
+— A: Every face the generator makes is the same guy with different hair.
+— B: Mode collapse. The discriminator's winning too easily. Slow it down or add spectral norm.
+
+## Avoid
+
+Mixing up GANs with "adversarial examples". Adversarial examples are inputs nudged to fool an already trained classifier; the adversary in a GAN is a second network trained alongside the generator.

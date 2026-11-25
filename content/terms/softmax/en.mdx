@@ -1,0 +1,22 @@
+---
+short: Turns a vector of arbitrary scores into probabilities that are all positive and add up to one, keeping their order.
+---
+
+Softmax is a function that takes a vector of real numbers, often called logits, and turns it into a probability distribution. It raises e to the power of each score, which makes every value positive, and then divides each result by the sum of all of them, so the outputs add up to one. The largest score gets the largest probability, and the gaps between scores are exaggerated: a score a few points ahead of the rest takes almost all the probability.
+
+It usually sits at the end of a classifier, after the last layer of a [[neural-network|neural network]], to produce one probability per class; a cross-entropy [[loss-function|loss]] then compares those probabilities with the correct class. Language models use it the same way to score every possible next token. Inside the [[transformer|Transformer]], softmax also turns the similarity scores of [[attention|attention]] into weights that say how much each position contributes. Unlike an [[activation-function|activation function]] such as [[relu|ReLU]], which handles each number alone, softmax looks at the whole vector: raising one score lowers every other probability.
+
+Papers often divide the scores by a temperature before the softmax. A temperature below one sharpens the distribution towards the top choice; one above one flattens it, which makes sampled text more varied. In code, softmax is computed after subtracting the largest score from all of them, which gives the same result but avoids overflow. The name describes a smooth, soft version of picking the maximum.
+
+## Intuition
+
+Splitting a prize pot among contestants by their scores, where each extra point multiplies a share instead of adding to it, so the leader walks off with most of the money.
+
+## Heard in the wild
+
+— A: Why subtract the max before the softmax? Doesn't that change the output?
+— B: Same output. Without it, a logit of 1000 overflows and you get NaNs.
+
+## Avoid
+
+Reading softmax outputs as "the model's confidence". They add up to one by construction, and trained networks are often more certain than their accuracy justifies.

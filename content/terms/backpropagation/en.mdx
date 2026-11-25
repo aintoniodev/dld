@@ -1,0 +1,22 @@
+---
+short: Computes the gradient of the loss for every weight by applying the chain rule backwards, from the output layer to the input.
+---
+
+Backpropagation is the algorithm that computes how the [[loss-function|loss]] changes with respect to every weight in a [[neural-network|neural network]]. It first runs the forward pass: the input flows through the layers and the network keeps each intermediate result. It then works backwards from the loss. At each layer it applies the chain rule from calculus: it multiplies the gradient arriving from the layer above by the layer's own local derivatives, which gives the gradient for that layer's weights and the gradient to hand further down.
+
+Backpropagation only computes gradients; it does not change the weights. That is the optimizer's job, whether plain [[gradient-descent|gradient descent]], [[stochastic-gradient-descent|SGD]] or [[adam|Adam]], which uses those gradients to take a step. Each training step therefore runs a forward pass, a backward pass and an update. Deep learning frameworks implement backpropagation as automatic differentiation: they record the operations as the model runs and replay them in reverse, so researchers rarely write it by hand.
+
+A backward pass costs about twice as much as a forward pass, yet it yields the gradient for every weight at once rather than one weight at a time. That efficiency is what makes training networks with billions of parameters possible. It also explains several failures papers try to fix. In a deep stack, gradients are multiplied layer by layer, so they can shrink towards zero or blow up. The choice of [[activation-function|activation function]], [[residual-connection|residual connections]] and [[batch-normalization|batch normalization]] all help gradients survive the trip back.
+
+## Intuition
+
+Tracing the blame down a restaurant kitchen after a dish is sent back: the head chef works out how much each station added to the problem, and each station passes its share on to whoever handed it the ingredients.
+
+## Heard in the wild
+
+— A: Training runs out of memory, but inference is fine on the same GPU.
+— B: Backprop keeps every activation from the forward pass. Use gradient checkpointing or shrink the batch.
+
+## Avoid
+
+Saying a model is "trained with backpropagation" as if that were the whole method. Backpropagation computes the gradients; an optimizer such as gradient descent uses them to update the weights.

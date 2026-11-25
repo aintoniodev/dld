@@ -1,0 +1,22 @@
+---
+short: A slice of data kept out of training and used to tune settings and pick the best model, separate from the final test set.
+---
+
+A validation set is a portion of labelled data that the model never trains on, used to make decisions during development. Data is usually split three ways: a training set the model learns from, a validation set for checking progress and choosing settings, and a test set kept back for the final report. The validation set is scored regularly, for example after each epoch, with the same [[loss-function|loss]] or metric used elsewhere.
+
+It does two jobs. The first is spotting [[overfitting|overfitting]]: if the training loss keeps falling while the validation loss starts rising, the model is memorizing its training examples instead of learning patterns that carry over. Early stopping keeps the checkpoint with the best validation score. The second is tuning hyperparameters, the settings that training does not learn by itself, such as the [[learning-rate|learning rate]], the amount of [[dropout|dropout]] or the model size: each candidate is trained, scored on the validation set, and the best one wins.
+
+Every decision made with the validation set leaks a little information about it into the model, so after enough tuning its score turns optimistic. That is why the test set exists, and why it should be used once, at the end. Papers sometimes report on the validation split of a [[benchmark|benchmark]] when the test labels are hidden, and readers should treat those numbers as slightly inflated. When data is scarce, cross-validation rotates which part plays the validation role.
+
+## Intuition
+
+Mock exams a student sits during the year: they show whether a way of studying works and which one suits best, but because the student keeps adapting to them, only the real final exam shows what was learned.
+
+## Heard in the wild
+
+— A: We chose the learning rate, schedule and architecture all on val. Can we report that number?
+— B: Not after that much tuning, it's optimistic. Run the test set once and report that.
+
+## Avoid
+
+Using "validation set" and "test set" as if they were the same. The validation set guides decisions during development; the test set is held back to measure the final model once.

@@ -1,0 +1,33 @@
+---
+import type { Lang } from "../content/index.ts";
+import { UI } from "../site/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ui = UI[lang];
+---
+
+<!-- Hidden until the script has loaded the index: without JavaScript there is nothing to search with. -->
+<form
+  class="search"
+  role="search"
+  hidden
+  data-src={`${import.meta.env.BASE_URL}data/search/${lang}.json`}
+  data-count-one={ui.searchCountOne}
+  data-count-many={ui.searchCountMany}
+  data-count-none={ui.searchNone}
+>
+  <label class="search-label" for="search-input">{ui.searchLabel}</label>
+  <input id="search-input" class="search-input" type="search" autocomplete="off" placeholder={ui.searchPlaceholder} />
+  <p class="search-status" role="status"></p>
+  <ul class="search-results" aria-label={ui.searchResultsLabel} hidden></ul>
+</form>
+
+<script>
+  import { mountSearch } from "../search/box.ts";
+
+  const form = document.querySelector<HTMLFormElement>("form.search");
+  if (form) void mountSearch(form);
+</script>

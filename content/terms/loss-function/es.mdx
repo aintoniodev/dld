@@ -1,0 +1,22 @@
+---
+short: Función que resume en un solo número cuánto se equivoca un modelo; el entrenamiento intenta que ese número sea pequeño.
+---
+
+La loss function (la medida del error que el entrenamiento intenta reducir) compara las predicciones de un modelo con las respuestas correctas y resume lo lejos que están en un solo número, la pérdida. Para cada ejemplo compara la predicción con el valor esperado y asigna una penalización: cero o casi cero si la predicción es buena, y mayor cuanto peor sea. La pérdida de un batch (lote de ejemplos) es la media de esas penalizaciones.
+
+Entrenar consiste en buscar los parámetros que hacen pequeño ese número. El [[gradient-descent|gradient descent]] calcula cómo cambia la pérdida con cada parámetro y los mueve para reducirla, con pasos cuyo tamaño fija el [[learning-rate|learning rate]]. Por eso la loss function tiene que ser lo bastante suave para que ese ritmo de cambio exista casi en todas partes, y por eso los modelos se entrenan con una loss function como la cross-entropy (que castiga dar poca probabilidad a la respuesta correcta) y no directamente con la accuracy (la proporción de aciertos).
+
+La loss function que se elige define lo que aprende el modelo. En clasificación se suele usar la cross-entropy; en regresión, el mean squared error (la media de los errores al cuadrado), y muchos artículos añaden términos que premian o castigan comportamientos concretos. Cuando un artículo presenta un método nuevo, su loss function suele ser la forma más clara de ver qué intenta conseguir.
+
+## Intuition
+
+Un profesor que corrige un examen quitando puntos por cada fallo, más cuanto más grave es, mientras el alumno estudia para perder los menos puntos posibles.
+
+## Heard in the wild
+
+— A: La arquitectura es la de siempre. ¿De dónde sale la mejora?
+— B: Mírate la loss function. Le han metido un término que castiga las predicciones demasiado seguras.
+
+## Avoid
+
+Tratar la pérdida y la accuracy como si siempre fueran de la mano. La pérdida puede seguir bajando mientras la accuracy no se mueve, y la accuracy no es lo que optimiza el entrenamiento.

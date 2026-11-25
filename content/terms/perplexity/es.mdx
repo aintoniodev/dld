@@ -1,0 +1,22 @@
+---
+short: "Mide cuánto le sorprende un texto a un language model: la exponencial de su log-probabilidad negativa media por token."
+---
+
+La perplexity (cuánto le sorprende un texto a un modelo) puntúa un language model (modelo que predice cada token, o trozo de texto, a partir de los anteriores) según lo bien que anticipa un texto que no vio al entrenar. El modelo lee el texto token a token y, en cada posición, asigna una probabilidad al token que de verdad viene después. La perplexity hace la media de los logaritmos negativos de esas probabilidades, que es la [[loss-function|loss function]] de cross-entropy (que castiga dar poca probabilidad al token correcto), y eleva el número e a ese valor. Cuanto más baja, menos le ha sorprendido el texto al modelo.
+
+Tiene una lectura práctica: una perplexity de 20 significa que el modelo duda, de media, como si eligiera al azar entre 20 tokens. Un modelo perfecto sacaría 1. Como es una transformación directa de la pérdida de entrenamiento, se calcula sobre un [[validation-set|validation set]] durante el entrenamiento para seguir el progreso, y se publica sobre corpus de prueba fijos, como WikiText o Penn Treebank, a modo de [[benchmark|benchmark]] para language models.
+
+Las perplexities solo se pueden comparar en las mismas condiciones. Un modelo con otra [[tokenization|tokenization]] parte el mismo texto en un número distinto de tokens, así que su perplexity por token mide otra cosa; los artículos que comparan tokenizers (programas que trocean el texto) distintos suelen dar bits por carácter o por byte. Además, por sí sola dice poco de si el texto generado es útil, veraz o seguro, por lo que los artículos recientes la acompañan de evaluaciones sobre tareas concretas. Aun así, una perplexity que baja sigue siendo la señal más habitual de que un language model está aprendiendo.
+
+## Intuition
+
+Adivinar cómo va a terminar sus frases un amigo. Con alguien a quien conoces bien, dudas entre un par de opciones; con un desconocido, entre docenas. Cuantas menos opciones te bailan, mejor lo conoces.
+
+## Heard in the wild
+
+— A: La perplexity en train sigue bajando, pero en validación sube desde la tercera epoch.
+— B: Overfitting de manual. Quédate con el checkpoint que mejor va en validación y para ahí.
+
+## Avoid
+
+Comparar perplexities de modelos con tokenizers distintos como si estuvieran en la misma escala. La perplexity por token depende de cómo se parte el texto, así que solo cuadran las cifras obtenidas con el mismo tokenizer.

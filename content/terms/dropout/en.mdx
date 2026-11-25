@@ -1,0 +1,22 @@
+---
+short: Randomly switches off a fraction of a network's neurons at each training step, so none can lean on a particular partner.
+---
+
+Dropout is a technique that, at every training step, sets a random fraction of the units in a layer, its individual neurons, to zero. Each unit is dropped independently with a fixed probability, often between 0.1 and 0.5, and a fresh random pattern is drawn for every batch. The surviving values are scaled up to make up for the missing ones, so the layer's output keeps the same average. At inference dropout is switched off and every unit takes part.
+
+It is a layer in its own right, placed after the [[activation-function|activation function]] in the fully connected parts of a [[neural-network|neural network]], and on the [[attention|attention weights]] and [[residual-connection|residual branches]] of a [[transformer|Transformer]]. Since the network never knows which units will be present, no unit can come to depend on one precise partner, and useful information has to be spread across many of them. One way to see it is as training a vast collection of smaller networks that share weights, then averaging them at test time.
+
+Dropout was one of the first simple, effective defences against [[overfitting|overfitting]] in large networks. Papers usually report its rate as a setting chosen before training. Very large models trained on huge datasets often use little or none of it, because they see each example only once or twice and get less chance to memorize.
+
+## Intuition
+
+Running a kitchen where a random few cooks stay home each day, so every dish has to be something several people know how to make.
+
+## Heard in the wild
+
+— A: We raised dropout to 0.5 and the gap closed, but validation accuracy dropped too.
+— B: That's too much. You swapped overfitting for underfitting. Try 0.2 and train longer.
+
+## Avoid
+
+Saying dropout "removes" neurons from the model. It only silences them during training; the full network is kept and used at inference.

@@ -2,4 +2,51 @@
 
 # DLD
 
+A bilingual (Spanish/English) Deep Learning Dictionary, served at `aintonio.dev/deeplearningdictionary`.
+See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it.
+
 Created in [T3 Code](https://t3.codes).
+
+## Commands
+
+| Command          | What it does                                                                                   |
+| ---------------- | ---------------------------------------------------------------------------------------------- |
+| `pnpm dev`       | Astro dev server (under `/deeplearningdictionary`)                                             |
+| `pnpm build`     | Builds the static site into `dist/`. Fails if the content has validation errors.               |
+| `pnpm preview`   | Serves `dist/` with the real Worker (`wrangler dev`), like the deployed site. Run `pnpm build` first |
+| `pnpm validate`  | Validates `content/` and prints every error                                                    |
+| `pnpm typecheck` | Type-checks the TypeScript                                                                     |
+| `pnpm test`      | Vitest: the content module                                                                     |
+| `pnpm test:e2e`  | Builds the site and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken, or `E2E_BASE_URL=https://aintonio.dev` to test the live site |
+
+## Layout
+
+- `content/`: the dictionary's files. Only `src/content/` reads them.
+- `src/content/`: the content module (`loadDictionary`) and the validation CLI.
+- `src/site/`: what the site does with the Dictionary: loading it for the build (`dictionary.ts`), rendering prose and formulas (`prose.ts`), UI strings (`i18n.ts`).
+- `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
+- `worker/`: the Cloudflare Worker (`worker/index.ts`), configured by `wrangler.jsonc`.
+- `src/graph/`: the graph and Term panel (React + d3-force). `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); `url.ts` owns `?term=`. Built from `/data/<lang>.json` (`src/pages/data/`).
+- `src/search/`: search. `match.ts` is the pure matching (name and definition, accent-insensitive) and the `?q=` helpers; `box.ts` wires the search form to the graph through `setHighlight`/`openTerm`. The index is built per language at build time (`src/site/search-index.ts`, served at `/data/search/<lang>.json`).
+- `src/scripts/`: the only client-side entry points (language preference, mounting the explorer). No inline scripts.
+- `test/e2e/`: Playwright specs. Vitest ignores them.
+
+## Hosting and deploy
+
+The dictionary is its own Cloudflare Worker, named `deeplearningdictionary` (ADR 0002). The `aintonio-dev` Worker forwards `/deeplearningdictionary` and `/deeplearningdictionary/*` to it through a service binding, path included, so this Worker sees the full path.
+
+- **Base path.** Astro builds with `base: "/deeplearningdictionary"`, so every link and asset URL carries the base, but the files in `dist/` sit at its root. `worker/index.ts` strips the base from the request path and looks the file up in the static assets. It also adds the missing trailing slash (a `308` that keeps the base and the query) and answers `/` with a redirect to the base. Anything else outside the base is a 404.
+- **404.** Unknown paths get `src/pages/404.astro`, with a `404` status.
+- **Security headers.** Proxied responses don't get `aintonio.dev`'s `_headers`, so the Worker sets its own on every response (`SECURITY_HEADERS` in `worker/index.ts`): a CSP with `default-src 'none'`, scripts only from `'self'`, `style-src 'self' 'unsafe-inline'` (KaTeX writes inline `style=` attributes) and `frame-ancestors 'none'`, plus HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and COOP. `test/e2e/worker.spec.ts` asserts them against the running Worker. If the site ever needs another origin or an inline script, change the CSP there on purpose.
+- **Deploy.** `.github/workflows/deploy.yml` runs on every push to `main`: install, typecheck, test, validate, build, then `wrangler deploy`. The Worker is also reachable on its `workers.dev` URL (`https://deeplearningdictionary.<your-subdomain>.workers.dev/deeplearningdictionary/`).
+
+### One-time setup (Editor)
+
+Add two repository secrets (Settings → Secrets and variables → Actions):
+
+| Secret                  | Value                                                                                               |
+| ----------------------- | --------------------------------------------------------------------------------------------------- |
+| `CLOUDFLARE_API_TOKEN`  | An API token with the **Workers Scripts: Edit** permission on the account (Account → Workers Scripts → Edit). Create it at dash.cloudflare.com → My Profile → API Tokens → Create Token. |
+| `CLOUDFLARE_ACCOUNT_ID` | The Cloudflare account ID (Workers & Pages overview, right-hand sidebar).                           |
+
+Nothing else is needed: the first deploy creates the Worker. The `aintonio.dev` Worker's service binding points at the Worker by name, so it must stay `deeplearningdictionary`.

@@ -1,0 +1,22 @@
+---
+short: A learned vector of numbers that stands for a discrete item, such as a word or a user, with similar items placed close together.
+---
+
+An embedding is a vector, a list of numbers, that a model learns to stand for a discrete item such as a word, a [[tokenization|token]], a product or a user. The model keeps a table with one row per possible item. Looking an item up returns its row, and that vector is what the rest of the [[neural-network|neural network]] works with. The rows start out random and are adjusted by [[backpropagation|backpropagation]] like any other weights.
+
+Training pulls items that behave alike towards nearby points, so distances and directions start to carry meaning: words used in similar contexts end up with similar vectors. Embedding tables sit at the input of most text models, where each token becomes a vector before the [[transformer|Transformer]] layers see it. The word is also used more loosely for any vector a network computes to summarise an input, such as a whole sentence or an image. The space these vectors live in is a kind of [[latent-space|latent space]].
+
+Embeddings are how neural networks deal with things that are not numbers. They turn a vocabulary of tens of thousands of unrelated symbols into points in a few hundred dimensions, where similarity can be measured. That is what makes search by meaning work: encode the query, then fetch the stored vectors closest to it.
+
+## Intuition
+
+Arranging a huge bookshop by watching which books people buy together, and moving them around until books that sell together sit on neighbouring shelves.
+
+## Heard in the wild
+
+— A: Why do new products always get nonsense recommendations?
+— B: Their embedding rows are still random. They never showed up in training, so nothing moved them.
+
+## Avoid
+
+Saying each dimension of an embedding "means" something, such as gender or size. Single dimensions rarely do; meaning lives in distances and directions that mix many dimensions.

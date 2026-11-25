@@ -1,0 +1,22 @@
+---
+short: Ajustarse tanto a los datos de entrenamiento, con su ruido y sus rarezas, que el modelo rinde peor con datos que no ha visto.
+---
+
+El overfitting (memorizar en vez de generalizar) se da cuando un modelo aprende los ejemplos concretos con los que se entrena en lugar del patrón que hay detrás. Se ajusta al ruido y a las casualidades de esos datos junto con la señal real, así que el valor de su [[loss-function|loss function]] en los datos de entrenamiento sigue bajando mientras su rendimiento con datos nuevos se estanca o empeora. Lo habitual para detectarlo es reservar un [[validation-set|validation set]] y observar cómo se separan las dos curvas.
+
+Se vuelve probable cuando el modelo tiene muchos parámetros en relación con la cantidad de datos, o cuando el entrenamiento se alarga demasiado. Una [[neural-network|neural network]] grande es capaz de memorizar un conjunto de datos entero, incluso uno cuyas etiquetas se asignaron al azar. El fallo contrario, el underfitting (quedarse corto), es el de un modelo demasiado simple o entrenado demasiado poco para captar el patrón.
+
+Las técnicas de regularization, que empujan al modelo hacia soluciones más sencillas, existen para combatirlo: el [[dropout|dropout]], el [[weight-decay|weight decay]], el [[data-augmentation|data augmentation]] y el early stopping (cortar el entrenamiento cuando la pérdida de validación empieza a subir). Conseguir más datos sigue siendo el remedio más fiable. Por culpa del overfitting, los artículos dan sus resultados sobre datos reservados, y la puntuación en un [[benchmark|benchmark]] solo es de fiar si sus ejemplos de prueba nunca se han colado en el entrenamiento.
+
+## Intuition
+
+Aprenderse de memoria las respuestas del examen del año pasado en vez de estudiar la asignatura: sacas un diez en esas preguntas y te pierdes con cualquiera nueva.
+
+## Heard in the wild
+
+— A: La pérdida de train está casi a cero, pero la de validación lleva subiendo desde la epoch 12.
+— B: Overfitting de libro. Quédate con el checkpoint de la 12 y mete algo de augmentation en el siguiente run.
+
+## Avoid
+
+Decir que un modelo tiene overfitting solo porque su pérdida de entrenamiento es baja. El overfitting es la distancia entre el rendimiento en entrenamiento y en datos reservados, no ninguna de las dos cifras por separado.
