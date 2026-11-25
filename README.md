@@ -38,7 +38,7 @@ The dictionary is its own Cloudflare Worker, named `deeplearningdictionary` (ADR
 - **Base path.** Astro builds with `base: "/deeplearningdictionary"`, so every link and asset URL carries the base, but the files in `dist/` sit at its root. `worker/index.ts` strips the base from the request path and looks the file up in the static assets. It also adds the missing trailing slash (a `308` that keeps the base and the query) and answers `/` with a redirect to the base. Anything else outside the base is a 404.
 - **404.** Unknown paths get `src/pages/404.astro`, with a `404` status.
 - **Security headers.** Proxied responses don't get `aintonio.dev`'s `_headers`, so the Worker sets its own on every response (`SECURITY_HEADERS` in `worker/index.ts`): a CSP with `default-src 'none'`, scripts only from `'self'`, `style-src 'self' 'unsafe-inline'` (KaTeX writes inline `style=` attributes) and `frame-ancestors 'none'`, plus HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and COOP. `test/e2e/worker.spec.ts` asserts them against the running Worker. If the site ever needs another origin or an inline script, change the CSP there on purpose.
-- **Deploy.** `.github/workflows/deploy.yml` runs on every push to `main`: install, typecheck, test, validate, build, then `wrangler deploy`. The Worker is also reachable on its `workers.dev` URL (`https://deeplearningdictionary.<your-subdomain>.workers.dev/deeplearningdictionary/`).
+- **Deploy.** `.github/workflows/deploy.yml` runs on every push to `main`: install, typecheck, test, validate, build, then `wrangler deploy`. The Worker has no public URL of its own: it is reached only through aintonio.dev (ADR 0002).
 
 ### One-time setup (Editor)
 

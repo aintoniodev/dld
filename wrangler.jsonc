@@ -6,7 +6,8 @@
   "name": "deeplearningdictionary",
   "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
-  "workers_dev": true,
+  // Reached only through aintonio.dev's DICTIONARY service binding (ADR 0002), never on its own URL.
+  "workers_dev": false,
   "assets": {
     // `astro build` output. Files live at the root of dist/; the Worker strips the base path.
     "directory": "./dist",
