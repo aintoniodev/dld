@@ -351,27 +351,6 @@ h2 {
   list-style: none;
 }
 
-.papers-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.papers-table th,
-.papers-table td {
-  padding: 0.5rem 0.75rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.paper-meta {
-  color: var(--muted);
-}
-
-.paper-terms {
-  padding-left: 1.25rem;
-}
-
 .panel-chips a {
   display: inline-block;
   padding: 0.25rem 0.625rem;
