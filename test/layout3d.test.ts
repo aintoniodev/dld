@@ -1,0 +1,128 @@
+import { describe, expect, it } from "vitest";
+import { layoutGraph, neighbourhood } from "../src/graph/layout3d.ts";
+import type { GraphEdge, GraphNode } from "../src/graph/types.ts";
+
+// A small dictionary: a hub (attention) in one Section, a leaf (dropout) and an isolated Term.
+const sections = ["fundamentals", "regularization", "attention"];
+const nodes: GraphNode[] = [
+  { slug: "softmax", name: "Softmax", section: "fundamentals", degree: 1 },
+  { slug: "logit", name: "Logit", section: "fundamentals", degree: 1 },
+  { slug: "dropout", name: "Dropout", section: "regularization", degree: 1 },
+  { slug: "overfitting", name: "Overfitting", section: "regularization", degree: 1 },
+  { slug: "isolated", name: "Isolated", section: "regularization", degree: 0 },
+  { slug: "attention", name: "Attention", section: "attention", degree: 4 },
+  { slug: "transformer", name: "Transformer", section: "attention", degree: 1 },
+];
+const edges: GraphEdge[] = [
+  { source: "attention", target: "softmax" },
+  { source: "attention", target: "dropout" },
+  { source: "attention", target: "logit" },
+  { source: "attention", target: "transformer" },
+  { source: "dropout", target: "overfitting" },
+];
+
+const distance = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+const bySlug = (layout: ReturnType<typeof layoutGraph>) => new Map(layout.nodes.map((node) => [node.slug, node]));
+
+describe("node size", () => {
+  it("is 2.2 for a Term with no Connections and 8.7 for the most connected Term", () => {
+    const layout = bySlug(layoutGraph(nodes, edges, sections));
+    expect(layout.get("isolated")?.radius).toBeCloseTo(2.2, 5);
+    expect(layout.get("attention")?.radius).toBeCloseTo(8.7, 5);
+  });
+
+  it("grows with the number of Connections", () => {
+    const withTwo: GraphNode[] = [...nodes, { slug: "pair", name: "Pair", section: "attention", degree: 2 }];
+    const layout = bySlug(layoutGraph(withTwo, edges, sections));
+    const radii = [0, 1, 2, 4].map((degree) => layout.get(degree === 0 ? "isolated" : degree === 1 ? "softmax" : degree === 2 ? "pair" : "attention")!.radius);
+    expect(radii).toEqual([...radii].sort((a, b) => a - b));
+    expect(new Set(radii).size).toBe(4);
+  });
+
+  it("does not divide by zero when no Term has a Connection", () => {
+    const lonely = nodes.map((node) => ({ ...node, degree: 0 }));
+    for (const node of layoutGraph(lonely, [], sections).nodes) expect(node.radius).toBeCloseTo(2.2, 5);
+  });
+});
+
+describe("Section clusters", () => {
+  it("puts every Term inside its own Section's cluster", () => {
+    const layout = layoutGraph(nodes, edges, sections);
+    const clusters = new Map(layout.clusters.map((cluster) => [cluster.section, cluster]));
+    for (const node of layout.nodes) {
+      const cluster = clusters.get(node.section)!;
+      expect(distance(node.position, cluster.centre) + node.radius).toBeLessThanOrEqual(cluster.radius + 1e-9);
+    }
+  });
+
+  it("keeps clusters apart so no Term is inside another Section's cluster", () => {
+    const layout = layoutGraph(nodes, edges, sections);
+    for (const node of layout.nodes) {
+      for (const cluster of layout.clusters.filter((candidate) => candidate.section !== node.section)) {
+        expect(distance(node.position, cluster.centre)).toBeGreaterThan(cluster.radius);
+      }
+    }
+  });
+
+  it("gives one cluster per Section that has Terms", () => {
+    const layout = layoutGraph(nodes.filter((node) => node.section !== "regularization"), edges, sections);
+    expect(layout.clusters.map((cluster) => cluster.section)).toEqual(["fundamentals", "attention"]);
+  });
+
+  it("does not let Terms of one Section overlap", () => {
+    const layout = layoutGraph(nodes, edges, sections);
+    for (const a of layout.nodes) {
+      for (const b of layout.nodes) {
+        if (a.slug < b.slug) expect(distance(a.position, b.position)).toBeGreaterThan(a.radius + b.radius);
+      }
+    }
+  });
+});
+
+describe("determinism", () => {
+  it("gives the same layout for the same input", () => {
+    expect(layoutGraph(nodes, edges, sections)).toEqual(layoutGraph(nodes, edges, sections));
+  });
+
+  it("does not depend on the order the Terms and edges arrive in", () => {
+    const shuffled = layoutGraph([...nodes].reverse(), [...edges].reverse(), sections);
+    const original = layoutGraph(nodes, edges, sections);
+    expect(bySlug(shuffled)).toEqual(bySlug(original));
+  });
+
+  it("returns every edge once, between Terms that exist", () => {
+    const layout = layoutGraph(nodes, edges, sections);
+    expect(layout.edges).toHaveLength(edges.length);
+    const slugs = new Set(layout.nodes.map((node) => node.slug));
+    for (const edge of layout.edges) expect([slugs.has(edge.source), slugs.has(edge.target)]).toEqual([true, true]);
+  });
+});
+
+describe("neighbourhood", () => {
+  it("is the Term and exactly its direct Connections", () => {
+    const hood = neighbourhood({ nodes, edges }, "attention");
+    expect(hood.nodes.map((node) => node.slug).sort()).toEqual(["attention", "dropout", "logit", "softmax", "transformer"]);
+    expect(hood.edges).toHaveLength(4);
+    for (const edge of hood.edges) expect([edge.source, edge.target]).toContain("attention");
+  });
+
+  it("follows an edge in either direction", () => {
+    // `softmax` is only the target of its edge.
+    expect(neighbourhood({ nodes, edges }, "softmax").nodes.map((node) => node.slug).sort()).toEqual(["attention", "softmax"]);
+  });
+
+  it("does not reach two hops away", () => {
+    const hood = neighbourhood({ nodes, edges }, "dropout");
+    expect(hood.nodes.map((node) => node.slug).sort()).toEqual(["attention", "dropout", "overfitting"]);
+  });
+
+  it("is just the Term when it has no Connections, and empty for an unknown Term", () => {
+    expect(neighbourhood({ nodes, edges }, "isolated").nodes.map((node) => node.slug)).toEqual(["isolated"]);
+    expect(neighbourhood({ nodes, edges }, "nope")).toEqual({ nodes: [], edges: [] });
+  });
+
+  it("can itself be laid out for a small graph", () => {
+    const layout = layoutGraph(neighbourhood({ nodes, edges }, "attention").nodes, neighbourhood({ nodes, edges }, "attention").edges, sections);
+    expect(layout.nodes).toHaveLength(5);
+  });
+});

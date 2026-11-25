@@ -1,0 +1,159 @@
+// The graph's 3D layout: a pure function from graph data to positions, radii and Section clusters.
+// No DOM, no Three.js, no randomness: the same input always gives the same layout (and so does a
+// different order of the same input), so tests and the e2e click target can rely on it.
+// The same module serves the home graph and the small graph on a Term page (`neighbourhood`).
+import type { GraphEdge, GraphNode } from "./types.ts";
+
+export type Vec3 = readonly [number, number, number];
+
+export interface LayoutNode {
+  slug: string;
+  section: string;
+  /** Number of Connections. */
+  degree: number;
+  /** Sphere radius in scene units; grows with `degree`. */
+  radius: number;
+  position: Vec3;
+}
+
+/** The bounding sphere of one Section's Terms. */
+export interface Cluster {
+  section: string;
+  centre: Vec3;
+  radius: number;
+}
+
+export interface GraphLayout {
+  /** Grouped by Section (in the order given), then most connected first. */
+  nodes: LayoutNode[];
+  /** Sorted, each Connection once. */
+  edges: GraphEdge[];
+  /** One per Section that has Terms, in Section order. */
+  clusters: Cluster[];
+  /** Radius of the sphere around the origin that holds every node. */
+  extent: number;
+}
+
+type GraphShape = { nodes: readonly Pick<GraphNode, "slug" | "section" | "degree">[]; edges: readonly GraphEdge[] };
+
+const MIN_RADIUS = 2.2;
+const RADIUS_RANGE = 6.5;
+const GAP = 5; // free space kept between two spheres
+const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+
+/** Node radius: `2.2 + log1p(n) / log1p(max) * 6.5`, so the most connected Term is 8.7 and an isolated one 2.2. */
+export function nodeRadius(degree: number, maxDegree: number): number {
+  if (maxDegree <= 0) return MIN_RADIUS;
+  return MIN_RADIUS + (Math.log1p(degree) / Math.log1p(maxDegree)) * RADIUS_RANGE;
+}
+
+/** The `index`-th of `count` evenly spread directions on the unit sphere (a Fibonacci spiral). */
+function direction(index: number, count: number): Vec3 {
+  const y = 1 - (2 * (index + 0.5)) / count;
+  const ring = Math.sqrt(Math.max(0, 1 - y * y));
+  const angle = index * GOLDEN_ANGLE;
+  return [Math.cos(angle) * ring, y, Math.sin(angle) * ring];
+}
+
+const scale = (v: Vec3, k: number): [number, number, number] => [v[0] * k, v[1] * k, v[2] * k];
+const length = (v: Vec3) => Math.hypot(v[0], v[1], v[2]);
+const add = (a: Vec3, b: Vec3): [number, number, number] => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+const sub = (a: Vec3, b: Vec3): [number, number, number] => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+
+/** Positions one Section's Terms around the origin: the most connected in the middle, none touching. */
+function arrangeSection(members: readonly { radius: number }[]): [number, number, number][] {
+  const count = members.length;
+  if (count === 1) return [[0, 0, 0]];
+  const widest = Math.max(...members.map((member) => member.radius));
+  const reach = (2 * widest + GAP) * Math.cbrt(count) * 1.2;
+  const positions = members.map((_, index) => scale(direction(index, count), reach * Math.cbrt((index + 0.5) / count)));
+  // Push apart any pair that still touches. Fixed pass order, so the result is deterministic.
+  for (let pass = 0; pass < 200; pass++) {
+    let moved = false;
+    for (let a = 0; a < count; a++) {
+      for (let b = a + 1; b < count; b++) {
+        const wanted = members[a]!.radius + members[b]!.radius + GAP;
+        const offset = sub(positions[b]!, positions[a]!);
+        const gap = length(offset);
+        if (gap >= wanted) continue;
+        const away = gap === 0 ? direction(a + b, count) : scale(offset, 1 / gap);
+        const push = (wanted - gap) / 2 + 1e-6;
+        positions[a] = sub(positions[a]!, scale(away, push));
+        positions[b] = add(positions[b]!, scale(away, push));
+        moved = true;
+      }
+    }
+    if (!moved) break;
+  }
+  return positions;
+}
+
+/** Lays out `graph`: one cluster per Section on a sphere, the Section's Terms inside it. */
+export function layoutGraph(nodes: GraphShape["nodes"], edges: GraphShape["edges"], sections: readonly string[]): GraphLayout {
+  const maxDegree = nodes.reduce((max, node) => Math.max(max, node.degree), 0);
+  const known = new Set(nodes.map((node) => node.slug));
+
+  // Sections in the given order, then any others by slug.
+  const present = [...new Set(nodes.map((node) => node.section))];
+  const order = [...sections.filter((slug) => present.includes(slug)), ...present.filter((slug) => !sections.includes(slug)).sort()];
+
+  const groups = order.map((section) => {
+    const members = nodes
+      .filter((node) => node.section === section)
+      .map((node) => ({ ...node, radius: nodeRadius(node.degree, maxDegree) }))
+      .sort((a, b) => b.degree - a.degree || (a.slug < b.slug ? -1 : 1));
+    const local = arrangeSection(members);
+    const radius = Math.max(...members.map((member, i) => length(local[i]!) + member.radius)) + GAP / 2;
+    return { section, members, local, radius };
+  });
+
+  // Cluster centres on a sphere just wide enough that no two clusters touch.
+  const centres: Vec3[] = groups.length === 1 ? [[0, 0, 0]] : groups.map((_, index) => direction(index, groups.length));
+  let spread = 0;
+  if (groups.length > 1) {
+    for (let a = 0; a < groups.length; a++) {
+      for (let b = a + 1; b < groups.length; b++) {
+        const apart = length(sub(centres[a]!, centres[b]!));
+        spread = Math.max(spread, (groups[a]!.radius + groups[b]!.radius + GAP * 2) / apart);
+      }
+    }
+  }
+
+  const layoutNodes: LayoutNode[] = [];
+  const clusters: Cluster[] = [];
+  let extent = 0;
+  groups.forEach((group, index) => {
+    const centre = scale(centres[index]!, spread);
+    clusters.push({ section: group.section, centre, radius: group.radius });
+    extent = Math.max(extent, length(centre) + group.radius);
+    group.members.forEach((member, i) => {
+      layoutNodes.push({
+        slug: member.slug,
+        section: member.section,
+        degree: member.degree,
+        radius: member.radius,
+        position: add(centre, group.local[i]!),
+      });
+    });
+  });
+
+  const seen = new Set<string>();
+  const layoutEdges = edges
+    .filter(({ source, target }) => known.has(source) && known.has(target) && source !== target)
+    .map(({ source, target }) => (source < target ? { source, target } : { source: target, target: source }))
+    .filter(({ source, target }) => !seen.has(`${source}--${target}`) && !!seen.add(`${source}--${target}`))
+    .sort((a, b) => (a.source === b.source ? (a.target < b.target ? -1 : 1) : a.source < b.source ? -1 : 1));
+
+  return { nodes: layoutNodes, edges: layoutEdges, clusters, extent };
+}
+
+/** A Term and its direct Connections (one hop), with the edges that join them to it. Empty for an unknown Term. */
+export function neighbourhood<N extends Pick<GraphNode, "slug">>(
+  graph: { nodes: readonly N[]; edges: readonly GraphEdge[] },
+  slug: string,
+): { nodes: N[]; edges: GraphEdge[] } {
+  if (!graph.nodes.some((node) => node.slug === slug)) return { nodes: [], edges: [] };
+  const touching = graph.edges.filter(({ source, target }) => source === slug || target === slug);
+  const keep = new Set([slug, ...touching.flatMap(({ source, target }) => [source, target])]);
+  return { nodes: graph.nodes.filter((node) => keep.has(node.slug)), edges: touching };
+}

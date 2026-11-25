@@ -26,10 +26,10 @@ Created in [T3 Code](https://t3.codes).
 - `src/site/`: what the site does with the Dictionary: loading it for the build (`dictionary.ts`), rendering prose and formulas (`prose.ts`), UI strings (`i18n.ts`).
 - `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
 - `worker/`: the Cloudflare Worker (`worker/index.ts`), configured by `wrangler.jsonc`.
-- `src/graph/`: the graph and Term panel (React + d3-force). `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); `url.ts` owns `?term=`. Built from `/data/<lang>.json` (`src/pages/data/`).
+- `src/graph/`: the 3D graph and Term panel (React + Three.js, ADR 0006). `layout3d.ts` (positions, radii, Section clusters, a Term's 1-hop `neighbourhood`) and `camera3d.ts` (orbit camera, projection, picking) are pure; `scene.ts` draws a layout with Three.js and `GraphCanvas.tsx` mounts it (also meant for the small graph on Term pages); Three.js loads as its own chunk. `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); `url.ts` owns `?term=`. Built from `/data/<lang>.json` (`src/pages/data/`).
 - `src/search/`: search. `match.ts` is the pure matching (name and definition, accent-insensitive) and the `?q=` helpers; `box.ts` wires the search form to the graph through `setHighlight`/`openTerm`. The index is built per language at build time (`src/site/search-index.ts`, served at `/data/search/<lang>.json`).
 - `src/scripts/`: the only client-side entry points (language preference, mounting the explorer). No inline scripts.
-- `test/e2e/`: Playwright specs. Vitest ignores them.
+- `test/e2e/`: Playwright specs. Vitest ignores them. The graph is a WebGL canvas, so the browser runs with software rendering (SwiftShader, set in `playwright.config.ts`); the specs that drive the canvas itself are tagged `@webgl` and can be skipped with `--grep-invert @webgl` if a runner can't render it.
 
 ## Hosting and deploy
 

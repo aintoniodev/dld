@@ -10,12 +10,19 @@ export const BASE_PATH = "/deeplearningdictionary";
 export default defineConfig({
   testDir: "test/e2e",
   testMatch: "**/*.spec.ts",
+  // The graph's chunk and the software WebGL context take a few seconds on a cold, busy runner.
+  expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   use: {
     baseURL: REMOTE_ORIGIN ?? `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
+    // The graph turns by itself unless the reader prefers reduced motion. Software WebGL is slow, so specs run without
+    // that spin by default (it keeps pages quiet and views still); `graph-motion.spec.ts` turns motion back on.
+    reducedMotion: "reduce",
+    // The 3D graph needs WebGL: with no GPU in CI, let Chromium fall back to its software renderer (SwiftShader).
+    launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] },
   },
   webServer: REMOTE_ORIGIN
     ? undefined

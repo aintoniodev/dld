@@ -1,38 +1,52 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { BASE } from "./helpers.ts";
 
-// Settle the force layout at once so nodes hold still while Playwright clicks them.
+import { canvas, clickNode, listedSlugs, panel } from "./graph-helpers.ts";
+
+// Reduced motion keeps the graph from turning, so a node stays where the layout puts it while Playwright clicks it.
 test.use({ reducedMotion: "reduce" });
 
-const graph = (page: Page) => page.getByRole("group", { name: /Grafo|Graph/ });
-const node = (page: Page, name: string) => graph(page).getByRole("button", { name, exact: true });
-const panel = (page: Page) => page.getByRole("complementary");
-
-/** Term slugs in dictionary order, read from the accessible text list (already ordered by Section, then Term). */
-async function listedSlugs(page: Page): Promise<string[]> {
-  return page.locator("article.term").evaluateAll((els) => els.map((el) => el.id));
-}
-
 test.describe("graph", () => {
-  test("renders every Term as a labelled node and every Connection as an edge", async ({ page }) => {
+  test("draws the graph in a canvas the reader can drag to rotate", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    const slugs = await listedSlugs(page);
-    expect(slugs.length).toBeGreaterThan(10);
+    await expect(canvas(page)).toBeVisible();
+    const box = (await canvas(page).boundingBox())!;
+    expect(box.width).toBeGreaterThan(600);
+    expect(box.height).toBeGreaterThan(400);
 
-    const nodes = graph(page).getByRole("button");
-    await expect(nodes).toHaveCount(slugs.length);
-    expect(await graph(page).locator("[data-term]").evaluateAll((els) => els.map((el) => el.getAttribute("data-term")))).toEqual(slugs);
-    await expect(node(page, "Attention")).toContainText("Attention");
-
-    // attention's English definition links to softmax, so they share a Connection (ADR 0003).
-    await expect(graph(page).locator('[data-edge="attention--softmax"]')).toHaveCount(1);
-    expect(await graph(page).locator("[data-edge]").count()).toBeGreaterThan(slugs.length / 2);
+    const before = await canvas(page).screenshot();
+    // A press on empty space and a drag turns the graph; with reduced motion nothing else would change the picture.
+    await page.mouse.move(box.x + 40, box.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 240, box.y + 110, { steps: 8 });
+    await page.mouse.up();
+    await expect(panel(page)).toHaveCount(0);
+    await expect.poll(async () => (await canvas(page).screenshot()).equals(before)).toBe(false);
   });
 
   test("keeps the accessible text list in the DOM", async ({ page }) => {
     await page.goto(`${BASE}/`);
 
     await expect(page.getByRole("article", { name: "Attention", exact: true })).toBeVisible();
+  });
+
+  test("clicking the canvas over a node opens that Term's panel", async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await expect(panel(page)).toHaveCount(0);
+
+    await clickNode(page, "attention");
+
+    await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
+    await expect(page).toHaveURL(`${BASE}/?term=attention`);
+  });
+
+  test("clicking empty space leaves the graph as it was", async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    const box = (await canvas(page).boundingBox())!;
+
+    await page.mouse.click(box.x + 8, box.y + 8);
+
+    await expect(panel(page)).toHaveCount(0);
   });
 });
 
@@ -42,7 +56,7 @@ test.describe("Term panel", () => {
     await expect(panel(page)).toHaveCount(0);
     const slugs = await listedSlugs(page);
 
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
 
     const entry = panel(page);
     await expect(entry).toBeVisible();
@@ -78,7 +92,7 @@ test.describe("Term panel", () => {
 
   test("follows a Term link inside the full definition", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
 
     await panel(page).locator(".panel-definition").getByRole("link", { name: "softmax" }).click();
 
@@ -92,7 +106,7 @@ test.describe("Term panel", () => {
     const names = await page.locator("article.term h3").allTextContents();
     const at = slugs.indexOf("attention");
 
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
     await panel(page).getByRole("button", { name: "Término siguiente" }).click();
     await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(names[at + 1]!);
     await expect(page).toHaveURL(`${BASE}/?term=${slugs[at + 1]}`);
@@ -104,7 +118,7 @@ test.describe("Term panel", () => {
     await panel(page).getByRole("button", { name: "Cerrar" }).click();
     await expect(panel(page)).toHaveCount(0);
     await expect(page).toHaveURL(`${BASE}/`);
-    await expect(graph(page).getByRole("button")).toHaveCount(slugs.length);
+    await expect(canvas(page)).toBeVisible();
   });
 
   test("moves with the arrow keys and closes with Escape", async ({ page }) => {
@@ -136,15 +150,6 @@ test.describe("Term panel", () => {
 
     await expect(panel(page).getByRole("button", { name: "Término siguiente" })).toBeDisabled();
   });
-
-  test("opens a node from the keyboard", async ({ page }) => {
-    await page.goto(`${BASE}/`);
-
-    await node(page, "Softmax").focus();
-    await page.keyboard.press("Enter");
-
-    await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
-  });
 });
 
 test.describe("deep links", () => {
@@ -152,7 +157,7 @@ test.describe("deep links", () => {
     await page.goto(`${BASE}/?term=dropout`);
     await expect(panel(page).getByRole("heading", { level: 2, name: "Dropout" })).toBeVisible();
 
-    await node(page, "Softmax").click();
+    await clickNode(page, "softmax");
     await expect(page).toHaveURL(`${BASE}/?term=softmax`);
 
     await page.goBack();
@@ -163,7 +168,7 @@ test.describe("deep links", () => {
   test("an unknown ?term= shows the plain graph", async ({ page }) => {
     await page.goto(`${BASE}/?term=nope`);
 
-    await expect(graph(page).getByRole("button").first()).toBeVisible();
+    await expect(canvas(page)).toBeVisible();
     await expect(panel(page)).toHaveCount(0);
   });
 
@@ -182,7 +187,7 @@ test.describe("deep links", () => {
 
   test("the language toggle follows the open Term as it changes", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await node(page, "Softmax").click();
+    await clickNode(page, "softmax");
 
     await page.getByRole("link", { name: "English" }).click();
 
@@ -208,10 +213,10 @@ test.describe("phone width", () => {
 
   test("the graph and the panel fit the screen without horizontal scroll", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await expect(graph(page).getByRole("button").first()).toBeVisible();
+    await expect(canvas(page)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
     const entry = panel(page);
     await expect(entry).toBeVisible();
     const box = await entry.boundingBox();
