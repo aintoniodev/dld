@@ -1,12 +1,12 @@
 ---
-short: Red neuronal que lee una secuencia paso a paso y arrastra un estado oculto que resume todo lo visto hasta ese momento.
+short: Neural network que lee una secuencia paso a paso y arrastra un vector de memoria que resume todo lo visto hasta entonces.
 ---
 
-Una red neuronal recurrente (*recurrent neural network*), o RNN, es una [[neural-network|red neuronal]] que procesa una secuencia elemento a elemento mientras mantiene un estado oculto, un vector que le sirve de memoria. En cada paso combina la entrada actual, por ejemplo el [[embedding|embedding]] de una palabra, con el estado oculto anterior, pasa el resultado por una [[activation-function|función de activación]] y obtiene el nuevo estado oculto. Los pesos son los mismos en todos los pasos, así que una sola red sirve para secuencias de cualquier longitud.
+Una recurrent neural network, o RNN (red que se aplica una y otra vez sobre su propia memoria), es una [[neural-network|neural network]] que procesa una secuencia elemento a elemento mientras mantiene un hidden state, un vector que le sirve de memoria. En cada paso combina la entrada actual, por ejemplo el [[embedding|embedding]] de una palabra, con el hidden state anterior, pasa el resultado por una [[activation-function|activation function]] y obtiene el nuevo hidden state. Los pesos son los mismos en todos los pasos, así que una sola red sirve para secuencias de cualquier longitud.
 
-Para entrenarla, se despliega el bucle a lo largo del tiempo y se aplica la [[backpropagation|retropropagación]] a través de todos los pasos. En el camino de vuelta, el gradiente se multiplica una y otra vez por los mismos pesos, de modo que en secuencias largas tiende a desvanecerse o a dispararse. Si se desvanece, la red no consigue aprender de lo que vio muchos pasos atrás. Las variantes con puertas, como la LSTM y la GRU, añaden puertas aprendidas que deciden qué conservar y qué sobrescribir, y así alivian el problema.
+Para entrenarla, se despliega el bucle a lo largo del tiempo y se aplica la [[backpropagation|backpropagation]] a través de todos los pasos. En el camino de vuelta, el gradiente se multiplica una y otra vez por los mismos pesos, de modo que en secuencias largas tiende a desvanecerse o a dispararse. Si se desvanece, la red no consigue aprender de lo que vio muchos pasos atrás. Variantes como la LSTM y la GRU añaden gates (compuertas aprendidas que deciden qué conservar y qué sobrescribir), y así alivian el problema.
 
-Las RNN fueron el modelo de referencia para texto, voz y traducción hasta más o menos 2017. Después, el [[transformer|Transformer]] las sustituyó en la mayoría de los artículos: la [[attention|atención]] mira toda la secuencia a la vez y se entrena en paralelo, mientras que una RNN tiene que terminar cada paso antes de empezar el siguiente. Los modelos de espacio de estados recientes, que también llevan un estado de un paso al siguiente, recuperan la idea recurrente para secuencias muy largas.
+Las RNN fueron el modelo de referencia para texto, voz y traducción hasta más o menos 2017. Después, el [[transformer]] las sustituyó en la mayoría de los artículos: la [[attention|attention]] mira toda la secuencia a la vez y se entrena en paralelo, mientras que una RNN tiene que terminar cada paso antes de empezar el siguiente. Los state space models recientes (modelos que también llevan un estado de un paso al siguiente) recuperan la idea recurrente para secuencias muy largas.
 
 ## Intuition
 
@@ -15,8 +15,8 @@ Leer una novela larga página a página apuntando en una libreta lo que va pasan
 ## Heard in the wild
 
 — A: Las reseñas cortas las clava, pero con las largas se hace un lío.
-— B: Típico de una RNN. Cuando llega al final, el estado oculto ya no se acuerda del primer párrafo. Prueba con una LSTM.
+— B: Típico de una RNN. Cuando llega al final, el hidden state ya no se acuerda del primer párrafo. Prueba con una LSTM.
 
 ## Avoid
 
-Entender «RNN» siempre como la versión básica, sin puertas. Muchos artículos lo usan como paraguas que incluye las LSTM y las GRU, así que conviene mirar cuál entrenaron de verdad.
+Entender «RNN» siempre como la versión básica, sin gates. Muchos artículos lo usan como paraguas que incluye las LSTM y las GRU, así que conviene mirar cuál entrenaron de verdad.

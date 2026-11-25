@@ -1,12 +1,12 @@
 ---
-short: Ejecuta varias operaciones de atención en paralelo sobre proyecciones distintas de la entrada y después combina sus salidas.
+short: Ejecuta varias operaciones de attention en paralelo sobre proyecciones distintas de la entrada y después combina sus salidas.
 ---
 
-La atención multicabeza (*multi-head attention*) ejecuta en paralelo varias operaciones de [[attention|atención]], llamadas cabezas, sobre la misma entrada. Cada cabeza tiene sus propias matrices de pesos aprendidas, que proyectan las consultas, las claves y los valores a un espacio más pequeño, y calcula allí la atención por su cuenta. Las salidas de todas las cabezas se concatenan y pasan por una última matriz de pesos, que las vuelve a mezclar en un vector del tamaño habitual del modelo. Como cada cabeza trabaja con una fracción del tamaño completo, el coste total se queda cerca del de una sola cabeza de tamaño completo.
+La multi-head attention (attention repartida en varios cálculos en paralelo) ejecuta a la vez varias operaciones de [[attention|attention]], llamadas heads (cabezas), sobre la misma entrada. Cada head tiene sus propias matrices de pesos aprendidas, que proyectan las queries (consultas), las keys (claves) y los values (valores) a un espacio más pequeño, y calcula allí la attention por su cuenta. Las salidas de todas las heads se concatenan y pasan por una última matriz de pesos, que las vuelve a mezclar en un vector del tamaño habitual del modelo. Como cada head trabaja con una fracción del tamaño, el coste total se parece al de una sola head completa.
 
-Es la forma que adopta la atención dentro del [[transformer|Transformer]], tanto en la [[self-attention|autoatención]] como en el paso en el que el decodificador de un modelo [[encoder-decoder|codificador-decodificador]] lee la salida del codificador. El Transformer original usaba ocho cabezas por capa; los modelos más grandes usan decenas. El número de cabezas y el tamaño de cada una están entre los primeros ajustes que da un artículo al describir su arquitectura.
+Es la forma que adopta la attention dentro del [[transformer]], tanto en la [[self-attention|self-attention]] como en el paso en el que el decoder (la mitad que genera la salida) de un modelo [[encoder-decoder|encoder-decoder]] lee lo que ha producido el encoder. El Transformer original usaba ocho heads por capa; los modelos más grandes usan decenas. El número de heads y su tamaño son de los primeros ajustes que un artículo da al describir su arquitectura.
 
-Se usan varias cabezas porque un único patrón de atención tiene que resumirlo todo en un solo conjunto de pesos. Con varias, una cabeza puede seguir a qué sustantivo se refiere un pronombre mientras otra se fija en el orden de las palabras o une un verbo con su complemento. El artículo del Transformer comprobó que una sola cabeza funcionaba claramente peor que ocho. Trabajos posteriores mostraron que muchas cabezas se pueden quitar después del entrenamiento sin que la calidad se resienta apenas, así que no todas se ganan su sitio.
+Se usan varias heads porque un único patrón de attention tiene que resumirlo todo en un solo conjunto de pesos. Con varias, una head puede seguir a qué sustantivo se refiere un pronombre mientras otra se fija en el orden de las palabras o une un verbo con su complemento. El artículo del Transformer comprobó que una sola head funcionaba claramente peor que ocho. Trabajos posteriores mostraron que muchas heads se pueden quitar después del entrenamiento sin que la calidad apenas se resienta, así que no todas se ganan su sitio.
 
 ## Intuition
 
@@ -19,4 +19,4 @@ Un equipo de correctores que revisa el mismo manuscrito, cada uno con un encargo
 
 ## Avoid
 
-Añadir cabezas «para hacer el modelo más grande». Con la anchura del modelo fija, las cabezas se reparten esa misma anchura y el número de parámetros no cambia.
+Añadir heads «para hacer el modelo más grande». Con la anchura del modelo fija, las heads se reparten esa misma anchura y el número de parámetros no cambia.
