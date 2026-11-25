@@ -6,7 +6,7 @@ Una recurrent neural network, o RNN (red que se aplica una y otra vez sobre su p
 
 Para entrenarla, se despliega el bucle a lo largo del tiempo y se aplica la [[backpropagation|backpropagation]] a través de todos los pasos. En el camino de vuelta, el gradiente se multiplica una y otra vez por los mismos pesos, de modo que en secuencias largas tiende a desvanecerse o a dispararse. Si se desvanece, la red no consigue aprender de lo que vio muchos pasos atrás. Variantes como la LSTM y la GRU añaden gates (compuertas aprendidas que deciden qué conservar y qué sobrescribir), y así alivian el problema.
 
-Las RNN fueron el modelo de referencia para texto, voz y traducción hasta más o menos 2017. Después, el [[transformer]] las sustituyó en la mayoría de los artículos: la [[attention|attention]] mira toda la secuencia a la vez y se entrena en paralelo, mientras que una RNN tiene que terminar cada paso antes de empezar el siguiente. Los state space models recientes (modelos que también llevan un estado de un paso al siguiente) recuperan la idea recurrente para secuencias muy largas.
+Las RNN fueron el modelo de referencia para texto, voz y traducción hasta más o menos 2017. Después, el [[transformer|transformer]] las sustituyó en la mayoría de los artículos: la [[attention|attention]] mira toda la secuencia a la vez y se entrena en paralelo, mientras que una RNN tiene que terminar cada paso antes de empezar el siguiente. Los state space models recientes (modelos que también llevan un estado de un paso al siguiente) recuperan la idea recurrente para secuencias muy largas.
 
 ## Intuition
 
