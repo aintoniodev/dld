@@ -66,9 +66,11 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
   }, [selected]);
 
   // Focus: into the panel when it opens, back to the graph when it closes (the nodes themselves aren't focusable).
+  // A reader typing in the search field keeps the focus: Enter opens the top result and Esc still works from there.
   useEffect(() => {
-    if (selected && !lastOpened.current) root.current?.querySelector<HTMLElement>("[data-panel]")?.focus({ preventScroll: true });
-    if (!selected && lastOpened.current) {
+    const typing = isTyping(document.activeElement);
+    if (selected && !lastOpened.current && !typing) root.current?.querySelector<HTMLElement>("[data-panel]")?.focus({ preventScroll: true });
+    if (!selected && lastOpened.current && !typing) {
       root.current?.querySelector<HTMLElement>(".graph")?.focus({ preventScroll: true });
     }
     lastOpened.current = selected;

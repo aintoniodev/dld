@@ -64,6 +64,53 @@ describe("search", () => {
   });
 });
 
+describe("search (forgiving)", () => {
+  it("finds a Term despite a misspelling in its name", () => {
+    expect(search(entries, "sofmax")).toEqual(["softmax"]);
+    expect(search(entries, "dropuot")).toEqual(["dropout"]);
+    expect(search(entries, "transfromer")).toEqual(["transformer"]);
+  });
+
+  it("finds a Term from the start of a word, with or without accents", () => {
+    expect(search(entries, "transf")).toEqual(["transformer"]);
+    expect(search(entries, "probab")).toEqual(["softmax"]);
+    expect(search(entries, "ponder")).toEqual(["attention"]);
+    expect(search(entries, "posic")).toEqual(["transformer"]);
+  });
+
+  it("does not let short words wander: three letters must match as typed", () => {
+    expect(search(entries, "sof")).toEqual(["softmax"]);
+    expect(search(entries, "xyz")).toEqual([]);
+  });
+
+  it("returns at most 15 Terms, best first, then in dictionary order", () => {
+    const many: SearchEntry[] = Array.from({ length: 40 }, (_, i) => ({ slug: `t${i}`, name: `Term ${i}`, text: "gradient" }));
+    many.push({ slug: "gradient", name: "Gradient", text: "the slope" });
+    const found = search(many, "gradient");
+    expect(found).toHaveLength(15);
+    expect(found?.[0]).toBe("gradient");
+    expect(found?.slice(1)).toEqual(Array.from({ length: 14 }, (_, i) => `t${i}`));
+  });
+
+  it("drops weak matches when there is a much better one", () => {
+    const list: SearchEntry[] = [
+      { slug: "weak", name: "Zeta", text: "talks about softmex once" },
+      { slug: "strong", name: "Softmax", text: "turns scores into probabilities" },
+    ];
+    expect(search(list, "softmax")).toEqual(["strong"]);
+  });
+
+  it("keeps weak matches when they are all there is", () => {
+    const list: SearchEntry[] = [{ slug: "weak", name: "Zeta", text: "talks about softmex once" }];
+    expect(search(list, "softmax")).toEqual(["weak"]);
+  });
+
+  it("still requires every word, each allowed its own spelling slip", () => {
+    expect(search(entries, "media ponderda")).toEqual(["attention"]);
+    expect(search(entries, "sofmax ponderada")).toEqual([]);
+  });
+});
+
 describe("q URL state", () => {
   it("reads the query, and nothing when it is absent or blank", () => {
     expect(readQueryParam("?q=drop")).toBe("drop");
