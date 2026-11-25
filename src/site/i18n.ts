@@ -66,6 +66,8 @@ export interface UiStrings {
   viewInGraph: string;
   /** Names the previous/next links of a Term page. */
   termNavigation: string;
+  /** Accessible name of the loading screen while the graph loads. */
+  loading: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -126,6 +128,7 @@ export const UI: Record<Lang, UiStrings> = {
     readFullEntry: "Leer entrada completa",
     viewInGraph: "Ver en el grafo",
     termNavigation: "Navegación entre términos",
+    loading: "Cargando",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -184,6 +187,7 @@ export const UI: Record<Lang, UiStrings> = {
     readFullEntry: "Read full entry",
     viewInGraph: "View in the graph",
     termNavigation: "Term navigation",
+    loading: "Loading",
   },
 };
 
