@@ -5,7 +5,7 @@ import { loadSiteDictionary } from "../site/dictionary.ts";
 import { UI } from "../site/i18n.ts";
 import BrandMark from "./BrandMark.astro";
 import SearchBox from "./SearchBox.astro";
-import TermEntry from "./TermEntry.astro";
+import Term from "./Term.astro";
 
 interface Props {
   lang: Lang;
@@ -44,7 +44,7 @@ const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
           <section aria-labelledby={`section-${section.slug}`}>
             <h2 id={`section-${section.slug}`}>{section.name}</h2>
             {sectionTerms.map((term) => (
-              <TermEntry term={term} termsBySlug={termsBySlug} papersBySlug={papersBySlug} lang={lang} />
+              <Term term={term} termsBySlug={termsBySlug} papersBySlug={papersBySlug} lang={lang} />
             ))}
           </section>
         )

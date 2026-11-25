@@ -134,7 +134,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
 
   const refreshPalette = () => {
     const background = resolve("var(--bg)").rgb;
-    const edge = resolve("var(--edge)");
+    const edge = resolve("var(--connection)");
     palette = {
       neutral: resolve("var(--muted)").rgb,
       accent: resolve("var(--accent)").rgb,
@@ -169,7 +169,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     }
     for (let index = 0; index < layout.connections.length; index++) {
       const { source, target } = layout.connections[index]!;
-      const isLit = lit.edges.has(`${source}--${target}`);
+      const isLit = lit.connections.has(`${source}--${target}`);
       const colour = isLit ? palette.accent : filtering ? mix(palette.edge, palette.background, 0.6) : palette.edge;
       for (const vertex of [index * 2, index * 2 + 1]) edgeColours.setXYZ(vertex, ...colour);
     }

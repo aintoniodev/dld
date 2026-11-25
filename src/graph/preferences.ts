@@ -1,6 +1,8 @@
 // The reader's saved choices, per browser: sounds muted, nodes coloured by Section, and the colour theme.
 // Storage can be blocked (private modes, strict settings); then the choices live in memory for the visit.
 
+import { browserStorage, safeStorage, type StorageLike } from "../site/storage.ts";
+
 export const MUTE_STORAGE_KEY = "dld-muted";
 export const COLOUR_STORAGE_KEY = "dld-colour-by-section";
 /** Set once the ← → hint has been shown, so it never comes back. */
@@ -11,11 +13,6 @@ export const THEME_STORAGE_KEY = "dld-theme";
 /** `system` follows the device's light or dark setting; the others override it. */
 export type Theme = "system" | "light" | "dark";
 export const THEMES: readonly Theme[] = ["system", "light", "dark"];
-
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
 
 export interface Preferences {
   readonly muted: boolean;
@@ -35,37 +32,19 @@ export interface PreferenceStore {
   markArrowHintSeen(): void;
 }
 
-function read(storage: StorageLike | null, key: string): boolean {
-  try {
-    return storage?.getItem(key) === "1";
-  } catch {
-    return false;
-  }
-}
-
-function readTheme(storage: StorageLike | null): Theme {
-  try {
-    const value = storage?.getItem(THEME_STORAGE_KEY);
-    return THEMES.find((theme) => theme === value) ?? "system";
-  } catch {
-    return "system";
-  }
-}
-
-function write(storage: StorageLike | null, key: string, value: boolean) {
-  try {
-    storage?.setItem(key, value ? "1" : "0");
-  } catch {
-    // Blocked or full: the choice still applies until the page closes.
-  }
-}
-
 export function createPreferences(storage: StorageLike | null): PreferenceStore {
+  const store = safeStorage(storage);
+  const read = (key: string) => store.get(key) === "1";
+  const write = (key: string, value: boolean) => store.set(key, value ? "1" : "0");
+  const readTheme = (): Theme => {
+    const value = store.get(THEME_STORAGE_KEY);
+    return THEMES.find((theme) => theme === value) ?? "system";
+  };
   let current: Preferences = {
-    muted: read(storage, MUTE_STORAGE_KEY),
-    colourBySection: read(storage, COLOUR_STORAGE_KEY),
-    theme: readTheme(storage),
-    arrowHintSeen: read(storage, HINT_STORAGE_KEY),
+    muted: read(MUTE_STORAGE_KEY),
+    colourBySection: read(COLOUR_STORAGE_KEY),
+    theme: readTheme(),
+    arrowHintSeen: read(HINT_STORAGE_KEY),
   };
   const listeners = new Set<() => void>();
 
@@ -81,35 +60,23 @@ export function createPreferences(storage: StorageLike | null): PreferenceStore 
       return () => void listeners.delete(listener);
     },
     setMuted(muted) {
-      write(storage, MUTE_STORAGE_KEY, muted);
+      write(MUTE_STORAGE_KEY, muted);
       change({ muted });
     },
     setColourBySection(on) {
-      write(storage, COLOUR_STORAGE_KEY, on);
+      write(COLOUR_STORAGE_KEY, on);
       change({ colourBySection: on });
     },
     setTheme(theme) {
-      try {
-        storage?.setItem(THEME_STORAGE_KEY, theme);
-      } catch {
-        // Blocked or full: the choice still applies until the page closes.
-      }
+      store.set(THEME_STORAGE_KEY, theme);
       change({ theme });
     },
     markArrowHintSeen() {
       if (current.arrowHintSeen) return;
-      write(storage, HINT_STORAGE_KEY, true);
+      write(HINT_STORAGE_KEY, true);
       change({ arrowHintSeen: true });
     },
   };
-}
-
-function browserStorage(): StorageLike | null {
-  try {
-    return localStorage; // even reading the property can throw when storage is blocked
-  } catch {
-    return null;
-  }
 }
 
 let page: PreferenceStore | undefined;

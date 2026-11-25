@@ -1,8 +1,8 @@
-// Pure search over the Terms' names and definitions, and the `?q=` URL state. No DOM, no React.
+// Pure search over the Terms' names and definitions. No DOM, no React.
 // The same code builds nothing at runtime: the index itself is built at deploy time (`src/site/search-index.ts`).
 
 /** One Term in a language's search index: its name, and its short and full definition as plain text. */
-export interface SearchEntry {
+export interface SearchRecord {
   slug: string;
   name: string;
   text: string;
@@ -67,15 +67,15 @@ function bestScore(word: string, whole: string, parts: readonly string[]): numbe
  * The slugs of the best Terms for `query`, or null when the query is blank (nothing to search).
  * Every word of the query must match the Term's name or definition, in any order, as the whole word, the start of
  * a word, or a word with a small misspelling; accents and case don't matter. A match in the name counts more.
- * Terms come best first (ties keep the order of `entries`, the dictionary order), weak matches next to a much
+ * Terms come best first (ties keep the order of `terms`, the dictionary order), weak matches next to a much
  * better one are dropped, and at most {@link MAX_RESULTS} are returned.
  */
-export function search(entries: readonly SearchEntry[], query: string): string[] | null {
+export function search(terms: readonly SearchRecord[], query: string): string[] | null {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
 
   const scored: { slug: string; score: number; index: number }[] = [];
-  entries.forEach(({ slug, name, text }, index) => {
+  terms.forEach(({ slug, name, text }, index) => {
     const inName = normalize(name);
     const nameParts = tokens(name);
     const inText = normalize(text);
@@ -95,18 +95,4 @@ export function search(entries: readonly SearchEntry[], query: string): string[]
     .filter(({ score }) => score >= floor)
     .slice(0, MAX_RESULTS)
     .map(({ slug }) => slug);
-}
-
-/** The search text in a query string (`?q=`); "" when absent or blank. */
-export function readQueryParam(search: string): string {
-  return new URLSearchParams(search).get("q")?.trim() ?? "";
-}
-
-/** The query string with `q` set to `query` (or removed when blank); other parameters such as `term` are left alone. */
-export function withQueryParam(search: string, query: string): string {
-  const params = new URLSearchParams(search);
-  if (query.trim() === "") params.delete("q");
-  else params.set("q", query);
-  const text = params.toString();
-  return text ? `?${text}` : "";
 }

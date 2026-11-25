@@ -21,7 +21,7 @@
 
   /* Names the rest of the styles already use */
   --rule: var(--line);
-  --edge: var(--line-strong);
+  --connection: var(--line-strong);
 
   /* Section colours, in Section order: the seven copied ones plus our 8th (orange). Theme-independent. */
   --section-0-bg: #4500b3;

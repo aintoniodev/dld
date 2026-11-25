@@ -10,12 +10,12 @@ const nodes: GraphNode[] = [
   { slug: "isolated", name: "Isolated", section: "regularization", degree: 0 },
   { slug: "attention", name: "Attention", section: "attention", degree: 2 },
 ];
-const edges: GraphConnection[] = [
+const connections: GraphConnection[] = [
   { source: "attention", target: "softmax" },
   { source: "attention", target: "dropout" },
   { source: "dropout", target: "overfitting" },
 ];
-const data = { nodes, edges, sections };
+const data = { nodes, connections, sections };
 
 describe("termGraph", () => {
   it("draws the Term and exactly its direct Connections", () => {

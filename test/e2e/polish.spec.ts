@@ -195,7 +195,7 @@ for (const lang of LANGUAGES) {
       });
     });
 
-    test("copy as Markdown puts the whole entry on the clipboard in the active language", async ({ page }) => {
+    test("copy as Markdown puts the whole Term on the clipboard in the active language", async ({ page }) => {
       const violations = watchCsp(page);
       await page.goto(`${BASE}${lang.path}/?term=attention`);
       const origin = new URL(page.url()).origin;

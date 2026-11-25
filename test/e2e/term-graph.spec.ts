@@ -19,7 +19,7 @@ for (const lang of ["es", "en"] as const) {
 
       const data = await graphData(page, lang);
       const drawn = termGraph(data, "attention")!.layout.nodes.map((node) => node.slug);
-      const connected = data.edges.flatMap(({ source, target }) => (source === "attention" ? [target] : target === "attention" ? [source] : []));
+      const connected = data.connections.flatMap(({ source, target }) => (source === "attention" ? [target] : target === "attention" ? [source] : []));
       expect([...drawn].sort()).toEqual(["attention", ...new Set(connected)].sort());
 
       const { x, y } = await nodeScreenPosition(small(page).locator("canvas"), termGraph(data, "attention")!.layout, "softmax");

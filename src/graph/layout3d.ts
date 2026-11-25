@@ -149,11 +149,11 @@ export function layoutGraph(nodes: GraphShape["nodes"], connections: GraphShape[
 
 /** A Term and its direct Connections (one hop), with the Connections that join them to it. Empty for an unknown Term. */
 export function neighbourhood<N extends Pick<GraphNode, "slug">>(
-  graph: { nodes: readonly N[]; edges: readonly GraphConnection[] }, // `edges` is the JSON field's name, kept in the public endpoint
+  graph: { nodes: readonly N[]; connections: readonly GraphConnection[] },
   slug: string,
 ): { nodes: N[]; connections: GraphConnection[] } {
   if (!graph.nodes.some((node) => node.slug === slug)) return { nodes: [], connections: [] };
-  const touching = graph.edges.filter(({ source, target }) => source === slug || target === slug);
+  const touching = graph.connections.filter(({ source, target }) => source === slug || target === slug);
   const keep = new Set([slug, ...touching.flatMap(({ source, target }) => [source, target])]);
   return { nodes: graph.nodes.filter((node) => keep.has(node.slug)), connections: touching };
 }

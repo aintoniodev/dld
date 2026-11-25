@@ -11,7 +11,7 @@ export interface GraphNode {
   degree: number;
 }
 
-/** A Connection between two Terms. Undirected; `source` sorts before `target`. (The JSON field that holds them is still `edges`: the public endpoint.) */
+/** Undirected; `source` sorts before `target`. */
 export interface GraphConnection {
   source: string;
   target: string;
@@ -47,6 +47,6 @@ export interface GraphData {
   /** Term slugs in browsing order: Section order, then Term order. */
   order: string[];
   nodes: GraphNode[];
-  edges: GraphConnection[];
+  connections: GraphConnection[];
   terms: Record<string, PanelTerm>;
 }

@@ -1,9 +1,8 @@
 import katex from "katex";
 import { marked } from "marked";
 import type { Term } from "../content/index.ts";
+import { replaceTermLinks } from "../content/links.ts";
 import { escapeHtml } from "./escape.ts";
-
-const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 
 /** Where a `[[slug]]` link points; the list of Terms uses in-page anchors, the panel uses `?term=` URLs. */
 export type TermHref = (slug: string) => string;
@@ -11,10 +10,9 @@ export type TermHref = (slug: string) => string;
 const anchorHref: TermHref = (slug) => `#${slug}`;
 
 function linkTerms(markdown: string, termsBySlug: ReadonlyMap<string, Term>, href: TermHref): string {
-  return markdown.replace(TERM_LINK, (_match, slug: string, text?: string) => {
-    const target = slug.trim();
-    const label = text?.trim() || termsBySlug.get(target)?.name || target;
-    return `<a href="${escapeHtml(href(target))}" data-term="${escapeHtml(target)}">${escapeHtml(label)}</a>`;
+  return replaceTermLinks(markdown, ({ slug, text }) => {
+    const label = text?.trim() || termsBySlug.get(slug)?.name || slug;
+    return `<a href="${escapeHtml(href(slug))}" data-term="${escapeHtml(slug)}">${escapeHtml(label)}</a>`;
   });
 }
 

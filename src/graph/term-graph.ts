@@ -12,7 +12,7 @@ export interface TermGraph {
 }
 
 /** The Term's neighbourhood ready to draw, or null when it has no Connections (a lone node is not worth a graph). */
-export function termGraph(data: Pick<GraphData, "nodes" | "edges" | "sections">, slug: string): TermGraph | null {
+export function termGraph(data: Pick<GraphData, "nodes" | "connections" | "sections">, slug: string): TermGraph | null {
   const hood = neighbourhood(data, slug);
   if (hood.nodes.length < 2) return null;
   return {

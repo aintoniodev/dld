@@ -18,25 +18,25 @@ export function formatPosition({ position, total }: { position: number; total: n
 
 /**
  * How a set of focused Terms (the open Term, or search matches) lights up the graph.
- * An edge lights up when it touches a focused Term; the Term at its other end is "near".
+ * A Connection lights up when it touches a focused Term; the Term at its other end is "near".
  */
 export function emphasis(
   focus: ReadonlySet<string>,
-  edges: readonly { source: string; target: string }[],
-): { near: Set<string>; edges: Set<string> } {
+  connections: readonly { source: string; target: string }[],
+): { near: Set<string>; connections: Set<string> } {
   const near = new Set<string>();
   const lit = new Set<string>();
-  for (const { source, target } of edges) {
+  for (const { source, target } of connections) {
     if (!focus.has(source) && !focus.has(target)) continue;
-    lit.add(edgeId(source, target));
+    lit.add(connectionId(source, target));
     if (!focus.has(source)) near.add(source);
     if (!focus.has(target)) near.add(target);
   }
-  return { near, edges: lit };
+  return { near, connections: lit };
 }
 
-/** Stable id of an undirected edge, `source--target`; also the `data-edge` attribute in the DOM. */
-export function edgeId(source: string, target: string): string {
+/** Stable id of an undirected Connection, `source--target`; also the `data-connection` attribute in the DOM. */
+export function connectionId(source: string, target: string): string {
   return `${source}--${target}`;
 }
 

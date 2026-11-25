@@ -6,7 +6,7 @@ import { adjacentSlug, positionOf } from "../graph/model.ts";
 import Base from "../layouts/Base.astro";
 import { buildTermBlocks } from "../site/build-term-blocks.ts";
 import { loadSiteDictionary } from "../site/dictionary.ts";
-import { buildTermMarkdown, paperPageHref, termHref, termPageHref } from "../site/graph-data.ts";
+import { buildTermMarkdown, paperPageHref, termHrefInLang, termPageHref } from "../site/graph-data.ts";
 import { UI } from "../site/i18n.ts";
 import { renderTermBlocks } from "../site/term-blocks.ts";
 
@@ -72,7 +72,7 @@ const next = adjacentSlug(order, slug, 1);
       <p class="panel-status" role="status"></p>
     </div>
 
-    <p class="term-page-graph"><a href={termHref(lang, slug)}>{ui.viewInGraph}</a></p>
+    <p class="term-page-graph"><a href={termHrefInLang(lang, slug)}>{ui.viewInGraph}</a></p>
 
     <nav class="term-page-pager" aria-label={ui.termNavigation}>
       {

@@ -94,36 +94,36 @@ test.describe("Term panel", () => {
 
     await clickNode(page, "attention");
 
-    const entry = panel(page);
-    await expect(entry).toBeVisible();
-    await expect(entry.getByText("Attention & Transformers")).toBeVisible();
-    await expect(entry.getByText(`${String(slugs.indexOf("attention") + 1).padStart(2, "0")} / ${slugs.length}`)).toBeVisible();
-    await expect(entry.getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
-    await expect(entry.getByText("Permite que cada posición de una secuencia recoja información")).toBeVisible();
-    await expect(entry.getByText("construye cada salida como una media ponderada")).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Intuición" })).toBeVisible();
-    await expect(entry.getByText("Buscar respuestas en una biblioteca")).toBeVisible();
-    await expect(entry.locator(".katex-html")).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Se oye por ahí" })).toBeVisible();
-    await expect(entry.getByText("Todas las heads le meten casi toda la attention")).toBeVisible();
-    await expect(entry.getByText("Seguramente no.")).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Ojo con" })).toBeVisible();
-    await expect(entry.getByText("Leer los pesos de la attention")).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Conecta con" })).toBeVisible();
-    await expect(entry.getByRole("navigation", { name: "Conecta con" }).getByRole("link", { name: "Softmax" })).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Artículos" })).toBeVisible();
-    await expect(entry.getByRole("link", { name: /Attention Is All You Need/ })).toBeVisible();
+    const termPanel = panel(page);
+    await expect(termPanel).toBeVisible();
+    await expect(termPanel.getByText("Attention & Transformers")).toBeVisible();
+    await expect(termPanel.getByText(`${String(slugs.indexOf("attention") + 1).padStart(2, "0")} / ${slugs.length}`)).toBeVisible();
+    await expect(termPanel.getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
+    await expect(termPanel.getByText("Permite que cada posición de una secuencia recoja información")).toBeVisible();
+    await expect(termPanel.getByText("construye cada salida como una media ponderada")).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Intuición" })).toBeVisible();
+    await expect(termPanel.getByText("Buscar respuestas en una biblioteca")).toBeVisible();
+    await expect(termPanel.locator(".katex-html")).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Se oye por ahí" })).toBeVisible();
+    await expect(termPanel.getByText("Todas las heads le meten casi toda la attention")).toBeVisible();
+    await expect(termPanel.getByText("Seguramente no.")).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Ojo con" })).toBeVisible();
+    await expect(termPanel.getByText("Leer los pesos de la attention")).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Conecta con" })).toBeVisible();
+    await expect(termPanel.getByRole("navigation", { name: "Conecta con" }).getByRole("link", { name: "Softmax" })).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Artículos" })).toBeVisible();
+    await expect(termPanel.getByRole("link", { name: /Attention Is All You Need/ })).toBeVisible();
   });
 
   test("omits the formula, Avoid and Papers blocks for a Term that has none", async ({ page }) => {
     await page.goto(`${BASE}/?term=latent-space`);
 
-    const entry = panel(page);
-    await expect(entry.getByRole("heading", { level: 2, name: "Latent space" })).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Intuición" })).toBeVisible();
-    await expect(entry.locator(".katex")).toHaveCount(0);
-    await expect(entry.getByRole("heading", { name: "Ojo con" })).toHaveCount(0);
-    await expect(entry.getByRole("heading", { name: "Artículos" })).toHaveCount(0);
+    const termPanel = panel(page);
+    await expect(termPanel.getByRole("heading", { level: 2, name: "Latent space" })).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Intuición" })).toBeVisible();
+    await expect(termPanel.locator(".katex")).toHaveCount(0);
+    await expect(termPanel.getByRole("heading", { name: "Ojo con" })).toHaveCount(0);
+    await expect(termPanel.getByRole("heading", { name: "Artículos" })).toHaveCount(0);
   });
 
   test("follows a Term link inside the full definition", async ({ page }) => {
@@ -215,10 +215,10 @@ test.describe("deep links", () => {
     await page.getByRole("link", { name: "English" }).click();
 
     await expect(page).toHaveURL(`${BASE}/en/?term=attention`);
-    const entry = panel(page);
-    await expect(entry.getByText("Lets each position in a sequence draw information")).toBeVisible();
-    await expect(entry.getByText("Attention & Transformers")).toBeVisible();
-    await expect(entry.getByRole("heading", { name: "Heard in the wild" })).toBeVisible();
+    const termPanel = panel(page);
+    await expect(termPanel.getByText("Lets each position in a sequence draw information")).toBeVisible();
+    await expect(termPanel.getByText("Attention & Transformers")).toBeVisible();
+    await expect(termPanel.getByRole("heading", { name: "Heard in the wild" })).toBeVisible();
   });
 
   test("the language toggle follows the open Term as it changes", async ({ page }) => {
@@ -253,13 +253,13 @@ test.describe("phone width", () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
     await clickNode(page, "attention");
-    const entry = panel(page);
-    await expect(entry).toBeVisible();
-    const box = await entry.boundingBox();
+    const termPanel = panel(page);
+    await expect(termPanel).toBeVisible();
+    const box = await termPanel.boundingBox();
     expect(box!.x).toBeGreaterThanOrEqual(0);
     expect(box!.x + box!.width).toBeLessThanOrEqual(375);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
-    await expect(entry.getByRole("button", { name: "Cerrar" })).toBeVisible();
+    await expect(termPanel.getByRole("button", { name: "Cerrar" })).toBeVisible();
   });
 });
 

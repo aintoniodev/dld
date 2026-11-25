@@ -346,7 +346,7 @@ test.describe("search index", () => {
       expect(response.status()).toBe(200);
       const index = (await response.json()) as { slug: string; name: string; text: string }[];
       expect(index.length).toBeGreaterThan(10);
-      expect(index.find((entry) => entry.slug === "attention")?.name).toBe("Attention");
+      expect(index.find((record) => record.slug === "attention")?.name).toBe("Attention");
     }
   });
 });

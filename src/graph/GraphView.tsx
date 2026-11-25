@@ -17,7 +17,7 @@ interface Props {
 
 /** The home page's graph: every Term as a node in 3D, grouped by Section, every Connection as a line. */
 export function GraphView({ data, selected, highlight, colours, colourBySection, onSelect, onReady, onUnavailable }: Props) {
-  const layout = useMemo(() => layoutGraph(data.nodes, data.edges, data.sections), [data]);
+  const layout = useMemo(() => layoutGraph(data.nodes, data.connections, data.sections), [data]);
   const names = useMemo(() => Object.fromEntries(data.nodes.map((node) => [node.slug, node.name])), [data]);
   return (
     <GraphCanvas

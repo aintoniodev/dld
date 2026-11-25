@@ -47,7 +47,7 @@ export async function graphData(page: Page, lang: "es" | "en"): Promise<GraphDat
 export async function nodePosition(page: Page, slug: string): Promise<{ x: number; y: number }> {
   const lang = new URL(page.url()).pathname.startsWith(`${BASE}/en/`) ? "en" : "es";
   const data = await graphData(page, lang);
-  return nodeScreenPosition(canvas(page), layoutGraph(data.nodes, data.edges, data.sections), slug);
+  return nodeScreenPosition(canvas(page), layoutGraph(data.nodes, data.connections, data.sections), slug);
 }
 
 /** What is on top at a point of the page: the canvas, the open Term's panel, or something else (its tag name). */
