@@ -16,7 +16,7 @@ export function panelTint(data: GraphData, slug: string): CSSProperties | undefi
   return { "--panel-bg": background, "--panel-ink": ink } as CSSProperties;
 }
 
-/** The inside of a Term's panel: its bar (Section, counter, close), its whole entry and its pager. Shared by the slide-over and the phone carousel. */
+/** The inside of a Term's panel: its bar (Section, counter, close), the whole Term and its pager. Shared by the slide-over and the phone carousel. */
 export function TermPanelSheet({ data, slug, onOpen, onClose }: { data: GraphData; slug: string; onOpen(slug: string): void; onClose(): void }) {
   const { ui } = data;
   const term = data.terms[slug];

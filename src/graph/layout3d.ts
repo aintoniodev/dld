@@ -2,7 +2,7 @@
 // No DOM, no Three.js, no randomness: the same input always gives the same layout (and so does a
 // different order of the same input), so tests and the e2e click target can rely on it.
 // The same module serves the home graph and the small graph on a Term page (`neighbourhood`).
-import type { GraphEdge, GraphNode } from "./types.ts";
+import type { GraphConnection, GraphNode } from "./types.ts";
 
 export type Vec3 = readonly [number, number, number];
 
@@ -27,14 +27,14 @@ export interface GraphLayout {
   /** Grouped by Section (in the order given), then most connected first. */
   nodes: LayoutNode[];
   /** Sorted, each Connection once. */
-  edges: GraphEdge[];
+  connections: GraphConnection[];
   /** One per Section that has Terms, in Section order. */
   clusters: Cluster[];
   /** Radius of the sphere around the origin that holds every node. */
   extent: number;
 }
 
-type GraphShape = { nodes: readonly Pick<GraphNode, "slug" | "section" | "degree">[]; edges: readonly GraphEdge[] };
+type GraphShape = { nodes: readonly Pick<GraphNode, "slug" | "section" | "degree">[]; connections: readonly GraphConnection[] };
 
 const MIN_RADIUS = 2.2;
 const RADIUS_RANGE = 6.5;
@@ -89,7 +89,7 @@ function arrangeSection(members: readonly { radius: number }[]): [number, number
 }
 
 /** Lays out `graph`: one cluster per Section on a sphere, the Section's Terms inside it. */
-export function layoutGraph(nodes: GraphShape["nodes"], edges: GraphShape["edges"], sections: readonly string[]): GraphLayout {
+export function layoutGraph(nodes: GraphShape["nodes"], connections: GraphShape["connections"], sections: readonly string[]): GraphLayout {
   const maxDegree = nodes.reduce((max, node) => Math.max(max, node.degree), 0);
   const known = new Set(nodes.map((node) => node.slug));
 
@@ -138,22 +138,22 @@ export function layoutGraph(nodes: GraphShape["nodes"], edges: GraphShape["edges
   });
 
   const seen = new Set<string>();
-  const layoutEdges = edges
+  const layoutConnections = connections
     .filter(({ source, target }) => known.has(source) && known.has(target) && source !== target)
     .map(({ source, target }) => (source < target ? { source, target } : { source: target, target: source }))
     .filter(({ source, target }) => !seen.has(`${source}--${target}`) && !!seen.add(`${source}--${target}`))
     .sort((a, b) => (a.source === b.source ? (a.target < b.target ? -1 : 1) : a.source < b.source ? -1 : 1));
 
-  return { nodes: layoutNodes, edges: layoutEdges, clusters, extent };
+  return { nodes: layoutNodes, connections: layoutConnections, clusters, extent };
 }
 
-/** A Term and its direct Connections (one hop), with the edges that join them to it. Empty for an unknown Term. */
+/** A Term and its direct Connections (one hop), with the Connections that join them to it. Empty for an unknown Term. */
 export function neighbourhood<N extends Pick<GraphNode, "slug">>(
-  graph: { nodes: readonly N[]; edges: readonly GraphEdge[] },
+  graph: { nodes: readonly N[]; edges: readonly GraphConnection[] }, // `edges` is the JSON field's name, kept in the public endpoint
   slug: string,
-): { nodes: N[]; edges: GraphEdge[] } {
-  if (!graph.nodes.some((node) => node.slug === slug)) return { nodes: [], edges: [] };
+): { nodes: N[]; connections: GraphConnection[] } {
+  if (!graph.nodes.some((node) => node.slug === slug)) return { nodes: [], connections: [] };
   const touching = graph.edges.filter(({ source, target }) => source === slug || target === slug);
   const keep = new Set([slug, ...touching.flatMap(({ source, target }) => [source, target])]);
-  return { nodes: graph.nodes.filter((node) => keep.has(node.slug)), edges: touching };
+  return { nodes: graph.nodes.filter((node) => keep.has(node.slug)), connections: touching };
 }

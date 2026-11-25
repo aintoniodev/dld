@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { termGraph } from "../src/graph/term-graph.ts";
-import type { GraphEdge, GraphNode } from "../src/graph/types.ts";
+import type { GraphConnection, GraphNode } from "../src/graph/types.ts";
 
 const sections = ["fundamentals", "regularization", "attention"];
 const nodes: GraphNode[] = [
@@ -10,7 +10,7 @@ const nodes: GraphNode[] = [
   { slug: "isolated", name: "Isolated", section: "regularization", degree: 0 },
   { slug: "attention", name: "Attention", section: "attention", degree: 2 },
 ];
-const edges: GraphEdge[] = [
+const edges: GraphConnection[] = [
   { source: "attention", target: "softmax" },
   { source: "attention", target: "dropout" },
   { source: "dropout", target: "overfitting" },
@@ -21,7 +21,7 @@ describe("termGraph", () => {
   it("draws the Term and exactly its direct Connections", () => {
     const small = termGraph(data, "attention");
     expect(small?.layout.nodes.map((node) => node.slug).sort()).toEqual(["attention", "dropout", "softmax"]);
-    expect(small?.layout.edges).toHaveLength(2);
+    expect(small?.layout.connections).toHaveLength(2);
   });
 
   it("does not reach two hops away", () => {

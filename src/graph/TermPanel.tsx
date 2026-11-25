@@ -11,7 +11,7 @@ interface Props {
   onClose(): void;
 }
 
-/** The slide-over panel: the Term's whole entry in the copied layout, with its pager. */
+/** The slide-over panel: the whole Term in the copied layout, with its pager. */
 export function TermPanel({ data, slug, hint, onOpen, onClose }: Props) {
   const root = useRef<HTMLElement>(null);
 

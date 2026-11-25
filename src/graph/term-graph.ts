@@ -16,7 +16,7 @@ export function termGraph(data: Pick<GraphData, "nodes" | "edges" | "sections">,
   const hood = neighbourhood(data, slug);
   if (hood.nodes.length < 2) return null;
   return {
-    layout: layoutGraph(hood.nodes, hood.edges, data.sections),
+    layout: layoutGraph(hood.nodes, hood.connections, data.sections),
     names: Object.fromEntries(hood.nodes.map((node) => [node.slug, node.name])),
     colours: sectionColours(data.sections),
   };
