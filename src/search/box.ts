@@ -1,7 +1,8 @@
-// The search box: reads the language's index, filters as the reader types, lights the matches in the graph
-// (`setHighlight`) and keeps the query in `?q=`. Plain DOM, so it works whether or not the graph has mounted.
+// The search pill: reads the language's index, filters as the reader types, lights the matches in the graph
+// (`setHighlight`), keeps the query in `?q=` and answers the shortcuts (`/`, Ctrl/Cmd+K, Ctrl/Cmd+F) and Esc.
+// Plain DOM, so it works whether or not the graph has mounted.
 import { sounds } from "../graph/sounds.ts";
-import { openTerm, setHighlight } from "../graph/store.ts";
+import { closeTerm, getExplorerState, openTerm, setHighlight } from "../graph/store.ts";
 import { syncLanguageLinks } from "../site/language-links.ts";
 import { readQueryParam, search, withQueryParam, type SearchEntry } from "./match.ts";
 
@@ -10,8 +11,9 @@ export async function mountSearch(form: HTMLFormElement) {
   const src = form.dataset["src"];
   const input = form.querySelector<HTMLInputElement>("input");
   const status = form.querySelector<HTMLElement>(".search-status");
+  const hint = form.querySelector<HTMLElement>(".search-hint");
   const list = form.querySelector<HTMLElement>(".search-results");
-  if (!src || !input || !status || !list) return;
+  if (!src || !input || !status || !hint || !list) return;
 
   let entries: readonly SearchEntry[] | null = null;
   const names = new Map<string, string>();
@@ -25,7 +27,11 @@ export async function mountSearch(form: HTMLFormElement) {
   const apply = () => {
     const matches = entries ? search(entries, input.value) : null;
     setHighlight(matches);
-    status.textContent = matches ? countText(matches.length) : "";
+    const count = matches ? countText(matches.length) : "";
+    hint.textContent = count;
+    // Screen readers get the names too, so they know what matched without leaving the field.
+    status.textContent = matches && matches.length > 0 ? `${count}: ${matches.map((slug) => names.get(slug) ?? slug).join(", ")}` : count;
+    form.classList.toggle("has-query", matches !== null);
     list.replaceChildren(
       ...(matches ?? []).map((slug) => {
         const item = document.createElement("li");
@@ -50,6 +56,17 @@ export async function mountSearch(form: HTMLFormElement) {
     sounds.play("type");
     writeUrl();
     apply();
+  });
+  // Esc undoes the last thing: first the query, then the open panel, then the field itself.
+  input.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    event.preventDefault(); // the browser's own Esc would clear a search field and skip the order
+    if (input.value !== "") {
+      input.value = "";
+      writeUrl();
+      apply();
+    } else if (getExplorerState().selected) closeTerm();
+    else input.blur();
   });
   list.addEventListener("click", (event) => {
     const slug = (event.target as Element).closest<HTMLElement>("button[data-term]")?.dataset["term"];
@@ -77,6 +94,24 @@ export async function mountSearch(form: HTMLFormElement) {
   }
   for (const { slug, name } of entries) names.set(slug, name);
   form.hidden = false;
+  addEventListener("keydown", focusOnShortcut(input));
   syncLanguageLinks();
   apply();
+}
+
+const isTyping = (target: EventTarget | null) =>
+  target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
+
+/** A keydown listener that focuses `input` on `/` (outside text fields), Ctrl/Cmd+K and Ctrl/Cmd+F. */
+function focusOnShortcut(input: HTMLInputElement) {
+  return (event: KeyboardEvent) => {
+    if (event.defaultPrevented || event.altKey || document.querySelector("dialog[open]")) return;
+    const chord = (event.ctrlKey || event.metaKey) && (event.key.toLowerCase() === "k" || event.key.toLowerCase() === "f");
+    // `/` needs Shift on some keyboards (e.g. Spanish), so only the other modifiers rule it out.
+    const slash = event.key === "/" && !event.ctrlKey && !event.metaKey && !isTyping(event.target);
+    if (!chord && !slash) return;
+    event.preventDefault();
+    input.focus();
+    input.select();
+  };
 }
