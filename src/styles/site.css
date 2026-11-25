@@ -471,6 +471,11 @@ h2 {
   color: var(--muted);
 }
 
+/* Esc clears the field; the browser's own clear button would sit on top of the hint. */
+.search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
 .search-input:focus {
   cursor: text;
 }
