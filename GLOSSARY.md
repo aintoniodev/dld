@@ -7,12 +7,16 @@ A personal dictionary of deep learning vocabulary, built while reading papers. I
 ### Dictionary content
 
 **Term**:
-One entry in the dictionary, such as *attention* or *dropout*.
-_Avoid_: Topic, entry, concept
+One entry in the dictionary, such as *attention* or *dropout*. A Term's name is always in English, in every language of the site; its definition is written in both Spanish and English.
+_Avoid_: Topic, entry, concept, Spanish rendering (e.g. *autoatención*)
 
 **Section**:
-A themed group of Terms, such as *Transformers* or *Optimization*. Every Term belongs to exactly one Section.
+A themed group of Terms, such as *Transformers* or *Optimization*. Every Term belongs to exactly one Section. Like a Term, a Section's name is always in English.
 _Avoid_: Topic, area, category
+
+**Gloss**:
+A short Spanish description, in parentheses, given the first time an English Term or piece of jargon appears in Spanish text. It describes the concept; it is never a coined translation.
+_Avoid_: Translation, rendering
 
 **Connection**:
 A relationship between two Terms that exists because one Term's English text links to the other. Connections are what the dictionary's graph draws.
