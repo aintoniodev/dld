@@ -6,8 +6,8 @@ import { carryParams } from "../src/site/language-links.ts";
 
 const entries: SearchEntry[] = [
   { slug: "softmax", name: "Softmax", text: "Convierte puntuaciones en probabilidades que suman uno." },
-  { slug: "attention", name: "Attention", text: "La attention (atención) construye cada salida como una media ponderada." },
-  { slug: "dropout", name: "Dropout", text: "Apaga neuronas al azar durante el entrenamiento para reducir el sobreajuste." },
+  { slug: "attention", name: "Attention", text: "La attention (mezclar información prestando atención a lo relevante) construye cada salida como una media ponderada." },
+  { slug: "dropout", name: "Dropout", text: "Apaga neuronas al azar durante el entrenamiento para reducir el overfitting (memorizar los datos de entrenamiento)." },
   { slug: "transformer", name: "Transformer", text: "Arquitectura basada en self-attention (atención entre posiciones), sin recurrencia." },
 ];
 
@@ -35,7 +35,7 @@ describe("search", () => {
 
   it("matches an English Term name together with Spanish definition text", () => {
     expect(search(entries, "attention ponderada")).toEqual(["attention"]);
-    expect(search(entries, "dropout sobreajuste")).toEqual(["dropout"]);
+    expect(search(entries, "dropout memorizar")).toEqual(["dropout"]);
   });
 
   it("is accent-insensitive in both directions", () => {
