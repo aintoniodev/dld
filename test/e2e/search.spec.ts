@@ -33,10 +33,10 @@ test.describe("search (Spanish)", () => {
     expect(count).toBeLessThan(total);
   });
 
-  test("ignores accents: 'atencion' finds the Terms that say 'atención'", async ({ page }) => {
+  test("ignores accents: 'posicion' finds the Terms that say 'posición'", async ({ page }) => {
     await page.goto(`${BASE}/`);
 
-    await searchBox(page, "Buscar términos").fill("atencion");
+    await searchBox(page, "Buscar términos").fill("posicion");
 
     await expect(results(page, "Resultados de la búsqueda").getByRole("button", { name: /^Attention/ })).toBeVisible();
     await expect(node(page, "attention")).toHaveClass(/is-focus/);

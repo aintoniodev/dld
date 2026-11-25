@@ -55,10 +55,10 @@ test.describe("Term panel", () => {
     await expect(entry.getByText("Buscar respuestas en una biblioteca")).toBeVisible();
     await expect(entry.locator(".katex-html")).toBeVisible();
     await expect(entry.getByRole("heading", { name: "Se oye por ahí" })).toBeVisible();
-    await expect(entry.getByText("Todas las cabezas le meten casi toda la atención")).toBeVisible();
+    await expect(entry.getByText("Todas las heads le meten casi toda la attention")).toBeVisible();
     await expect(entry.getByText("Seguramente no.")).toBeVisible();
     await expect(entry.getByRole("heading", { name: "Ojo con" })).toBeVisible();
-    await expect(entry.getByText("Leer los pesos de atención")).toBeVisible();
+    await expect(entry.getByText("Leer los pesos de la attention")).toBeVisible();
     await expect(entry.getByRole("heading", { name: "Conecta con" })).toBeVisible();
     await expect(entry.getByRole("navigation", { name: "Conecta con" }).getByRole("link", { name: "Softmax" })).toBeVisible();
     await expect(entry.getByRole("heading", { name: "Artículos" })).toBeVisible();
