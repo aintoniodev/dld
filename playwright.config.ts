@@ -10,6 +10,8 @@ export const BASE_PATH = "/deeplearningdictionary";
 export default defineConfig({
   testDir: "test/e2e",
   testMatch: "**/*.spec.ts",
+  // The graph's chunk and the software WebGL context take a few seconds on a cold, busy runner.
+  expect: { timeout: 15_000 },
   forbidOnly: !!process.env.CI,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
