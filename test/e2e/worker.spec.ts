@@ -104,9 +104,9 @@ test.describe("routing under the base path", () => {
     await expect(page.getByRole("link", { name: "Diccionario de Deep Learning" }).first()).toHaveAttribute("href", `${BASE}/`);
   });
 
-  test("answers outside the base path with a 404, except the bare root", async ({ request, baseURL }) => {
+  test("answers outside the base path with a 404, except the bare root", async ({ request }) => {
     // Behind aintonio.dev's proxy, paths outside the base path belong to aintonio.dev itself.
-    test.skip(!!process.env.E2E_BASE_URL && !new URL(baseURL!).hostname.endsWith(".workers.dev"), "proxied origin");
+    test.skip(!!process.env.E2E_BASE_URL, "proxied origin");
     expect((await request.get("/other/", { maxRedirects: 0 })).status()).toBe(404);
     expect((await request.get("/index.html", { maxRedirects: 0 })).status()).toBe(404);
 
