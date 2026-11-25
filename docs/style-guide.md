@@ -57,7 +57,9 @@ The headings are exactly `## Intuition`, `## Heard in the wild` and `## Avoid`, 
 
 ### Name and slug
 
-- **name**: the English name in both languages, in the form papers use most, in sentence case: `Gradient descent`, `Layer normalization`. Acronyms keep their capitals: `ReLU`, `KL divergence`. Use the acronym as the name when papers mostly use the acronym (`LSTM`), and the long form otherwise.
+A Term has one name, in English, shown unchanged on the Spanish and the English site (ADR 0004). Never write a Spanish name for a Term, in `meta.yaml` or anywhere else.
+
+- **name**: the English name, in the form papers use most, in sentence case: `Gradient descent`, `Layer normalization`. Acronyms keep their capitals: `ReLU`, `KL divergence`. Use the acronym as the name when papers mostly use the acronym (`LSTM`), and the long form otherwise.
 - **slug**: the name in lowercase with hyphens: `gradient-descent`, `kl-divergence`, `relu`. Use American spelling (`normalization`), as most papers do.
 
 ### Section
@@ -75,7 +77,7 @@ Every Term goes in one of the 8 Sections in `content/sections.yaml`. Pick the Se
 | `representations-embeddings` | What models learn internally | embedding, latent space, tokenization, contrastive learning |
 | `evaluation` | Measuring and comparing models | accuracy, perplexity, cross-validation, benchmark |
 
-If none of the 8 fits honestly, propose a new Section as its own Candidate. Add it to `content/sections.yaml` with Spanish and English titles, place it where it fits in dictionary order, and explain why in the PR. Changing the Sections is the Editor's decision, so use this only as a last resort.
+If none of the 8 fits honestly, propose a new Section as its own Candidate. Add it to `content/sections.yaml` with its English `name` (a Section has one name, in English on both sites), place it where it fits in dictionary order, and explain why in the PR. Changing the Sections is the Editor's decision, so use this only as a last resort.
 
 ## Short definition
 
@@ -98,11 +100,13 @@ If none of the 8 fits honestly, propose a new Section as its own Candidate. Add 
 
 ## Links
 
-- **Syntax:** always write `[[slug|visible text]]`. The visible text is the words exactly as the sentence needs them: `[[learning-rate|learning rate]]`, `[[loss-function|función de pérdida]]`.
+- **Syntax:** always write `[[slug|visible text]]`. The visible text is the words exactly as the sentence needs them: `[[learning-rate|learning rate]]`, `[[transformer|transformers]]`.
+- **Link text in Spanish:** the visible text must contain the linked Term's English name, in any case and with any ending: `[[transformer|transformers]]` and `[[attention|Attention]]` are fine, `[[attention|atención]]` is not. A bare `[[slug]]` always passes and shows the name. The validator fails a Spanish link whose text lacks the name. English links may use any text.
 - **Where:** link only in the full definition. The short definition, Intuition, Heard in the wild and Avoid have no links.
 - **Which:** link every existing Term the definition mentions, at its first mention only. A mention is the text talking about that concept, not a word that happens to match. Leave out a link from a Term to itself.
 - **Targets:** link only Terms that exist in `content/terms/` or are drafted in the same PR. The validator fails on any other slug. A concept that has no Term stays plain text, explained in a few words.
 - **Both languages:** the English links create the dictionary's Connections (ADR 0003). The Spanish links are navigation only. Link the same set of Terms in both files. If the Spanish wording drops a mention, rewrite the sentence so it keeps it.
+- **No Gloss on a linked Term:** a linked Term gets no Gloss (see [Spanish](#spanish)), because its own page explains it.
 
 ## Intuition
 
@@ -149,36 +153,18 @@ If none of the 8 fits honestly, propose a new Section as its own Candidate. Add 
 
 The Spanish file is written in Spain's Spanish (castellano peninsular). Write it after the English file, from the concept, in your own Spanish. It must read as if it had been written in Spanish first. Read it aloud, and rewrite any sentence that follows English word order or English phrasing.
 
-- **Naming the Term:** the first sentence of the definition gives the Spanish name and, when it differs, the English name in italics in brackets: "El descenso de gradiente (*gradient descent*)…". When Spanish practitioners use the English word (embedding, dropout, softmax), use it as is, in roman type.
-- **Terminology:** use these renderings so that every Term agrees:
+Term names are English in both languages (ADR 0004), and so is any jargon that could become a Term. The rest of the sentence is ordinary Spanish.
 
-| English | Spanish |
-|---|---|
-| loss / loss function | pérdida / función de pérdida |
-| learning rate | tasa de aprendizaje |
-| gradient | gradiente |
-| weights / parameters | pesos / parámetros |
-| layer | capa |
-| neural network | red neuronal |
-| training / inference | entrenamiento / inferencia |
-| batch / epoch | lote / época |
-| overfitting | sobreajuste |
-| backpropagation | retropropagación |
-| dataset / training set | conjunto de datos / conjunto de entrenamiento |
-| feature | característica |
-| fine-tuning | ajuste fino |
-| activation function | función de activación |
-| accuracy | exactitud |
-| encoder / decoder | codificador / decodificador |
-| hidden state | estado oculto |
-| latent space | espacio latente |
-| attention | atención |
-| paper (in prose) | artículo |
-| deep learning, embedding, token, Transformer, dropout, softmax, benchmark | unchanged |
-
-  For a word that isn't in the table, use the Spanish term that Spanish textbooks and university courses use. If there isn't an established one, keep the English word. List each new rendering in the PR description so that the Editor can add it here.
-
-- **Heard in the wild in Spanish:** write a real conversation between colleagues in Spain. Use tú. Use the jargon Spanish engineers say aloud, even in English ("el learning rate", "hacer fine-tuning", "la loss"). This is the one section where anglicisms are welcome. Make the same point as the English exchange in your own words, not a translation of it.
+- **Terms stay in English.** Write the Term's English name in the Spanish text, in roman type, never a Spanish rendering: "la self-attention", "el residual connection", "los embeddings". Do not coin a Spanish term: never *autoatención*, *atención multicabeza* and the like.
+- **Would-be Terms stay in English too.** A piece of deep learning jargon that has no Term yet (queries, keys, logits, warmup) stays in English and gets a Gloss. When it deserves an entry of its own, say so in the PR so the Editor can ask for it with `/add-term`.
+- **Gloss on first use.** The first time an English Term or would-be Term appears in a Spanish text, follow it with a short Spanish description in parentheses. The Gloss describes the concept in plain Spanish words; it is never a translation of the name.
+  - Form: the English word, a space, then the Gloss in parentheses, in lowercase and without a full stop: "la self-attention (atención dentro de la misma secuencia)", "las queries (consultas)", "el warmup (periodo inicial con tasa de aprendizaje baja)".
+  - Give it once per file, at the first mention, which is the short definition if the word appears there first. Later mentions use the bare English word.
+  - A linked Term gets no Gloss. A `[[slug|text]]` link points to a page that explains the Term, so the Gloss would repeat it. The Gloss goes on unlinked Terms and on would-be Terms.
+  - An everyday Spanish word is fine as a Gloss ("queries (consultas)"). Keep it short, at most about ten words.
+- **Ordinary words are Spanish.** Only Terms and would-be Terms stay in English. Everyday technical words keep their normal Spanish: pesos, capa, secuencia, entrenamiento, red neuronal, conjunto de datos, lote. Do not write Spanglish (weights, layer, sequence) for them.
+- **Link text.** A Spanish link's visible text contains the Term's English name, as the [Links](#links) section says: `[[softmax|softmax]]`, `[[transformer|transformers]]`, or a bare `[[softmax]]`.
+- **Heard in the wild in Spanish:** write a real conversation between colleagues in Spain. Use tú. Use the jargon Spanish engineers say aloud, even in English ("el learning rate", "hacer fine-tuning", "la loss"). This is the one section where anglicisms beyond Terms are welcome, and it has no Gloss. Make the same point as the English exchange in your own words, not a translation of it.
 - **Intuition in Spanish:** choose an image that works in Spain. Adapt it when the literal one would sound foreign. Swap baseball for football, for example.
 - **Vocabulary:** use peninsular words (ordenador, móvil, vale) over Latin American ones (computadora, celular).
 - **Typography:** use «» for quotes, opening ¿ and ¡, a decimal comma (0,1), and the em dash (—) in dialogue. After a colon, use lowercase unless a proper noun follows.
@@ -210,5 +196,6 @@ Before running `pnpm validate`, check every Term you wrote or changed:
 - [ ] The Intuition is one analogy, without jargon, symbols or links.
 - [ ] Heard in the wild has 2–4 `— A:` / `— B:` lines that show a consequence.
 - [ ] Avoid is present only for a real confusion.
-- [ ] The Spanish reads as written in Spain, and it follows the terminology table.
+- [ ] The Spanish reads as written in Spain. Every Term and would-be Term is in English, with a Gloss at its first use unless it is linked, and ordinary words are Spanish.
+- [ ] Every Spanish link's text contains the linked Term's English name.
 - [ ] Nothing is copied.

@@ -8,7 +8,8 @@ export type Lang = (typeof LANGS)[number];
 
 export interface Section {
   slug: string;
-  title: Record<Lang, string>;
+  /** The Section's one name, in English on every language of the site (ADR 0004). */
+  name: string;
 }
 
 /** One language's text for a Term. Prose fields are Markdown with `[[slug]]` / `[[slug|text]]` Term links. */
@@ -70,9 +71,18 @@ export type LoadResult =
 
 const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 
+/** Every Term link in Markdown, in order of appearance: its slug, its custom text (if any) and its source text. */
+function termLinkParts(markdown: string): { slug: string; text: string | undefined; source: string }[] {
+  return [...markdown.matchAll(TERM_LINK)].map((m) => ({
+    slug: m[1]!.trim(),
+    text: m[2],
+    source: m[0],
+  }));
+}
+
 /** Term slugs linked from Markdown with `[[slug]]` or `[[slug|text]]`, in order of appearance. */
 export function termLinks(markdown: string): string[] {
-  return [...markdown.matchAll(TERM_LINK)].map((m) => m[1]!.trim());
+  return termLinkParts(markdown).map((link) => link.slug);
 }
 
 const BODY_HEADINGS = {
@@ -234,6 +244,7 @@ function checkReferences(
 ) {
   const sectionSlugs = sections && new Set(sections.map((s) => s.slug));
   const termSlugs = new Set(terms.map((t) => t.slug));
+  const termBySlug = new Map(terms.map((t) => [t.slug, t]));
   const paperSlugs = new Set(papers.map((p) => p.slug));
   const bySlug = [...terms].sort((a, b) => a.slug.localeCompare(b.slug));
   const nameOwners = new Map<string, string>();
@@ -257,11 +268,24 @@ function checkReferences(
       if (!paperSlugs.has(paper)) errors.add(metaFile, `Unknown Paper "${paper}"`);
     }
     for (const lang of LANGS) {
+      const file = `terms/${term.slug}/${lang}.mdx`;
       const text = PROSE_FIELDS.map((f) => term.content[lang][f] ?? "").join("\n");
-      for (const link of new Set(termLinks(text))) {
-        if (!termSlugs.has(link)) {
-          errors.add(`terms/${term.slug}/${lang}.mdx`, `Link to unknown Term "${link}"`);
-        }
+      const links = termLinkParts(text);
+      for (const slug of new Set(links.map((l) => l.slug))) {
+        if (!termSlugs.has(slug)) errors.add(file, `Link to unknown Term "${slug}"`);
+      }
+      // ADR 0004: Spanish prose keeps Term names in English, so a link's visible text must too.
+      if (lang !== "es") continue;
+      const reported = new Set<string>();
+      for (const { slug, text: linkText, source } of links) {
+        const target = termBySlug.get(slug);
+        if (!target || linkText === undefined || reported.has(source)) continue;
+        if (linkText.toLowerCase().includes(target.name.trim().toLowerCase())) continue;
+        reported.add(source);
+        errors.add(
+          file,
+          `Link ${source} must contain the English name of the Term it links to: "${target.name}"`,
+        );
       }
     }
   }
@@ -300,12 +324,8 @@ async function loadSections(errors: Errors): Promise<Section[] | undefined> {
       continue;
     }
     seen.add(slug);
-    for (const lang of LANGS) {
-      if (!entry.title?.[lang]) {
-        errors.add(file, `Section "${slug}" is missing its ${LANG_NAMES[lang]} (${lang}) title`);
-      }
-    }
-    sections.push({ slug, title: { es: entry.title?.es ?? slug, en: entry.title?.en ?? slug } });
+    if (!entry.name) errors.add(file, `Section "${slug}" is missing its name`);
+    sections.push({ slug, name: entry.name ?? slug });
   }
   return sections;
 }

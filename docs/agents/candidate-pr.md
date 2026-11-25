@@ -15,7 +15,7 @@ Name it after the run: `add-term/<slug>-<slug>` with the new slugs (cap at three
 
 ## Validate
 
-Run `pnpm validate` after the Candidates are written. It checks every Term, link, Paper, Section and formula. Fix each error it reports in the Candidate files and run it again. The step is done when it exits 0.
+Run `pnpm validate` after the Candidates are written. It checks every Term, link (including that each Spanish link's text contains the target Term's English name), Paper, Section and formula. Fix each error it reports in the Candidate files and run it again. The step is done when it exits 0.
 
 ## Commit and push
 
@@ -47,7 +47,7 @@ Title: `Add Terms: <name>, <name>` or `Read paper: <paper title>`. Body:
 
 ## Notes for Review
 
-- <new Spanish renderings that are not yet in the style guide's terminology table, with the choice made>
+- <jargon the Spanish text keeps in English with a Gloss that has no Term yet, so the Editor can ask for it with `/add-term`>
 - <judgement calls the Editor should check: Section choice, a skipped duplicate, a Term left unlinked>
 
 `pnpm validate` passes.

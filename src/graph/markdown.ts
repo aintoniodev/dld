@@ -5,7 +5,7 @@
 export interface MarkdownTerm {
   slug: string;
   name: string;
-  sectionTitle: string;
+  sectionName: string;
   short: string;
   /** Markdown, with `[[slug|text]]` Term links. */
   definition: string;
@@ -35,7 +35,7 @@ const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 export function termToMarkdown(term: MarkdownTerm, labels: MarkdownLabels): string {
   const blocks = [
     `# ${term.name}`,
-    `*${term.sectionTitle}* · [[${term.slug}|${labels.siteTitle}]]`,
+    `*${term.sectionName}* · [[${term.slug}|${labels.siteTitle}]]`,
     `**${term.short}**`,
     term.definition.trim(),
     `## ${labels.intuition}\n\n${term.intuition.trim()}`,

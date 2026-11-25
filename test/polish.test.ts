@@ -23,9 +23,9 @@ describe("Section colours", () => {
   });
 
   it("lists in the legend only the Sections that have Terms, in order, with their title and colour", () => {
-    const entries = legendEntries(sections, { a: { section: "architectures", sectionTitle: "Arquitecturas" }, b: { section: "fundamentals", sectionTitle: "Fundamentos" } });
+    const entries = legendEntries(sections, { a: { section: "architectures", sectionName: "Architectures" }, b: { section: "fundamentals", sectionName: "Fundamentals" } });
     expect(entries.map((e) => e.slug)).toEqual(["fundamentals", "architectures"]);
-    expect(entries.map((e) => e.title)).toEqual(["Fundamentos", "Arquitecturas"]);
+    expect(entries.map((e) => e.name)).toEqual(["Fundamentals", "Architectures"]);
     expect(entries[1]!.colour).toBe(sectionColours(sections)["architectures"]);
   });
 });
@@ -222,7 +222,7 @@ describe("share", () => {
 const attention: MarkdownTerm = {
   slug: "attention",
   name: "Attention",
-  sectionTitle: "Attention & Transformers",
+  sectionName: "Attention & Transformers",
   short: "Lets each position draw information from others.",
   definition: "Weights come from a [[softmax|softmax]].\n\nIt is the core of the [[transformer|Transformer]].",
   intuition: "Looking for answers in a library.",

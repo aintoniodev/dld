@@ -27,7 +27,7 @@ const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
       return (
         sectionTerms.length > 0 && (
           <section aria-labelledby={`section-${section.slug}`}>
-            <h2 id={`section-${section.slug}`}>{section.title[lang]}</h2>
+            <h2 id={`section-${section.slug}`}>{section.name}</h2>
             {sectionTerms.map((term) => (
               <TermEntry term={term} termsBySlug={termsBySlug} lang={lang} />
             ))}
