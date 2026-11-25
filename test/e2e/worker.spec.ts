@@ -129,7 +129,7 @@ test.describe("routing under the base path", () => {
 
   test("caches fingerprinted assets for a year and revalidates pages", async ({ page, request }) => {
     await page.goto(`${BASE}/`);
-    const script = await page.evaluate(() => document.querySelector<HTMLScriptElement>("script[src]")?.src ?? "");
+    const script = await page.evaluate(() => document.querySelector<HTMLScriptElement>('script[src*="/_astro/"]')?.src ?? "");
     expect(new URL(script).pathname).toContain("/_astro/");
 
     expect((await request.get(script)).headers()["cache-control"]).toBe("public, max-age=31536000, immutable");

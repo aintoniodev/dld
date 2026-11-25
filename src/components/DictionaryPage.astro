@@ -12,11 +12,14 @@ interface Props {
 const { lang } = Astro.props;
 
 const { sections, terms } = await loadSiteDictionary();
+const ui = UI[lang];
+// The accent part of the title is set in the accent face.
+const [titleBefore = "", titleAfter = ""] = ui.siteTitle.split(ui.siteTitleAccent);
 const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
 ---
 
 <Base lang={lang}>
-  <h1 class="page-title">{UI[lang].siteTitle}</h1>
+  <h1 class="page-title">{titleBefore}<em>{ui.siteTitleAccent}</em>{titleAfter}</h1>
   <SearchBox lang={lang} />
   <div id="explorer" class="explorer-mount" data-src={`${import.meta.env.BASE_URL}data/${lang}.json`}></div>
   <div class="text-list">
