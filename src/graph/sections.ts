@@ -12,17 +12,17 @@ export function sectionColours(sections: readonly string[]): Record<string, stri
   return Object.fromEntries(sections.map((slug, index) => [slug, colourAt(index)]));
 }
 
-export interface LegendEntry {
+export interface LegendItem {
   slug: string;
   name: string;
   colour: string;
 }
 
 /** The legend: every Section that has at least one Term, in dictionary order, with its name and colour. */
-export function legendEntries(
+export function legendItems(
   sections: readonly string[],
   terms: Readonly<Record<string, { section: string; sectionName: string }>>,
-): LegendEntry[] {
+): LegendItem[] {
   const names = new Map<string, string>();
   for (const { section, sectionName } of Object.values(terms)) names.set(section, sectionName);
   const colours = sectionColours(sections);

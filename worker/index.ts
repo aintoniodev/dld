@@ -36,6 +36,13 @@ const SECURITY_HEADERS: Record<string, string> = {
 /** Astro fingerprints everything under `_astro/`, so those files never change. */
 const IMMUTABLE_ASSETS = `${BASE_PATH}/_astro/`;
 
+/**
+ * What counts as a file request. A dot in the last segment isn't enough: Term-like paths such as
+ * `terms/v1.0` have one too and are pages. Add an extension here when the build starts emitting one.
+ */
+const ASSET_EXTENSION =
+  /\.(?:html|js|mjs|css|json|map|txt|xml|webmanifest|svg|ico|png|jpe?g|gif|webp|avif|woff2?|ttf|otf|mp3|ogg|wav|mp4|webm)$/i;
+
 function redirect(location: string): Response {
   return new Response(null, { status: 308, headers: { Location: location } });
 }
@@ -59,8 +66,7 @@ async function route(request: Request, env: Env): Promise<Response> {
 
   // `/deeplearningdictionary/en` -> `/deeplearningdictionary/en/`. Done here, not by the assets layer,
   // because it only knows the path with the base stripped and its redirects would lose the base.
-  const lastSegment = pathname.slice(pathname.lastIndexOf("/") + 1);
-  if (!pathname.endsWith("/") && !lastSegment.includes(".")) return redirect(`${pathname}/${url.search}`);
+  if (!pathname.endsWith("/") && !ASSET_EXTENSION.test(pathname)) return redirect(`${pathname}/${url.search}`);
 
   const assetUrl = new URL(url);
   assetUrl.pathname = pathname.slice(BASE_PATH.length) || "/";

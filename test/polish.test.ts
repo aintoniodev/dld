@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
-import { createPreferences, type StorageLike } from "../src/graph/preferences.ts";
-import { legendEntries, sectionColours } from "../src/graph/sections.ts";
+import { createPreferences } from "../src/graph/preferences.ts";
+import type { StorageLike } from "../src/site/storage.ts";
+import { legendItems, sectionColours } from "../src/graph/sections.ts";
 import { copyText, shareLink, termShareUrl } from "../src/graph/share.ts";
 import { labelTermLinks, resolveTermLinks, termToMarkdown, type MarkdownTerm } from "../src/graph/markdown.ts";
 import { createSoundPlayer, SOUND_NAMES, type AudioContextLike } from "../src/graph/sounds.ts";
@@ -23,10 +24,10 @@ describe("Section colours", () => {
   });
 
   it("lists in the legend only the Sections that have Terms, in order, with their title and colour", () => {
-    const entries = legendEntries(sections, { a: { section: "architectures", sectionName: "Architectures" }, b: { section: "fundamentals", sectionName: "Fundamentals" } });
-    expect(entries.map((e) => e.slug)).toEqual(["fundamentals", "architectures"]);
-    expect(entries.map((e) => e.name)).toEqual(["Fundamentals", "Architectures"]);
-    expect(entries[1]!.colour).toBe(sectionColours(sections)["architectures"]);
+    const items = legendItems(sections, { a: { section: "architectures", sectionName: "Architectures" }, b: { section: "fundamentals", sectionName: "Fundamentals" } });
+    expect(items.map((i) => i.slug)).toEqual(["fundamentals", "architectures"]);
+    expect(items.map((i) => i.name)).toEqual(["Fundamentals", "Architectures"]);
+    expect(items[1]!.colour).toBe(sectionColours(sections)["architectures"]);
   });
 });
 

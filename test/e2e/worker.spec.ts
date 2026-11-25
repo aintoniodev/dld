@@ -127,6 +127,26 @@ test.describe("routing under the base path", () => {
     }
   });
 
+  test("redirects a dotted, extension-less path to its trailing-slash form, but serves real assets as files", async ({ page, request }) => {
+    // A segment with a dot is not necessarily a file: `v1.0` is Term-like, `.js` is an asset.
+    for (const [from, to] of [
+      [`${BASE}/terms/v1.0`, `${BASE}/terms/v1.0/`],
+      [`${BASE}/terms/v1.0?term=attention`, `${BASE}/terms/v1.0/?term=attention`],
+    ] as const) {
+      const response = await request.get(from, { maxRedirects: 0 });
+      expect(response.status(), from).toBe(308);
+      expect(response.headers()["location"], from).toBe(to);
+    }
+
+    // Real assets are served as files, never redirected.
+    await page.goto(`${BASE}/`);
+    const script = await page.evaluate(() => document.querySelector<HTMLScriptElement>("script[src]")?.src ?? "");
+    for (const url of [script, `${BASE}/favicon.svg`]) {
+      const response = await request.get(url, { maxRedirects: 0 });
+      expect(response.status(), url).toBe(200);
+    }
+  });
+
   test("caches fingerprinted assets for a year and revalidates pages", async ({ page, request }) => {
     await page.goto(`${BASE}/`);
     const script = await page.evaluate(() => document.querySelector<HTMLScriptElement>("script[src]")?.src ?? "");

@@ -2,7 +2,8 @@
 // (`setHighlight`) and keeps the query in `?q=`. Plain DOM, so it works whether or not the graph has mounted.
 import { openTerm, setHighlight } from "../graph/store.ts";
 import { syncLanguageLinks } from "../site/language-links.ts";
-import { readQueryParam, search, withQueryParam, type SearchEntry } from "./match.ts";
+import { readQueryParam, withQueryParam } from "../site/url-state.ts";
+import { search, type SearchRecord } from "./match.ts";
 
 /** Wires up the server-rendered search form `form` (see `SearchBox.astro`). Hides it again if the index can't be loaded. */
 export async function mountSearch(form: HTMLFormElement) {
@@ -12,7 +13,7 @@ export async function mountSearch(form: HTMLFormElement) {
   const list = form.querySelector<HTMLElement>(".search-results");
   if (!src || !input || !status || !list) return;
 
-  let entries: readonly SearchEntry[] | null = null;
+  let terms: readonly SearchRecord[] | null = null;
   const names = new Map<string, string>();
 
   const countText = (count: number) => {
@@ -22,7 +23,7 @@ export async function mountSearch(form: HTMLFormElement) {
 
   /** Re-runs the search for the box's text and updates the graph, the count and the result list. */
   const apply = () => {
-    const matches = entries ? search(entries, input.value) : null;
+    const matches = terms ? search(terms, input.value) : null;
     setHighlight(matches);
     status.textContent = matches ? countText(matches.length) : "";
     list.replaceChildren(
@@ -59,7 +60,7 @@ export async function mountSearch(form: HTMLFormElement) {
     const first = list.querySelector<HTMLElement>("button[data-term]")?.dataset["term"];
     if (first) openTerm(first);
   });
-  // Back/forward can land on an entry with another query.
+  // Back/forward can land on a state with another query.
   addEventListener("popstate", () => {
     input.value = readQueryParam(location.search);
     syncLanguageLinks();
@@ -69,11 +70,11 @@ export async function mountSearch(form: HTMLFormElement) {
   try {
     const response = await fetch(src);
     if (!response.ok) return;
-    entries = (await response.json()) as SearchEntry[];
+    terms = (await response.json()) as SearchRecord[];
   } catch {
     return;
   }
-  for (const { slug, name } of entries) names.set(slug, name);
+  for (const { slug, name } of terms) names.set(slug, name);
   form.hidden = false;
   syncLanguageLinks();
   apply();

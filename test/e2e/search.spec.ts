@@ -29,7 +29,7 @@ test.describe("search (Spanish)", () => {
     await expect(graph(page).locator(".node.is-focus")).toHaveCount(count);
     await expect(graph(page).locator(".node.is-dim").first()).toBeVisible();
     // Connections of the matches are lit: attention shares one with softmax.
-    await expect(graph(page).locator('[data-edge="attention--softmax"]')).toHaveClass(/is-lit/);
+    await expect(graph(page).locator('[data-connection="attention--softmax"]')).toHaveClass(/is-lit/);
     expect(count).toBeLessThan(total);
   });
 
@@ -174,7 +174,7 @@ test.describe("search index", () => {
       expect(response.status()).toBe(200);
       const index = (await response.json()) as { slug: string; name: string; text: string }[];
       expect(index.length).toBeGreaterThan(10);
-      expect(index.find((entry) => entry.slug === "attention")?.name).toBe("Attention");
+      expect(index.find((record) => record.slug === "attention")?.name).toBe("Attention");
     }
   });
 });

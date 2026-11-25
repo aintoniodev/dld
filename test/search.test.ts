@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { normalize, readQueryParam, search, withQueryParam, type SearchEntry } from "../src/search/match.ts";
+import { normalize, search, type SearchRecord } from "../src/search/match.ts";
+import { readQueryParam, withQueryParam } from "../src/site/url-state.ts";
 import { buildSearchIndex, plainText } from "../src/site/search-index.ts";
 import type { Dictionary, Term } from "../src/content/index.ts";
 import { carryParams } from "../src/site/language-links.ts";
 
-const entries: SearchEntry[] = [
+const terms: SearchRecord[] = [
   { slug: "softmax", name: "Softmax", text: "Convierte puntuaciones en probabilidades que suman uno." },
   { slug: "attention", name: "Attention", text: "La attention (mezclar información prestando atención a lo relevante) construye cada salida como una media ponderada." },
   { slug: "dropout", name: "Dropout", text: "Apaga neuronas al azar durante el entrenamiento para reducir el overfitting (memorizar los datos de entrenamiento)." },
@@ -21,37 +22,37 @@ describe("normalize", () => {
 
 describe("search", () => {
   it("returns null for an empty or blank query: no search, nothing highlighted", () => {
-    expect(search(entries, "")).toBeNull();
-    expect(search(entries, "   ")).toBeNull();
+    expect(search(terms, "")).toBeNull();
+    expect(search(terms, "   ")).toBeNull();
   });
 
   it("matches the Term's name", () => {
-    expect(search(entries, "drop")).toEqual(["dropout"]);
+    expect(search(terms, "drop")).toEqual(["dropout"]);
   });
 
   it("matches the definition", () => {
-    expect(search(entries, "probabilidades")).toEqual(["softmax"]);
+    expect(search(terms, "probabilidades")).toEqual(["softmax"]);
   });
 
   it("matches an English Term name together with Spanish definition text", () => {
-    expect(search(entries, "attention ponderada")).toEqual(["attention"]);
-    expect(search(entries, "dropout memorizar")).toEqual(["dropout"]);
+    expect(search(terms, "attention ponderada")).toEqual(["attention"]);
+    expect(search(terms, "dropout memorizar")).toEqual(["dropout"]);
   });
 
   it("is accent-insensitive in both directions", () => {
-    expect(search(entries, "atencion")).toEqual(["attention", "transformer"]);
-    expect(search(entries, "ATENCIÓN")).toEqual(["attention", "transformer"]);
-    expect(search(entries, "recurrencia")).toEqual(["transformer"]);
+    expect(search(terms, "atencion")).toEqual(["attention", "transformer"]);
+    expect(search(terms, "ATENCIÓN")).toEqual(["attention", "transformer"]);
+    expect(search(terms, "recurrencia")).toEqual(["transformer"]);
   });
 
   it("requires every word of the query, in any order", () => {
-    expect(search(entries, "media ponderada")).toEqual(["attention"]);
-    expect(search(entries, "ponderada media")).toEqual(["attention"]);
-    expect(search(entries, "media softmax")).toEqual([]);
+    expect(search(terms, "media ponderada")).toEqual(["attention"]);
+    expect(search(terms, "ponderada media")).toEqual(["attention"]);
+    expect(search(terms, "media softmax")).toEqual([]);
   });
 
   it("ranks name matches before definition matches, then keeps dictionary order", () => {
-    const list: SearchEntry[] = [
+    const list: SearchRecord[] = [
       { slug: "a", name: "Alpha", text: "mentions beta here" },
       { slug: "b", name: "Beta", text: "plain" },
       { slug: "c", name: "Gamma", text: "also beta" },
@@ -60,7 +61,7 @@ describe("search", () => {
   });
 
   it("finds nothing for a word that is nowhere", () => {
-    expect(search(entries, "zzz")).toEqual([]);
+    expect(search(terms, "zzz")).toEqual([]);
   });
 });
 
@@ -115,7 +116,7 @@ describe("buildSearchIndex", () => {
   });
   const dictionary = { terms: [term("a", "Alpha"), term("b", "Beta")] } as unknown as Dictionary;
 
-  it("has one entry per Term, in dictionary order, with the active language's text", () => {
+  it("has one record per Term, in dictionary order, with the active language's text", () => {
     const es = buildSearchIndex(dictionary, "es");
     expect(es.map((e) => e.slug)).toEqual(["a", "b"]);
     expect(es[0]?.name).toBe("Alpha");
