@@ -48,6 +48,13 @@ const next = adjacentSlug(order, slug, 1);
     <h1 id="term-page-name">{term.name}</h1>
     <Fragment set:html={html} />
 
+    <!-- The small graph of this Term's Connections. Hidden until the script has the graph on screen: without
+         JavaScript or WebGL the "Connects to" links above give the same way in. -->
+    <section class="term-page-neighbours" hidden aria-labelledby="term-page-neighbours-title" data-term-graph data-slug={slug} data-src={`${import.meta.env.BASE_URL}data/${lang}.json`}>
+      <h2 id="term-page-neighbours-title">{ui.termGraphTitle}</h2>
+      <div class="term-page-neighbours-graph"></div>
+    </section>
+
     <div
       class="term-page-share"
       hidden
@@ -90,5 +97,6 @@ const next = adjacentSlug(order, slug, 1);
   </article>
   <script>
     import "../scripts/term-share.ts";
+    import "../scripts/term-graph.ts";
   </script>
 </Base>

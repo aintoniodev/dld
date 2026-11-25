@@ -66,6 +66,11 @@ export interface UiStrings {
   viewInGraph: string;
   /** Names the previous/next links of a Term page. */
   termNavigation: string;
+  /** Heading of the small graph on a Term page. */
+  termGraphTitle: string;
+  /** Accessible name and description of that small graph. */
+  termGraphLabel: string;
+  termGraphHint: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -126,6 +131,9 @@ export const UI: Record<Lang, UiStrings> = {
     readFullEntry: "Leer entrada completa",
     viewInGraph: "Ver en el grafo",
     termNavigation: "Navegación entre términos",
+    termGraphTitle: "Conexiones en el grafo",
+    termGraphLabel: "Grafo de las conexiones directas del término",
+    termGraphHint: "El término y sus conexiones directas, coloreados por sección. Pulsa un nodo para abrir su página.",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -184,6 +192,9 @@ export const UI: Record<Lang, UiStrings> = {
     readFullEntry: "Read full entry",
     viewInGraph: "View in the graph",
     termNavigation: "Term navigation",
+    termGraphTitle: "Connections in the graph",
+    termGraphLabel: "Graph of the Term's direct Connections",
+    termGraphHint: "The Term and its direct Connections, coloured by Section. Select a node to open its page.",
   },
 };
 

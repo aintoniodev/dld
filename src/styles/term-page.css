@@ -122,3 +122,19 @@
   font-size: 1.25rem;
   font-weight: 700;
 }
+
+/* The small graph of this Term's Connections. */
+.term-page-neighbours {
+  margin-top: 2rem;
+}
+
+.term-page-neighbours-graph {
+  height: 18rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+
+.term-page-neighbours-graph .graph {
+  height: 100%;
+}
