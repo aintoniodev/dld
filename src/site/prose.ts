@@ -1,8 +1,7 @@
 import katex from "katex";
 import { marked } from "marked";
 import type { Term } from "../content/index.ts";
-
-const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
+import { replaceTermLinks } from "../content/links.ts";
 
 function escapeHtml(text: string): string {
   return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
@@ -14,10 +13,9 @@ export type TermHref = (slug: string) => string;
 const anchorHref: TermHref = (slug) => `#${slug}`;
 
 function linkTerms(markdown: string, termsBySlug: ReadonlyMap<string, Term>, href: TermHref): string {
-  return markdown.replace(TERM_LINK, (_match, slug: string, text?: string) => {
-    const target = slug.trim();
-    const label = text?.trim() || termsBySlug.get(target)?.name || target;
-    return `<a href="${escapeHtml(href(target))}" data-term="${escapeHtml(target)}">${escapeHtml(label)}</a>`;
+  return replaceTermLinks(markdown, ({ slug, text }) => {
+    const label = text?.trim() || termsBySlug.get(slug)?.name || slug;
+    return `<a href="${escapeHtml(href(slug))}" data-term="${escapeHtml(slug)}">${escapeHtml(label)}</a>`;
   });
 }
 

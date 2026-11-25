@@ -2,6 +2,9 @@ import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import katex from "katex";
 import { parse as parseYaml } from "yaml";
+import { parseTermLinks, termLinks } from "./links.ts";
+
+export { termLinks, type TermLink } from "./links.ts";
 
 export const LANGS = ["es", "en"] as const;
 export type Lang = (typeof LANGS)[number];
@@ -68,22 +71,6 @@ export interface ValidationError {
 export type LoadResult =
   | { ok: true; dictionary: Dictionary }
   | { ok: false; errors: ValidationError[] };
-
-const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
-
-/** Every Term link in Markdown, in order of appearance: its slug, its custom text (if any) and its source text. */
-function termLinkParts(markdown: string): { slug: string; text: string | undefined; source: string }[] {
-  return [...markdown.matchAll(TERM_LINK)].map((m) => ({
-    slug: m[1]!.trim(),
-    text: m[2],
-    source: m[0],
-  }));
-}
-
-/** Term slugs linked from Markdown with `[[slug]]` or `[[slug|text]]`, in order of appearance. */
-export function termLinks(markdown: string): string[] {
-  return termLinkParts(markdown).map((link) => link.slug);
-}
 
 const BODY_HEADINGS = {
   Intuition: "intuition",
@@ -270,7 +257,7 @@ function checkReferences(
     for (const lang of LANGS) {
       const file = `terms/${term.slug}/${lang}.mdx`;
       const text = PROSE_FIELDS.map((f) => term.content[lang][f] ?? "").join("\n");
-      const links = termLinkParts(text);
+      const links = parseTermLinks(text);
       for (const slug of new Set(links.map((l) => l.slug))) {
         if (!termSlugs.has(slug)) errors.add(file, `Link to unknown Term "${slug}"`);
       }
