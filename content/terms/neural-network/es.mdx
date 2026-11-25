@@ -4,7 +4,7 @@ short: Modelo formado por capas de unidades sencillas; cada una calcula una suma
 
 Una neural network (red de unidades de cálculo organizadas en capas) convierte una entrada en una salida haciéndola pasar por una serie de capas apiladas. Cada capa contiene un conjunto de unidades, también llamadas neurons (neuronas). Cada unidad multiplica sus entradas por unos pesos aprendidos, las suma junto con un sesgo y aplica al resultado una [[activation-function|activation function]]. Lo que sale de una capa entra en la siguiente, y la última da la predicción: una probabilidad por clase, un solo número o una puntuación para cada palabra que podría venir después.
 
-Los pesos empiezan siendo aleatorios y se aprenden a partir de los datos. Una [[loss-function|loss function]] puntúa las predicciones, la [[backpropagation|backpropagation]] calcula cómo influye cada peso en esa puntuación y el [[gradient-descent|gradient descent]] ajusta los pesos para reducirla. La disposición más sencilla, en la que cada unidad se conecta con todas las de la capa siguiente, es el [[multilayer-perceptron|multilayer perceptron]]. Otras familias cambian el cableado: las [[convolutional-neural-network|convolutional neural networks]] comparten pesos entre las posiciones de una imagen, las [[recurrent-neural-network|recurrent neural networks]] los reutilizan paso a paso en el tiempo y el [[transformer]] combina posiciones mediante [[attention|attention]].
+Los pesos empiezan siendo aleatorios y se aprenden a partir de los datos. Una [[loss-function|loss function]] puntúa las predicciones, la [[backpropagation|backpropagation]] calcula cómo influye cada peso en esa puntuación y el [[gradient-descent|gradient descent]] ajusta los pesos para reducirla. La disposición más sencilla, en la que cada unidad se conecta con todas las de la capa siguiente, es el [[multilayer-perceptron|multilayer perceptron]]. Otras familias cambian el cableado: las [[convolutional-neural-network|convolutional neural networks]] comparten pesos entre las posiciones de una imagen, las [[recurrent-neural-network|recurrent neural networks]] los reutilizan paso a paso en el tiempo y el [[transformer|transformer]] combina posiciones mediante [[attention|attention]].
 
 Sin la activation function, cualquier pila de capas se reduciría a una sola transformación lineal y la profundidad no aportaría nada. Con ella, una red lo bastante ancha o profunda puede aproximar una enorme variedad de funciones. El deep learning estudia las redes con muchas capas, y casi todos los modelos de sus artículos son neural networks de un tipo u otro. El nombre viene de una analogía vaga con las neuronas del cerebro; las redes actuales le deben poco a la biología.
 
@@ -14,7 +14,7 @@ Una cadena de oficinistas: cada uno lee las notas que le llegan de la mesa anter
 
 ## Heard in the wild
 
-— A: La red no aprende nada, la loss está plana desde el principio.
+— A: La red no aprende nada, la pérdida está plana desde el principio.
 — B: Te has dejado la ReLU entre capas. Ahora es una sola capa lineal, solo que más cara.
 
 ## Avoid
