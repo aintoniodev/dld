@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adjacentSlug, edgeId, emphasis, formatPosition, positionOf } from "../src/graph/model.ts";
+import { adjacentSlug, carouselIndexAt, edgeId, emphasis, formatPosition, isNearSlide, positionOf } from "../src/graph/model.ts";
 import { readTermParam, withTermParam } from "../src/graph/url.ts";
 
 const order = ["softmax", "dropout", "attention"];
@@ -74,5 +74,26 @@ describe("emphasis", () => {
 
   it("lights up nothing when no Term is focused", () => {
     expect(emphasis(new Set(), edges)).toEqual({ near: new Set(), edges: new Set() });
+  });
+});
+
+describe("carousel position", () => {
+  it("picks the slide nearest to the scroll position", () => {
+    expect(carouselIndexAt(0, 375, 35)).toBe(0);
+    expect(carouselIndexAt(375 * 3 + 100, 375, 35)).toBe(3);
+    expect(carouselIndexAt(375 * 3 + 200, 375, 35)).toBe(4);
+  });
+
+  it("stays inside the slides and tolerates an unmeasured width", () => {
+    expect(carouselIndexAt(-50, 375, 35)).toBe(0);
+    expect(carouselIndexAt(99999, 375, 35)).toBe(34);
+    expect(carouselIndexAt(100, 0, 35)).toBe(0);
+  });
+
+  it("keeps full content only for the slides near the open one", () => {
+    expect(isNearSlide(5, 5)).toBe(true);
+    expect(isNearSlide(7, 5)).toBe(true);
+    expect(isNearSlide(8, 5)).toBe(false);
+    expect(isNearSlide(2, 5)).toBe(false);
   });
 });

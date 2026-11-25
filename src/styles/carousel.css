@@ -1,0 +1,51 @@
+/*
+ * The phone's panel (ADR 0005): under about 800px the panel is a sheet over the lower part of the screen, holding a
+ * horizontal scroll-snap row with one slide per Term. The graph stays in view above it.
+ * Keep the width in step with NARROW_QUERY in src/graph/useNarrowScreen.ts.
+ */
+
+@media (max-width: 49.99rem) {
+  .carousel {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 10;
+    display: flex;
+    height: 72svh;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    border-top: 1px solid var(--line-strong);
+    border-radius: 1rem 1rem 0 0;
+    background: var(--panel);
+    outline: none;
+    animation: sheet-rise var(--dur-panel) var(--ease-out);
+  }
+
+  .carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Each slide is a whole panel: its own colours, its own vertical scroll. */
+  .carousel > .panel {
+    position: relative;
+    inset: auto;
+    flex: 0 0 100%;
+    width: 100%;
+    height: 100%;
+    border-left: 0;
+    scroll-snap-align: start;
+    scroll-snap-stop: always; /* a fast fling lands on the next Term, not three further on */
+    overscroll-behavior-x: auto; /* a sideways swipe on a slide must pass up to the row (the panel's `contain` would stop it) */
+    animation: none;
+  }
+}
+
+@keyframes sheet-rise {
+  from {
+    transform: translateY(100%);
+  }
+}

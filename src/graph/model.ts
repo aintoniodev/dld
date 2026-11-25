@@ -39,3 +39,17 @@ export function emphasis(
 export function edgeId(source: string, target: string): string {
   return `${source}--${target}`;
 }
+
+/** The slide a horizontal snap carousel shows at `scrollLeft`: the one nearest to it, kept inside `count` slides of `width` each. */
+export function carouselIndexAt(scrollLeft: number, width: number, count: number): number {
+  if (width <= 0 || count <= 0) return 0;
+  return Math.min(count - 1, Math.max(0, Math.round(scrollLeft / width)));
+}
+
+/** How many slides either side of the open one keep their full content, so a swipe always reveals a real Term. */
+export const CAROUSEL_REACH = 2;
+
+/** Whether the slide at `index` is close enough to the open one to be filled in. */
+export function isNearSlide(index: number, open: number): boolean {
+  return Math.abs(index - open) <= CAROUSEL_REACH;
+}
