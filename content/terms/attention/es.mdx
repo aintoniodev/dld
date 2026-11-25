@@ -2,11 +2,11 @@
 short: Permite que cada posición de una secuencia recoja información de las demás, dando más peso a las que parecen más relevantes.
 ---
 
-La atención (*attention*) construye cada salida como una media ponderada de un conjunto de entradas, y los pesos dependen de lo que contiene cada una. Toda entrada aporta una clave, que describe lo que ofrece, y un valor, que lleva su contenido. La posición que se está calculando aporta una consulta, que describe lo que busca. El modelo puntúa la consulta frente a cada clave con un producto escalar, convierte esas puntuaciones en pesos que suman uno mediante una [[softmax|softmax]] y suma los valores ponderados por esos pesos. Antes, las puntuaciones se dividen por la raíz cuadrada del tamaño de los vectores, para que con vectores largos no acabe casi todo el peso en una sola entrada. Esta versión se conoce como atención de producto escalar escalado.
+La attention (mezclar información de varias entradas según lo relevante que sea cada una) construye cada salida como una media ponderada de un conjunto de entradas, y los pesos dependen de lo que contiene cada una. Toda entrada aporta una key (clave), que describe lo que ofrece, y un value (valor), que lleva su contenido. La posición que se está calculando aporta una query (consulta), que describe lo que busca. El modelo puntúa la query frente a cada key con un producto escalar, convierte esas puntuaciones en pesos que suman uno mediante una [[softmax|softmax]] y suma los values ponderados por esos pesos. Antes, las puntuaciones se dividen por la raíz cuadrada del tamaño de los vectores, para que con vectores largos no acabe casi todo el peso en una sola entrada. Esta versión se conoce como scaled dot-product attention.
 
-Las consultas, las claves y los valores salen de las entradas a través de matrices de pesos aprendidas, así que es el entrenamiento el que decide qué cuenta como relevante. Si las consultas vienen de una secuencia y las claves y los valores de otra, como cuando un modelo de traducción vuelve a mirar la frase original mientras escribe, se habla de atención cruzada. Si las tres vienen de la misma secuencia, es [[self-attention|autoatención]], el núcleo del [[transformer|Transformer]].
+Las queries, las keys y los values salen de las entradas a través de matrices de pesos aprendidas, así que es el entrenamiento el que decide qué cuenta como relevante. Si las queries vienen de una secuencia y las keys y los values de otra, como cuando un modelo de traducción vuelve a mirar la frase original mientras escribe, se habla de cross-attention (attention entre dos secuencias distintas). Si las tres vienen de la misma secuencia, es [[self-attention|self-attention]], el núcleo del [[transformer|transformer]].
 
-La atención se incorporó primero a las [[recurrent-neural-network|redes recurrentes]] para traducción automática, de modo que el modelo ya no tuviera que meter una frase entera en un único vector de tamaño fijo antes de traducirla. Hoy es la forma principal en que los modelos combinan información entre posiciones en texto, imágenes y audio.
+La attention se incorporó primero a las [[recurrent-neural-network|recurrent neural networks]] para traducción automática, de modo que el modelo ya no tuviera que meter una frase entera en un único vector de tamaño fijo antes de traducirla. Hoy es la forma principal en que los modelos combinan información entre posiciones en texto, imágenes y audio.
 
 ## Intuition
 
@@ -14,9 +14,9 @@ Buscar respuestas en una biblioteca: llevas una pregunta, la comparas con el ró
 
 ## Heard in the wild
 
-— A: Todas las cabezas le meten casi toda la atención al primer token. ¿Está roto el modelo?
+— A: Todas las heads le meten casi toda la attention al primer token. ¿Está roto el modelo?
 — B: Seguramente no. Cuando nada del contexto les sirve, aparcan ahí el peso que les sobra.
 
 ## Avoid
 
-Leer los pesos de atención como «aquello en lo que el modelo basó su respuesta». Muestran por dónde se movió la información dentro de una capa, que no es lo mismo que explicar por qué el modelo dio esa salida.
+Leer los pesos de la attention como «aquello en lo que el modelo basó su respuesta». Muestran por dónde se movió la información dentro de una capa, que no es lo mismo que explicar por qué el modelo dio esa salida.
