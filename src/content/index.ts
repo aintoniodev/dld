@@ -3,8 +3,9 @@ import { join } from "node:path";
 import katex from "katex";
 import { parse as parseYaml } from "yaml";
 
-export const LANGS = ["es", "en"] as const;
-export type Lang = (typeof LANGS)[number];
+import { LANGS, type Lang } from "./langs.ts";
+
+export { LANGS, type Lang };
 
 export interface Section {
   slug: string;

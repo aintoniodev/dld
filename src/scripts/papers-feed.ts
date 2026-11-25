@@ -1,6 +1,6 @@
 // The Papers feed: the address bar and the language toggle follow the Paper on screen.
 // Scroll snapping is plain CSS; without this script the feed still scrolls and every link works.
-import { LANGS } from "../content/index.ts";
+import { LANGS } from "../content/langs.ts";
 
 const feed = document.querySelector<HTMLElement>("[data-papers-feed]");
 const items = [...document.querySelectorAll<HTMLElement>(".paper-item")];
