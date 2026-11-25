@@ -1,7 +1,7 @@
-// Build-time search index: one list of entries per language (`/data/search/<lang>.json`).
+// Build-time search index: one list of terms per language (`/data/search/<lang>.json`).
 // The client searches it with `src/search/match.ts`; it never sees the content files.
 import type { Dictionary, Lang, Term } from "../content/index.ts";
-import type { SearchEntry } from "../search/match.ts";
+import type { SearchRecord } from "../search/match.ts";
 import { renderProse } from "./prose.ts";
 
 const ENTITIES: Record<string, string> = { "&amp;": "&", "&lt;": "<", "&gt;": ">", "&quot;": '"', "&#39;": "'" };
@@ -16,8 +16,8 @@ export function plainText(markdown: string, termsBySlug: ReadonlyMap<string, Ter
     .trim();
 }
 
-/** One entry per Term, in dictionary order, with the name and the short and full definition in `lang`. */
-export function buildSearchIndex(dictionary: Pick<Dictionary, "terms">, lang: Lang): SearchEntry[] {
+/** One record per Term, in dictionary order, with the name and the short and full definition in `lang`. */
+export function buildSearchIndex(dictionary: Pick<Dictionary, "terms">, lang: Lang): SearchRecord[] {
   const termsBySlug = new Map(dictionary.terms.map((term) => [term.slug, term]));
   return dictionary.terms.map((term) => {
     const { short, definition } = term.content[lang];

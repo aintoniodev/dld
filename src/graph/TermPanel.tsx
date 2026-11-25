@@ -10,7 +10,7 @@ interface Props {
   onClose(): void;
 }
 
-/** The side panel: the Term's whole entry, with prev/next and close. */
+/** The side panel: the whole Term, with prev/next and close. */
 export function TermPanel({ data, slug, onOpen, onClose }: Props) {
   const { ui } = data;
   const term = data.terms[slug];

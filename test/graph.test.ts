@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { adjacentSlug, edgeId, emphasis, nodeRadius, positionOf } from "../src/graph/model.ts";
-import { readTermParam, withTermParam } from "../src/graph/url.ts";
+import { adjacentSlug, connectionId, emphasis, nodeRadius, positionOf } from "../src/graph/model.ts";
+import { readTermParam, withTermParam } from "../src/site/url-state.ts";
 
 const order = ["softmax", "dropout", "attention"];
 
@@ -59,26 +59,26 @@ describe("term URL state", () => {
 });
 
 describe("emphasis", () => {
-  const edges = [
+  const connections = [
     { source: "attention", target: "softmax" },
     { source: "attention", target: "transformer" },
     { source: "dropout", target: "overfitting" },
   ];
 
-  it("lights up the edges that touch a focused Term and marks the Terms at their far ends as near", () => {
-    const result = emphasis(new Set(["attention"]), edges);
+  it("lights up the connections that touch a focused Term and marks the Terms at their far ends as near", () => {
+    const result = emphasis(new Set(["attention"]), connections);
 
-    expect(result.edges).toEqual(new Set([edgeId("attention", "softmax"), edgeId("attention", "transformer")]));
+    expect(result.connections).toEqual(new Set([connectionId("attention", "softmax"), connectionId("attention", "transformer")]));
     expect(result.near).toEqual(new Set(["softmax", "transformer"]));
   });
 
   it("does not mark a focused Term as near, even when two focused Terms are connected", () => {
-    const result = emphasis(new Set(["attention", "softmax"]), edges);
+    const result = emphasis(new Set(["attention", "softmax"]), connections);
 
     expect(result.near).toEqual(new Set(["transformer"]));
   });
 
   it("lights up nothing when no Term is focused", () => {
-    expect(emphasis(new Set(), edges)).toEqual({ near: new Set(), edges: new Set() });
+    expect(emphasis(new Set(), connections)).toEqual({ near: new Set(), connections: new Set() });
   });
 });

@@ -1,4 +1,4 @@
-import { legendEntries } from "./sections.ts";
+import { legendItems } from "./sections.ts";
 import { pagePreferences, type Preferences } from "./preferences.ts";
 import { sounds } from "./sounds.ts";
 import type { GraphData } from "./types.ts";
@@ -13,7 +13,7 @@ interface Props {
 export function Toolbar({ data, preferences, onAbout }: Props) {
   const { ui } = data;
   const store = pagePreferences();
-  const legend = preferences.colourBySection ? legendEntries(data.sections, data.terms) : [];
+  const legend = preferences.colourBySection ? legendItems(data.sections, data.terms) : [];
 
   const toggleColour = () => {
     store.setColourBySection(!preferences.colourBySection);
@@ -33,10 +33,10 @@ export function Toolbar({ data, preferences, onAbout }: Props) {
     <div className="graph-tools">
       {legend.length > 0 && (
         <ul className="legend" aria-label={ui.sectionLegend}>
-          {legend.map((entry) => (
-            <li key={entry.slug}>
-              <span className="legend-swatch" style={{ background: entry.colour }} aria-hidden="true" />
-              {entry.name}
+          {legend.map((item) => (
+            <li key={item.slug}>
+              <span className="legend-swatch" style={{ background: item.colour }} aria-hidden="true" />
+              {item.name}
             </li>
           ))}
         </ul>

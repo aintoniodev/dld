@@ -3,11 +3,12 @@ import type { Dictionary, Lang } from "../content/index.ts";
 import type { GraphData, PanelTerm } from "../graph/types.ts";
 import { labelTermLinks, termToMarkdown } from "../graph/markdown.ts";
 import { UI } from "./i18n.ts";
+import { termHref } from "./url-state.ts";
 import { renderDialogue, renderFormula, renderProse } from "./prose.ts";
 
 /** The URL of the page in `lang` with `slug` open in the panel (`?term=`), under the base path. */
-export function termHref(lang: Lang, slug: string): string {
-  return `${getRelativeLocaleUrl(lang)}?term=${encodeURIComponent(slug)}`;
+export function termHrefInLang(lang: Lang, slug: string): string {
+  return termHref(getRelativeLocaleUrl(lang), slug);
 }
 
 /** Everything the graph and the panel need for one language, ready to serialise. */
@@ -16,7 +17,7 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
   const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
   const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
   const sectionNames = new Map(sections.map((section) => [section.slug, section.name]));
-  const href = (slug: string) => termHref(lang, slug);
+  const href = (slug: string) => termHrefInLang(lang, slug);
 
   const ui = UI[lang];
   const nameOf = (slug: string) => termsBySlug.get(slug)?.name ?? slug;
@@ -68,7 +69,7 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
     sections: sections.map((section) => section.slug),
     order: terms.map((term) => term.slug),
     nodes: terms.map((term) => ({ slug: term.slug, name: term.name, section: term.section, degree: term.connectsTo.length })),
-    edges: connections.map(({ source, target }) => ({ source, target })),
+    connections: connections.map(({ source, target }) => ({ source, target })),
     terms: panelTerms,
   };
 }

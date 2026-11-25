@@ -6,7 +6,7 @@
   --accent: #1f5f8b;
   --rule: #d9d4ca;
   --surface: #f2efe8;
-  --edge: #b9b2a4;
+  --connection: #b9b2a4;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -17,7 +17,7 @@
     --accent: #7db8e0;
     --rule: #3a372e;
     --surface: #1f1d16;
-    --edge: #4d493d;
+    --connection: #4d493d;
   }
 }
 
@@ -164,12 +164,12 @@ h2 {
   display: block;
 }
 
-.edge {
-  stroke: var(--edge);
+.connection {
+  stroke: var(--connection);
   stroke-width: 1;
 }
 
-.edge.is-lit {
+.connection.is-lit {
   stroke: var(--accent);
   stroke-width: 1.75;
 }
@@ -220,7 +220,7 @@ h2 {
 
 @media (prefers-reduced-motion: no-preference) {
   .node,
-  .edge {
+  .connection {
     transition: opacity 0.2s;
   }
 }

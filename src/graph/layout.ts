@@ -2,7 +2,7 @@
 // it moves node objects and reports each tick.
 import { forceCollide, forceLink, forceManyBody, forceSimulation, forceX, forceY, type Simulation } from "d3-force";
 import { nodeRadius } from "./model.ts";
-import type { GraphEdge, GraphNode } from "./types.ts";
+import type { GraphConnection, GraphNode } from "./types.ts";
 
 export interface LayoutNode {
   slug: string;
@@ -15,7 +15,7 @@ export interface LayoutNode {
 
 export interface Layout {
   nodes: LayoutNode[];
-  edges: { source: LayoutNode; target: LayoutNode }[];
+  connections: { source: LayoutNode; target: LayoutNode }[];
   resize(width: number, height: number): void;
   stop(): void;
 }
@@ -25,7 +25,7 @@ const LABEL_HEIGHT = 18;
 
 export function createLayout(
   graphNodes: readonly GraphNode[],
-  graphEdges: readonly GraphEdge[],
+  graphConnections: readonly GraphConnection[],
   size: { width: number; height: number },
   options: { animate: boolean; onTick: () => void },
 ): Layout {
@@ -38,7 +38,7 @@ export function createLayout(
     y: size.height / 2 + 14 * Math.sqrt(i + 0.5) * Math.sin(i * 2.399963),
   }));
   const bySlug = new Map(nodes.map((node) => [node.slug, node]));
-  const edges = graphEdges.flatMap(({ source, target }) => {
+  const connections = graphConnections.flatMap(({ source, target }) => {
     const a = bySlug.get(source);
     const b = bySlug.get(target);
     return a && b ? [{ source: a, target: b }] : [];
@@ -46,7 +46,7 @@ export function createLayout(
 
   let { width, height } = size;
   const simulation: Simulation<LayoutNode, undefined> = forceSimulation(nodes)
-    .force("link", forceLink<LayoutNode, { source: LayoutNode; target: LayoutNode }>(edges).strength(0.5))
+    .force("link", forceLink<LayoutNode, { source: LayoutNode; target: LayoutNode }>(connections).strength(0.5))
     .force("charge", forceManyBody())
     .force("collide", forceCollide<LayoutNode>().iterations(2))
     .force("x", forceX().strength(0.035))
@@ -89,7 +89,7 @@ export function createLayout(
 
   return {
     nodes,
-    edges,
+    connections,
     resize(newWidth, newHeight) {
       width = newWidth;
       height = newHeight;

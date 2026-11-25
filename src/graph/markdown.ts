@@ -1,6 +1,7 @@
-// A Term's entry as Markdown, for the "copy as Markdown" button. Pure text in, text out.
+// A Term as Markdown, for the "copy as Markdown" button. Pure text in, text out.
 // Built at deploy time (so the page ships no Markdown logic for it) with Term links kept as
 // `[[slug|label]]`; the browser turns them into real links once it knows the site's address.
+import { replaceTermLinks } from "../content/links.ts";
 
 export interface MarkdownTerm {
   slug: string;
@@ -29,9 +30,7 @@ export interface MarkdownLabels {
   siteTitle: string;
 }
 
-const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
-
-/** The Term's entry in one language, with the headings in `labels`. Term links stay as `[[slug|label]]`. */
+/** The Term in one language, with the headings in `labels`. Term links stay as `[[slug|label]]`. */
 export function termToMarkdown(term: MarkdownTerm, labels: MarkdownLabels): string {
   const blocks = [
     `# ${term.name}`,
@@ -59,16 +58,10 @@ export function termToMarkdown(term: MarkdownTerm, labels: MarkdownLabels): stri
 
 /** Turns `[[slug|text]]` and `[[slug]]` into Markdown links to `href(slug)`. */
 export function resolveTermLinks(markdown: string, href: (slug: string) => string): string {
-  return markdown.replace(TERM_LINK, (_match, slug: string, text?: string) => {
-    const target = slug.trim();
-    return `[${text?.trim() || target}](${href(target)})`;
-  });
+  return replaceTermLinks(markdown, ({ slug, text }) => `[${text?.trim() || slug}](${href(slug)})`);
 }
 
 /** Spells out every `[[slug]]` as `[[slug|Name]]`, so a Term link always carries its label. */
 export function labelTermLinks(markdown: string, nameOf: (slug: string) => string): string {
-  return markdown.replace(TERM_LINK, (_match, slug: string, text?: string) => {
-    const target = slug.trim();
-    return `[[${target}|${text?.trim() || nameOf(target)}]]`;
-  });
+  return replaceTermLinks(markdown, ({ slug, text }) => `[[${slug}|${text?.trim() || nameOf(slug)}]]`);
 }
