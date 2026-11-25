@@ -1,11 +1,16 @@
 import { expect, test, type Page } from "@playwright/test";
 import { BASE } from "./helpers.ts";
 
-import { picture, panel } from "./graph-helpers.ts";
+import { canvas, picture, panel } from "./graph-helpers.ts";
 
 // Reduced motion keeps the graph from turning, so the only thing that changes its picture is the search.
 test.use({ reducedMotion: "reduce" });
 
+/** Opens the page and waits for the graph: a result opens a Term only once the explorer has loaded the Term list. */
+async function open(page: Page, url: string) {
+  await page.goto(url);
+  await expect(canvas(page)).toBeVisible();
+}
 const looksDifferentFrom = (page: Page, before: Buffer) => expect.poll(async () => (await picture(page)).equals(before)).toBe(false);
 const looksTheSameAs = (page: Page, before: Buffer) => expect.poll(async () => (await picture(page)).equals(before)).toBe(true);
 const searchBox = (page: Page, label: string) => page.getByRole("searchbox", { name: label });
@@ -13,7 +18,7 @@ const results = (page: Page, label: string) => page.getByRole("list", { name: la
 
 test.describe("search (Spanish)", () => {
   test("filters Terms by name and definition, highlights them and their Connections, and counts the matches", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
     const plain = await picture(page);
     const total = await page.locator("article.term").count();
 
@@ -32,7 +37,7 @@ test.describe("search (Spanish)", () => {
   });
 
   test("ignores accents: 'posicion' finds the Terms that say 'posición'", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
 
     await searchBox(page, "Buscar términos").fill("posicion");
 
@@ -40,7 +45,7 @@ test.describe("search (Spanish)", () => {
   });
 
   test("writes ?q= while searching and removes it when the box is cleared", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
     const plain = await picture(page);
 
     await searchBox(page, "Buscar términos").fill("atencion");
@@ -54,14 +59,14 @@ test.describe("search (Spanish)", () => {
   });
 
   test("restores the search from ?q= on load", async ({ page }) => {
-    await page.goto(`${BASE}/?q=ponderada`);
+    await open(page, `${BASE}/?q=ponderada`);
 
     await expect(searchBox(page, "Buscar términos")).toHaveValue("ponderada");
     await expect(results(page, "Resultados de la búsqueda").getByRole("button", { name: /^Attention/ })).toBeVisible();
   });
 
   test("clicking a result opens the panel on that Term and keeps the search", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
     await searchBox(page, "Buscar términos").fill("ponderada");
 
     await results(page, "Resultados de la búsqueda").getByRole("button", { name: /^Attention/ }).click();
@@ -72,7 +77,7 @@ test.describe("search (Spanish)", () => {
   });
 
   test("Enter in the box opens the first result", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
 
     await searchBox(page, "Buscar términos").fill("softmax");
     await searchBox(page, "Buscar términos").press("Enter");
@@ -81,7 +86,7 @@ test.describe("search (Spanish)", () => {
   });
 
   test("says so when nothing matches, and dims the whole graph", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
     const plain = await picture(page);
 
     await searchBox(page, "Buscar términos").fill("zzzzqqq");
@@ -91,7 +96,7 @@ test.describe("search (Spanish)", () => {
   });
 
   test("follows the browser's back button between searches that opened a Term", async ({ page }) => {
-    await page.goto(`${BASE}/`);
+    await open(page, `${BASE}/`);
     await searchBox(page, "Buscar términos").fill("ponderada");
     await results(page, "Resultados de la búsqueda").getByRole("button", { name: /^Attention/ }).click();
     await expect(panel(page)).toBeVisible();
@@ -106,7 +111,7 @@ test.describe("search (Spanish)", () => {
 
 test.describe("search (English)", () => {
   test("filters Terms by name and definition in English", async ({ page }) => {
-    await page.goto(`${BASE}/en/`);
+    await open(page, `${BASE}/en/`);
 
     await searchBox(page, "Search Terms").fill("weighted average");
 
@@ -116,7 +121,7 @@ test.describe("search (English)", () => {
   });
 
   test("clicking a result opens the right Term", async ({ page }) => {
-    await page.goto(`${BASE}/en/?q=dropout`);
+    await open(page, `${BASE}/en/?q=dropout`);
 
     await expect(searchBox(page, "Search Terms")).toHaveValue("dropout");
     await results(page, "Search results").getByRole("button", { name: /^Dropout/ }).click();
@@ -125,7 +130,7 @@ test.describe("search (English)", () => {
   });
 
   test("says so when nothing matches", async ({ page }) => {
-    await page.goto(`${BASE}/en/?q=zzzzqqq`);
+    await open(page, `${BASE}/en/?q=zzzzqqq`);
 
     await expect(page.getByRole("status")).toHaveText("No results");
   });
@@ -133,7 +138,7 @@ test.describe("search (English)", () => {
 
 test.describe("search and language", () => {
   test("switching language keeps the query and re-runs it over the other language's text", async ({ page }) => {
-    await page.goto(`${BASE}/?q=ponderada`);
+    await open(page, `${BASE}/?q=ponderada`);
     await expect(results(page, "Resultados de la búsqueda").getByRole("button", { name: /^Attention/ })).toBeVisible();
 
     await page.getByRole("link", { name: "English" }).click();
@@ -152,7 +157,7 @@ test.describe("search and language", () => {
   });
 
   test("the language toggle keeps both the query and the open Term", async ({ page }) => {
-    await page.goto(`${BASE}/?q=ponderada`);
+    await open(page, `${BASE}/?q=ponderada`);
     await results(page, "Resultados de la búsqueda").getByRole("button", { name: /^Attention/ }).click();
     await expect(panel(page)).toBeVisible();
 
