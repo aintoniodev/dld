@@ -9,7 +9,9 @@ import { applyTheme } from "./theme.ts";
 import { useArrowHint } from "./useArrowHint.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
 import { Toolbar } from "./Toolbar.tsx";
+import { PanelCarousel } from "./PanelCarousel.tsx";
 import { TermPanel } from "./TermPanel.tsx";
+import { useNarrowScreen } from "./useNarrowScreen.ts";
 import type { GraphData } from "./types.ts";
 
 // Three.js is big: it loads as its own chunk, after the page and the panel are already usable.
@@ -28,7 +30,8 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
   const [graphAvailable, setGraphAvailable] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
-  const arrowHint = useArrowHint(selected !== null);
+  const narrow = useNarrowScreen();
+  const arrowHint = useArrowHint(selected !== null && !narrow); // there are no arrow keys on a phone
 
   // Keep the page's theme in step with the setting (`public/theme.js` already applied the stored one before first paint).
   useEffect(() => applyTheme(document.documentElement, preferences.theme), [preferences.theme]);
@@ -64,7 +67,7 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
 
   // Focus: into the panel when it opens, back to the graph when it closes (the nodes themselves aren't focusable).
   useEffect(() => {
-    if (selected && !lastOpened.current) root.current?.querySelector<HTMLElement>(".panel")?.focus({ preventScroll: true });
+    if (selected && !lastOpened.current) root.current?.querySelector<HTMLElement>("[data-panel]")?.focus({ preventScroll: true });
     if (!selected && lastOpened.current) {
       root.current?.querySelector<HTMLElement>(".graph")?.focus({ preventScroll: true });
     }
@@ -97,7 +100,8 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
           />
         </Suspense>
       )}
-      {selected && <TermPanel data={data} slug={selected} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
+      {selected && !narrow && <TermPanel data={data} slug={selected} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
+      {selected && narrow && <PanelCarousel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
       {aboutOpen && <AboutDialog ui={data.ui} onClose={() => setAboutOpen(false)} />}
     </div>
   );

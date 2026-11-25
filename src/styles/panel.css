@@ -38,7 +38,7 @@
   border: 0;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 50rem) {
   .explorer {
     height: max(26rem, calc(100svh - var(--site-header-height)));
   }
@@ -509,17 +509,9 @@ button:not(:disabled):focus-visible > .roll::after {
   --i: 12;
 }
 
-/* Phone: the panel covers the graph; closing it returns to the graph. */
-@media (max-width: 47.99rem) {
+/* Phone: the explorer is a little shorter; the panel is the carousel in carousel.css. */
+@media (max-width: 49.99rem) {
   .explorer {
     height: max(34rem, 75svh);
-  }
-
-  .panel {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    width: auto;
-    border-left: 0;
   }
 }
