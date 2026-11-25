@@ -69,7 +69,7 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
     sections: sections.map((section) => section.slug),
     order: terms.map((term) => term.slug),
     nodes: terms.map((term) => ({ slug: term.slug, name: term.name, section: term.section, degree: term.connectsTo.length })),
-    edges: connections.map(({ source, target }) => ({ source, target })),
+    connections: connections.map(({ source, target }) => ({ source, target })),
     terms: panelTerms,
   };
 }

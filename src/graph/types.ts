@@ -11,12 +11,12 @@ export interface GraphNode {
 }
 
 /** Undirected; `source` sorts before `target`. */
-export interface GraphEdge {
+export interface GraphConnection {
   source: string;
   target: string;
 }
 
-/** A Term's entry in one language. Prose and formula fields are HTML rendered at build time. */
+/** A Term in one language. Prose and formula fields are HTML rendered at build time. */
 export interface PanelTerm {
   slug: string;
   name: string;
@@ -30,7 +30,7 @@ export interface PanelTerm {
   avoidHtml: string | undefined;
   connectsTo: { slug: string; name: string; href: string }[];
   papers: { slug: string; title: string; year: number; href: string }[];
-  /** The whole entry as Markdown, for "copy as Markdown". Term links are still `[[slug|label]]` (see `markdown.ts`). */
+  /** The whole Term as Markdown, for "copy as Markdown". Term links are still `[[slug|label]]` (see `markdown.ts`). */
   markdown: string;
 }
 
@@ -42,6 +42,6 @@ export interface GraphData {
   /** Term slugs in browsing order: Section order, then Term order. */
   order: string[];
   nodes: GraphNode[];
-  edges: GraphEdge[];
+  connections: GraphConnection[];
   terms: Record<string, PanelTerm>;
 }
