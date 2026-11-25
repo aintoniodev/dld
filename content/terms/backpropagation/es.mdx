@@ -1,12 +1,12 @@
 ---
-short: Calcula el gradiente de la pérdida para cada peso aplicando la regla de la cadena hacia atrás, desde la capa de salida hasta la entrada.
+short: Calcula el gradiente de la loss para cada peso aplicando la regla de la cadena hacia atrás, desde la capa de salida hasta la entrada.
 ---
 
-La retropropagación (*backpropagation*) es el algoritmo que calcula cómo cambia la [[loss-function|pérdida]] con respecto a cada peso de una [[neural-network|red neuronal]]. Primero hace la pasada hacia delante: la entrada atraviesa las capas y la red guarda cada resultado intermedio. Después recorre el camino al revés, empezando por la pérdida. En cada capa aplica la regla de la cadena del cálculo: multiplica el gradiente que llega de la capa superior por las derivadas locales de la propia capa, y así obtiene el gradiente de sus pesos y el que tiene que pasar a la capa de abajo.
+La backpropagation (propagar el error hacia atrás por la red) es el algoritmo que calcula cómo cambia la [[loss-function|loss function]] con respecto a cada peso de una [[neural-network|neural network]]. Primero hace el forward pass (la pasada hacia delante): la entrada atraviesa las capas y la red guarda cada resultado intermedio. Después recorre el camino al revés, empezando por la loss. En cada capa aplica la regla de la cadena: multiplica el gradiente que llega de la capa superior por las derivadas locales de la propia capa, y así obtiene el gradiente de sus pesos y el que tiene que pasar a la capa de abajo.
 
-La retropropagación solo calcula gradientes; no cambia los pesos. De eso se encarga el optimizador, ya sea el [[gradient-descent|descenso de gradiente]] clásico, el [[stochastic-gradient-descent|SGD]] o [[adam|Adam]], que usa esos gradientes para dar un paso. Por eso cada paso de entrenamiento consta de una pasada hacia delante, una hacia atrás y una actualización. Los frameworks de deep learning implementan la retropropagación como diferenciación automática: registran las operaciones mientras se ejecuta el modelo y las recorren en orden inverso, de modo que casi nadie la programa a mano.
+La backpropagation solo calcula gradientes; no cambia los pesos. De eso se encarga el optimizador, ya sea el [[gradient-descent|gradient descent]] clásico, el [[stochastic-gradient-descent|stochastic gradient descent]] o [[adam]], que usa esos gradientes para dar un paso. Por eso cada paso de entrenamiento consta de un forward pass, un backward pass (la pasada hacia atrás) y una actualización. Los frameworks de deep learning implementan la backpropagation como automatic differentiation (cálculo automático de derivadas): registran las operaciones mientras se ejecuta el modelo y las recorren en orden inverso, así que casi nadie la programa a mano.
 
-Una pasada hacia atrás cuesta más o menos el doble que una hacia delante y, aun así, da el gradiente de todos los pesos a la vez, no de uno en uno. Esa eficiencia es lo que permite entrenar redes con miles de millones de parámetros. También explica varios fallos que los artículos intentan corregir. En una pila profunda, los gradientes se multiplican capa a capa, así que pueden tender a cero o dispararse. La elección de la [[activation-function|función de activación]], las [[residual-connection|conexiones residuales]] y la [[batch-normalization|normalización por lotes]] ayudan a que los gradientes aguanten el viaje de vuelta.
+Un backward pass cuesta más o menos el doble que un forward pass y, aun así, da el gradiente de todos los pesos a la vez, no de uno en uno. Esa eficiencia permite entrenar redes con miles de millones de parámetros. También explica varios fallos que los artículos intentan corregir. En una pila profunda, los gradientes se multiplican capa a capa, así que pueden tender a cero o dispararse. La elección de la [[activation-function|activation function]], las [[residual-connection|residual connections]] y la [[batch-normalization|batch normalization]] ayudan a que los gradientes aguanten el viaje de vuelta.
 
 ## Intuition
 
@@ -19,4 +19,4 @@ Repartir la culpa en la cocina de un restaurante cuando devuelven un plato: el j
 
 ## Avoid
 
-Decir que un modelo «se entrena con retropropagación» como si eso fuera todo el método. La retropropagación calcula los gradientes; un optimizador como el descenso de gradiente los usa para actualizar los pesos.
+Decir que un modelo «se entrena con backpropagation» como si eso fuera todo el método. La backpropagation calcula los gradientes; un optimizador como el gradient descent los usa para actualizar los pesos.
