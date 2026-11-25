@@ -1,12 +1,9 @@
 import katex from "katex";
 import { marked } from "marked";
 import type { Term } from "../content/index.ts";
+import { escapeHtml } from "./escape.ts";
 
 const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
-
-function escapeHtml(text: string): string {
-  return text.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;");
-}
 
 /** Where a `[[slug]]` link points; the list of Terms uses in-page anchors, the panel uses `?term=` URLs. */
 export type TermHref = (slug: string) => string;

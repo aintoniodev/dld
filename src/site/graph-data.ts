@@ -2,6 +2,7 @@ import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Dictionary, Lang } from "../content/index.ts";
 import type { GraphData, PanelTerm } from "../graph/types.ts";
 import { labelTermLinks, termToMarkdown } from "../graph/markdown.ts";
+import { buildTermBlocks } from "./build-term-blocks.ts";
 import { UI } from "./i18n.ts";
 import { renderDialogue, renderFormula, renderProse } from "./prose.ts";
 
@@ -35,6 +36,12 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
       formulaHtml: term.formula ? renderFormula(term.formula) : undefined,
       heardHtml: renderDialogue(content.heardInTheWild, termsBySlug, href),
       avoidHtml: content.avoid ? renderProse(content.avoid, termsBySlug, href) : undefined,
+      blocks: buildTermBlocks(term, lang, {
+        termsBySlug,
+        papersBySlug,
+        termHref: href,
+        paperHref: (slug) => getRelativeLocaleUrl(lang, `papers/${slug}/`),
+      }),
       connectsTo: term.connectsTo.map((slug) => ({ slug, name: termsBySlug.get(slug)?.name ?? slug, href: href(slug) })),
       papers: term.papers.flatMap((slug) => {
         const paper = papersBySlug.get(slug);
