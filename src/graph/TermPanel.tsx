@@ -1,4 +1,5 @@
 import { useEffect, useRef, type MouseEvent } from "react";
+import { renderTermBlocks, selectTermBlocks, TERM_BLOCK_IDS, type TermBlockView } from "../site/term-blocks.ts";
 import { adjacentSlug, positionOf } from "./model.ts";
 import { TermActions } from "./TermActions.tsx";
 import type { GraphData } from "./types.ts";
@@ -9,6 +10,10 @@ interface Props {
   onOpen(slug: string): void;
   onClose(): void;
 }
+
+const VIEW: TermBlockView = { classPrefix: "panel", idPrefix: "panel", headingLevel: 3 };
+/** Everything after the short definition, which sits above the share actions. */
+const REST = TERM_BLOCK_IDS.filter((id) => id !== "short");
 
 /** The side panel: the Term's whole entry, with prev/next and close. */
 export function TermPanel({ data, slug, onOpen, onClose }: Props) {
@@ -58,58 +63,9 @@ export function TermPanel({ data, slug, onOpen, onClose }: Props) {
       </div>
 
       <h2 className="panel-name">{term.name}</h2>
-      <p className="panel-short">{term.short}</p>
+      <div dangerouslySetInnerHTML={{ __html: renderTermBlocks(selectTermBlocks(term.blocks, ["short"]), VIEW) }} />
       <TermActions ui={ui} term={term} />
-      <div className="panel-definition" dangerouslySetInnerHTML={{ __html: term.definitionHtml }} />
-
-      <section>
-        <h3>{ui.intuition}</h3>
-        <div dangerouslySetInnerHTML={{ __html: term.intuitionHtml }} />
-      </section>
-
-      {term.formulaHtml && <div className="panel-formula" dangerouslySetInnerHTML={{ __html: term.formulaHtml }} />}
-
-      <section>
-        <h3>{ui.heardInTheWild}</h3>
-        <div className="panel-dialogue" dangerouslySetInnerHTML={{ __html: term.heardHtml }} />
-      </section>
-
-      {term.avoidHtml && (
-        <section className="panel-avoid">
-          <h3>{ui.avoid}</h3>
-          <div dangerouslySetInnerHTML={{ __html: term.avoidHtml }} />
-        </section>
-      )}
-
-      {term.connectsTo.length > 0 && (
-        <nav aria-labelledby="panel-connects">
-          <h3 id="panel-connects">{ui.connectsTo}</h3>
-          <ul className="panel-chips">
-            {term.connectsTo.map((other) => (
-              <li key={other.slug}>
-                <a href={other.href} data-term={other.slug}>
-                  {other.name}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-
-      {term.papers.length > 0 && (
-        <section>
-          <h3>{ui.papers}</h3>
-          <ul className="panel-papers">
-            {term.papers.map((paper) => (
-              <li key={paper.slug}>
-                <a href={paper.href}>
-                  {paper.title} ({paper.year})
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <div dangerouslySetInnerHTML={{ __html: renderTermBlocks(selectTermBlocks(term.blocks, REST), VIEW) }} />
     </aside>
   );
 }

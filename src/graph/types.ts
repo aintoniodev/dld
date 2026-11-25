@@ -1,6 +1,7 @@
 // The JSON the page's graph and panel read (`/data/<lang>.json`). Built at deploy time by
 // `src/site/graph-data.ts`; the client only ever sees these shapes, never the content files.
 import type { UiStrings } from "../site/i18n.ts";
+import type { TermBlock } from "../site/term-blocks.ts";
 
 export interface GraphNode {
   slug: string;
@@ -30,6 +31,8 @@ export interface PanelTerm {
   avoidHtml: string | undefined;
   connectsTo: { slug: string; name: string; href: string }[];
   papers: { slug: string; title: string; year: number; href: string }[];
+  /** The entry's blocks in the shared order (`site/term-blocks.ts`); the panel renders these. The `*Html` fields above stay for older readers of the JSON. */
+  blocks: TermBlock[];
   /** The whole entry as Markdown, for "copy as Markdown". Term links are still `[[slug|label]]` (see `markdown.ts`). */
   markdown: string;
 }
