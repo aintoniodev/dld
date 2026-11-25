@@ -6,6 +6,7 @@ import { adjacentSlug } from "./model.ts";
 import { pagePreferences } from "./preferences.ts";
 import { sectionColours } from "./sections.ts";
 import { sounds } from "./sounds.ts";
+import { applyTheme } from "./theme.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
 import { Toolbar } from "./Toolbar.tsx";
 import { TermPanel } from "./TermPanel.tsx";
@@ -22,6 +23,9 @@ export function Explorer({ data }: { data: GraphData }) {
   const [aboutOpen, setAboutOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
+
+  // Keep the page's theme in step with the setting (`public/theme.js` already applied the stored one before first paint).
+  useEffect(() => applyTheme(document.documentElement, preferences.theme), [preferences.theme]);
 
   // Keyboard: ←/→ browse Terms in dictionary order, Esc closes.
   useEffect(() => {
