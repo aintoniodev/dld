@@ -66,6 +66,8 @@ export interface UiStrings {
   viewInGraph: string;
   /** Names the previous/next links of a Term page. */
   termNavigation: string;
+  /** The panel's one-time hint that ← → browse Terms. */
+  arrowHint: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -126,6 +128,7 @@ export const UI: Record<Lang, UiStrings> = {
     readFullEntry: "Leer entrada completa",
     viewInGraph: "Ver en el grafo",
     termNavigation: "Navegación entre términos",
+    arrowHint: "Usa ← → para ir de un término a otro",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -184,6 +187,7 @@ export const UI: Record<Lang, UiStrings> = {
     readFullEntry: "Read full entry",
     viewInGraph: "View in the graph",
     termNavigation: "Term navigation",
+    arrowHint: "Use ← → to move between Terms",
   },
 };
 

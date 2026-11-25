@@ -6,6 +6,7 @@ import { pagePreferences } from "./preferences.ts";
 import { sectionColours } from "./sections.ts";
 import { sounds } from "./sounds.ts";
 import { applyTheme } from "./theme.ts";
+import { useArrowHint } from "./useArrowHint.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
 import { Toolbar } from "./Toolbar.tsx";
 import { TermPanel } from "./TermPanel.tsx";
@@ -17,7 +18,7 @@ const GraphView = lazy(() => import("./GraphView.tsx").then((module) => ({ defau
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
-/** The main view: the graph, and beside it (or over it, on a phone) the open Term's panel. */
+/** The main view: the full-screen graph, and the open Term's panel sliding in over it. */
 export function Explorer({ data }: { data: GraphData }) {
   const { selected, highlight } = useSyncExternalStore(subscribeToExplorer, getExplorerState);
   const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
@@ -27,6 +28,7 @@ export function Explorer({ data }: { data: GraphData }) {
   const [graphAvailable, setGraphAvailable] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
+  const arrowHint = useArrowHint(selected !== null);
 
   // Keep the page's theme in step with the setting (`public/theme.js` already applied the stored one before first paint).
   useEffect(() => applyTheme(document.documentElement, preferences.theme), [preferences.theme]);
@@ -39,6 +41,7 @@ export function Explorer({ data }: { data: GraphData }) {
       if (document.querySelector("dialog[open]")) return; // the About panel owns Esc and the arrows while it is open
       if (event.key === "Escape") closeTerm();
       else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        arrowHint.dismiss();
         const target = adjacentSlug(data.order, selected, event.key === "ArrowRight" ? 1 : -1);
         if (target) {
           event.preventDefault();
@@ -48,7 +51,7 @@ export function Explorer({ data }: { data: GraphData }) {
     };
     addEventListener("keydown", onKeyDown);
     return () => removeEventListener("keydown", onKeyDown);
-  }, [selected, data.order]);
+  }, [selected, data.order, arrowHint.dismiss]);
 
   // A sound when the open Term changes. Not on load: a deep link isn't a reader action.
   const heardTerm = useRef(selected);
@@ -89,7 +92,7 @@ export function Explorer({ data }: { data: GraphData }) {
           />
         </Suspense>
       )}
-      {selected && <TermPanel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
+      {selected && <TermPanel data={data} slug={selected} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
       {aboutOpen && <AboutDialog ui={data.ui} onClose={() => setAboutOpen(false)} />}
     </div>
   );
