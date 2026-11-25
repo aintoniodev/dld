@@ -133,6 +133,7 @@ describe("sounds", () => {
   it("plays every named sound as one or more tones", () => {
     const audio = fakeAudio();
     const player = createSoundPlayer({ isMuted: () => false, createContext: () => audio.context });
+    player.unlock();
     for (const name of SOUND_NAMES) {
       const before = audio.oscillators.length;
       player.play(name);
@@ -142,11 +143,28 @@ describe("sounds", () => {
     expect(audio.resumed()).toBeGreaterThan(0);
   });
 
+  it("covers typing, selecting a Term and moving between Terms", () => {
+    expect(SOUND_NAMES).toEqual(expect.arrayContaining(["type", "select", "move"]));
+  });
+
+  it("makes no sound, and no audio context, before the first user gesture", () => {
+    let created = 0;
+    const audio = fakeAudio();
+    const player = createSoundPlayer({ isMuted: () => false, createContext: () => (created++, audio.context) });
+    player.play("select");
+    expect(audio.oscillators).toHaveLength(0);
+    expect(created).toBe(0);
+    player.unlock();
+    player.play("select");
+    expect(audio.oscillators.length).toBeGreaterThan(0);
+  });
+
   it("is silent while muted, and does not even create an audio context", () => {
     let created = 0;
     const audio = fakeAudio();
     const player = createSoundPlayer({ isMuted: () => true, createContext: () => (created++, audio.context) });
-    player.play("open");
+    player.unlock();
+    player.play("select");
     expect(audio.oscillators).toHaveLength(0);
     expect(created).toBe(0);
   });
@@ -155,22 +173,25 @@ describe("sounds", () => {
     let muted = true;
     const audio = fakeAudio();
     const player = createSoundPlayer({ isMuted: () => muted, createContext: () => audio.context });
-    player.play("open");
+    player.unlock();
+    player.play("select");
     muted = false;
-    player.play("open");
+    player.play("select");
     expect(audio.oscillators.length).toBeGreaterThan(0);
   });
 
   it("never throws when audio is unavailable", () => {
-    expect(() => createSoundPlayer({ isMuted: () => false, createContext: () => null }).play("open")).not.toThrow();
-    expect(() =>
-      createSoundPlayer({
-        isMuted: () => false,
-        createContext: () => {
-          throw new Error("no audio");
-        },
-      }).play("open"),
-    ).not.toThrow();
+    const quiet = createSoundPlayer({ isMuted: () => false, createContext: () => null });
+    quiet.unlock();
+    expect(() => quiet.play("select")).not.toThrow();
+    const broken = createSoundPlayer({
+      isMuted: () => false,
+      createContext: () => {
+        throw new Error("no audio");
+      },
+    });
+    expect(() => broken.unlock()).not.toThrow();
+    expect(() => broken.play("select")).not.toThrow();
   });
 });
 
