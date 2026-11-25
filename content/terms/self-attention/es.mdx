@@ -1,12 +1,12 @@
 ---
-short: Atención dentro de una misma secuencia, de modo que cada elemento se actualiza con información reunida de todos los demás.
+short: Attention aplicada dentro de una misma secuencia, de modo que cada elemento se actualiza con información de todos los demás.
 ---
 
-La autoatención (*self-attention*) es una [[attention|atención]] en la que las consultas, las claves y los valores salen de la misma secuencia. Cada elemento, por ejemplo el [[embedding|embedding]] de un token, se proyecta de tres maneras con matrices de pesos aprendidas. Su consulta se compara con la clave de todos los elementos, incluida la suya, y su nueva representación es la suma de sus valores ponderada por esas comparaciones. A la salida queda una secuencia de la misma longitud en la que cada elemento ya lleva contexto del resto.
+La self-attention (atención de una secuencia sobre sí misma) es un tipo de [[attention|attention]] en el que las queries (consultas), las keys (claves) y los values (valores) salen de la misma secuencia. Cada elemento, por ejemplo el [[embedding|embedding]] de un token (un trozo de texto), se proyecta de tres maneras con matrices de pesos aprendidas. Su query se compara con la key de todos los elementos, incluida la suya, y su nueva representación es la suma de los values ponderada por esas comparaciones. Sale una secuencia de la misma longitud en la que cada elemento ya lleva contexto del resto.
 
-En un [[transformer|Transformer]], cada capa ejecuta en paralelo varias operaciones de autoatención, llamadas cabezas, cada una con sus propias proyecciones, y une sus resultados. Por sí sola, la autoatención no tiene en cuenta el orden: si se barajan las entradas, las salidas salen barajadas de la misma forma y, por lo demás, idénticas. Por eso el modelo añade [[positional-encoding|codificación posicional]]. En los modelos que generan texto de izquierda a derecha, una máscara causal oculta las posiciones posteriores para que cada token solo pueda mirar las anteriores.
+En un [[transformer|transformer]], cada capa ejecuta en paralelo varias self-attentions, llamadas heads (copias independientes, cada una con sus propias proyecciones), y une sus resultados. Por sí sola, la self-attention no tiene en cuenta el orden: si se barajan las entradas, las salidas salen barajadas de la misma forma y, por lo demás, idénticas. Por eso el modelo añade [[positional-encoding|positional encoding]]. En los modelos que generan texto de izquierda a derecha, una causal mask (máscara que tapa el futuro) oculta las posiciones posteriores para que cada token solo pueda mirar las anteriores.
 
-Frente a una [[recurrent-neural-network|red recurrente]], la autoatención conecta dos posiciones cualesquiera en un solo paso y trata toda la secuencia en paralelo, algo que encaja muy bien con las GPU. El precio es que cada elemento puntúa a todos los demás, así que la memoria y el cálculo crecen con el cuadrado de la longitud de la secuencia. Buena parte del trabajo sobre contextos largos intenta reducir ese coste o esquivarlo.
+Frente a una [[recurrent-neural-network|recurrent neural network]], la self-attention conecta dos posiciones cualesquiera en un solo paso y trata toda la secuencia en paralelo, algo que encaja muy bien con las GPU. El precio es que cada elemento puntúa a todos los demás, así que la memoria y el cálculo crecen con el cuadrado de la longitud de la secuencia. Buena parte del trabajo sobre contextos largos intenta reducir ese coste o esquivarlo.
 
 ## Intuition
 
@@ -15,8 +15,8 @@ Una reunión de equipo en la que cada persona oye a todos los presentes, presta 
 ## Heard in the wild
 
 — A: La loss de entrenamiento del modelo nuevo está bajísima. Demasiado bonito para ser verdad.
-— B: Revisa la máscara causal. Si la autoatención ve los tokens de después, se limita a copiar la siguiente palabra.
+— B: Revisa la causal mask. Si la self-attention ve los tokens de después, se limita a copiar la siguiente palabra.
 
 ## Avoid
 
-Llamar «autoatención» a cualquier capa de atención. En un modelo codificador-decodificador, la capa del decodificador que lee la salida del codificador es atención cruzada, porque sus consultas y sus claves vienen de secuencias distintas.
+Llamar «self-attention» a cualquier capa de attention. En un modelo encoder-decoder, la capa del decoder que lee la salida del encoder es cross-attention (attention entre dos secuencias), porque sus queries y sus keys vienen de secuencias distintas.
