@@ -26,13 +26,24 @@ export function renderProse(markdown: string, termsBySlug: ReadonlyMap<string, T
   return marked.parse(linkTerms(markdown, termsBySlug, href), { async: false });
 }
 
-/** Renders a "Heard in the wild" dialogue: one paragraph per line, so each speaker keeps their own line. */
+/** A dialogue line starts with its speaker, e.g. `— A: `. */
+const SPEAKER = /^— [A-Z]: /;
+
+/**
+ * Renders a "Heard in the wild" dialogue: one paragraph per line, in reading order, so each speaker keeps their own
+ * line. The speaker's label is wrapped so a view can restyle it (the panel's chat bubbles hide it) without losing it.
+ */
 export function renderDialogue(markdown: string, termsBySlug: ReadonlyMap<string, Term>, href: TermHref = anchorHref): string {
   return markdown
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean)
-    .map((line) => `<p>${marked.parseInline(linkTerms(line, termsBySlug, href), { async: false })}</p>`)
+    .map((line) => {
+      const speaker = SPEAKER.exec(line)?.[0];
+      const spoken = speaker ? line.slice(speaker.length) : line;
+      const html = marked.parseInline(linkTerms(spoken, termsBySlug, href), { async: false });
+      return `<p>${speaker ? `<span class="dialogue-speaker">${speaker}</span>` : ""}${html}</p>`;
+    })
     .join("");
 }
 

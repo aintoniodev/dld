@@ -4,7 +4,7 @@
 import { escapeHtml } from "./escape.ts";
 
 /** Every block, in the order an entry shows them. A view that shows fewer filters this list, keeping the order. */
-export const TERM_BLOCK_IDS = ["short", "definition", "intuition", "formula", "heard", "avoid", "connects", "papers"] as const;
+export const TERM_BLOCK_IDS = ["short", "formula", "definition", "intuition", "heard", "avoid", "connects", "papers"] as const;
 
 export type TermBlockId = (typeof TERM_BLOCK_IDS)[number];
 

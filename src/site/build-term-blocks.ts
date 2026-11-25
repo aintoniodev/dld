@@ -12,6 +12,11 @@ export interface TermBlockContext {
   paperHref(slug: string): string;
 }
 
+/** Text that rolls up and out on hover, replaced by a copy of itself (see `.roll` in the styles); the copy is generated content, so it is read once. */
+function roll(text: string): string {
+  return `<span class="roll" data-roll="${escapeHtml(text)}"><span>${escapeHtml(text)}</span></span>`;
+}
+
 /** The blocks of one Term in `lang`, in the shared order; blocks the Term has no content for are left out. */
 export function buildTermBlocks(term: Term, lang: Lang, context: TermBlockContext): TermBlock[] {
   const { termsBySlug, papersBySlug, termHref, paperHref } = context;
@@ -19,7 +24,7 @@ export function buildTermBlocks(term: Term, lang: Lang, context: TermBlockContex
   const content = term.content[lang];
 
   const connects = term.connectsTo.map(
-    (slug) => `<li><a href="${escapeHtml(termHref(slug))}" data-term="${escapeHtml(slug)}">${escapeHtml(termsBySlug.get(slug)?.name ?? slug)}</a></li>`,
+    (slug) => `<li><a href="${escapeHtml(termHref(slug))}" data-term="${escapeHtml(slug)}">${roll(termsBySlug.get(slug)?.name ?? slug)}</a></li>`,
   );
   const papers = term.papers.flatMap((slug) => {
     const paper = papersBySlug.get(slug);

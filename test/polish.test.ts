@@ -46,7 +46,7 @@ const blockedStorage: StorageLike = {
 
 describe("preferences", () => {
   it("defaults to sounds on and plain colours", () => {
-    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false, theme: "system" });
+    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false, theme: "system", arrowHintSeen: false });
   });
 
   it("remembers mute and colour in storage and reads them back in a new session", () => {
@@ -55,8 +55,9 @@ describe("preferences", () => {
     first.setMuted(true);
     first.setColourBySection(true);
     first.setTheme("dark");
+    first.markArrowHintSeen();
 
-    expect(createPreferences(storage).get()).toEqual({ muted: true, colourBySection: true, theme: "dark" });
+    expect(createPreferences(storage).get()).toEqual({ muted: true, colourBySection: true, theme: "dark", arrowHintSeen: true });
   });
 
   it("notifies subscribers on change, with a stable snapshot in between", () => {
@@ -102,6 +103,16 @@ describe("preferences", () => {
 
     prefs.setTheme("system");
     expect(createPreferences(storage).get().theme).toBe("system");
+  });
+
+  it("remembers that the ← → hint was shown, so a later visit does not show it again", () => {
+    const storage = memoryStorage();
+    const first = createPreferences(storage);
+    expect(first.get().arrowHintSeen).toBe(false);
+    first.markArrowHintSeen();
+    expect(first.get().arrowHintSeen).toBe(true);
+    expect(createPreferences(storage).get().arrowHintSeen).toBe(true);
+    expect(createPreferences(blockedStorage).get().arrowHintSeen).toBe(false);
   });
 
   it("keeps the theme in memory when storage is blocked", () => {
