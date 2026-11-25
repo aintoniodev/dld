@@ -1,8 +1,14 @@
-// The reader's two saved choices, per browser: sounds muted, and nodes coloured by Section.
+// The reader's saved choices, per browser: sounds muted, nodes coloured by Section, and the colour theme.
 // Storage can be blocked (private modes, strict settings); then the choices live in memory for the visit.
 
 export const MUTE_STORAGE_KEY = "dld-muted";
 export const COLOUR_STORAGE_KEY = "dld-colour-by-section";
+/** Also read by `public/theme.js` before first paint: keep the key and the values in step. */
+export const THEME_STORAGE_KEY = "dld-theme";
+
+/** `system` follows the device's light or dark setting; the others override it. */
+export type Theme = "system" | "light" | "dark";
+export const THEMES: readonly Theme[] = ["system", "light", "dark"];
 
 export interface StorageLike {
   getItem(key: string): string | null;
@@ -12,6 +18,7 @@ export interface StorageLike {
 export interface Preferences {
   readonly muted: boolean;
   readonly colourBySection: boolean;
+  readonly theme: Theme;
 }
 
 export interface PreferenceStore {
@@ -20,6 +27,7 @@ export interface PreferenceStore {
   subscribe(listener: () => void): () => void;
   setMuted(muted: boolean): void;
   setColourBySection(on: boolean): void;
+  setTheme(theme: Theme): void;
 }
 
 function read(storage: StorageLike | null, key: string): boolean {
@@ -27,6 +35,15 @@ function read(storage: StorageLike | null, key: string): boolean {
     return storage?.getItem(key) === "1";
   } catch {
     return false;
+  }
+}
+
+function readTheme(storage: StorageLike | null): Theme {
+  try {
+    const value = storage?.getItem(THEME_STORAGE_KEY);
+    return THEMES.find((theme) => theme === value) ?? "system";
+  } catch {
+    return "system";
   }
 }
 
@@ -39,7 +56,11 @@ function write(storage: StorageLike | null, key: string, value: boolean) {
 }
 
 export function createPreferences(storage: StorageLike | null): PreferenceStore {
-  let current: Preferences = { muted: read(storage, MUTE_STORAGE_KEY), colourBySection: read(storage, COLOUR_STORAGE_KEY) };
+  let current: Preferences = {
+    muted: read(storage, MUTE_STORAGE_KEY),
+    colourBySection: read(storage, COLOUR_STORAGE_KEY),
+    theme: readTheme(storage),
+  };
   const listeners = new Set<() => void>();
 
   const change = (patch: Partial<Preferences>) => {
@@ -60,6 +81,14 @@ export function createPreferences(storage: StorageLike | null): PreferenceStore 
     setColourBySection(on) {
       write(storage, COLOUR_STORAGE_KEY, on);
       change({ colourBySection: on });
+    },
+    setTheme(theme) {
+      try {
+        storage?.setItem(THEME_STORAGE_KEY, theme);
+      } catch {
+        // Blocked or full: the choice still applies until the page closes.
+      }
+      change({ theme });
     },
   };
 }

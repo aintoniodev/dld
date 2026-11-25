@@ -46,7 +46,7 @@ const blockedStorage: StorageLike = {
 
 describe("preferences", () => {
   it("defaults to sounds on and plain colours", () => {
-    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false });
+    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false, theme: "system" });
   });
 
   it("remembers mute and colour in storage and reads them back in a new session", () => {
@@ -54,8 +54,9 @@ describe("preferences", () => {
     const first = createPreferences(storage);
     first.setMuted(true);
     first.setColourBySection(true);
+    first.setTheme("dark");
 
-    expect(createPreferences(storage).get()).toEqual({ muted: true, colourBySection: true });
+    expect(createPreferences(storage).get()).toEqual({ muted: true, colourBySection: true, theme: "dark" });
   });
 
   it("notifies subscribers on change, with a stable snapshot in between", () => {
@@ -84,7 +85,29 @@ describe("preferences", () => {
   it("ignores stored values it does not recognise", () => {
     const storage = memoryStorage();
     storage.setItem("dld-muted", "banana");
+    storage.setItem("dld-theme", "sepia");
     expect(createPreferences(storage).get().muted).toBe(false);
+    expect(createPreferences(storage).get().theme).toBe("system");
+  });
+
+  it("follows the system theme until the reader picks light or dark, and can go back to following it", () => {
+    const storage = memoryStorage();
+    const prefs = createPreferences(storage);
+    expect(prefs.get().theme).toBe("system");
+
+    prefs.setTheme("light");
+    expect(prefs.get().theme).toBe("light");
+    expect(storage.data.get("dld-theme")).toBe("light");
+    expect(createPreferences(storage).get().theme).toBe("light");
+
+    prefs.setTheme("system");
+    expect(createPreferences(storage).get().theme).toBe("system");
+  });
+
+  it("keeps the theme in memory when storage is blocked", () => {
+    const prefs = createPreferences(blockedStorage);
+    expect(() => prefs.setTheme("dark")).not.toThrow();
+    expect(prefs.get().theme).toBe("dark");
   });
 });
 
