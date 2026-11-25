@@ -17,7 +17,7 @@ Created in [T3 Code](https://t3.codes).
 | `pnpm validate`  | Validates `content/` and prints every error                                                    |
 | `pnpm typecheck` | Type-checks the TypeScript                                                                     |
 | `pnpm test`      | Vitest: the content module                                                                     |
-| `pnpm test:e2e`  | Builds the site and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken |
+| `pnpm test:e2e`  | Builds the site and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken, or `E2E_BASE_URL=https://aintonio.dev` to test the live site |
 
 ## Layout
 
