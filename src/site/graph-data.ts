@@ -15,7 +15,7 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
   const { sections, terms, papers, connections } = dictionary;
   const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
   const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
-  const sectionTitles = new Map(sections.map((section) => [section.slug, section.title[lang]]));
+  const sectionNames = new Map(sections.map((section) => [section.slug, section.name]));
   const href = (slug: string) => termHref(lang, slug);
 
   const ui = UI[lang];
@@ -23,12 +23,12 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
   const panelTerms: Record<string, PanelTerm> = {};
   for (const term of terms) {
     const content = term.content[lang];
-    const sectionTitle = sectionTitles.get(term.section) ?? term.section;
+    const sectionName = sectionNames.get(term.section) ?? term.section;
     panelTerms[term.slug] = {
       slug: term.slug,
       name: term.name,
       section: term.section,
-      sectionTitle,
+      sectionName,
       short: content.short,
       definitionHtml: renderProse(content.definition, termsBySlug, href),
       intuitionHtml: renderProse(content.intuition, termsBySlug, href),
@@ -44,7 +44,7 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
         {
           slug: term.slug,
           name: term.name,
-          sectionTitle,
+          sectionName,
           short: content.short,
           definition: labelTermLinks(content.definition, nameOf),
           intuition: labelTermLinks(content.intuition, nameOf),

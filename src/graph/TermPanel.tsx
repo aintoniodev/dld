@@ -39,7 +39,7 @@ export function TermPanel({ data, slug, onOpen, onClose }: Props) {
     <aside className="panel" aria-label={ui.panelLabel} ref={root} tabIndex={-1} onClick={followTermLinks}>
       <div className="panel-bar">
         <p className="panel-meta">
-          <span className="panel-section">{term.sectionTitle}</span>
+          <span className="panel-section">{term.sectionName}</span>
           <span className="panel-position">
             {position} / {total}
           </span>

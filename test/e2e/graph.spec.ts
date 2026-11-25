@@ -46,7 +46,7 @@ test.describe("Term panel", () => {
 
     const entry = panel(page);
     await expect(entry).toBeVisible();
-    await expect(entry.getByText("Atención y Transformers")).toBeVisible();
+    await expect(entry.getByText("Attention & Transformers")).toBeVisible();
     await expect(entry.getByText(`${slugs.indexOf("attention") + 1} / ${slugs.length}`)).toBeVisible();
     await expect(entry.getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
     await expect(entry.getByText("Permite que cada posición de una secuencia recoja información")).toBeVisible();
