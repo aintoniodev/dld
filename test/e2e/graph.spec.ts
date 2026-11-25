@@ -1,38 +1,88 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { BASE } from "./helpers.ts";
 
-// Settle the force layout at once so nodes hold still while Playwright clicks them.
+import { canvas, clickNode, listedHeadings, listedSlugs, panel } from "./graph-helpers.ts";
+
+// Reduced motion keeps the graph from turning, so a node stays where the layout puts it while Playwright clicks it.
 test.use({ reducedMotion: "reduce" });
 
-const graph = (page: Page) => page.getByRole("group", { name: /Grafo|Graph/ });
-const node = (page: Page, name: string) => graph(page).getByRole("button", { name, exact: true });
-const panel = (page: Page) => page.getByRole("complementary");
-
-/** Term slugs in dictionary order, read from the accessible text list (already ordered by Section, then Term). */
-async function listedSlugs(page: Page): Promise<string[]> {
-  return page.locator("article.term").evaluateAll((els) => els.map((el) => el.id));
-}
-
 test.describe("graph", () => {
-  test("renders every Term as a labelled node and every Connection as a line", async ({ page }) => {
+  test("draws the graph in a canvas the reader can drag to rotate", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    const slugs = await listedSlugs(page);
-    expect(slugs.length).toBeGreaterThan(10);
+    await expect(canvas(page)).toBeVisible();
+    const box = (await canvas(page).boundingBox())!;
+    expect(box.width).toBeGreaterThan(600);
+    expect(box.height).toBeGreaterThan(400);
 
-    const nodes = graph(page).getByRole("button");
-    await expect(nodes).toHaveCount(slugs.length);
-    expect(await graph(page).locator("[data-term]").evaluateAll((els) => els.map((el) => el.getAttribute("data-term")))).toEqual(slugs);
-    await expect(node(page, "Attention")).toContainText("Attention");
+    const before = await canvas(page).screenshot();
+    // A press on empty space and a drag turns the graph; with reduced motion nothing else would change the picture.
+    // (the search sits over the top left, so the drag starts at the top right)
+    await page.mouse.move(box.x + box.width - 40, box.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(box.x + box.width - 240, box.y + 110, { steps: 8 });
+    await page.mouse.up();
+    await expect(panel(page)).toHaveCount(0);
+    await expect.poll(async () => (await canvas(page).screenshot()).equals(before)).toBe(false);
+  });
 
-    // attention's English definition links to softmax, so they share a Connection (ADR 0003).
-    await expect(graph(page).locator('[data-connection="attention--softmax"]')).toHaveCount(1);
-    expect(await graph(page).locator("[data-connection]").count()).toBeGreaterThan(slugs.length / 2);
+  test.describe("corner mark", () => {
+    const LANGS = [
+      { path: "", name: "Diccionario de Deep Learning" },
+      { path: "/en", name: "Deep Learning Dictionary" },
+    ] as const;
+
+    for (const lang of LANGS) {
+      test(`shows the brand mark and "${lang.name}" in the graph's bottom-left corner on a wide screen`, async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 720 });
+        await page.goto(`${BASE}${lang.path}/`);
+        await expect(canvas(page)).toBeVisible();
+
+        const mark = page.getByText(lang.name, { exact: true }).last();
+        await expect(mark).toBeVisible();
+        const [text, graphBox] = [(await mark.boundingBox())!, (await canvas(page).boundingBox())!];
+        expect(text.x).toBeLessThan(graphBox.x + graphBox.width / 4);
+        expect(text.y).toBeGreaterThan(graphBox.y + graphBox.height * 0.75);
+        // It sits on the graph, not off the screen, and is never in the way of a click.
+        expect(text.y + text.height).toBeLessThanOrEqual(720);
+        await expect(mark.locator("svg")).toBeVisible();
+        expect(await mark.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+      });
+    }
+
+    test("is hidden on narrower screens (under 800px), where the carousel takes the bottom", async ({ page }) => {
+      await page.setViewportSize({ width: 799, height: 720 });
+      await page.goto(`${BASE}/`);
+      await expect(canvas(page)).toBeVisible();
+      await expect(page.getByText("Diccionario de Deep Learning", { exact: true }).last()).toBeHidden();
+
+      await page.setViewportSize({ width: 375, height: 667 });
+      await expect(page.getByText("Diccionario de Deep Learning", { exact: true }).last()).toBeHidden();
+    });
   });
 
   test("keeps the accessible text list in the DOM", async ({ page }) => {
     await page.goto(`${BASE}/`);
 
     await expect(page.getByRole("article", { name: "Attention", exact: true })).toBeVisible();
+  });
+
+  test("clicking the canvas over a node opens that Term's panel", async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await expect(panel(page)).toHaveCount(0);
+
+    await clickNode(page, "attention");
+
+    await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
+    await expect(page).toHaveURL(`${BASE}/?term=attention`);
+  });
+
+  test("clicking empty space leaves the graph as it was", async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    const box = (await canvas(page).boundingBox())!;
+
+    await page.mouse.click(box.x + 8, box.y + 8);
+
+    await expect(panel(page)).toHaveCount(0);
   });
 });
 
@@ -42,12 +92,12 @@ test.describe("Term panel", () => {
     await expect(panel(page)).toHaveCount(0);
     const slugs = await listedSlugs(page);
 
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
 
     const termPanel = panel(page);
     await expect(termPanel).toBeVisible();
     await expect(termPanel.getByText("Attention & Transformers")).toBeVisible();
-    await expect(termPanel.getByText(`${slugs.indexOf("attention") + 1} / ${slugs.length}`)).toBeVisible();
+    await expect(termPanel.getByText(`${String(slugs.indexOf("attention") + 1).padStart(2, "0")} / ${slugs.length}`)).toBeVisible();
     await expect(termPanel.getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
     await expect(termPanel.getByText("Permite que cada posición de una secuencia recoja información")).toBeVisible();
     await expect(termPanel.getByText("construye cada salida como una media ponderada")).toBeVisible();
@@ -78,9 +128,9 @@ test.describe("Term panel", () => {
 
   test("follows a Term link inside the full definition", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
 
-    await panel(page).locator(".panel-definition").getByRole("link", { name: "softmax" }).click();
+    await panel(page).getByRole("link", { name: "softmax", exact: true }).click();
 
     await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
     await expect(page).toHaveURL(`${BASE}/?term=softmax`);
@@ -89,10 +139,10 @@ test.describe("Term panel", () => {
   test("moves through Terms with prev/next buttons in dictionary order, and closes back to the graph", async ({ page }) => {
     await page.goto(`${BASE}/`);
     const slugs = await listedSlugs(page);
-    const names = await page.locator("article.term h3").allTextContents();
+    const names = await listedHeadings(page).allTextContents();
     const at = slugs.indexOf("attention");
 
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
     await panel(page).getByRole("button", { name: "Término siguiente" }).click();
     await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(names[at + 1]!);
     await expect(page).toHaveURL(`${BASE}/?term=${slugs[at + 1]}`);
@@ -104,13 +154,13 @@ test.describe("Term panel", () => {
     await panel(page).getByRole("button", { name: "Cerrar" }).click();
     await expect(panel(page)).toHaveCount(0);
     await expect(page).toHaveURL(`${BASE}/`);
-    await expect(graph(page).getByRole("button")).toHaveCount(slugs.length);
+    await expect(canvas(page)).toBeVisible();
   });
 
   test("moves with the arrow keys and closes with Escape", async ({ page }) => {
     await page.goto(`${BASE}/`);
     const slugs = await listedSlugs(page);
-    const names = await page.locator("article.term h3").allTextContents();
+    const names = await listedHeadings(page).allTextContents();
 
     await page.goto(`${BASE}/?term=${slugs[0]}`);
     await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(names[0]!);
@@ -136,15 +186,6 @@ test.describe("Term panel", () => {
 
     await expect(panel(page).getByRole("button", { name: "Término siguiente" })).toBeDisabled();
   });
-
-  test("opens a node from the keyboard", async ({ page }) => {
-    await page.goto(`${BASE}/`);
-
-    await node(page, "Softmax").focus();
-    await page.keyboard.press("Enter");
-
-    await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
-  });
 });
 
 test.describe("deep links", () => {
@@ -152,7 +193,7 @@ test.describe("deep links", () => {
     await page.goto(`${BASE}/?term=dropout`);
     await expect(panel(page).getByRole("heading", { level: 2, name: "Dropout" })).toBeVisible();
 
-    await node(page, "Softmax").click();
+    await clickNode(page, "softmax");
     await expect(page).toHaveURL(`${BASE}/?term=softmax`);
 
     await page.goBack();
@@ -163,7 +204,7 @@ test.describe("deep links", () => {
   test("an unknown ?term= shows the plain graph", async ({ page }) => {
     await page.goto(`${BASE}/?term=nope`);
 
-    await expect(graph(page).getByRole("button").first()).toBeVisible();
+    await expect(canvas(page)).toBeVisible();
     await expect(panel(page)).toHaveCount(0);
   });
 
@@ -182,7 +223,7 @@ test.describe("deep links", () => {
 
   test("the language toggle follows the open Term as it changes", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await node(page, "Softmax").click();
+    await clickNode(page, "softmax");
 
     await page.getByRole("link", { name: "English" }).click();
 
@@ -208,10 +249,10 @@ test.describe("phone width", () => {
 
   test("the graph and the panel fit the screen without horizontal scroll", async ({ page }) => {
     await page.goto(`${BASE}/`);
-    await expect(graph(page).getByRole("button").first()).toBeVisible();
+    await expect(canvas(page)).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
     const termPanel = panel(page);
     await expect(termPanel).toBeVisible();
     const box = await termPanel.boundingBox();

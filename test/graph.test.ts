@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adjacentSlug, connectionId, emphasis, nodeRadius, positionOf } from "../src/graph/model.ts";
+import { adjacentSlug, carouselIndexAt, connectionId, emphasis, formatPosition, isNearSlide, positionOf } from "../src/graph/model.ts";
 import { readTermParam, withTermParam } from "../src/site/url-state.ts";
 
 const order = ["softmax", "dropout", "attention"];
@@ -23,17 +23,11 @@ describe("browsing order", () => {
     expect(positionOf(order, "softmax")).toEqual({ position: 1, total: 3 });
     expect(positionOf(order, "attention")).toEqual({ position: 3, total: 3 });
   });
-});
 
-describe("node size", () => {
-  it("grows with the number of Connections, but never below a tappable minimum", () => {
-    expect(nodeRadius(0)).toBeGreaterThanOrEqual(6);
-    expect(nodeRadius(8)).toBeGreaterThan(nodeRadius(2));
-    expect(nodeRadius(2)).toBeGreaterThan(nodeRadius(0));
-  });
-
-  it("is capped so a hub Term cannot swallow the graph", () => {
-    expect(nodeRadius(500)).toBeLessThanOrEqual(24);
+  it("writes the position as a zero-padded counter", () => {
+    expect(formatPosition({ position: 7, total: 35 })).toBe("07 / 35");
+    expect(formatPosition({ position: 35, total: 35 })).toBe("35 / 35");
+    expect(formatPosition({ position: 3, total: 120 })).toBe("003 / 120");
   });
 });
 
@@ -80,5 +74,26 @@ describe("emphasis", () => {
 
   it("lights up nothing when no Term is focused", () => {
     expect(emphasis(new Set(), connections)).toEqual({ near: new Set(), connections: new Set() });
+  });
+});
+
+describe("carousel position", () => {
+  it("picks the slide nearest to the scroll position", () => {
+    expect(carouselIndexAt(0, 375, 35)).toBe(0);
+    expect(carouselIndexAt(375 * 3 + 100, 375, 35)).toBe(3);
+    expect(carouselIndexAt(375 * 3 + 200, 375, 35)).toBe(4);
+  });
+
+  it("stays inside the slides and tolerates an unmeasured width", () => {
+    expect(carouselIndexAt(-50, 375, 35)).toBe(0);
+    expect(carouselIndexAt(99999, 375, 35)).toBe(34);
+    expect(carouselIndexAt(100, 0, 35)).toBe(0);
+  });
+
+  it("keeps full content only for the slides near the open one", () => {
+    expect(isNearSlide(5, 5)).toBe(true);
+    expect(isNearSlide(7, 5)).toBe(true);
+    expect(isNearSlide(8, 5)).toBe(false);
+    expect(isNearSlide(2, 5)).toBe(false);
   });
 });

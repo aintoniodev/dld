@@ -1,8 +1,9 @@
 ---
+import "../styles/papers.css";
 import type { Lang } from "../content/index.ts";
 import Base from "../layouts/Base.astro";
 import { loadSiteDictionary } from "../site/dictionary.ts";
-import { termHrefInLang } from "../site/graph-data.ts";
+import { termPageHref } from "../site/graph-data.ts";
 import { UI } from "../site/i18n.ts";
 
 interface Props {
@@ -19,26 +20,31 @@ const paperTerms = paper.terms.map((termSlug) => terms.find((term) => term.slug 
 ---
 
 <Base lang={lang} path={`papers/${slug}/`} title={paper.title}>
-  <h1>{paper.title}</h1>
-  <p class="paper-meta">
-    {paper.authors.join(", ")} · {paper.year} · {ui.added}
-    <time datetime={paper.added}>{paper.added}</time>
-  </p>
-  <p><a href={paper.url} rel="noopener">{ui.readPaper}</a></p>
-  {
-    paperTerms.length > 0 && (
-      <section aria-labelledby="paper-terms">
-        <h2 id="paper-terms">{ui.terms}</h2>
-        <ul class="paper-terms">
-          {paperTerms.map((term) => (
-            <li>
-              <a href={termHrefInLang(lang, term.slug)}>{term.name}</a>
-              {" — "}
-              {term.content[lang].short}
-            </li>
-          ))}
-        </ul>
-      </section>
-    )
-  }
+  <article class="paper-page" aria-labelledby="paper-name">
+    <p class="paper-page-meta">
+      <span>{ui.paper}</span>
+      <span>{paper.year}</span>
+      <span>
+        {ui.added} <time datetime={paper.added}>{paper.added}</time>
+      </span>
+    </p>
+    <h1 id="paper-name">{paper.title}</h1>
+    <p class="paper-page-authors">{paper.authors.join(", ")}</p>
+    <p><a class="paper-item-read" href={paper.url} rel="noopener">{ui.readPaper}</a></p>
+    {
+      paperTerms.length > 0 && (
+        <section aria-labelledby="paper-terms">
+          <h2 id="paper-terms">{ui.terms}</h2>
+          <ul class="paper-page-terms">
+            {paperTerms.map((term) => (
+              <li>
+                <a href={termPageHref(lang, term.slug)}>{term.name}</a>
+                <p>{term.content[lang].short}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+  </article>
 </Base>

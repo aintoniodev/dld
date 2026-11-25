@@ -1,0 +1,54 @@
+---
+import type { Lang } from "../content/index.ts";
+import { INSPIRATION, UI } from "../site/i18n.ts";
+import { THEMES } from "../graph/preferences.ts";
+
+interface Props {
+  lang: Lang;
+  /** Whether this page has the graph, where Section colours apply. */
+  graph?: boolean;
+}
+const { lang, graph = false } = Astro.props;
+const ui = UI[lang];
+const themeLabel = { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark };
+const [aboutBefore = "", aboutAfter = ""] = ui.aboutInspiration.split("{link}");
+---
+
+<!-- The one settings menu, on every page: theme, Section colours (where there is a graph), sound and About. It is
+     hidden until the script that drives it has loaded (without JavaScript there is nothing to set). -->
+<div class="settings" hidden data-settings>
+  <button type="button" class="settings-button" aria-expanded="false" aria-controls="settings-menu" aria-label={ui.settings} title={ui.settings}>
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
+      <path d="M4 7h10M18 7h2M4 17h2M10 17h10"></path>
+      <circle cx="16" cy="7" r="2"></circle>
+      <circle cx="8" cy="17" r="2"></circle>
+    </svg>
+  </button>
+  <div class="settings-menu" id="settings-menu" role="group" aria-label={ui.settings} hidden>
+    <fieldset class="settings-theme">
+      <legend>{ui.theme}</legend>
+      {
+        THEMES.map((theme) => (
+          <label>
+            <input type="radio" name="theme" value={theme} />
+            <span>{themeLabel[theme]}</span>
+          </label>
+        ))
+      }
+    </fieldset>
+    <button type="button" data-setting="colour" aria-pressed="false" hidden={!graph}>{ui.colourBySection}</button>
+    <button type="button" data-setting="mute" aria-pressed="false">{ui.mute}</button>
+    <button type="button" data-setting="about" aria-haspopup="dialog">{ui.about}</button>
+  </div>
+  <dialog class="about" aria-labelledby="about-title">
+    <div class="about-bar">
+      <h2 id="about-title">{ui.about}</h2>
+      <button type="button" data-about-close aria-label={ui.close}>×</button>
+    </div>
+    <p>{ui.aboutIntro}</p>
+    <p>{ui.aboutHow}</p>
+    <p>
+      {aboutBefore}<a href={INSPIRATION.url} rel="noopener noreferrer" target="_blank">{INSPIRATION.name}</a>{aboutAfter}
+    </p>
+  </dialog>
+</div>

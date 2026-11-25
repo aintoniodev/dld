@@ -1,0 +1,45 @@
+import type { Lang, Paper, Term } from "../content/index.ts";
+import { UI } from "./i18n.ts";
+import { escapeHtml } from "./escape.ts";
+import { renderDialogue, renderFormula, renderProse, type TermHref } from "./prose.ts";
+import { TERM_BLOCK_IDS, type TermBlock, type TermBlockId } from "./term-blocks.ts";
+
+export interface TermBlockContext {
+  termsBySlug: ReadonlyMap<string, Term>;
+  papersBySlug: ReadonlyMap<string, Paper>;
+  /** Where a link to another Term points (`?term=` in the panel, `#slug` in the list). */
+  termHref: TermHref;
+  paperHref(slug: string): string;
+}
+
+/** Text that rolls up and out on hover, replaced by a copy of itself (see `.roll` in the styles); the copy is generated content, so it is read once. */
+function roll(text: string): string {
+  return `<span class="roll" data-roll="${escapeHtml(text)}"><span>${escapeHtml(text)}</span></span>`;
+}
+
+/** The blocks of one Term in `lang`, in the shared order; blocks the Term has no content for are left out. */
+export function buildTermBlocks(term: Term, lang: Lang, context: TermBlockContext): TermBlock[] {
+  const { termsBySlug, papersBySlug, termHref, paperHref } = context;
+  const ui = UI[lang];
+  const content = term.content[lang];
+
+  const connects = term.connectsTo.map(
+    (slug) => `<li><a href="${escapeHtml(termHref(slug))}" data-term="${escapeHtml(slug)}">${roll(termsBySlug.get(slug)?.name ?? slug)}</a></li>`,
+  );
+  const papers = term.papers.flatMap((slug) => {
+    const paper = papersBySlug.get(slug);
+    return paper ? [`<li><a href="${escapeHtml(paperHref(slug))}">${escapeHtml(paper.title)} (${paper.year})</a></li>`] : [];
+  });
+
+  const blocks: Record<TermBlockId, TermBlock | undefined> = {
+    short: { id: "short", html: escapeHtml(content.short) },
+    definition: { id: "definition", html: renderProse(content.definition, termsBySlug, termHref) },
+    intuition: { id: "intuition", heading: ui.intuition, html: renderProse(content.intuition, termsBySlug, termHref) },
+    formula: term.formula ? { id: "formula", label: ui.formula, html: renderFormula(term.formula) } : undefined,
+    heard: { id: "heard", heading: ui.heardInTheWild, html: renderDialogue(content.heardInTheWild, termsBySlug, termHref) },
+    avoid: content.avoid ? { id: "avoid", heading: ui.avoid, html: renderProse(content.avoid, termsBySlug, termHref) } : undefined,
+    connects: connects.length > 0 ? { id: "connects", heading: ui.connectsTo, html: `<ul class="panel-chips">${connects.join("")}</ul>` } : undefined,
+    papers: papers.length > 0 ? { id: "papers", heading: ui.papers, html: `<ul class="panel-papers">${papers.join("")}</ul>` } : undefined,
+  };
+  return TERM_BLOCK_IDS.flatMap((id) => blocks[id] ?? []);
+}

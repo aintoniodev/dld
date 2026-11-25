@@ -1,0 +1,116 @@
+/*
+ * Design tokens (ADR 0005): colours, Section colours, type and motion.
+ * The theme is set by `data-theme` on the root (`light` or `dark`, from the Settings menu); with none, the system decides.
+ * `public/theme.js` applies a stored choice before first paint.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Light palette */
+  --bg: #eaeae8;
+  --fg: #1a1a19;
+  --body: #333331;
+  --panel: #f2f2f0;
+  --surface: #e2e2e0;
+  --surface-2: #d9d9d7;
+  --muted: #5a5a57;
+  --line: rgb(26 26 25 / 14%);
+  --line-strong: rgb(26 26 25 / 28%);
+  --accent: #0b6b5c;
+
+  /* Names the rest of the styles already use */
+  --rule: var(--line);
+  --connection: var(--line-strong);
+
+  /* Section colours, in Section order: the seven copied ones plus our 8th (orange). Theme-independent. */
+  --section-0-bg: #4500b3;
+  --section-0-ink: #ffffff;
+  --section-1-bg: #eb4347;
+  --section-1-ink: #0a0a0a;
+  --section-2-bg: #9dd395;
+  --section-2-ink: #0a0a0a;
+  --section-3-bg: #d3c2fe;
+  --section-3-ink: #0a0a0a;
+  --section-4-bg: #0f7a6b;
+  --section-4-ink: #ffffff;
+  --section-5-bg: #ffd23f;
+  --section-5-ink: #0a0a0a;
+  --section-6-bg: #2d3dcf;
+  --section-6-ink: #ffffff;
+  --section-7-bg: #f58220;
+  --section-7-ink: #0a0a0a;
+
+  /* The same colours as marks on the page (graph nodes, legend swatches). */
+  --section-0: var(--section-0-bg);
+  --section-1: var(--section-1-bg);
+  --section-2: var(--section-2-bg);
+  --section-3: var(--section-3-bg);
+  --section-4: var(--section-4-bg);
+  --section-5: var(--section-5-bg);
+  --section-6: var(--section-6-bg);
+  --section-7: var(--section-7-bg);
+
+  /* Type */
+  --font-text: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-heading: "Bricolage Grotesque Variable", "Instrument Sans Variable", system-ui, sans-serif;
+  --font-accent: "Fraunces Variable", Georgia, serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --text-title: clamp(2.4rem, 4.4vw, 3.9rem);
+  --text-label: 0.62rem;
+  --tracking-label: 0.18em;
+
+  /* Motion: all of it is switched off under prefers-reduced-motion (see site.css). */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.2s;
+  --dur-medium: 0.4s;
+  --dur-slow: 0.8s;
+  --dur-panel: 0.62s;
+  --stagger: 52ms;
+}
+
+/* Dark palette: aintonio.dev's. Applied for a dark system unless the reader chose light... */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #070707;
+    --raised: #121212;
+    --fg: #f2f1ed;
+    --body: #d9d8d3;
+    --muted: #a8a7a2;
+    --line: #2e2e2c;
+    --line-strong: #4a4a47;
+    --panel: #121212;
+    --surface: #121212;
+    --surface-2: #1c1c1b;
+    --accent: #7be0c2;
+    --section-0: #8f63f0;
+    --section-4: #2fb9a4;
+    --section-6: #7f8bff;
+  }
+}
+
+/* ...and for an explicit dark choice, whatever the system says. */
+:root[data-theme="dark"] {
+  --bg: #070707;
+  --raised: #121212;
+  --fg: #f2f1ed;
+  --body: #d9d8d3;
+  --muted: #a8a7a2;
+  --line: #2e2e2c;
+  --line-strong: #4a4a47;
+  --panel: #121212;
+  --surface: #121212;
+  --surface-2: #1c1c1b;
+  --accent: #7be0c2;
+  --section-0: #8f63f0;
+  --section-4: #2fb9a4;
+  --section-6: #7f8bff;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}

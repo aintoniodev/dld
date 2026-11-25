@@ -12,6 +12,9 @@ export interface ExplorerState {
 type Listener = () => void;
 
 let known: ReadonlySet<string> = new Set();
+let started = false;
+/** A Term the reader picked (e.g. a search result) before `startExplorer` had the Term list: opened as soon as it does. */
+let pending: string | null = null;
 let state: ExplorerState = { selected: null, highlight: null };
 const listeners = new Set<Listener>();
 
@@ -38,12 +41,23 @@ export function subscribeToExplorer(listener: Listener): () => void {
 /** Tells the store which Term slugs exist and applies `?term=` from the current URL. Call once, on load. */
 export function startExplorer(slugs: readonly string[]) {
   known = new Set(slugs);
+  started = true;
   syncFromUrl();
   addEventListener("popstate", syncFromUrl);
+  const early = pending;
+  pending = null;
+  if (early) openTerm(early);
 }
 
-/** Opens the panel on `slug` and puts it in the URL (`?term=slug`). Unknown slugs are ignored. */
+/**
+ * Opens the panel on `slug` and puts it in the URL (`?term=slug`). Unknown slugs are ignored. Before the explorer
+ * has started nothing is known yet, so the pick waits for `startExplorer` instead of being lost.
+ */
 export function openTerm(slug: string) {
+  if (!started) {
+    pending = slug;
+    return;
+  }
   if (!known.has(slug) || slug === state.selected) return;
   pushUrl(slug);
   update({ selected: slug });
@@ -51,6 +65,7 @@ export function openTerm(slug: string) {
 
 /** Closes the panel, back to the full graph, and removes `term` from the URL. */
 export function closeTerm() {
+  pending = null;
   if (state.selected === null) return;
   pushUrl(null);
   update({ selected: null });

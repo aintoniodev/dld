@@ -1,57 +1,23 @@
 import { legendItems } from "./sections.ts";
-import { pagePreferences, type Preferences } from "./preferences.ts";
-import { sounds } from "./sounds.ts";
+import type { Preferences } from "./preferences.ts";
 import type { GraphData } from "./types.ts";
 
-interface Props {
-  data: GraphData;
-  preferences: Preferences;
-  onAbout(): void;
-}
-
-/** Over the graph's corner: the Section legend (while colouring), and the colour, mute and About controls. */
-export function Toolbar({ data, preferences, onAbout }: Props) {
+/** Over the graph's corner: the Section legend, while Section colours are on. (The settings menu is in the page header.) */
+export function Toolbar({ data, preferences }: { data: GraphData; preferences: Preferences }) {
   const { ui } = data;
-  const store = pagePreferences();
   const legend = preferences.colourBySection ? legendItems(data.sections, data.terms) : [];
-
-  const toggleColour = () => {
-    store.setColourBySection(!preferences.colourBySection);
-    sounds.play("toggle");
-  };
-  const toggleMute = () => {
-    // Unmuting plays the confirmation; muting is silent, so the click itself is the last sound heard.
-    store.setMuted(!preferences.muted);
-    sounds.play("toggle");
-  };
-  const openAbout = () => {
-    sounds.play("toggle");
-    onAbout();
-  };
+  if (legend.length === 0) return null;
 
   return (
     <div className="graph-tools">
-      {legend.length > 0 && (
-        <ul className="legend" aria-label={ui.sectionLegend}>
-          {legend.map((item) => (
-            <li key={item.slug}>
-              <span className="legend-swatch" style={{ background: item.colour }} aria-hidden="true" />
-              {item.name}
-            </li>
-          ))}
-        </ul>
-      )}
-      <div className="toolbar">
-        <button type="button" aria-pressed={preferences.colourBySection} onClick={toggleColour}>
-          {ui.colourBySection}
-        </button>
-        <button type="button" aria-pressed={preferences.muted} onClick={toggleMute}>
-          {ui.mute}
-        </button>
-        <button type="button" aria-haspopup="dialog" onClick={openAbout}>
-          {ui.about}
-        </button>
-      </div>
+      <ul className="legend" aria-label={ui.sectionLegend}>
+        {legend.map((item) => (
+          <li key={item.slug}>
+            <span className="legend-swatch" style={{ background: item.colour }} aria-hidden="true" />
+            {item.name}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

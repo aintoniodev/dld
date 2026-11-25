@@ -1,4 +1,4 @@
-// Pure helpers for browsing the Terms and sizing the graph's nodes. No DOM, no React.
+// Pure helpers for browsing the Terms and lighting up the graph. No DOM, no React.
 
 /** The Term after (`delta` 1) or before (`delta` -1) `slug` in `order`, or undefined at either end. */
 export function adjacentSlug(order: readonly string[], slug: string, delta: 1 | -1): string | undefined {
@@ -11,12 +11,9 @@ export function positionOf(order: readonly string[], slug: string): { position: 
   return { position: order.indexOf(slug) + 1, total: order.length };
 }
 
-const MIN_RADIUS = 7;
-const MAX_RADIUS = 22;
-
-/** Node radius in px: grows with the Term's number of Connections, within a tappable range. */
-export function nodeRadius(degree: number): number {
-  return Math.min(MAX_RADIUS, MIN_RADIUS + 2.5 * Math.sqrt(degree) * 1.4);
+/** The panel's counter, zero-padded to the width of the total (at least two digits): «07 / 35». */
+export function formatPosition({ position, total }: { position: number; total: number }): string {
+  return `${String(position).padStart(Math.max(2, String(total).length), "0")} / ${total}`;
 }
 
 /**
@@ -41,4 +38,18 @@ export function emphasis(
 /** Stable id of an undirected Connection, `source--target`; also the `data-connection` attribute in the DOM. */
 export function connectionId(source: string, target: string): string {
   return `${source}--${target}`;
+}
+
+/** The slide a horizontal snap carousel shows at `scrollLeft`: the one nearest to it, kept inside `count` slides of `width` each. */
+export function carouselIndexAt(scrollLeft: number, width: number, count: number): number {
+  if (width <= 0 || count <= 0) return 0;
+  return Math.min(count - 1, Math.max(0, Math.round(scrollLeft / width)));
+}
+
+/** How many slides either side of the open one keep their full content, so a swipe always reveals a real Term. */
+export const CAROUSEL_REACH = 2;
+
+/** Whether the slide at `index` is close enough to the open one to be filled in. */
+export function isNearSlide(index: number, open: number): boolean {
+  return Math.abs(index - open) <= CAROUSEL_REACH;
 }

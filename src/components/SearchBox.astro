@@ -19,9 +19,21 @@ const ui = UI[lang];
   data-count-many={ui.searchCountMany}
   data-count-none={ui.searchNone}
 >
-  <label class="search-label" for="search-input">{ui.searchLabel}</label>
-  <input id="search-input" class="search-input" type="search" autocomplete="off" placeholder={ui.searchPlaceholder} />
-  <p class="search-status" role="status"></p>
+  <div class="search-pill">
+    <label class="search-label" for="search-input">
+      <span class="search-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="10.5" cy="10.5" r="6.5"></circle>
+          <path d="m15.5 15.5 5 5"></path>
+        </svg>
+      </span>
+      <span class="visually-hidden">{ui.searchLabel}</span>
+    </label>
+    <input id="search-input" class="search-input" type="search" autocomplete="off" placeholder={ui.searchPlaceholder} />
+    <!-- What the reader sees; the live region below says it (and the names) to screen readers. -->
+    <p class="search-hint" aria-hidden="true"></p>
+  </div>
+  <p class="search-status visually-hidden" role="status"></p>
   <ul class="search-results" aria-label={ui.searchResultsLabel} hidden></ul>
 </form>
 

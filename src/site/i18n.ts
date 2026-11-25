@@ -4,6 +4,10 @@ export const LANGUAGE_STORAGE_KEY = "dld-language";
 
 export interface UiStrings {
   siteTitle: string;
+  /** The part of `siteTitle` set in the accent face in headings. */
+  siteTitleAccent: string;
+  /** The aintonio.dev mark in the header, which links to the main site. */
+  homeLink: string;
   description: string;
   languageLabel: string;
   formula: string;
@@ -22,6 +26,11 @@ export interface UiStrings {
   colourBySection: string;
   sectionLegend: string;
   mute: string;
+  settings: string;
+  theme: string;
+  themeSystem: string;
+  themeLight: string;
+  themeDark: string;
   about: string;
   aboutIntro: string;
   aboutHow: string;
@@ -51,11 +60,28 @@ export interface UiStrings {
   /** Several matches; `{count}` is replaced by the number. */
   searchCountMany: string;
   searchNone: string;
+  /** The panel's link to a Term's own page. */
+  readFullEntry: string;
+  /** The Term page's link back to the graph with that Term selected. */
+  viewInGraph: string;
+  /** Names the previous/next links of a Term page. */
+  termNavigation: string;
+  /** Heading of the small graph on a Term page. */
+  termGraphTitle: string;
+  /** Accessible name and description of that small graph. */
+  termGraphLabel: string;
+  termGraphHint: string;
+  /** The panel's one-time hint that ← → browse Terms. */
+  arrowHint: string;
+  /** Accessible name of the loading screen while the graph loads. */
+  loading: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
   es: {
     siteTitle: "Diccionario de Deep Learning",
+    siteTitleAccent: "Deep Learning",
+    homeLink: "aintonio.dev",
     description: "Vocabulario de deep learning explicado en lenguaje claro, término a término.",
     languageLabel: "Idioma",
     formula: "Fórmula",
@@ -74,11 +100,16 @@ export const UI: Record<Lang, UiStrings> = {
     colourBySection: "Colorear por sección",
     sectionLegend: "Leyenda de secciones",
     mute: "Silenciar",
+    settings: "Ajustes",
+    theme: "Tema",
+    themeSystem: "Sistema",
+    themeLight: "Claro",
+    themeDark: "Oscuro",
     about: "Acerca de",
     aboutIntro:
       "Un diccionario personal de vocabulario de deep learning, escrito mientras leo artículos. Los nombres de los términos y de las secciones van siempre en inglés; cada definición se explica en español y en inglés. El grafo muestra cómo se relacionan los términos: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
     aboutHow: "Los agentes redactan borradores, pero solo entra en el diccionario lo que reviso y acepto.",
-    aboutInspiration: "Está inspirado en {link}, que sirvió de modelo para su estructura y sus interacciones. La identidad visual y los textos son propios.",
+    aboutInspiration: "El diseño está copiado, con crédito, de {link}, de Matt Pocock / AI Hero. Los textos son del propio autor.",
     share: "Compartir",
     copyMarkdown: "Copiar como Markdown",
     linkCopied: "Enlace copiado",
@@ -98,12 +129,22 @@ export const UI: Record<Lang, UiStrings> = {
     searchLabel: "Buscar términos",
     searchPlaceholder: "Por nombre o definición",
     searchResultsLabel: "Resultados de la búsqueda",
-    searchCountOne: "1 resultado",
-    searchCountMany: "{count} resultados",
-    searchNone: "Sin resultados",
+    searchCountOne: "1 término",
+    searchCountMany: "{count} términos",
+    searchNone: "sin resultados",
+    readFullEntry: "Leer entrada completa",
+    viewInGraph: "Ver en el grafo",
+    termNavigation: "Navegación entre términos",
+    termGraphTitle: "Conexiones en el grafo",
+    termGraphLabel: "Grafo de las conexiones directas del término",
+    termGraphHint: "El término y sus conexiones directas, coloreados por sección. Pulsa un nodo para abrir su página.",
+    arrowHint: "Usa ← → para ir de un término a otro",
+    loading: "Cargando",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
+    siteTitleAccent: "Deep Learning",
+    homeLink: "aintonio.dev",
     description: "Deep learning vocabulary explained in plain language, one term at a time.",
     languageLabel: "Language",
     formula: "Formula",
@@ -122,11 +163,16 @@ export const UI: Record<Lang, UiStrings> = {
     colourBySection: "Colour by Section",
     sectionLegend: "Section legend",
     mute: "Mute",
+    settings: "Settings",
+    theme: "Theme",
+    themeSystem: "System",
+    themeLight: "Light",
+    themeDark: "Dark",
     about: "About",
     aboutIntro:
       "A personal dictionary of deep learning vocabulary, written while reading papers. Terms and Sections are named in English on both sites; every definition is written in Spanish and English. The graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
     aboutHow: "Agents draft Terms, but only what I review and accept goes into the dictionary.",
-    aboutInspiration: "It is inspired by the {link}, which served as the model for its structure and interactions. The visual identity and the text are its own.",
+    aboutInspiration: "The design is a credited copy of {link}, by Matt Pocock / AI Hero. The texts are the author's own.",
     share: "Share",
     copyMarkdown: "Copy as Markdown",
     linkCopied: "Link copied",
@@ -146,14 +192,22 @@ export const UI: Record<Lang, UiStrings> = {
     searchLabel: "Search Terms",
     searchPlaceholder: "By name or definition",
     searchResultsLabel: "Search results",
-    searchCountOne: "1 result",
-    searchCountMany: "{count} results",
-    searchNone: "No results",
+    searchCountOne: "1 term",
+    searchCountMany: "{count} terms",
+    searchNone: "no results",
+    readFullEntry: "Read full entry",
+    viewInGraph: "View in the graph",
+    termNavigation: "Term navigation",
+    termGraphTitle: "Connections in the graph",
+    termGraphLabel: "Graph of the Term's direct Connections",
+    termGraphHint: "The Term and its direct Connections, coloured by Section. Select a node to open its page.",
+    arrowHint: "Use ← → to move between Terms",
+    loading: "Loading",
   },
 };
 
-/** The AI Coding Dictionary, which this dictionary is modelled on (credited in the About panel). */
-export const INSPIRATION = { name: "AI Coding Dictionary", url: "https://aicodingdictionary.com" } as const;
+/** The AI Coding Dictionary (Matt Pocock / AI Hero), whose design this dictionary copies (credited in the About panel). */
+export const INSPIRATION = { name: "The AI Coding Dictionary", url: "https://aicodingdictionary.com" } as const;
 
 /** How each language names itself, in its own language. */
 export const LANGUAGE_NAMES: Record<Lang, string> = { es: "Español", en: "English" };

@@ -1,26 +1,3 @@
-:root {
-  color-scheme: light dark;
-  --bg: #fbfaf7;
-  --fg: #1d1b18;
-  --muted: #5d5850;
-  --accent: #1f5f8b;
-  --rule: #d9d4ca;
-  --surface: #f2efe8;
-  --connection: #b9b2a4;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #16150f;
-    --fg: #ece8df;
-    --muted: #aaa397;
-    --accent: #7db8e0;
-    --rule: #3a372e;
-    --surface: #1f1d16;
-    --connection: #4d493d;
-  }
-}
-
 * {
   box-sizing: border-box;
 }
@@ -29,7 +6,25 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--fg);
-  font: 1.0625rem/1.6 system-ui, sans-serif;
+  font: 1.0625rem/1.6 var(--font-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+/* An accent word inside a heading */
+h1 em,
+h2 em,
+h3 em {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 500;
 }
 
 a {
@@ -48,7 +43,6 @@ a {
   top: 1rem;
 }
 
-.site-header,
 .text-list,
 .page-title {
   max-width: 44rem;
@@ -63,33 +57,86 @@ main {
 }
 
 .site-header {
+  position: relative;
+  z-index: 30; /* over the graph, so the settings menu opens above it */
+  padding-left: 1rem;
+  padding-right: 1rem;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 0.5rem 1rem;
-  padding-top: 1rem;
-  padding-bottom: 1rem;
-  border-bottom: 1px solid var(--rule);
+  gap: 0.75rem 1.5rem;
+  padding-top: 0.625rem;
+  padding-bottom: 0.625rem;
+  border-bottom: 1px solid var(--line);
 }
 
-.site-title {
-  margin: 0;
-  font-weight: 700;
+.brand {
+  display: inline-flex;
+  flex: none;
+  border-radius: 0.375rem;
+}
+
+.brand-mark {
+  display: block;
+  width: 1.75rem;
+  height: 1.75rem;
 }
 
 .language-toggle {
   display: flex;
-  gap: 1rem;
+  gap: 0.25rem;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+/* Header links: quiet mono labels */
+.main-nav a,
+.language-toggle a {
+  padding: 0.375rem 0.5rem;
+  color: var(--muted);
+  font: 500 0.72rem/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.main-nav a:hover,
+.language-toggle a:hover,
+.main-nav a:focus-visible,
+.language-toggle a:focus-visible {
+  color: var(--fg);
+}
+
 .language-toggle a[aria-current="page"] {
   color: var(--fg);
   font-weight: 700;
-  text-decoration: none;
+}
+
+.site-header nav:last-of-type {
+  margin-left: auto;
+}
+
+/* Phones: the header stays on one line, with tighter links. */
+@media (max-width: 30rem) {
+  .site-header {
+    gap: 0.5rem;
+  }
+
+  .main-nav {
+    gap: 0;
+  }
+
+  .main-nav a,
+  .language-toggle a {
+    padding: 0.375rem 0.3rem;
+    font-size: 0.66rem;
+    letter-spacing: 0.04em;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 h2 {
@@ -133,12 +180,20 @@ h2 {
   font-size: 1.5rem;
 }
 
+/* Labels, counters and hints: small uppercase tracked mono */
+.text-list-label,
+.panel h3,
+.panel-meta {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
 .text-list-label {
   margin-top: 2.5rem;
-  color: var(--muted);
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
 }
 
 /* Explorer: graph + panel */
@@ -149,268 +204,196 @@ h2 {
 
 .explorer {
   display: flex;
-  height: clamp(26rem, calc(100svh - 8.5rem), 52rem);
+  height: max(26rem, calc(100svh - 8.5rem));
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
 .graph {
+  position: relative;
   flex: 1;
   min-width: 0;
   overflow: hidden;
-}
-
-.graph svg {
-  display: block;
-}
-
-.connection {
-  stroke: var(--connection);
-  stroke-width: 1;
-}
-
-.connection.is-lit {
-  stroke: var(--accent);
-  stroke-width: 1.75;
-}
-
-.node {
-  cursor: pointer;
   outline: none;
 }
 
-.node-hit {
-  fill: transparent;
+.graph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* A vertical swipe still scrolls the page past the graph; a horizontal drag rotates it. */
+  touch-action: pan-y;
 }
 
-.node-dot {
-  fill: var(--surface);
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-
-.node-label {
-  fill: var(--fg);
-  font-size: 11px;
-  paint-order: stroke;
-  stroke: var(--bg);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+/* Node names: HTML over the canvas, placed each frame from the scene. Clicks go through to the canvas. */
+.graph-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.node:hover .node-dot,
-.node:focus-visible .node-dot,
-.node.is-selected .node-dot,
-.node.is-focus .node-dot {
-  fill: var(--accent);
+.graph-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--fg);
+  font-size: 0.6875rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 3px var(--bg),
+    0 0 3px var(--bg);
+  will-change: transform, opacity;
 }
 
-.node:focus-visible .node-dot {
-  stroke: var(--fg);
-}
-
-.node.is-dim {
-  opacity: 0.25;
-}
-
-.node.is-selected .node-label {
+.graph-label.is-hovered,
+.graph-label.is-selected {
   font-weight: 700;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .node,
-  .connection {
-    transition: opacity 0.2s;
-  }
+/* No WebGL: the graph goes away and the text list below is the way in. */
+.explorer.no-graph {
+  height: auto;
+  min-height: 0;
 }
 
-.panel {
-  flex: none;
-  width: min(28rem, 40%);
-  overflow-y: auto;
-  padding: 0 1.25rem 2rem;
-  border-left: 1px solid var(--rule);
-  background: var(--bg);
-  outline: none;
+.explorer.no-graph .graph {
+  display: none;
 }
 
-.panel-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
+/* The Term panel's styles are in panel.css. */
 
-.panel-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.875rem;
-}
+/* Search: a round button that opens into a pill on hover or focus, floating over the graph */
 
-.panel-actions {
-  display: flex;
-  gap: 0.375rem;
-}
-
-.panel-actions button {
-  min-width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.375rem;
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-  cursor: pointer;
-}
-
-.panel-actions button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.panel-name {
-  margin: 1rem 0 0.25rem;
-  font-size: 1.5rem;
-}
-
-.panel-short {
-  margin-top: 0;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.panel h3 {
-  margin: 1.5rem 0 0.25rem;
-  font-size: 0.875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-
-.panel-formula {
-  margin-top: 1rem;
-  overflow-x: auto;
-}
-
-.panel-dialogue p {
-  margin: 0.25rem 0;
-}
-
-.panel-avoid {
-  padding: 0 0.75rem 0.5rem;
-  border-left: 3px solid var(--accent);
-}
-
-.panel-chips,
-.panel-papers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.5rem 0 0;
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
   padding: 0;
-  list-style: none;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
 }
-
-.papers-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.papers-table th,
-.papers-table td {
-  padding: 0.5rem 0.75rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.paper-meta {
-  color: var(--muted);
-}
-
-.paper-terms {
-  padding-left: 1.25rem;
-}
-
-.panel-chips a {
-  display: inline-block;
-  padding: 0.25rem 0.625rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  text-decoration: none;
-}
-
-.panel-papers {
-  flex-direction: column;
-}
-
-/* Phone: the panel covers the graph; closing it returns to the graph. */
-@media (max-width: 47.99rem) {
-  .explorer {
-    height: max(34rem, 75svh);
-  }
-
-  .panel {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    width: auto;
-    border-left: 0;
-    overflow-x: hidden;
-  }
-}
-
-/* Search */
 
 .search {
-  max-width: 44rem;
-  margin: 0 auto 0.75rem;
+  /* Zero height: the pill floats over what follows (the graph) and stays put while the page scrolls under it. */
+  position: sticky;
+  top: 0.75rem;
+  z-index: 6;
+  display: flow-root; /* the pill's own top margin stays inside the form instead of pushing the graph down */
+  height: 0;
+  margin: 0;
   padding: 0 1rem;
+  --search-open: min(22rem, calc(100vw - 2rem));
+}
+
+.search-pill {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-top: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--fg);
+  overflow: hidden;
+  transition: width var(--dur-medium) var(--ease-out);
+}
+
+.search:hover .search-pill,
+.search:focus-within .search-pill,
+.search.has-query .search-pill {
+  width: var(--search-open);
+}
+
+.search-pill:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .search-label {
-  display: block;
-  color: var(--muted);
-  font-size: 0.875rem;
+  position: absolute;
+  inset: 0 auto 0 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.65rem;
+  /* The icon is only a picture: clicks reach the field under it. */
+  pointer-events: none;
 }
 
 .search-input {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  margin-top: 0.25rem;
-  padding: 0.5rem 0.75rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.375rem;
-  background: var(--surface);
-  color: var(--fg);
+  height: 100%;
+  padding: 0 0 0 2.65rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
   font: inherit;
+  font-size: 0.9375rem;
+  outline: none;
+  cursor: pointer;
 }
 
-.search-status {
-  min-height: 1.5em;
-  margin: 0.25rem 0 0;
+/* Room for the hint on the right, once there is room. */
+.search:hover .search-input,
+.search:focus-within .search-input,
+.search.has-query .search-input {
+  padding-right: 4.75rem;
+}
+
+.search-input::placeholder {
+  color: transparent;
+}
+
+.search:hover .search-input::placeholder,
+.search:focus-within .search-input::placeholder {
   color: var(--muted);
-  font-size: 0.875rem;
+}
+
+/* Esc clears the field; the browser's own clear button would sit on top of the hint. */
+.search-input::-webkit-search-cancel-button {
+  appearance: none;
+}
+
+.search-input:focus {
+  cursor: text;
+}
+
+.search-hint {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  margin: 0;
+  color: var(--muted);
+  font: 0.62rem/1 var(--font-mono);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translateY(-50%);
+  pointer-events: none;
 }
 
 .search-results {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  max-height: 7.5rem;
-  margin: 0.25rem 0 0;
-  padding: 0;
+  position: absolute;
+  top: 4.25rem;
+  left: 1rem;
+  width: var(--search-open);
+  max-height: min(24rem, 60svh);
+  margin: 0;
+  padding: 0.375rem;
   overflow-y: auto;
   list-style: none;
+  border: 1px solid var(--line-strong);
+  border-radius: 1.25rem;
+  background: var(--panel);
 }
 
 .search-results[hidden] {
@@ -418,56 +401,32 @@ h2 {
 }
 
 .search-results button {
-  padding: 0.25rem 0.625rem;
-  border: 1px solid var(--rule);
+  display: block;
+  width: 100%;
+  padding: 0.5rem 0.875rem;
+  border: 0;
   border-radius: 999px;
-  background: var(--surface);
-  color: var(--accent);
+  background: transparent;
+  color: var(--fg);
   font: inherit;
+  text-align: left;
   cursor: pointer;
 }
 
-/* Polish: Section colours, graph controls, share, About */
-
-:root {
-  /* One colour per Section, in dictionary order (src/graph/sections.ts). Our own palette, readable on --bg. */
-  --section-0: #0072b2;
-  --section-1: #d55e00;
-  --section-2: #00855f;
-  --section-3: #c2568f;
-  --section-4: #a67c00;
-  --section-5: #7a5fc1;
-  --section-6: #8c564b;
-  --section-7: #2a9fb5;
+/* Enter opens the first one. */
+.search-results li:first-child button {
+  background: var(--surface);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --section-0: #56b4e9;
-    --section-1: #ff8a3d;
-    --section-2: #2fc294;
-    --section-3: #e58fc0;
-    --section-4: #e6b422;
-    --section-5: #a99bf0;
-    --section-6: #c49a8a;
-    --section-7: #5fd0e3;
-  }
+.search-results button:hover,
+.search-results button:focus-visible {
+  background: var(--surface-2);
 }
+
+/* Polish: graph controls, share, About */
 
 .explorer {
   position: relative;
-}
-
-.explorer.by-section .node-dot {
-  fill: var(--node-colour, var(--surface));
-  stroke: var(--node-colour, var(--accent));
-}
-
-.explorer.by-section .node.is-selected .node-dot,
-.explorer.by-section .node.is-focus .node-dot,
-.explorer.by-section .node:focus-visible .node-dot {
-  stroke: var(--fg);
-  stroke-width: 3;
 }
 
 .graph-tools {
@@ -510,22 +469,24 @@ h2 {
   border-radius: 50%;
 }
 
-.toolbar button {
-  pointer-events: auto;
-}
-
-.toolbar {
+/* The settings menu lives in the header, at the end of the row; its menu drops down from the right edge. */
+.settings {
+  position: relative;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.375rem;
+  flex: none;
 }
 
-.toolbar button,
+.settings[hidden] {
+  display: none;
+}
+
+.settings-button,
+.settings-menu button,
 .panel-share button,
 .about-bar button {
   min-height: 2.5rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line);
   border-radius: 0.375rem;
   background: var(--surface);
   color: var(--fg);
@@ -534,9 +495,74 @@ h2 {
   cursor: pointer;
 }
 
-.toolbar button[aria-pressed="true"] {
+.settings .settings-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0;
+}
+
+.settings-button[aria-expanded="true"],
+.settings-menu button[aria-pressed="true"] {
   border-color: var(--accent);
   box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.settings-menu {
+  position: absolute;
+  top: calc(100% + 0.375rem);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  gap: 0.5rem;
+  width: max-content;
+  min-width: 14rem;
+  max-width: calc(100vw - 1.5rem);
+  padding: 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--fg);
+  box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 20%);
+}
+
+.settings-menu[hidden] {
+  display: none;
+}
+
+.settings-theme {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-theme legend {
+  width: 100%;
+  margin-bottom: 0.25rem;
+  padding: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-label);
+}
+
+.settings-theme label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  min-height: 2rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.settings-theme input {
+  accent-color: var(--accent);
 }
 
 .panel-share {
@@ -556,9 +582,9 @@ h2 {
 .about {
   width: min(32rem, calc(100% - 2rem));
   padding: 1rem 1.5rem 1.5rem;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--line-strong);
   border-radius: 0.5rem;
-  background: var(--bg);
+  background: var(--panel);
   color: var(--fg);
 }
 
@@ -583,4 +609,146 @@ h2 {
 .about-bar button {
   min-width: 2.5rem;
   padding: 0;
+}
+
+/* Reduced motion: no transitions or animations anywhere. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* The Term headings in the text list link to the Terms' own pages */
+
+.term h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.term h3 a:hover,
+.term h3 a:focus-visible {
+  text-decoration: underline;
+}
+
+/* Loading screen: the title, word by word, over a thin progress bar, until the graph is ready */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.loading-title {
+  margin: 0;
+  max-width: 30ch;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  line-height: 1.05;
+}
+
+.loading-word {
+  display: inline-block;
+}
+
+.loading-bar {
+  width: min(18rem, 60vw);
+  height: 2px;
+  appearance: none;
+  border: 0;
+  background: var(--line);
+  accent-color: var(--accent);
+}
+
+.loading-bar::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.loading-bar::-webkit-progress-value {
+  background: var(--accent);
+  transition: width var(--dur-medium) var(--ease-out);
+}
+
+.loading-bar::-moz-progress-bar {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-word {
+    opacity: 0;
+    transform: translateY(0.4em);
+    animation: loading-word var(--dur-slow) var(--ease-out) forwards;
+    animation-delay: calc(var(--word) * 0.18s);
+  }
+
+  .loading-screen {
+    transition: opacity var(--dur-medium) var(--ease-out);
+  }
+
+  .loading-screen.loading-done {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes loading-word {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The corner mark: the brand mark and the dictionary's name, bottom-left of the graph, wide screens only. */
+.explorer-stage {
+  position: relative;
+}
+
+.corner-mark {
+  display: none;
+}
+
+@media (min-width: 50rem) {
+  .corner-mark {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin: 0;
+    color: var(--muted);
+    font: 500 0.72rem/1 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+
+  /* No graph (no JavaScript, or no WebGL): there is nothing for the mark to sit on. */
+  .explorer-stage:has(.explorer-mount:empty) .corner-mark,
+  .explorer-stage:has(.explorer.no-graph) .corner-mark {
+    display: none;
+  }
+
+  /* The legend, when Section colours are on, stacks above the mark. */
+  .graph-tools {
+    bottom: 3rem;
+  }
+}
+
+.corner-mark .brand-mark {
+  width: 1.5rem;
+  height: 1.5rem;
 }
