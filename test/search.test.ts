@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { normalize, readQueryParam, search, withQueryParam, type SearchEntry } from "../src/search/match.ts";
+import { normalize, search, type SearchEntry } from "../src/search/match.ts";
+import { readQueryParam, withQueryParam } from "../src/site/url-state.ts";
 import { buildSearchIndex, plainText } from "../src/site/search-index.ts";
 import type { Dictionary, Term } from "../src/content/index.ts";
 import { carryParams } from "../src/site/language-links.ts";

@@ -3,11 +3,12 @@ import type { Dictionary, Lang } from "../content/index.ts";
 import type { GraphData, PanelTerm } from "../graph/types.ts";
 import { labelTermLinks, termToMarkdown } from "../graph/markdown.ts";
 import { UI } from "./i18n.ts";
+import { termHref as termHrefFor } from "./url-state.ts";
 import { renderDialogue, renderFormula, renderProse } from "./prose.ts";
 
 /** The URL of the page in `lang` with `slug` open in the panel (`?term=`), under the base path. */
 export function termHref(lang: Lang, slug: string): string {
-  return `${getRelativeLocaleUrl(lang)}?term=${encodeURIComponent(slug)}`;
+  return termHrefFor(getRelativeLocaleUrl(lang), slug);
 }
 
 /** Everything the graph and the panel need for one language, ready to serialise. */

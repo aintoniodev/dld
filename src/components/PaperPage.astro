@@ -1,8 +1,8 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Lang } from "../content/index.ts";
 import Base from "../layouts/Base.astro";
 import { loadSiteDictionary } from "../site/dictionary.ts";
+import { termHref } from "../site/graph-data.ts";
 import { UI } from "../site/i18n.ts";
 
 interface Props {
@@ -32,7 +32,7 @@ const paperTerms = paper.terms.map((termSlug) => terms.find((term) => term.slug 
         <ul class="paper-terms">
           {paperTerms.map((term) => (
             <li>
-              <a href={`${getRelativeLocaleUrl(lang)}?term=${encodeURIComponent(term.slug)}`}>{term.name}</a>
+              <a href={termHref(lang, term.slug)}>{term.name}</a>
               {" — "}
               {term.content[lang].short}
             </li>
