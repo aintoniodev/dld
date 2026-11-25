@@ -179,18 +179,18 @@ for (const lang of LANGUAGES) {
   });
 
   test.describe(`${lang.code}: share and copy as Markdown`, () => {
-    test("share copies the Term's ?term= link when there is no share sheet", async ({ page }) => {
+    test("share copies the Term page's address when there is no share sheet", async ({ page }) => {
       const violations = watchCsp(page);
       await page.goto(`${BASE}${lang.path}/?term=attention`);
 
       await panel(page).getByRole("button", { name: lang.share }).click();
 
       await expect(panel(page).getByRole("status")).toHaveText(lang.linkCopied);
-      expect(await clipboard(page)).toBe(`${new URL(page.url()).origin}${BASE}${lang.path}/?term=attention`);
+      expect(await clipboard(page)).toBe(`${new URL(page.url()).origin}${BASE}${lang.path}/terms/attention/`);
       expect(violations()).toEqual([]);
     });
 
-    test("share hands the link to the native share sheet when the browser has one", async ({ page }) => {
+    test("share hands the Term page's address to the native share sheet when the browser has one", async ({ page }) => {
       await page.addInitScript(() => {
         (navigator as unknown as { share: (data: unknown) => Promise<void> }).share = async (data) => {
           (window as unknown as { __shared: unknown }).__shared = data;
@@ -202,7 +202,7 @@ for (const lang of LANGUAGES) {
 
       await expect.poll(() => page.evaluate(() => (window as unknown as { __shared?: unknown }).__shared)).toEqual({
         title: "Attention",
-        url: `${new URL(page.url()).origin}${BASE}${lang.path}/?term=attention`,
+        url: `${new URL(page.url()).origin}${BASE}${lang.path}/terms/attention/`,
       });
     });
 
@@ -220,7 +220,7 @@ for (const lang of LANGUAGES) {
       expect(markdown).toContain(lang.intuition);
       expect(markdown).toContain("$$\n\\mathrm{Attention}(Q, K, V)");
       expect(markdown).toContain("[Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017)");
-      expect(markdown).toContain(`](${origin}${BASE}${lang.path}/?term=softmax)`);
+      expect(markdown).toContain(`](${origin}${BASE}${lang.path}/terms/softmax/)`);
       expect(markdown).not.toContain("[[");
       expect(markdown).not.toMatch(/<\/?(p|a|span)\b/); // Markdown, not rendered HTML
       expect(violations()).toEqual([]);

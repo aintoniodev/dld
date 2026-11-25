@@ -60,3 +60,12 @@ describe("a Term's blocks", () => {
     expect(renderTermBlocks(blocks, { ...view, headingLevel: 4, idPrefix: "softmax" })).toContain('<h4 id="softmax-connects">');
   });
 });
+
+describe("a Term page's blocks", () => {
+  it("take their headings one level below the page's title", () => {
+    const html = renderTermBlocks(buildTermBlocks(softmax, "en", context), { classPrefix: "term-page", idPrefix: "term-page", headingLevel: 2 });
+    expect(html).toContain("<h2>Intuition</h2>");
+    expect(html).toContain('<h2 id="term-page-connects">Connects to</h2>');
+    expect(html).toContain('class="term-page-short"');
+  });
+});

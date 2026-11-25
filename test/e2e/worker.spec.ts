@@ -51,7 +51,7 @@ test.describe("security headers", () => {
     expect(assets.length).toBeGreaterThan(1);
     expect(fontUrl).not.toBe("");
 
-    const urls = [`${BASE}/`, `${BASE}/en/`, `${BASE}/favicon.svg`, ...assets, fontUrl, `${BASE}/does-not-exist/`, `${BASE}`];
+    const urls = [`${BASE}/`, `${BASE}/en/`, `${BASE}/terms/attention/`, `${BASE}/en/terms/attention/`, `${BASE}/favicon.svg`, ...assets, fontUrl, `${BASE}/does-not-exist/`, `${BASE}`];
     for (const url of urls) {
       const response = await request.get(url, { maxRedirects: 0 });
       expectSecurityHeaders(response);

@@ -14,8 +14,10 @@ interface Props {
   /** This page's path relative to the language root, so the other language's link and `hreflang` point at the same page. */
   path?: string;
   title?: string;
+  /** The page's meta description; the site's own by default. */
+  description?: string;
 }
-const { lang, path = "", title } = Astro.props;
+const { lang, path = "", title, description } = Astro.props;
 const ui = UI[lang];
 const defaultLang = LANGS[0];
 ---
@@ -26,7 +28,7 @@ const defaultLang = LANGS[0];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title ? `${title} · ${ui.siteTitle}` : ui.siteTitle}</title>
-    <meta name="description" content={ui.description} />
+    <meta name="description" content={description ?? ui.description} />
     <!-- The saved theme, applied before first paint. External and blocking: the CSP allows no inline scripts. -->
     <script is:inline src={`${import.meta.env.BASE_URL}theme.js`}></script>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />

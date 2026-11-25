@@ -64,8 +64,11 @@ export function TermPanel({ data, slug, onOpen, onClose }: Props) {
 
       <h2 className="panel-name">{term.name}</h2>
       <div dangerouslySetInnerHTML={{ __html: renderTermBlocks(selectTermBlocks(term.blocks, ["short"]), VIEW) }} />
-      <TermActions ui={ui} term={term} />
+      <TermActions ui={ui} term={term} pageHrefOf={(other) => data.terms[other]?.pageHref ?? term.pageHref} />
       <div dangerouslySetInnerHTML={{ __html: renderTermBlocks(selectTermBlocks(term.blocks, REST), VIEW) }} />
+      <a className="panel-full" href={term.pageHref}>
+        {ui.readFullEntry}
+      </a>
     </aside>
   );
 }
