@@ -34,19 +34,29 @@ export async function nodePosition(page: Page, slug: string): Promise<{ x: numbe
   return { x: box.x + screen.x, y: box.y + screen.y };
 }
 
-/** Clicks the canvas over `slug`'s node. */
+/**
+ * Clicks the canvas over `slug`'s node. The open Term's panel slides over the right third of the graph; if it covers the
+ * node, the reader closes it first to get at the graph, as a real reader would.
+ */
 export async function clickNode(page: Page, slug: string) {
   const { x, y } = await nodePosition(page, slug);
+  const covered = await page.evaluate(([px, py]) => !document.elementFromPoint(px!, py!)?.matches("canvas"), [x, y]);
+  if (covered) {
+    await panel(page).getByRole("button", { name: /^(Cerrar|Close)$/ }).click();
+    await expect(panel(page)).toHaveCount(0);
+  }
   await page.mouse.click(x, y);
 }
 
 /**
  * What the graph looks like right now, as image bytes. The scene has no DOM per node, so "lit", "dimmed" and
  * "coloured" are checked as a changed (or unchanged) picture. The page is scrolled to the top first so the same
- * view always lands on the same pixels, and anything laid over the graph (legend, settings) can be masked out.
+ * view always lands on the same pixels, and anything laid over the graph (search, and on request the legend and settings) is masked out.
  */
 export async function picture(page: Page, options: { maskTools?: boolean } = {}): Promise<Buffer> {
   await expect(canvas(page)).toBeVisible();
   await page.evaluate(() => window.scrollTo(0, 0));
-  return canvas(page).screenshot({ mask: options.maskTools ? [page.locator(".graph-tools")] : [] });
+  // The search sits over the graph's corner and changes as the reader types: it is never part of the comparison.
+  const masked = [page.locator(".search"), ...(options.maskTools ? [page.locator(".graph-tools")] : [])];
+  return canvas(page).screenshot({ mask: masked });
 }

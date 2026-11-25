@@ -16,9 +16,10 @@ test.describe("graph", () => {
 
     const before = await canvas(page).screenshot();
     // A press on empty space and a drag turns the graph; with reduced motion nothing else would change the picture.
-    await page.mouse.move(box.x + 40, box.y + 60);
+    // (the search sits over the top left, so the drag starts at the top right)
+    await page.mouse.move(box.x + box.width - 40, box.y + 60);
     await page.mouse.down();
-    await page.mouse.move(box.x + 240, box.y + 110, { steps: 8 });
+    await page.mouse.move(box.x + box.width - 240, box.y + 110, { steps: 8 });
     await page.mouse.up();
     await expect(panel(page)).toHaveCount(0);
     await expect.poll(async () => (await canvas(page).screenshot()).equals(before)).toBe(false);

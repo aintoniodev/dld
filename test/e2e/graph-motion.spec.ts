@@ -89,9 +89,10 @@ test.describe("motion", () => {
       const box = (await canvas(page).boundingBox())!;
       const before = await picture(page);
 
-      await page.mouse.move(box.x + 40, box.y + 60);
+      // Start on empty space in the top right: the search sits over the top left.
+      await page.mouse.move(box.x + box.width - 40, box.y + 60);
       await page.mouse.down();
-      await page.mouse.move(box.x + 300, box.y + 140, { steps: 10 });
+      await page.mouse.move(box.x + box.width - 300, box.y + 140, { steps: 10 });
       await page.mouse.up();
 
       await expect.poll(async () => (await picture(page)).equals(before)).toBe(false);

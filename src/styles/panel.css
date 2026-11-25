@@ -46,6 +46,20 @@
   .explorer.no-graph {
     height: auto;
   }
+
+  /* The search sits over the graph's corner instead of pushing the graph down the page. */
+  .search {
+    position: absolute;
+    top: calc(var(--site-header-height) + 0.75rem);
+    left: 0.75rem;
+    z-index: 4;
+    width: min(22rem, calc(100% - 1.5rem));
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--line);
+    border-radius: 0.5rem;
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
+  }
 }
 
 /* Colours of the panel: the theme's, or (Section colours on) its Section's colour with an ink that contrasts with it. */
@@ -292,6 +306,7 @@
   content: attr(data-roll) / "";
   position: absolute;
   inset: 0 auto auto 0;
+  width: 100%;
   transform: translateY(100%);
   transition: transform var(--dur-medium) var(--ease-out);
 }
@@ -393,17 +408,16 @@ button:not(:disabled):focus-visible > .roll::after {
   text-transform: uppercase;
 }
 
+/* A long name wraps (both layers of the roll wrap the same way). */
 .pager-name {
+  display: block;
   max-width: 100%;
   font-family: var(--font-heading);
-  font-size: 1.375rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  text-overflow: ellipsis;
-}
-
-.pager-next .pager-name::after {
-  right: 0;
-  left: auto;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  white-space: normal;
 }
 
 /* The one-time ← → hint, pinned to the foot of the panel */
