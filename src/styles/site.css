@@ -202,80 +202,63 @@ h2 {
 
 .explorer {
   display: flex;
-  height: clamp(26rem, calc(100svh - 8.5rem), 52rem);
+  height: max(26rem, calc(100svh - 8.5rem));
   border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
 .graph {
+  position: relative;
   flex: 1;
   min-width: 0;
   overflow: hidden;
-}
-
-.graph svg {
-  display: block;
-}
-
-.edge {
-  stroke: var(--edge);
-  stroke-width: 1;
-}
-
-.edge.is-lit {
-  stroke: var(--accent);
-  stroke-width: 1.75;
-}
-
-.node {
-  cursor: pointer;
   outline: none;
 }
 
-.node-hit {
-  fill: transparent;
+.graph-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* A vertical swipe still scrolls the page past the graph; a horizontal drag rotates it. */
+  touch-action: pan-y;
 }
 
-.node-dot {
-  fill: var(--surface);
-  stroke: var(--accent);
-  stroke-width: 2;
-}
-
-.node-label {
-  fill: var(--fg);
-  font-size: 11px;
-  paint-order: stroke;
-  stroke: var(--bg);
-  stroke-width: 3px;
-  stroke-linejoin: round;
+/* Node names: HTML over the canvas, placed each frame from the scene. Clicks go through to the canvas. */
+.graph-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
   pointer-events: none;
 }
 
-.node:hover .node-dot,
-.node:focus-visible .node-dot,
-.node.is-selected .node-dot,
-.node.is-focus .node-dot {
-  fill: var(--accent);
+.graph-label {
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--fg);
+  font-size: 0.6875rem;
+  line-height: 1;
+  white-space: nowrap;
+  text-shadow:
+    0 0 3px var(--bg),
+    0 0 3px var(--bg),
+    0 0 3px var(--bg);
+  will-change: transform, opacity;
 }
 
-.node:focus-visible .node-dot {
-  stroke: var(--fg);
-}
-
-.node.is-dim {
-  opacity: 0.25;
-}
-
-.node.is-selected .node-label {
+.graph-label.is-hovered,
+.graph-label.is-selected {
   font-weight: 700;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .node,
-  .edge {
-    transition: opacity 0.2s;
-  }
+/* No WebGL: the graph goes away and the text list below is the way in. */
+.explorer.no-graph {
+  height: auto;
+  min-height: 0;
+}
+
+.explorer.no-graph .graph {
+  display: none;
 }
 
 .panel {
@@ -478,19 +461,6 @@ h2 {
 
 .explorer {
   position: relative;
-}
-
-.explorer.by-section .node-dot {
-  fill: var(--node-colour, var(--surface));
-  /* An outline darker (or lighter, in the dark theme) than the fill keeps pale Section colours visible. */
-  stroke: color-mix(in srgb, var(--node-colour, var(--accent)) 55%, var(--fg));
-}
-
-.explorer.by-section .node.is-selected .node-dot,
-.explorer.by-section .node.is-focus .node-dot,
-.explorer.by-section .node:focus-visible .node-dot {
-  stroke: var(--fg);
-  stroke-width: 3;
 }
 
 .graph-tools {

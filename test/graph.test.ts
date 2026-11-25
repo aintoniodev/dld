@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adjacentSlug, edgeId, emphasis, nodeRadius, positionOf } from "../src/graph/model.ts";
+import { adjacentSlug, edgeId, emphasis, positionOf } from "../src/graph/model.ts";
 import { readTermParam, withTermParam } from "../src/graph/url.ts";
 
 const order = ["softmax", "dropout", "attention"];
@@ -22,18 +22,6 @@ describe("browsing order", () => {
   it("numbers positions from 1 out of the total", () => {
     expect(positionOf(order, "softmax")).toEqual({ position: 1, total: 3 });
     expect(positionOf(order, "attention")).toEqual({ position: 3, total: 3 });
-  });
-});
-
-describe("node size", () => {
-  it("grows with the number of Connections, but never below a tappable minimum", () => {
-    expect(nodeRadius(0)).toBeGreaterThanOrEqual(6);
-    expect(nodeRadius(8)).toBeGreaterThan(nodeRadius(2));
-    expect(nodeRadius(2)).toBeGreaterThan(nodeRadius(0));
-  });
-
-  it("is capped so a hub Term cannot swallow the graph", () => {
-    expect(nodeRadius(500)).toBeLessThanOrEqual(24);
   });
 });
 

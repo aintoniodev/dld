@@ -1,4 +1,4 @@
-// Pure helpers for browsing the Terms and sizing the graph's nodes. No DOM, no React.
+// Pure helpers for browsing the Terms and lighting up the graph. No DOM, no React.
 
 /** The Term after (`delta` 1) or before (`delta` -1) `slug` in `order`, or undefined at either end. */
 export function adjacentSlug(order: readonly string[], slug: string, delta: 1 | -1): string | undefined {
@@ -9,14 +9,6 @@ export function adjacentSlug(order: readonly string[], slug: string, delta: 1 | 
 /** 1-based position of `slug` in `order`, e.g. 19 of 72. */
 export function positionOf(order: readonly string[], slug: string): { position: number; total: number } {
   return { position: order.indexOf(slug) + 1, total: order.length };
-}
-
-const MIN_RADIUS = 7;
-const MAX_RADIUS = 22;
-
-/** Node radius in px: grows with the Term's number of Connections, within a tappable range. */
-export function nodeRadius(degree: number): number {
-  return Math.min(MAX_RADIUS, MIN_RADIUS + 2.5 * Math.sqrt(degree) * 1.4);
 }
 
 /**

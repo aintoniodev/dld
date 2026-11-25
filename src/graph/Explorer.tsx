@@ -1,7 +1,6 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { syncLanguageLinks } from "../site/language-links.ts";
 import { AboutDialog } from "./AboutDialog.tsx";
-import { GraphView } from "./GraphView.tsx";
 import { adjacentSlug } from "./model.ts";
 import { pagePreferences } from "./preferences.ts";
 import { sectionColours } from "./sections.ts";
@@ -12,6 +11,9 @@ import { Toolbar } from "./Toolbar.tsx";
 import { TermPanel } from "./TermPanel.tsx";
 import type { GraphData } from "./types.ts";
 
+// Three.js is big: it loads as its own chunk, after the page and the panel are already usable.
+const GraphView = lazy(() => import("./GraphView.tsx").then((module) => ({ default: module.GraphView })));
+
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
@@ -21,6 +23,8 @@ export function Explorer({ data }: { data: GraphData }) {
   const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
   const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
   const [aboutOpen, setAboutOpen] = useState(false);
+  // False when the browser can't make a WebGL context: the graph goes away and the text list is the way in.
+  const [graphAvailable, setGraphAvailable] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
 
@@ -54,11 +58,11 @@ export function Explorer({ data }: { data: GraphData }) {
     sounds.play(selected ? "open" : "close");
   }, [selected]);
 
-  // Focus: into the panel when it opens, back to the Term's node when it closes.
+  // Focus: into the panel when it opens, back to the graph when it closes (the nodes themselves aren't focusable).
   useEffect(() => {
     if (selected && !lastOpened.current) root.current?.querySelector<HTMLElement>(".panel")?.focus({ preventScroll: true });
     if (!selected && lastOpened.current) {
-      root.current?.querySelector<SVGElement>(`[data-term="${lastOpened.current}"]`)?.focus({ preventScroll: true });
+      root.current?.querySelector<HTMLElement>(".graph")?.focus({ preventScroll: true });
     }
     lastOpened.current = selected;
   }, [selected]);
@@ -67,9 +71,24 @@ export function Explorer({ data }: { data: GraphData }) {
   useEffect(() => syncLanguageLinks(), [selected]);
 
   return (
-    <div className={`explorer${selected ? " has-panel" : ""}${preferences.colourBySection ? " by-section" : ""}`} ref={root}>
+    <div
+      className={`explorer${selected ? " has-panel" : ""}${preferences.colourBySection ? " by-section" : ""}${graphAvailable ? "" : " no-graph"}`}
+      ref={root}
+    >
       <Toolbar data={data} preferences={preferences} onAbout={() => setAboutOpen(true)} />
-      <GraphView data={data} selected={selected} highlight={highlight} colours={colours} onSelect={openTerm} />
+      {graphAvailable && (
+        <Suspense fallback={null}>
+          <GraphView
+            data={data}
+            selected={selected}
+            highlight={highlight}
+            colours={colours}
+            colourBySection={preferences.colourBySection}
+            onSelect={openTerm}
+            onUnavailable={() => setGraphAvailable(false)}
+          />
+        </Suspense>
+      )}
       {selected && <TermPanel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
       {aboutOpen && <AboutDialog ui={data.ui} onClose={() => setAboutOpen(false)} />}
     </div>
