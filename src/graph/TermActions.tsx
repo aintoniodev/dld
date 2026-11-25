@@ -1,24 +1,24 @@
 import { useEffect, useState } from "react";
 import { resolveTermLinks } from "./markdown.ts";
-import { browserShareEnv, copyText, shareLink, termShareUrl } from "./share.ts";
+import { browserShareEnv, copyText, shareLink, termPageUrl } from "./share.ts";
 import { sounds } from "./sounds.ts";
 import type { GraphData, PanelTerm } from "./types.ts";
 
 /** Share and "copy as Markdown" for the open Term, with a polite status line for what happened. */
-export function TermActions({ ui, term }: { ui: GraphData["ui"]; term: PanelTerm }) {
+export function TermActions({ ui, term, pageHrefOf }: { ui: GraphData["ui"]; term: PanelTerm; pageHrefOf(slug: string): string }) {
   const [status, setStatus] = useState("");
 
   // A status belongs to the Term it was about.
   useEffect(() => setStatus(""), [term.slug]);
 
   const share = async () => {
-    const result = await shareLink({ url: termShareUrl(location.href, term.slug), title: term.name }, browserShareEnv());
+    const result = await shareLink({ url: termPageUrl(location.href, term.pageHref), title: term.name }, browserShareEnv());
     if (result === "copied") sounds.play("copied");
     setStatus(result === "copied" ? ui.linkCopied : result === "failed" ? ui.copyFailed : "");
   };
 
   const copyMarkdown = async () => {
-    const termUrl = (slug: string) => termShareUrl(location.href, slug);
+    const termUrl = (slug: string) => termPageUrl(location.href, pageHrefOf(slug));
     const copied = await copyText(resolveTermLinks(term.markdown, termUrl), browserShareEnv());
     if (copied) sounds.play("copied");
     setStatus(copied ? ui.markdownCopied : ui.copyFailed);

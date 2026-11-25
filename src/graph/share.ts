@@ -1,11 +1,8 @@
 // Sharing a Term: the native share sheet where there is one, otherwise the clipboard.
 
-/** The Term's deep link in the current language (same page, only `?term=` kept). */
-export function termShareUrl(pageUrl: string, slug: string): string {
-  const url = new URL(pageUrl);
-  url.search = `?term=${encodeURIComponent(slug)}`;
-  url.hash = "";
-  return url.toString();
+/** The address of a Term's page: `href` (a site path, as built into the data) on the origin of the page the reader is on. */
+export function termPageUrl(pageUrl: string, href: string): string {
+  return new URL(href, pageUrl).toString();
 }
 
 export interface ClipboardEnv {

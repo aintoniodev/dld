@@ -1,0 +1,13 @@
+---
+import TermPage from "../../components/TermPage.astro";
+import { loadSiteDictionary } from "../../site/dictionary.ts";
+
+export async function getStaticPaths() {
+  const { terms } = await loadSiteDictionary();
+  return terms.map((term) => ({ params: { slug: term.slug } }));
+}
+
+const { slug } = Astro.params;
+---
+
+<TermPage lang="es" slug={slug!} />

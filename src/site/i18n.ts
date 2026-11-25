@@ -60,6 +60,12 @@ export interface UiStrings {
   /** Several matches; `{count}` is replaced by the number. */
   searchCountMany: string;
   searchNone: string;
+  /** The panel's link to a Term's own page. */
+  readFullEntry: string;
+  /** The Term page's link back to the graph with that Term selected. */
+  viewInGraph: string;
+  /** Names the previous/next links of a Term page. */
+  termNavigation: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -117,6 +123,9 @@ export const UI: Record<Lang, UiStrings> = {
     searchCountOne: "1 resultado",
     searchCountMany: "{count} resultados",
     searchNone: "Sin resultados",
+    readFullEntry: "Leer entrada completa",
+    viewInGraph: "Ver en el grafo",
+    termNavigation: "Navegación entre términos",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -172,6 +181,9 @@ export const UI: Record<Lang, UiStrings> = {
     searchCountOne: "1 result",
     searchCountMany: "{count} results",
     searchNone: "No results",
+    readFullEntry: "Read full entry",
+    viewInGraph: "View in the graph",
+    termNavigation: "Term navigation",
   },
 };
 
