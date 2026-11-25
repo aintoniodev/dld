@@ -15,6 +15,9 @@ async function frozenAt(page: Page, url: string) {
   await page.clock.install();
   await page.goto(url);
   await expect(canvas(page)).toBeVisible();
+  // The loading screen covers the canvas until it has faded out. Wait for it (the clock still runs) so no picture is of the
+  // overlay, and so a picture can't change just because the overlay went away.
+  await expect(page.getByRole("group", { name: /^(Cargando|Loading)$/ })).toHaveCount(0);
   await page.clock.pauseAt(new Date(Date.now() + 2000));
 }
 
@@ -61,12 +64,10 @@ test.describe("motion", () => {
     test.use({ reducedMotion: "reduce" });
 
     test("the graph does not turn by itself", { tag: "@webgl" }, async ({ page }) => {
-      await page.goto(`${BASE}/`);
-      await expect(canvas(page)).toBeVisible();
-      await page.waitForTimeout(500);
+      await frozenAt(page, `${BASE}/`);
 
       const first = await picture(page);
-      await page.waitForTimeout(3500);
+      await page.clock.runFor(4000);
       expect((await picture(page)).equals(first)).toBe(true);
     });
 
@@ -86,6 +87,7 @@ test.describe("motion", () => {
     test("dragging still rotates it", { tag: "@webgl" }, async ({ page }) => {
       await page.goto(`${BASE}/`);
       await expect(canvas(page)).toBeVisible();
+      await expect(page.getByRole("group", { name: /^(Cargando|Loading)$/ })).toHaveCount(0);
       const box = (await canvas(page).boundingBox())!;
       const before = await picture(page);
 

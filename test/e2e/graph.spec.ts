@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { BASE } from "./helpers.ts";
 
-import { canvas, clickNode, listedSlugs, panel } from "./graph-helpers.ts";
+import { canvas, clickNode, listedHeadings, listedSlugs, panel } from "./graph-helpers.ts";
 
 // Reduced motion keeps the graph from turning, so a node stays where the layout puts it while Playwright clicks it.
 test.use({ reducedMotion: "reduce" });
@@ -23,6 +23,41 @@ test.describe("graph", () => {
     await page.mouse.up();
     await expect(panel(page)).toHaveCount(0);
     await expect.poll(async () => (await canvas(page).screenshot()).equals(before)).toBe(false);
+  });
+
+  test.describe("corner mark", () => {
+    const LANGS = [
+      { path: "", name: "Diccionario de Deep Learning" },
+      { path: "/en", name: "Deep Learning Dictionary" },
+    ] as const;
+
+    for (const lang of LANGS) {
+      test(`shows the brand mark and "${lang.name}" in the graph's bottom-left corner on a wide screen`, async ({ page }) => {
+        await page.setViewportSize({ width: 1280, height: 720 });
+        await page.goto(`${BASE}${lang.path}/`);
+        await expect(canvas(page)).toBeVisible();
+
+        const mark = page.getByText(lang.name, { exact: true }).last();
+        await expect(mark).toBeVisible();
+        const [text, graphBox] = [(await mark.boundingBox())!, (await canvas(page).boundingBox())!];
+        expect(text.x).toBeLessThan(graphBox.x + graphBox.width / 4);
+        expect(text.y).toBeGreaterThan(graphBox.y + graphBox.height * 0.75);
+        // It sits on the graph, not off the screen, and is never in the way of a click.
+        expect(text.y + text.height).toBeLessThanOrEqual(720);
+        await expect(mark.locator("svg")).toBeVisible();
+        expect(await mark.evaluate((el) => getComputedStyle(el).pointerEvents)).toBe("none");
+      });
+    }
+
+    test("is hidden on narrower screens (under 800px), where the carousel takes the bottom", async ({ page }) => {
+      await page.setViewportSize({ width: 799, height: 720 });
+      await page.goto(`${BASE}/`);
+      await expect(canvas(page)).toBeVisible();
+      await expect(page.getByText("Diccionario de Deep Learning", { exact: true }).last()).toBeHidden();
+
+      await page.setViewportSize({ width: 375, height: 667 });
+      await expect(page.getByText("Diccionario de Deep Learning", { exact: true }).last()).toBeHidden();
+    });
   });
 
   test("keeps the accessible text list in the DOM", async ({ page }) => {
@@ -95,7 +130,7 @@ test.describe("Term panel", () => {
     await page.goto(`${BASE}/`);
     await clickNode(page, "attention");
 
-    await panel(page).locator(".panel-definition").getByRole("link", { name: "softmax" }).click();
+    await panel(page).getByRole("link", { name: "softmax", exact: true }).click();
 
     await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
     await expect(page).toHaveURL(`${BASE}/?term=softmax`);
@@ -104,7 +139,7 @@ test.describe("Term panel", () => {
   test("moves through Terms with prev/next buttons in dictionary order, and closes back to the graph", async ({ page }) => {
     await page.goto(`${BASE}/`);
     const slugs = await listedSlugs(page);
-    const names = await page.locator("article.term h3").allTextContents();
+    const names = await listedHeadings(page).allTextContents();
     const at = slugs.indexOf("attention");
 
     await clickNode(page, "attention");
@@ -125,7 +160,7 @@ test.describe("Term panel", () => {
   test("moves with the arrow keys and closes with Escape", async ({ page }) => {
     await page.goto(`${BASE}/`);
     const slugs = await listedSlugs(page);
-    const names = await page.locator("article.term h3").allTextContents();
+    const names = await listedHeadings(page).allTextContents();
 
     await page.goto(`${BASE}/?term=${slugs[0]}`);
     await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(names[0]!);

@@ -101,6 +101,73 @@ for (const lang of LANGUAGES) {
     });
   });
 
+  // The one settings menu is in every page's header, not only over the graph.
+  test.describe(`${lang.code}: settings menu on the other pages`, () => {
+    const AROUND = [
+      ["a Term page", "terms/attention/"],
+      ["the Papers feed", "papers/"],
+      ["a Paper page", "papers/attention-is-all-you-need/"],
+    ] as const;
+
+    for (const [name, path] of AROUND) {
+      test(`switches the theme on ${name}, and the choice survives a reload`, async ({ page }) => {
+        await page.emulateMedia({ colorScheme: "light" });
+        await page.goto(`${BASE}${lang.path}/${path}`);
+        expect(await background(page)).toBe(LIGHT_BG);
+
+        await page.getByRole("button", { name: lang.settings, exact: true }).click();
+        await page.getByRole("group", { name: lang.settings, exact: true }).getByRole("radio", { name: lang.dark }).check();
+        expect(await background(page)).toBe(DARK_BG);
+
+        await page.reload();
+        expect(await background(page)).toBe(DARK_BG);
+        await page.getByRole("button", { name: lang.settings, exact: true }).click();
+        await expect(page.getByRole("radio", { name: lang.dark })).toBeChecked();
+      });
+
+      test(`opens About on ${name}, and Esc closes it, giving the focus back`, async ({ page }) => {
+        await page.goto(`${BASE}${lang.path}/${path}`);
+        const trigger = page.getByRole("button", { name: lang.settings, exact: true });
+        await expect(page.getByRole("dialog")).toHaveCount(0);
+
+        await trigger.click();
+        await page.getByRole("group", { name: lang.settings, exact: true }).getByRole("button", { name: lang.about, exact: true }).click();
+
+        const dialog = page.getByRole("dialog", { name: lang.about });
+        await expect(dialog).toBeVisible();
+        await expect(dialog.getByRole("link", { name: "The AI Coding Dictionary" })).toHaveAttribute("href", "https://aicodingdictionary.com");
+
+        await page.keyboard.press("Escape");
+        await expect(dialog).toHaveCount(0);
+        await expect(trigger).toBeFocused();
+      });
+
+      test(`offers sound and theme but not Section colours on ${name}`, async ({ page }) => {
+        await page.goto(`${BASE}${lang.path}/${path}`);
+        await page.getByRole("button", { name: lang.settings, exact: true }).click();
+
+        const menu = page.getByRole("group", { name: lang.settings, exact: true });
+        await expect(menu.getByRole("group", { name: lang.theme, exact: true }).getByRole("radio")).toHaveCount(3);
+        await expect(menu.getByRole("button", { name: lang.mute, exact: true })).toBeVisible();
+        await expect(menu.getByRole("button", { name: lang.about, exact: true })).toBeVisible();
+        await expect(menu.getByRole("button", { name: lang.colour, exact: true })).toHaveCount(0);
+      });
+    }
+
+    test("the sound choice made on one page holds on the next", async ({ page }) => {
+      await page.goto(`${BASE}${lang.path}/terms/attention/`);
+      await page.getByRole("button", { name: lang.settings, exact: true }).click();
+      const mute = page.getByRole("group", { name: lang.settings, exact: true }).getByRole("button", { name: lang.mute, exact: true });
+      await expect(mute).toHaveAttribute("aria-pressed", "false");
+      await mute.click();
+      await expect(mute).toHaveAttribute("aria-pressed", "true");
+
+      await page.goto(`${BASE}${lang.path}/papers/`);
+      await page.getByRole("button", { name: lang.settings, exact: true }).click();
+      await expect(page.getByRole("group", { name: lang.settings, exact: true }).getByRole("button", { name: lang.mute, exact: true })).toHaveAttribute("aria-pressed", "true");
+    });
+  });
+
   test.describe(`${lang.code}: header`, () => {
     for (const [name, path] of [["dictionary", ""], ["Papers list", "papers/"], ["a Paper", "papers/attention-is-all-you-need/"]] as const) {
       test(`shows the mark, ${lang.dictionary}, ${lang.papers} and the language toggle on the ${name} page`, async ({ page }) => {

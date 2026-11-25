@@ -1,31 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
-import { homePose, pickNode, project } from "../../src/graph/camera3d.ts";
 import { termGraph } from "../../src/graph/term-graph.ts";
-import type { GraphData } from "../../src/graph/types.ts";
+import { graphData, nodeScreenPosition } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
 // The small graph on a Term page: the Term and its direct Connections, in 3D, loaded after the page is shown.
 test.use({ reducedMotion: "reduce" });
 
 const small = (page: Page) => page.getByRole("group", { name: /Grafo de las conexiones|Graph of the Term/ });
-
-async function dataFor(page: Page, lang: "es" | "en"): Promise<GraphData> {
-  return (await (await page.request.get(`${BASE}/data/${lang}.json`)).json()) as GraphData;
-}
-
-/** Where `slug`'s node is on the page, in the small graph's opening view (the same maths the scene uses). */
-async function nodePosition(page: Page, data: GraphData, term: string, slug: string) {
-  const layout = termGraph(data, term)!.layout;
-  const canvas = small(page).locator("canvas");
-  await canvas.scrollIntoViewIfNeeded(); // the mouse works in viewport coordinates
-  const box = (await canvas.boundingBox())!;
-  const viewport = { width: box.width, height: box.height };
-  const pose = homePose(layout.extent, viewport);
-  const node = layout.nodes.find((candidate) => candidate.slug === slug)!;
-  const screen = project(node.position, pose, viewport)!;
-  expect(pickNode(layout.nodes, pose, viewport, screen.x, screen.y)).toBe(slug);
-  return { x: box.x + screen.x, y: box.y + screen.y };
-}
+const smallTitle = (page: Page) => page.getByRole("heading", { level: 2, name: /Conexiones en el grafo|Connections in the graph/ });
 
 for (const lang of ["es", "en"] as const) {
   const path = lang === "es" ? "" : "/en";
@@ -35,12 +17,12 @@ for (const lang of ["es", "en"] as const) {
       await page.goto(`${BASE}${path}/terms/attention/`);
       await expect(small(page).locator("canvas")).toBeVisible();
 
-      const data = await dataFor(page, lang);
+      const data = await graphData(page, lang);
       const drawn = termGraph(data, "attention")!.layout.nodes.map((node) => node.slug);
       const connected = data.edges.flatMap(({ source, target }) => (source === "attention" ? [target] : target === "attention" ? [source] : []));
       expect([...drawn].sort()).toEqual(["attention", ...new Set(connected)].sort());
 
-      const { x, y } = await nodePosition(page, data, "attention", "softmax");
+      const { x, y } = await nodeScreenPosition(small(page).locator("canvas"), termGraph(data, "attention")!.layout, "softmax");
       await page.mouse.click(x, y);
       await expect(page).toHaveURL(`${BASE}${path}/terms/softmax/`);
       await expect(page.getByRole("heading", { level: 1, name: "Softmax" })).toBeVisible();
@@ -48,13 +30,19 @@ for (const lang of ["es", "en"] as const) {
 
     test("is not offered when WebGL is missing, and the Connects-to links remain", async ({ page }) => {
       await page.addInitScript(() => {
-        HTMLCanvasElement.prototype.getContext = () => null;
+        const w = window as unknown as { __contextRequests: number };
+        w.__contextRequests = 0;
+        HTMLCanvasElement.prototype.getContext = () => {
+          w.__contextRequests++;
+          return null;
+        };
       });
       await page.goto(`${BASE}${path}/terms/attention/`);
       await expect(page.getByRole("heading", { level: 1, name: "Attention" })).toBeVisible();
-      await page.waitForLoadState("networkidle");
+      // The page asked for a WebGL context and was refused: only then is "no graph" the settled answer.
+      await expect.poll(() => page.evaluate(() => (window as unknown as { __contextRequests: number }).__contextRequests)).toBeGreaterThan(0);
+      await expect(smallTitle(page)).toBeHidden();
       await expect(small(page)).toHaveCount(0);
-      await expect(page.getByRole("heading", { level: 2, name: /Conexiones en el grafo|Connections in the graph/ })).toBeHidden();
       await expect(page.getByRole("navigation", { name: /Conecta con|Connects to/ }).getByRole("link", { name: "Softmax" })).toBeVisible();
     });
 
@@ -66,7 +54,7 @@ for (const lang of ["es", "en"] as const) {
         await expect(page.getByRole("heading", { level: 1, name: "Attention" })).toBeVisible();
         await expect(page.getByRole("navigation", { name: /Conecta con|Connects to/ }).getByRole("link", { name: "Softmax" })).toBeVisible();
         await expect(page.locator("canvas")).toHaveCount(0);
-        await expect(page.getByRole("heading", { level: 2, name: /Conexiones en el grafo|Connections in the graph/ })).toBeHidden();
+        await expect(smallTitle(page)).toBeHidden();
       });
     });
   });
@@ -84,27 +72,42 @@ test("draws under the strict CSP, with no console errors and no inline scripts @
   await expect(page.locator("script:not([src])")).toHaveCount(0);
 });
 
-test("loads Three.js only after the page content is shown @webgl", async ({ page }) => {
-  const requested: { url: string; afterLoad: boolean }[] = [];
-  let loaded = false;
-  page.on("load", () => {
-    loaded = true;
+/** How much script (compressed bytes) the browser had fetched by its own `load` event, and how much in all by now. */
+async function scriptBytes(page: Page) {
+  return page.evaluate(() => {
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    const scripts = (performance.getEntriesByType("resource") as PerformanceResourceTiming[]).filter((entry) => new URL(entry.name).pathname.endsWith(".js"));
+    const sum = (entries: PerformanceResourceTiming[]) => entries.reduce((total, entry) => total + entry.encodedBodySize, 0);
+    return { beforeLoad: sum(scripts.filter((entry) => entry.startTime < navigation!.loadEventStart)), total: sum(scripts) };
   });
-  page.on("request", (request) => {
-    if (request.resourceType() === "script") requested.push({ url: request.url(), afterLoad: loaded });
+}
+
+test("the page is complete before the graph, and the graph's code comes only after it @webgl", async ({ page }) => {
+  // Hold the graph's data back: while it is held the page must already be whole, with no graph on screen.
+  let release = () => {};
+  const gate = new Promise<void>((resolve) => (release = resolve));
+  await page.route(`**${BASE}/data/es.json`, async (route) => {
+    await gate;
+    await route.continue();
   });
 
   await page.goto(`${BASE}/terms/attention/`);
   await expect(page.getByRole("heading", { level: 1, name: "Attention" })).toBeVisible();
-  await expect(small(page).locator("canvas")).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2, name: "Intuición" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: /Conecta con/ }).getByRole("link", { name: "Softmax" })).toBeVisible();
+  await expect(small(page)).toHaveCount(0);
+  await expect(smallTitle(page)).toBeHidden();
 
-  const threeChunks: string[] = [];
-  for (const { url } of requested) {
-    const body = await (await page.request.get(url)).text();
-    if (body.includes("WebGLRenderer")) threeChunks.push(url);
-  }
-  expect(threeChunks.length).toBeGreaterThan(0);
-  for (const url of threeChunks) expect(requested.find((entry) => entry.url === url)?.afterLoad).toBe(true);
-  // The Term page's own script is there from the start; the graph is not part of it.
-  expect(requested.filter((entry) => !entry.afterLoad).every((entry) => !threeChunks.includes(entry.url))).toBe(true);
+  // Up to the browser's own `load` it fetched only the page's small scripts: nothing like React or Three.js yet.
+  const held = await scriptBytes(page);
+  expect(held.beforeLoad).toBeLessThan(30_000);
+
+  release();
+  await expect(small(page).locator("canvas")).toBeVisible();
+  await expect(smallTitle(page)).toBeVisible();
+
+  // The graph's code (React and Three.js) is far bigger than the page's own scripts, and all of it came after `load`.
+  const drawn = await scriptBytes(page);
+  expect(drawn.beforeLoad).toBe(held.beforeLoad);
+  expect(drawn.total).toBeGreaterThan(held.beforeLoad * 10);
 });

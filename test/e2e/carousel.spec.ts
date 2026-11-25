@@ -93,7 +93,8 @@ test("the pager buttons and the close button still work", async ({ page }) => {
 
 test("a link to another Term inside the panel moves the carousel there", async ({ page }) => {
   await page.goto(`${BASE}/?term=attention`);
-  await panel(page).locator(".panel:not([inert]) a[data-term]").first().click();
+  await // The slides that are not open are hidden from the accessibility tree, so this is the open Term's link.
+  await panel(page).getByRole("link", { name: "softmax", exact: true }).first().click();
   await expect(page).not.toHaveURL(`${BASE}/?term=attention`);
   const slug = new URL(page.url()).searchParams.get("term")!;
   await expect(panel(page).getByRole("heading", { level: 2 })).toHaveText(await nameOf(page, slug));
