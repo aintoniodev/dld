@@ -11,8 +11,9 @@ interface Props {
 }
 const { lang } = Astro.props;
 
-const { sections, terms } = await loadSiteDictionary();
+const { sections, terms, papers } = await loadSiteDictionary();
 const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
+const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
 ---
 
 <Base lang={lang}>
@@ -29,7 +30,7 @@ const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
           <section aria-labelledby={`section-${section.slug}`}>
             <h2 id={`section-${section.slug}`}>{section.name}</h2>
             {sectionTerms.map((term) => (
-              <TermEntry term={term} termsBySlug={termsBySlug} lang={lang} />
+              <TermEntry term={term} termsBySlug={termsBySlug} papersBySlug={papersBySlug} lang={lang} />
             ))}
           </section>
         )

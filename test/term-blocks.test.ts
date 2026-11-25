@@ -1,0 +1,62 @@
+import { describe, expect, it } from "vitest";
+import type { Paper, Term } from "../src/content/index.ts";
+import { buildTermBlocks } from "../src/site/build-term-blocks.ts";
+import { renderTermBlocks, selectTermBlocks, TERM_BLOCK_IDS } from "../src/site/term-blocks.ts";
+
+const softmax: Term = {
+  slug: "softmax",
+  name: "Softmax",
+  section: "basics",
+  papers: ["attention-is-all-you-need"],
+  formula: "\\sigma(z)_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}",
+  content: {
+    es: { short: "Convierte <números> en probabilidades.", definition: "Ver [[attention]].", intuition: "Un reparto.", heardInTheWild: "— A: ¿Qué hace?\n— B: Normaliza.", avoid: "Confundir con [[attention|atención]]." },
+    en: { short: "Turns scores into probabilities.", definition: "See [[attention]].", intuition: "A split.", heardInTheWild: "— A: What does it do?\n— B: Normalises.", avoid: undefined },
+  },
+  connectsTo: ["attention"],
+};
+const attention: Term = { ...softmax, slug: "attention", name: "Attention", formula: undefined, papers: [], connectsTo: [] };
+const paper: Paper = { slug: "attention-is-all-you-need", title: "Attention Is All You Need", authors: [], year: 2017, url: "https://example.org", added: "2026-01-01", terms: ["softmax"] };
+
+const context = {
+  termsBySlug: new Map([softmax, attention].map((term) => [term.slug, term])),
+  papersBySlug: new Map([[paper.slug, paper]]),
+  termHref: (slug: string) => `?term=${slug}`,
+  paperHref: (slug: string) => `/papers/${slug}/`,
+};
+const view = { classPrefix: "panel", idPrefix: "panel", headingLevel: 3 } as const;
+
+describe("a Term's blocks", () => {
+  it("come in the shared order, with the headings of the language", () => {
+    const blocks = buildTermBlocks(softmax, "es", context);
+    expect(blocks.map((block) => block.id)).toEqual([...TERM_BLOCK_IDS]);
+    expect(blocks.flatMap((block) => block.heading ?? [])).toEqual(["Intuición", "Se oye por ahí", "Ojo con", "Conecta con", "Artículos"]);
+    expect(buildTermBlocks(softmax, "en", context).flatMap((block) => block.heading ?? [])).toEqual(["Intuition", "Heard in the wild", "Connects to", "Papers"]);
+  });
+
+  it("leave out the blocks the Term has nothing for", () => {
+    const ids = buildTermBlocks(attention, "en", context).map((block) => block.id);
+    expect(ids).toEqual(["short", "definition", "intuition", "heard"]);
+  });
+
+  it("render the same entry for any view that picks a subset, keeping the order", () => {
+    const blocks = buildTermBlocks(softmax, "es", context);
+    const list = renderTermBlocks(selectTermBlocks(blocks, ["formula", "short", "definition"]), { classPrefix: "term", idPrefix: "softmax", headingLevel: 4 });
+    expect(list.indexOf("term-short")).toBeLessThan(list.indexOf("term-definition"));
+    expect(list.indexOf("term-definition")).toBeLessThan(list.indexOf("term-formula"));
+    expect(list).toContain('role="group" aria-label="Fórmula"');
+    expect(list).toContain("katex-html");
+    expect(list).not.toContain("Intuición");
+    expect(list).toContain('<a href="?term=attention" data-term="attention">Attention</a>');
+  });
+
+  it("escape the short definition and render headings at the level of the view", () => {
+    const blocks = buildTermBlocks(softmax, "es", context);
+    const html = renderTermBlocks(blocks, view);
+    expect(html).toContain("Convierte &lt;números&gt; en probabilidades.");
+    expect(html).toContain("<h3>Intuición</h3>");
+    expect(html).toContain('<nav aria-labelledby="panel-connects"><h3 id="panel-connects">Conecta con</h3>');
+    expect(html).toContain('<a href="/papers/attention-is-all-you-need/">Attention Is All You Need (2017)</a>');
+    expect(renderTermBlocks(blocks, { ...view, headingLevel: 4, idPrefix: "softmax" })).toContain('<h4 id="softmax-connects">');
+  });
+});
