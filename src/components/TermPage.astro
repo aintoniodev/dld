@@ -1,0 +1,102 @@
+---
+import "../styles/term-page.css";
+import { getRelativeLocaleUrl } from "astro:i18n";
+import type { Lang } from "../content/index.ts";
+import { adjacentSlug, positionOf } from "../graph/model.ts";
+import Base from "../layouts/Base.astro";
+import { buildTermBlocks } from "../site/build-term-blocks.ts";
+import { loadSiteDictionary } from "../site/dictionary.ts";
+import { buildTermMarkdown, paperPageHref, termHrefInLang, termPageHref } from "../site/graph-data.ts";
+import { UI } from "../site/i18n.ts";
+import { renderTermBlocks } from "../site/term-blocks.ts";
+
+interface Props {
+  lang: Lang;
+  slug: string;
+}
+const { lang, slug } = Astro.props;
+const ui = UI[lang];
+
+const { sections, terms, papers } = await loadSiteDictionary();
+const termsBySlug = new Map(terms.map((candidate) => [candidate.slug, candidate]));
+const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
+const term = termsBySlug.get(slug)!;
+const sectionName = sections.find((section) => section.slug === term.section)?.name ?? term.section;
+
+// The same blocks, in the same order, as the panel; links to other Terms go to their pages.
+const blocks = buildTermBlocks(term, lang, {
+  termsBySlug,
+  papersBySlug,
+  termHref: (other) => termPageHref(lang, other),
+  paperHref: (paper) => paperPageHref(lang, paper),
+});
+const html = renderTermBlocks(blocks, { classPrefix: "term-page", idPrefix: "term-page", headingLevel: 2 });
+
+// Terms are in Section order, then by name: the order the panel and the text list use.
+const order = terms.map((candidate) => candidate.slug);
+const { position, total } = positionOf(order, slug);
+const previous = adjacentSlug(order, slug, -1);
+const next = adjacentSlug(order, slug, 1);
+---
+
+<Base lang={lang} path={`terms/${slug}/`} title={term.name} description={term.content[lang].short}>
+  <article class="term-page" aria-labelledby="term-page-name">
+    <p class="term-page-meta">
+      <span>{sectionName}</span>
+      <span>{String(position).padStart(2, "0")} / {total}</span>
+    </p>
+    <h1 id="term-page-name">{term.name}</h1>
+    <Fragment set:html={html} />
+
+    <!-- The small graph of this Term's Connections. Hidden until the script has the graph on screen: without
+         JavaScript or WebGL the "Connects to" links above give the same way in. -->
+    <section class="term-page-neighbours" hidden aria-labelledby="term-page-neighbours-title" data-term-graph data-slug={slug} data-src={`${import.meta.env.BASE_URL}data/${lang}.json`}>
+      <h2 id="term-page-neighbours-title">{ui.termGraphTitle}</h2>
+      <div class="term-page-neighbours-graph"></div>
+    </section>
+
+    <div
+      class="term-page-share"
+      hidden
+      data-term-actions
+      data-href={termPageHref(lang, slug)}
+      data-terms-url={getRelativeLocaleUrl(lang, "terms/")}
+      data-title={term.name}
+      data-markdown={buildTermMarkdown(term, lang, termsBySlug, papersBySlug, sectionName)}
+      data-link-copied={ui.linkCopied}
+      data-markdown-copied={ui.markdownCopied}
+      data-copy-failed={ui.copyFailed}
+    >
+      <button type="button" data-action="share">{ui.share}</button>
+      <button type="button" data-action="copy">{ui.copyMarkdown}</button>
+      <p class="panel-status" role="status"></p>
+    </div>
+
+    <p class="term-page-graph"><a href={termHrefInLang(lang, slug)}>{ui.viewInGraph}</a></p>
+
+    <nav class="term-page-pager" aria-label={ui.termNavigation}>
+      {
+        previous ? (
+          <a class="term-page-prev" rel="prev" href={termPageHref(lang, previous)}>
+            <span class="term-page-direction">← {ui.previous}</span>
+            <span class="term-page-neighbour">{termsBySlug.get(previous)?.name}</span>
+          </a>
+        ) : (
+          <span></span>
+        )
+      }
+      {
+        next && (
+          <a class="term-page-next" rel="next" href={termPageHref(lang, next)}>
+            <span class="term-page-direction">{ui.next} →</span>
+            <span class="term-page-neighbour">{termsBySlug.get(next)?.name}</span>
+          </a>
+        )
+      }
+    </nav>
+  </article>
+  <script>
+    import "../scripts/term-share.ts";
+    import "../scripts/term-graph.ts";
+  </script>
+</Base>

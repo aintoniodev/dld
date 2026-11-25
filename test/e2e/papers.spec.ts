@@ -20,24 +20,41 @@ const LANGUAGES = [
 
 for (const { lang, prefix, list, terms, read } of LANGUAGES) {
   test.describe(`papers (${lang})`, () => {
-    test("the list shows title, authors, year and date added for every Paper", async ({ page }) => {
+    test("the feed has one item per Paper, with title, authors, year and date added", async ({ page }) => {
       await page.goto(`${prefix}/papers/`);
 
       await expect(page.locator("html")).toHaveAttribute("lang", lang);
       await expect(page.getByRole("heading", { level: 1 })).toHaveText(list);
 
-      const row = page.getByRole("row", { name: /Attention Is All You Need/ });
-      await expect(row.getByRole("link", { name: "Attention Is All You Need" })).toHaveAttribute(
+      const items = page.getByRole("article");
+      await expect(items).toHaveCount(1);
+      const item = items.first();
+      await expect(item.getByRole("heading", { name: "Attention Is All You Need" })).toBeVisible();
+      await expect(item.getByRole("link", { name: "Attention Is All You Need" })).toHaveAttribute(
         "href",
         `${prefix}/papers/${PAPER}/`,
       );
-      await expect(row).toContainText("Ashish Vaswani");
-      await expect(row).toContainText("Illia Polosukhin");
-      await expect(row).toContainText("2017");
-      await expect(row).toContainText("2026-11-24");
+      await expect(item).toContainText("Ashish Vaswani");
+      await expect(item).toContainText("Illia Polosukhin");
+      await expect(item).toContainText("2017");
+      await expect(item).toContainText("2026-11-24");
+      await expect(item.getByRole("link", { name: read })).toHaveAttribute("href", "https://arxiv.org/abs/1706.03762");
     });
 
-    test("a Paper page links to its canonical URL and back to each of its Terms", async ({ page }) => {
+    test("each feed item's Term pills link to the Term pages", async ({ page }) => {
+      await page.goto(`${prefix}/papers/`);
+
+      const pills = page.getByRole("article").first().getByRole("list", { name: terms });
+      await expect(pills.getByRole("link")).toHaveText(TERMS);
+      for (const name of TERMS) {
+        await expect(pills.getByRole("link", { name, exact: true })).toHaveAttribute("href", `${prefix}/terms/${slugOf(name)}/`);
+      }
+
+      await pills.getByRole("link", { name: "Transformer", exact: true }).click();
+      await expect(page).toHaveURL(`${prefix}/terms/transformer/`);
+    });
+
+    test("a Paper page links to its canonical URL and to the Term page of each of its Terms", async ({ page }) => {
       await page.goto(`${prefix}/papers/`);
       await page.getByRole("link", { name: "Attention Is All You Need" }).click();
 
@@ -48,15 +65,24 @@ for (const { lang, prefix, list, terms, read } of LANGUAGES) {
       const section = page.getByRole("region", { name: terms });
       await expect(section.getByRole("link")).toHaveText(TERMS);
       for (const name of TERMS) {
-        const slug = name.toLowerCase().replaceAll(" ", "-");
-        await expect(section.getByRole("link", { name, exact: true })).toHaveAttribute("href", `${prefix}/?term=${slug}`);
+        await expect(section.getByRole("link", { name, exact: true })).toHaveAttribute("href", `${prefix}/terms/${slugOf(name)}/`);
       }
 
       await section.getByRole("link", { name: "Transformer", exact: true }).click();
-      await expect(page).toHaveURL(`${prefix}/?term=transformer`);
+      await expect(page).toHaveURL(`${prefix}/terms/transformer/`);
+    });
+
+    test("a Paper page keeps the look of the dictionary: its theme background and fonts", async ({ page }) => {
+      await page.emulateMedia({ colorScheme: "dark" });
+      await page.goto(`${prefix}/papers/${PAPER}/`);
+
+      expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(7, 7, 7)");
+      expect(await page.evaluate(() => getComputedStyle(document.querySelector("h1")!).fontFamily)).toContain("Bricolage Grotesque");
     });
   });
 }
+
+const slugOf = (name: string) => name.toLowerCase().replaceAll(" ", "-");
 
 test.describe("papers navigation", () => {
   test("the language toggle keeps the reader on the same page", async ({ page }) => {

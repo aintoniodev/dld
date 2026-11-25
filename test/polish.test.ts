@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { createPreferences } from "../src/graph/preferences.ts";
 import type { StorageLike } from "../src/site/storage.ts";
 import { legendItems, sectionColours } from "../src/graph/sections.ts";
-import { copyText, shareLink, termShareUrl } from "../src/graph/share.ts";
+import { copyText, shareLink, termPageUrl } from "../src/graph/share.ts";
 import { labelTermLinks, resolveTermLinks, termToMarkdown, type MarkdownTerm } from "../src/graph/markdown.ts";
 import { createSoundPlayer, SOUND_NAMES, type AudioContextLike } from "../src/graph/sounds.ts";
 
@@ -47,7 +47,7 @@ const blockedStorage: StorageLike = {
 
 describe("preferences", () => {
   it("defaults to sounds on and plain colours", () => {
-    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false });
+    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false, theme: "system", arrowHintSeen: false });
   });
 
   it("remembers mute and colour in storage and reads them back in a new session", () => {
@@ -55,8 +55,10 @@ describe("preferences", () => {
     const first = createPreferences(storage);
     first.setMuted(true);
     first.setColourBySection(true);
+    first.setTheme("dark");
+    first.markArrowHintSeen();
 
-    expect(createPreferences(storage).get()).toEqual({ muted: true, colourBySection: true });
+    expect(createPreferences(storage).get()).toEqual({ muted: true, colourBySection: true, theme: "dark", arrowHintSeen: true });
   });
 
   it("notifies subscribers on change, with a stable snapshot in between", () => {
@@ -85,7 +87,39 @@ describe("preferences", () => {
   it("ignores stored values it does not recognise", () => {
     const storage = memoryStorage();
     storage.setItem("dld-muted", "banana");
+    storage.setItem("dld-theme", "sepia");
     expect(createPreferences(storage).get().muted).toBe(false);
+    expect(createPreferences(storage).get().theme).toBe("system");
+  });
+
+  it("follows the system theme until the reader picks light or dark, and can go back to following it", () => {
+    const storage = memoryStorage();
+    const prefs = createPreferences(storage);
+    expect(prefs.get().theme).toBe("system");
+
+    prefs.setTheme("light");
+    expect(prefs.get().theme).toBe("light");
+    expect(storage.data.get("dld-theme")).toBe("light");
+    expect(createPreferences(storage).get().theme).toBe("light");
+
+    prefs.setTheme("system");
+    expect(createPreferences(storage).get().theme).toBe("system");
+  });
+
+  it("remembers that the ← → hint was shown, so a later visit does not show it again", () => {
+    const storage = memoryStorage();
+    const first = createPreferences(storage);
+    expect(first.get().arrowHintSeen).toBe(false);
+    first.markArrowHintSeen();
+    expect(first.get().arrowHintSeen).toBe(true);
+    expect(createPreferences(storage).get().arrowHintSeen).toBe(true);
+    expect(createPreferences(blockedStorage).get().arrowHintSeen).toBe(false);
+  });
+
+  it("keeps the theme in memory when storage is blocked", () => {
+    const prefs = createPreferences(blockedStorage);
+    expect(() => prefs.setTheme("dark")).not.toThrow();
+    expect(prefs.get().theme).toBe("dark");
   });
 });
 
@@ -111,6 +145,7 @@ describe("sounds", () => {
   it("plays every named sound as one or more tones", () => {
     const audio = fakeAudio();
     const player = createSoundPlayer({ isMuted: () => false, createContext: () => audio.context });
+    player.unlock();
     for (const name of SOUND_NAMES) {
       const before = audio.oscillators.length;
       player.play(name);
@@ -120,11 +155,28 @@ describe("sounds", () => {
     expect(audio.resumed()).toBeGreaterThan(0);
   });
 
+  it("covers typing, selecting a Term and moving between Terms", () => {
+    expect(SOUND_NAMES).toEqual(expect.arrayContaining(["type", "select", "move"]));
+  });
+
+  it("makes no sound, and no audio context, before the first user gesture", () => {
+    let created = 0;
+    const audio = fakeAudio();
+    const player = createSoundPlayer({ isMuted: () => false, createContext: () => (created++, audio.context) });
+    player.play("select");
+    expect(audio.oscillators).toHaveLength(0);
+    expect(created).toBe(0);
+    player.unlock();
+    player.play("select");
+    expect(audio.oscillators.length).toBeGreaterThan(0);
+  });
+
   it("is silent while muted, and does not even create an audio context", () => {
     let created = 0;
     const audio = fakeAudio();
     const player = createSoundPlayer({ isMuted: () => true, createContext: () => (created++, audio.context) });
-    player.play("open");
+    player.unlock();
+    player.play("select");
     expect(audio.oscillators).toHaveLength(0);
     expect(created).toBe(0);
   });
@@ -133,32 +185,35 @@ describe("sounds", () => {
     let muted = true;
     const audio = fakeAudio();
     const player = createSoundPlayer({ isMuted: () => muted, createContext: () => audio.context });
-    player.play("open");
+    player.unlock();
+    player.play("select");
     muted = false;
-    player.play("open");
+    player.play("select");
     expect(audio.oscillators.length).toBeGreaterThan(0);
   });
 
   it("never throws when audio is unavailable", () => {
-    expect(() => createSoundPlayer({ isMuted: () => false, createContext: () => null }).play("open")).not.toThrow();
-    expect(() =>
-      createSoundPlayer({
-        isMuted: () => false,
-        createContext: () => {
-          throw new Error("no audio");
-        },
-      }).play("open"),
-    ).not.toThrow();
+    const quiet = createSoundPlayer({ isMuted: () => false, createContext: () => null });
+    quiet.unlock();
+    expect(() => quiet.play("select")).not.toThrow();
+    const broken = createSoundPlayer({
+      isMuted: () => false,
+      createContext: () => {
+        throw new Error("no audio");
+      },
+    });
+    expect(() => broken.unlock()).not.toThrow();
+    expect(() => broken.play("select")).not.toThrow();
   });
 });
 
 describe("share", () => {
-  it("builds the Term's deep link in the current language, dropping other state", () => {
-    expect(termShareUrl("https://aintonio.dev/deeplearningdictionary/en/?q=soft&term=dropout#x", "attention")).toBe(
-      "https://aintonio.dev/deeplearningdictionary/en/?term=attention",
+  it("builds the Term page's address from the page's own origin, dropping other state", () => {
+    expect(termPageUrl("https://aintonio.dev/deeplearningdictionary/en/?q=soft&term=dropout#x", "/deeplearningdictionary/en/terms/attention/")).toBe(
+      "https://aintonio.dev/deeplearningdictionary/en/terms/attention/",
     );
-    expect(termShareUrl("http://127.0.0.1:4395/deeplearningdictionary/", "softmax")).toBe(
-      "http://127.0.0.1:4395/deeplearningdictionary/?term=softmax",
+    expect(termPageUrl("http://127.0.0.1:4395/deeplearningdictionary/", "/deeplearningdictionary/terms/softmax/")).toBe(
+      "http://127.0.0.1:4395/deeplearningdictionary/terms/softmax/",
     );
   });
 

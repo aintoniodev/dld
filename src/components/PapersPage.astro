@@ -1,8 +1,9 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
-import type { Lang } from "../content/index.ts";
+import "../styles/papers.css";
+import { LANGS, type Lang } from "../content/index.ts";
 import Base from "../layouts/Base.astro";
 import { loadSiteDictionary } from "../site/dictionary.ts";
+import { paperPageHref, termPageHref } from "../site/graph-data.ts";
 import { UI } from "../site/i18n.ts";
 
 interface Props {
@@ -11,35 +12,58 @@ interface Props {
 const { lang } = Astro.props;
 const ui = UI[lang];
 
-const { papers } = await loadSiteDictionary();
+const { papers, terms } = await loadSiteDictionary();
+const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
+const termsOf = (slugs: string[]) =>
+  slugs.map((slug) => termsBySlug.get(slug)!).sort((a, b) => a.name.localeCompare(b.name, "en"));
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
 <Base lang={lang} path="papers/" title={ui.papers}>
-  <h1>{ui.papers}</h1>
-  <table class="papers-table">
-    <thead>
-      <tr>
-        <th scope="col">{ui.paper}</th>
-        <th scope="col">{ui.authors}</th>
-        <th scope="col">{ui.year}</th>
-        <th scope="col">{ui.added}</th>
-      </tr>
-    </thead>
-    <tbody>
-      {
-        papers.map((paper) => (
-          <tr>
-            <th scope="row">
-              <a href={getRelativeLocaleUrl(lang, `papers/${paper.slug}/`)}>{paper.title}</a>
-            </th>
-            <td>{paper.authors.join(", ")}</td>
-            <td>{paper.year}</td>
-            <td>
-              <time datetime={paper.added}>{paper.added}</time>
-            </td>
-          </tr>
-        ))
-      }
-    </tbody>
-  </table>
+  <h1 class="visually-hidden">{ui.papers}</h1>
+  <div class="papers-feed" role="region" aria-label={ui.papers} tabindex="0" data-papers-feed>
+    {
+      papers.map((paper, index) => (
+        <article
+          class="paper-item"
+          data-tone={index % 8}
+          data-paper={paper.slug}
+          {...Object.fromEntries(LANGS.map((target) => [`data-href-${target}`, paperPageHref(target, paper.slug)]))}
+          aria-labelledby={`paper-${paper.slug}`}
+        >
+          <p class="paper-item-meta">
+            <span>{ui.paper}</span>
+            <span>{pad(index + 1)} / {pad(papers.length)}</span>
+          </p>
+          <h2 id={`paper-${paper.slug}`}>
+            <a href={paperPageHref(lang, paper.slug)}>{paper.title}</a>
+          </h2>
+          <p class="paper-item-authors">{paper.authors.join(", ")}</p>
+          <p class="paper-item-details">
+            <span>{paper.year}</span>
+            <span>
+              {ui.added} <time datetime={paper.added}>{paper.added}</time>
+            </span>
+          </p>
+          {
+            paper.terms.length > 0 && (
+              <ul class="paper-pills" aria-label={ui.terms}>
+                {termsOf(paper.terms).map((term) => (
+                  <li>
+                    <a href={termPageHref(lang, term.slug)}>{term.name}</a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+          <p>
+            <a class="paper-item-read" href={paper.url} rel="noopener">{ui.readPaper}</a>
+          </p>
+        </article>
+      ))
+    }
+  </div>
+  <script>
+    import "../scripts/papers-feed.ts";
+  </script>
 </Base>

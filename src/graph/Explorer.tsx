@@ -1,27 +1,34 @@
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { syncLanguageLinks } from "../site/language-links.ts";
-import { AboutDialog } from "./AboutDialog.tsx";
-import { GraphView } from "./GraphView.tsx";
 import { adjacentSlug } from "./model.ts";
 import { pagePreferences } from "./preferences.ts";
 import { sectionColours } from "./sections.ts";
 import { sounds } from "./sounds.ts";
+import { useArrowHint } from "./useArrowHint.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
 import { Toolbar } from "./Toolbar.tsx";
+import { PanelCarousel } from "./PanelCarousel.tsx";
 import { TermPanel } from "./TermPanel.tsx";
+import { useNarrowScreen } from "./useNarrowScreen.ts";
 import type { GraphData } from "./types.ts";
+
+// Three.js is big: it loads as its own chunk, after the page and the panel are already usable.
+const GraphView = lazy(() => import("./GraphView.tsx").then((module) => ({ default: module.GraphView })));
 
 const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
-/** The main view: the graph, and beside it (or over it, on a phone) the open Term's panel. */
-export function Explorer({ data }: { data: GraphData }) {
+/** The main view: the full-screen graph, and the open Term's panel sliding in over it. `onGraphSettled` fires once the graph is drawn, or known to be unavailable. */
+export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSettled?(): void }) {
   const { selected, highlight } = useSyncExternalStore(subscribeToExplorer, getExplorerState);
   const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
   const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
-  const [aboutOpen, setAboutOpen] = useState(false);
+  // False when the browser can't make a WebGL context: the graph goes away and the text list is the way in.
+  const [graphAvailable, setGraphAvailable] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
+  const narrow = useNarrowScreen();
+  const arrowHint = useArrowHint(selected !== null && !narrow); // there are no arrow keys on a phone
 
   // Keyboard: ←/→ browse Terms in dictionary order, Esc closes.
   useEffect(() => {
@@ -31,6 +38,7 @@ export function Explorer({ data }: { data: GraphData }) {
       if (document.querySelector("dialog[open]")) return; // the About panel owns Esc and the arrows while it is open
       if (event.key === "Escape") closeTerm();
       else if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
+        arrowHint.dismiss();
         const target = adjacentSlug(data.order, selected, event.key === "ArrowRight" ? 1 : -1);
         if (target) {
           event.preventDefault();
@@ -40,21 +48,24 @@ export function Explorer({ data }: { data: GraphData }) {
     };
     addEventListener("keydown", onKeyDown);
     return () => removeEventListener("keydown", onKeyDown);
-  }, [selected, data.order]);
+  }, [selected, data.order, arrowHint.dismiss]);
 
-  // A sound when the open Term changes. Not on load: a deep link isn't a reader action.
+  // A sound when the open Term changes: selecting one, moving to another, or closing. Not on load: a deep link isn't a reader action.
   const heardTerm = useRef(selected);
   useEffect(() => {
     if (heardTerm.current === selected) return;
+    const before = heardTerm.current;
     heardTerm.current = selected;
-    sounds.play(selected ? "open" : "close");
+    sounds.play(!selected ? "close" : before ? "move" : "select");
   }, [selected]);
 
-  // Focus: into the panel when it opens, back to the Term's node when it closes.
+  // Focus: into the panel when it opens, back to the graph when it closes (the nodes themselves aren't focusable).
+  // A reader typing in the search field keeps the focus: Enter opens the top result and Esc still works from there.
   useEffect(() => {
-    if (selected && !lastOpened.current) root.current?.querySelector<HTMLElement>(".panel")?.focus({ preventScroll: true });
-    if (!selected && lastOpened.current) {
-      root.current?.querySelector<SVGElement>(`[data-term="${lastOpened.current}"]`)?.focus({ preventScroll: true });
+    const typing = isTyping(document.activeElement);
+    if (selected && !lastOpened.current && !typing) root.current?.querySelector<HTMLElement>("[data-panel]")?.focus({ preventScroll: true });
+    if (!selected && lastOpened.current && !typing) {
+      root.current?.querySelector<HTMLElement>(".graph")?.focus({ preventScroll: true });
     }
     lastOpened.current = selected;
   }, [selected]);
@@ -63,11 +74,30 @@ export function Explorer({ data }: { data: GraphData }) {
   useEffect(() => syncLanguageLinks(), [selected]);
 
   return (
-    <div className={`explorer${selected ? " has-panel" : ""}${preferences.colourBySection ? " by-section" : ""}`} ref={root}>
-      <Toolbar data={data} preferences={preferences} onAbout={() => setAboutOpen(true)} />
-      <GraphView data={data} selected={selected} highlight={highlight} colours={colours} onSelect={openTerm} />
-      {selected && <TermPanel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
-      {aboutOpen && <AboutDialog ui={data.ui} onClose={() => setAboutOpen(false)} />}
+    <div
+      className={`explorer${selected ? " has-panel" : ""}${preferences.colourBySection ? " by-section" : ""}${graphAvailable ? "" : " no-graph"}`}
+      ref={root}
+    >
+      <Toolbar data={data} preferences={preferences} />
+      {graphAvailable && (
+        <Suspense fallback={null}>
+          <GraphView
+            data={data}
+            selected={selected}
+            highlight={highlight}
+            colours={colours}
+            colourBySection={preferences.colourBySection}
+            onSelect={openTerm}
+            onReady={() => onGraphSettled?.()}
+            onUnavailable={() => {
+              setGraphAvailable(false);
+              onGraphSettled?.();
+            }}
+          />
+        </Suspense>
+      )}
+      {selected && !narrow && <TermPanel data={data} slug={selected} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
+      {selected && narrow && <PanelCarousel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
     </div>
   );
 }

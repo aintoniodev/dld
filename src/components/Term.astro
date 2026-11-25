@@ -1,24 +1,33 @@
 ---
-import type { Lang, Term } from "../content/index.ts";
-import { UI } from "../site/i18n.ts";
-import { renderFormula, renderProse } from "../site/prose.ts";
+import type { Lang, Paper, Term } from "../content/index.ts";
+import { buildTermBlocks } from "../site/build-term-blocks.ts";
+import { renderTermBlocks, selectTermBlocks, type TermBlockId } from "../site/term-blocks.ts";
+import { paperPageHref, termPageHref } from "../site/graph-data.ts";
 
 interface Props {
   term: Term;
   termsBySlug: ReadonlyMap<string, Term>;
+  papersBySlug: ReadonlyMap<string, Paper>;
   lang: Lang;
 }
-const { term, termsBySlug, lang } = Astro.props;
-const { short, definition } = term.content[lang];
+const { term, termsBySlug, papersBySlug, lang } = Astro.props;
+
+// The text list shows the short definition, the full definition and the formula; the rest of the
+// entry opens in the panel. Same blocks, same order as the panel.
+const SHOWN: readonly TermBlockId[] = ["short", "definition", "formula"];
+const blocks = selectTermBlocks(
+  buildTermBlocks(term, lang, {
+    termsBySlug,
+    papersBySlug,
+    termHref: (slug) => `#${slug}`,
+    paperHref: (slug) => paperPageHref(lang, slug),
+  }),
+  SHOWN,
+);
+const html = renderTermBlocks(blocks, { classPrefix: "term", idPrefix: term.slug, headingLevel: 4 });
 ---
 
 <article class="term" id={term.slug} aria-labelledby={`${term.slug}-name`}>
-  <h3 id={`${term.slug}-name`}>{term.name}</h3>
-  <p class="term-short">{short}</p>
-  <div class="term-definition" set:html={renderProse(definition, termsBySlug)} />
-  {
-    term.formula && (
-      <div class="term-formula" role="group" aria-label={UI[lang].formula} set:html={renderFormula(term.formula)} />
-    )
-  }
+  <h3 id={`${term.slug}-name`}><a href={termPageHref(lang, term.slug)}>{term.name}</a></h3>
+  <Fragment set:html={html} />
 </article>
