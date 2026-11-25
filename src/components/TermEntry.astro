@@ -3,6 +3,7 @@ import type { Lang, Paper, Term } from "../content/index.ts";
 import { buildTermBlocks } from "../site/build-term-blocks.ts";
 import { renderTermBlocks, selectTermBlocks, type TermBlockId } from "../site/term-blocks.ts";
 import { getRelativeLocaleUrl } from "astro:i18n";
+import { termPageHref } from "../site/graph-data.ts";
 
 interface Props {
   term: Term;
@@ -28,6 +29,6 @@ const html = renderTermBlocks(blocks, { classPrefix: "term", idPrefix: term.slug
 ---
 
 <article class="term" id={term.slug} aria-labelledby={`${term.slug}-name`}>
-  <h3 id={`${term.slug}-name`}>{term.name}</h3>
+  <h3 id={`${term.slug}-name`}><a href={termPageHref(lang, term.slug)}>{term.name}</a></h3>
   <Fragment set:html={html} />
 </article>

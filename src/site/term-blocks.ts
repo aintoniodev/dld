@@ -24,7 +24,7 @@ export interface TermBlockView {
   /** Prefix of the ids a heading needs to name its region; must be unique on the page. */
   idPrefix: string;
   /** Heading level of the block headings. */
-  headingLevel: 3 | 4;
+  headingLevel: 2 | 3 | 4;
 }
 
 /** The blocks of `blocks` named by `ids`, in the shared order. */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { createPreferences, type StorageLike } from "../src/graph/preferences.ts";
 import { legendEntries, sectionColours } from "../src/graph/sections.ts";
-import { copyText, shareLink, termShareUrl } from "../src/graph/share.ts";
+import { copyText, shareLink, termPageUrl } from "../src/graph/share.ts";
 import { labelTermLinks, resolveTermLinks, termToMarkdown, type MarkdownTerm } from "../src/graph/markdown.ts";
 import { createSoundPlayer, SOUND_NAMES, type AudioContextLike } from "../src/graph/sounds.ts";
 
@@ -175,12 +175,12 @@ describe("sounds", () => {
 });
 
 describe("share", () => {
-  it("builds the Term's deep link in the current language, dropping other state", () => {
-    expect(termShareUrl("https://aintonio.dev/deeplearningdictionary/en/?q=soft&term=dropout#x", "attention")).toBe(
-      "https://aintonio.dev/deeplearningdictionary/en/?term=attention",
+  it("builds the Term page's address from the page's own origin, dropping other state", () => {
+    expect(termPageUrl("https://aintonio.dev/deeplearningdictionary/en/?q=soft&term=dropout#x", "/deeplearningdictionary/en/terms/attention/")).toBe(
+      "https://aintonio.dev/deeplearningdictionary/en/terms/attention/",
     );
-    expect(termShareUrl("http://127.0.0.1:4395/deeplearningdictionary/", "softmax")).toBe(
-      "http://127.0.0.1:4395/deeplearningdictionary/?term=softmax",
+    expect(termPageUrl("http://127.0.0.1:4395/deeplearningdictionary/", "/deeplearningdictionary/terms/softmax/")).toBe(
+      "http://127.0.0.1:4395/deeplearningdictionary/terms/softmax/",
     );
   });
 

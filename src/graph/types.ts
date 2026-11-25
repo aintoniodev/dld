@@ -23,6 +23,8 @@ export interface PanelTerm {
   name: string;
   section: string;
   sectionName: string;
+  /** The Term's own page (`/terms/<slug>/`), as a path under the base. Share and copy use it. */
+  pageHref: string;
   short: string;
   definitionHtml: string;
   intuitionHtml: string;
