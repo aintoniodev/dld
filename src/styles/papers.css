@@ -1,0 +1,222 @@
+/* The Papers feed: one Paper per screen, snapping as you scroll or swipe. */
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* The feed fills what is left under the header. */
+body:has(.papers-feed) {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+body:has(.papers-feed) main {
+  flex: 1;
+  min-height: 0;
+}
+
+.papers-feed {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  scroll-snap-type: y mandatory;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .papers-feed {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Reduced motion keeps the snapping, without the smooth animation. */
+@media (prefers-reduced-motion: reduce) {
+  .papers-feed {
+    scroll-behavior: auto;
+  }
+}
+
+.paper-item {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.75rem;
+  height: 100%;
+  padding: 2rem clamp(1rem, 6vw, 5rem);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  background: var(--panel);
+  color: var(--fg);
+}
+
+/* Each screen takes a Section colour in turn, with the ink that contrasts with it. */
+.paper-item[data-tone="0"] { background: var(--section-0-bg); color: var(--section-0-ink); }
+.paper-item[data-tone="1"] { background: var(--section-1-bg); color: var(--section-1-ink); }
+.paper-item[data-tone="2"] { background: var(--section-2-bg); color: var(--section-2-ink); }
+.paper-item[data-tone="3"] { background: var(--section-3-bg); color: var(--section-3-ink); }
+.paper-item[data-tone="4"] { background: var(--section-4-bg); color: var(--section-4-ink); }
+.paper-item[data-tone="5"] { background: var(--section-5-bg); color: var(--section-5-ink); }
+.paper-item[data-tone="6"] { background: var(--section-6-bg); color: var(--section-6-ink); }
+.paper-item[data-tone="7"] { background: var(--section-7-bg); color: var(--section-7-ink); }
+
+.paper-item a {
+  color: inherit;
+}
+
+.paper-item-meta,
+.paper-item-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.paper-item-meta {
+  justify-content: space-between;
+  max-width: 48rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid currentColor;
+}
+
+.paper-item h2 {
+  max-width: 48rem;
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: 1;
+}
+
+.paper-item h2 a {
+  text-decoration: none;
+}
+
+.paper-item h2 a:hover {
+  text-decoration: underline;
+}
+
+.paper-item-authors {
+  max-width: 40rem;
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.paper-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-pills a,
+.paper-item-read {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.paper-pills a:hover,
+.paper-pills a:focus-visible,
+.paper-item-read:hover,
+.paper-item-read:focus-visible {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+.paper-item-read {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .paper-pills a,
+  .paper-item-read {
+    transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+  }
+}
+
+/* A Paper's own page */
+
+.paper-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 4rem;
+}
+
+.paper-page .paper-page-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.75rem;
+  margin: 0 0 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--rule);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.paper-page h1 {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-title);
+  line-height: 1;
+}
+
+.paper-page-authors {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.paper-page h2 {
+  margin: 2rem 0 0.25rem;
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-label);
+  text-transform: uppercase;
+}
+
+.paper-page-terms {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-page-terms a {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  text-decoration: none;
+}
+
+.paper-page-terms p {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+}

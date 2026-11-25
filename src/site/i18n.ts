@@ -71,6 +71,8 @@ export interface UiStrings {
   /** Accessible name and description of that small graph. */
   termGraphLabel: string;
   termGraphHint: string;
+  /** Accessible name of the loading screen while the graph loads. */
+  loading: string;
 }
 
 export const UI: Record<Lang, UiStrings> = {
@@ -134,6 +136,7 @@ export const UI: Record<Lang, UiStrings> = {
     termGraphTitle: "Conexiones en el grafo",
     termGraphLabel: "Grafo de las conexiones directas del término",
     termGraphHint: "El término y sus conexiones directas, coloreados por sección. Pulsa un nodo para abrir su página.",
+    loading: "Cargando",
   },
   en: {
     siteTitle: "Deep Learning Dictionary",
@@ -195,6 +198,7 @@ export const UI: Record<Lang, UiStrings> = {
     termGraphTitle: "Connections in the graph",
     termGraphLabel: "Graph of the Term's direct Connections",
     termGraphHint: "The Term and its direct Connections, coloured by Section. Select a node to open its page.",
+    loading: "Loading",
   },
 };
 

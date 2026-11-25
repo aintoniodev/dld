@@ -13,6 +13,8 @@ interface Props extends SceneState {
   hint: string;
   autoRotate?: boolean;
   onSelect(slug: string): void;
+  /** Called once the scene is built and showing. */
+  onReady?(): void;
   /** Called once if the browser can't make a WebGL context. The caller falls back to the text list. */
   onUnavailable?(): void;
 }
@@ -22,12 +24,12 @@ interface Props extends SceneState {
  * Used for the home graph and, later, for the small graph on a Term page. The scene is built once per layout;
  * later prop changes (selection, search highlight, colours) update it in place.
  */
-export function GraphCanvas({ layout, names, colours, label, hint, autoRotate, onSelect, onUnavailable, selected, highlight, colourBySection }: Props) {
+export function GraphCanvas({ layout, names, colours, label, hint, autoRotate, onSelect, onReady, onUnavailable, selected, highlight, colourBySection }: Props) {
   const container = useRef<HTMLDivElement>(null);
   const scene = useRef<GraphScene | null>(null);
   // Latest values for the effect that builds the scene, without rebuilding it when they change.
-  const latest = useRef({ onSelect, onUnavailable, state: { selected, highlight, colourBySection } });
-  latest.current = { onSelect, onUnavailable, state: { selected, highlight, colourBySection } };
+  const latest = useRef({ onSelect, onReady, onUnavailable, state: { selected, highlight, colourBySection } });
+  latest.current = { onSelect, onReady, onUnavailable, state: { selected, highlight, colourBySection } };
 
   useEffect(() => {
     const element = container.current;
@@ -45,6 +47,7 @@ export function GraphCanvas({ layout, names, colours, label, hint, autoRotate, o
       return;
     }
     scene.current.update(latest.current.state);
+    latest.current.onReady?.();
     return () => {
       scene.current?.dispose();
       scene.current = null;

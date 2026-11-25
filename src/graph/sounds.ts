@@ -1,8 +1,9 @@
 // Interface sounds, generated with Web Audio (no audio files, so the CSP needs nothing new).
-// Short, quiet, low-pitched tones; silent while muted, and never an error when audio is unavailable.
+// Short, quiet tones, made for this site (see docs/sounds.md). Silent while muted, silent until the reader's first
+// gesture (browsers require one before audio may start), and never an error when audio is unavailable.
 import { pagePreferences } from "./preferences.ts";
 
-export const SOUND_NAMES = ["open", "close", "toggle", "copied"] as const;
+export const SOUND_NAMES = ["type", "select", "move", "close", "toggle", "copied"] as const;
 export type SoundName = (typeof SOUND_NAMES)[number];
 
 interface Tone {
@@ -16,7 +17,9 @@ interface Tone {
 }
 
 const TONES: Record<SoundName, readonly Tone[]> = {
-  open: [{ frequency: 523.25, at: 0, length: 0.09 }, { frequency: 783.99, at: 0.06, length: 0.12 }],
+  type: [{ frequency: 1318.51, at: 0, length: 0.025, type: "triangle" }],
+  select: [{ frequency: 523.25, at: 0, length: 0.09 }, { frequency: 783.99, at: 0.06, length: 0.12 }],
+  move: [{ frequency: 659.25, at: 0, length: 0.05, type: "triangle" }, { frequency: 739.99, at: 0.04, length: 0.07, type: "triangle" }],
   close: [{ frequency: 659.25, at: 0, length: 0.08 }, { frequency: 440, at: 0.06, length: 0.12 }],
   toggle: [{ frequency: 587.33, at: 0, length: 0.07, type: "triangle" }],
   copied: [{ frequency: 698.46, at: 0, length: 0.06 }, { frequency: 880, at: 0.05, length: 0.06 }, { frequency: 1046.5, at: 0.1, length: 0.1 }],
@@ -48,19 +51,37 @@ export interface AudioContextLike {
 }
 
 export interface SoundPlayer {
+  /** Call from the reader's first gesture: sounds are silent before it. Also sets the audio up inside that gesture. */
+  unlock(): void;
   play(name: SoundName): void;
 }
 
 export function createSoundPlayer(options: { isMuted(): boolean; createContext(): AudioContextLike | null }): SoundPlayer {
   let context: AudioContextLike | null = null;
+  let unlocked = false;
+
+  /** The audio context, made on first need and woken if the browser left it suspended. */
+  const ready = () => {
+    context ??= options.createContext();
+    if (context?.state === "suspended") void context.resume().catch(() => {});
+    return context;
+  };
 
   return {
-    play(name) {
+    unlock() {
+      unlocked = true;
       if (options.isMuted()) return;
       try {
-        context ??= options.createContext();
+        ready();
+      } catch {
+        // No audio: nothing to set up.
+      }
+    },
+    play(name) {
+      if (!unlocked || options.isMuted()) return;
+      try {
+        if (!ready()) return;
         if (!context) return;
-        if (context.state === "suspended") void context.resume().catch(() => {});
         const now = context.currentTime;
         for (const tone of TONES[name]) {
           const gain = context.createGain();
@@ -83,8 +104,18 @@ export function createSoundPlayer(options: { isMuted(): boolean; createContext()
   };
 }
 
-/** The page's sounds. The audio context is created on the first sound, which always follows a click or key press. */
+/** The page's sounds. They stay silent until the reader's first press, tap or key, which sets the audio up. */
 export const sounds = createSoundPlayer({
   isMuted: () => pagePreferences().get().muted,
   createContext: () => (typeof AudioContext === "undefined" ? null : (new AudioContext() as unknown as AudioContextLike)),
 });
+
+if (typeof window !== "undefined") {
+  const gestures = ["pointerdown", "keydown", "touchstart"] as const;
+  const unlock = () => {
+    for (const gesture of gestures) removeEventListener(gesture, unlock, true);
+    sounds.unlock();
+  };
+  // Capturing, so the very first click or key press already counts and can be heard.
+  for (const gesture of gestures) addEventListener(gesture, unlock, { capture: true, passive: true });
+}
