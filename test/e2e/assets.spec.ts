@@ -1,7 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { BASE } from "./helpers.ts";
 
-const PAGES = [`${BASE}/`, `${BASE}/en/`, `${BASE}/terms/attention/`, `${BASE}/en/terms/attention/`];
+const PAGES = [`${BASE}/`, `${BASE}/en/`, `${BASE}/terms/attention/`, `${BASE}/en/terms/attention/`, `${BASE}/papers/`, `${BASE}/en/papers/attention-is-all-you-need/`];
 
 /** Records every request a page makes and how it ended. */
 function trackRequests(page: Page) {

@@ -351,27 +351,6 @@ h2 {
   list-style: none;
 }
 
-.papers-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.papers-table th,
-.papers-table td {
-  padding: 0.5rem 0.75rem 0.5rem 0;
-  border-bottom: 1px solid var(--rule);
-  text-align: left;
-  vertical-align: top;
-}
-
-.paper-meta {
-  color: var(--muted);
-}
-
-.paper-terms {
-  padding-left: 1.25rem;
-}
-
 .panel-chips a {
   display: inline-block;
   padding: 0.25rem 0.625rem;
@@ -747,4 +726,80 @@ h2 {
 .term h3 a:hover,
 .term h3 a:focus-visible {
   text-decoration: underline;
+}
+
+/* Loading screen: the title, word by word, over a thin progress bar, until the graph is ready */
+
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+  padding: 2rem;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.loading-title {
+  margin: 0;
+  max-width: 30ch;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: var(--text-title);
+  line-height: 1.05;
+}
+
+.loading-word {
+  display: inline-block;
+}
+
+.loading-bar {
+  width: min(18rem, 60vw);
+  height: 2px;
+  appearance: none;
+  border: 0;
+  background: var(--line);
+  accent-color: var(--accent);
+}
+
+.loading-bar::-webkit-progress-bar {
+  background: var(--line);
+}
+
+.loading-bar::-webkit-progress-value {
+  background: var(--accent);
+  transition: width var(--dur-medium) var(--ease-out);
+}
+
+.loading-bar::-moz-progress-bar {
+  background: var(--accent);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loading-word {
+    opacity: 0;
+    transform: translateY(0.4em);
+    animation: loading-word var(--dur-slow) var(--ease-out) forwards;
+    animation-delay: calc(var(--word) * 0.18s);
+  }
+
+  .loading-screen {
+    transition: opacity var(--dur-medium) var(--ease-out);
+  }
+
+  .loading-screen.loading-done {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@keyframes loading-word {
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
