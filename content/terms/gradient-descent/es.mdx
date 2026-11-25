@@ -1,12 +1,12 @@
 ---
-short: Mueve los parámetros de un modelo, paso a paso, en contra del gradiente de la pérdida para que esta baje.
+short: Mueve los parámetros de un modelo, paso a paso, en contra del gradiente de la loss para que esta baje.
 ---
 
-El descenso de gradiente (*gradient descent*) entrena un modelo ajustando sus parámetros una y otra vez para que la [[loss-function|pérdida]] baje. En cada paso calcula el gradiente: para cada parámetro, cuánto cambiaría la pérdida si ese parámetro se moviera un poco. Después mueve cada parámetro un pequeño paso en la dirección contraria, que es hacia donde la pérdida cae más deprisa. La [[learning-rate|tasa de aprendizaje]] fija el tamaño de ese paso.
+El gradient descent (bajar paso a paso por la pendiente del error) entrena un modelo ajustando sus parámetros una y otra vez para que baje el valor de la [[loss-function|loss function]], la loss. En cada paso calcula el gradiente: para cada parámetro, cuánto cambiaría la loss si ese parámetro se moviera un poco. Después mueve cada parámetro un pequeño paso en la dirección contraria, que es hacia donde la loss cae más deprisa. El [[learning-rate|learning rate]] fija el tamaño de ese paso.
 
-En la práctica, el gradiente se obtiene con la [[backpropagation|retropropagación]] y se calcula sobre un lote pequeño de ejemplos, no sobre todo el conjunto de datos. Así cada paso sale barato y algo ruidoso, y esta variante se llama [[stochastic-gradient-descent|descenso de gradiente estocástico]]. Optimizadores como [[adam|Adam]] refinan el mismo bucle: siguen bajando por el gradiente, pero ajustan el paso de cada parámetro por separado.
+En la práctica, el gradiente se obtiene con la [[backpropagation|backpropagation]] y se calcula sobre un batch (lote) pequeño de ejemplos, no sobre todo el conjunto de datos. Así cada paso sale barato y algo ruidoso, y esta variante se llama [[stochastic-gradient-descent|stochastic gradient descent]]. Optimizadores como [[adam]] refinan el mismo bucle: siguen bajando por el gradiente, pero ajustan el paso de cada parámetro por separado.
 
-Casi todos los modelos de los artículos de deep learning se entrenan así, por eso las decisiones que lo rodean (tasa de aprendizaje, tamaño de lote, optimizador) aparecen en casi todas las secciones de experimentos. Cuando el entrenamiento diverge o se estanca, lo primero que conviene revisar es el tamaño del paso.
+Casi todos los modelos de los artículos de deep learning se entrenan así, por eso las decisiones que lo rodean (learning rate, tamaño de batch, optimizador) aparecen en casi todas las secciones de experimentos. Cuando el entrenamiento diverge o se estanca, lo primero que conviene revisar es el tamaño del paso.
 
 ## Intuition
 
@@ -14,9 +14,9 @@ Bajar una colina con niebla tanteando hacia dónde se inclina el suelo y dando u
 
 ## Heard in the wild
 
-— A: ¿Por qué la pérdida da tantos saltos?
-— B: La tasa de aprendizaje es demasiado alta. El descenso de gradiente se pasa del valle una y otra vez.
+— A: ¿Por qué la loss da tantos saltos?
+— B: El learning rate es demasiado alto. El gradient descent se pasa del valle una y otra vez.
 
 ## Avoid
 
-Decir que el descenso de gradiente «encuentra el mínimo». Encuentra un punto bajo cerca de donde empezó, sin garantía de que sea el más bajo.
+Decir que el gradient descent «encuentra el mínimo». Encuentra un punto bajo cerca de donde empezó, sin garantía de que sea el más bajo.
