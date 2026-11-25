@@ -1,10 +1,9 @@
 ---
 import "../styles/papers.css";
-import { getRelativeLocaleUrl } from "astro:i18n";
 import { LANGS, type Lang } from "../content/index.ts";
 import Base from "../layouts/Base.astro";
 import { loadSiteDictionary } from "../site/dictionary.ts";
-import { termPageHref } from "../site/graph-data.ts";
+import { paperPageHref, termPageHref } from "../site/graph-data.ts";
 import { UI } from "../site/i18n.ts";
 
 interface Props {
@@ -29,7 +28,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
           class="paper-item"
           data-tone={index % 8}
           data-paper={paper.slug}
-          {...Object.fromEntries(LANGS.map((target) => [`data-href-${target}`, getRelativeLocaleUrl(target, `papers/${paper.slug}/`)]))}
+          {...Object.fromEntries(LANGS.map((target) => [`data-href-${target}`, paperPageHref(target, paper.slug)]))}
           aria-labelledby={`paper-${paper.slug}`}
         >
           <p class="paper-item-meta">
@@ -37,7 +36,7 @@ const pad = (n: number) => String(n).padStart(2, "0");
             <span>{pad(index + 1)} / {pad(papers.length)}</span>
           </p>
           <h2 id={`paper-${paper.slug}`}>
-            <a href={getRelativeLocaleUrl(lang, `papers/${paper.slug}/`)}>{paper.title}</a>
+            <a href={paperPageHref(lang, paper.slug)}>{paper.title}</a>
           </h2>
           <p class="paper-item-authors">{paper.authors.join(", ")}</p>
           <p class="paper-item-details">

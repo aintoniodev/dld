@@ -2,8 +2,7 @@
 import type { Lang, Paper, Term } from "../content/index.ts";
 import { buildTermBlocks } from "../site/build-term-blocks.ts";
 import { renderTermBlocks, selectTermBlocks, type TermBlockId } from "../site/term-blocks.ts";
-import { getRelativeLocaleUrl } from "astro:i18n";
-import { termPageHref } from "../site/graph-data.ts";
+import { paperPageHref, termPageHref } from "../site/graph-data.ts";
 
 interface Props {
   term: Term;
@@ -21,7 +20,7 @@ const blocks = selectTermBlocks(
     termsBySlug,
     papersBySlug,
     termHref: (slug) => `#${slug}`,
-    paperHref: (slug) => getRelativeLocaleUrl(lang, `papers/${slug}/`),
+    paperHref: (slug) => paperPageHref(lang, slug),
   }),
   SHOWN,
 );
