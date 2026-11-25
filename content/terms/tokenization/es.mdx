@@ -1,0 +1,22 @@
+---
+short: Divide el texto en una secuencia de tokens de un vocabulario fijo y asigna a cada uno un número entero que el modelo puede consultar.
+---
+
+La tokenization (troceado del texto en unidades) es el paso que divide el texto en bruto en tokens (las unidades que de verdad lee un modelo de lenguaje) y asigna un número a cada uno. Un token puede ser una palabra entera, un trozo de palabra, un solo carácter o un byte. El número de cada token señala una fila de una tabla de [[embedding|embeddings]], así que el texto se convierte en una secuencia de vectores que el modelo puede procesar. A la salida, el modelo predice números de token y el tokenizer (el programa que hace este paso) los vuelve a convertir en texto.
+
+La mayoría de los modelos actuales usa subword tokenization (troceado en fragmentos de palabra), como el byte-pair encoding (fusión repetida de las parejas frecuentes). Partiendo de caracteres o bytes sueltos, fusiona una y otra vez la pareja más frecuente de un corpus hasta que el vocabulario alcanza el tamaño elegido, a menudo entre 30 000 y 200 000 entradas. Las palabras corrientes quedan en un solo token; las raras se parten en varios trozos conocidos, así que ninguna entrada resulta desconocida. El tokenizer se construye antes de entrenar el modelo y después ya no cambia.
+
+De aquí vienen muchas rarezas. Un modelo que ve «strawberry» como dos o tres tokens tiene problemas para contar sus letras. Los idiomas con poca presencia en el corpus se parten en más tokens, lo que cuesta más cálculo y llena antes la context window (el máximo de tokens que el modelo lee a la vez). También afecta a las métricas: la [[perplexity|perplexity]] se mide por token, así que no se puede comparar directamente entre modelos con tokenizers distintos.
+
+## Intuition
+
+Imprimir un texto con una caja de sellos de goma: las palabras corrientes tienen sello propio, y una palabra rara hay que componerla con varios sellos, uno por cada trozo.
+
+## Heard in the wild
+
+— A: ¿Por qué el mismo prompt nos sale casi el doble de caro en español?
+— B: Por el tokenizer. Lo entrenaron casi todo con inglés y a nuestras palabras las trocea en muchos más tokens.
+
+## Avoid
+
+Tratar «token» y «palabra» como lo mismo. Un token suele ser un trozo de palabra, y en inglés una palabra ocupa de media más de un token.

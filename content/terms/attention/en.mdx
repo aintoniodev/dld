@@ -1,0 +1,22 @@
+---
+short: Lets each position in a sequence draw information from other positions, weighting each one by how relevant it looks.
+---
+
+Attention builds each output as a weighted average of a set of inputs, where the weights depend on what the inputs contain. Every input supplies a key, which describes what it offers, and a value, which carries its content. The position being computed supplies a query, which describes what it is looking for. The model scores the query against every key with a dot product, turns those scores into weights that add up to one with a [[softmax|softmax]], and adds up the values using those weights. The scores are first divided by the square root of the vector size, so that long vectors do not push almost all the weight onto a single input. This version is called scaled dot-product attention.
+
+Queries, keys and values come from the inputs through learned weight matrices, so training decides what counts as relevant. When the queries come from one sequence and the keys and values from another, as when a translation model looks back at the source sentence while writing, it is called cross-attention. When all three come from the same sequence, it is [[self-attention|self-attention]], the core of the [[transformer|Transformer]].
+
+Attention was first added to [[recurrent-neural-network|recurrent networks]] for machine translation, so that the model no longer had to pack a whole sentence into one fixed vector before translating it. It is now the main way models mix information across positions in text, images and audio.
+
+## Intuition
+
+Looking for answers in a library: you carry a question, compare it with the label on every shelf, and take more books from the shelves whose labels match it best.
+
+## Heard in the wild
+
+— A: Every head puts most of its attention on the first token. Is the model broken?
+— B: Probably not. Heads park spare weight there when nothing else in the context is relevant.
+
+## Avoid
+
+Reading attention weights as "what the model based its answer on". They show where information moved inside one layer, which is not the same as why the model produced its output.

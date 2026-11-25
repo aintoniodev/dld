@@ -1,0 +1,3 @@
+name: Weight decay
+section: regularization
+formula: '\theta \leftarrow \theta - \eta \, \big(\nabla_\theta \mathcal{L}(\theta) + \lambda \, \theta\big)'

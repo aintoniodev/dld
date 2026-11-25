@@ -1,0 +1,22 @@
+---
+short: Conjunto de datos y regla de puntuación fijos que muchos grupos usan para medir modelos en la misma tarea y comparar sus resultados.
+---
+
+Un benchmark (prueba común para comparar modelos) es una tarea fija con un conjunto de datos fijo, un test set (ejemplos de prueba que se apartan) y una forma acordada de puntuar, para que distintos grupos midan sus modelos en las mismas condiciones. Cada equipo pasa su modelo por el test set, calcula la métrica, como la accuracy (proporción de aciertos), el F1 o la [[perplexity|perplexity]], y publica la cifra. Así, un artículo puede poner su resultado en una tabla junto a los trabajos anteriores.
+
+Los benchmarks llegan al final del proceso, después de entrenar el modelo y de ajustarlo con un [[validation-set|validation set]]. Entre los más conocidos están ImageNet, para clasificación de imágenes; GLUE y SuperGLUE, para comprensión del lenguaje, y MMLU, para conocimiento general en large language models (modelos de lenguaje enormes). Muchos tienen leaderboards (clasificaciones públicas), y algunos mantienen en secreto las etiquetas de prueba, de modo que hay que enviar los resultados para que los puntúen. Las baterías de benchmarks reúnen muchos a la vez para dar una imagen más amplia de un modelo.
+
+Los benchmarks marcan buena parte del rumbo del campo: superar el state of the art (el mejor resultado publicado) en uno popular suele ser lo que hace destacar un artículo. También tienen fallos conocidos. Cuando un benchmark lleva años en uso, los métodos empiezan a ajustarse a sus rarezas a base de pruebas repetidas, una forma lenta de [[overfitting|overfitting]] a escala de toda una comunidad. Los ejemplos de prueba pueden colarse en los datos web con que se entrenan los grandes modelos, un problema llamado contaminación. Además, los benchmarks se saturan: cuando los mejores modelos rozan el máximo, dejan de distinguirlos y otro más difícil ocupa su lugar.
+
+## Intuition
+
+Las pruebas físicas que todos los institutos del país hacen igual, con los mismos ejercicios y el mismo cronómetro, para comparar alumnos de distintas ciudades, hasta que los profesores empiezan a entrenarlos solo para esos ejercicios.
+
+## Heard in the wild
+
+— A: Mejoran el state of the art en 0,3 puntos. ¿Eso es real?
+— B: ¿Sin semillas ni barras de error? En un benchmark tan saturado, eso es ruido.
+
+## Avoid
+
+Decir que un modelo «es mejor» porque encabeza un benchmark. Ha sacado más nota en ese test set, que puede no parecerse en nada a la tarea que te interesa.

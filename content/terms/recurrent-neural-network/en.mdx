@@ -1,0 +1,22 @@
+---
+short: A neural network that reads a sequence one step at a time, carrying a hidden state that summarises everything seen so far.
+---
+
+A recurrent neural network, or RNN, is a [[neural-network|neural network]] that processes a sequence one element at a time while keeping a hidden state, a vector that serves as its memory. At each step it combines the current input, for example the [[embedding|embedding]] of one word, with the previous hidden state, passes the result through an [[activation-function|activation function]] and gets the new hidden state. The same weights are used at every step, so one network handles sequences of any length.
+
+Training unrolls the loop over time and runs [[backpropagation|backpropagation]] through every step. On the way back, the gradient is multiplied by the same weights again and again, so over long sequences it tends to shrink towards zero or blow up. A shrinking gradient means the network cannot learn from what it saw many steps earlier. Gated variants such as the LSTM and the GRU add learned gates that decide what to keep and what to overwrite, which eases the problem.
+
+RNNs were the standard model for text, speech and translation until around 2017. The [[transformer|Transformer]] then replaced them in most papers: [[attention|attention]] looks at the whole sequence at once and trains in parallel, while an RNN must finish each step before it can start the next. Recent state-space models, which also carry a state from one step to the next, bring the recurrent idea back for very long sequences.
+
+## Intuition
+
+Reading a long novel one page at a time while keeping a small notebook of what has happened: every page changes the notes, and by chapter thirty most of chapter one has been crossed out.
+
+## Heard in the wild
+
+— A: It nails short reviews but gets long ones wrong.
+— B: Classic RNN. By the last sentence, the hidden state has forgotten the first paragraph. Try an LSTM.
+
+## Avoid
+
+Reading "RNN" as always meaning the plain, ungated version. Many papers use it as an umbrella that covers LSTMs and GRUs, so check which one they actually trained.

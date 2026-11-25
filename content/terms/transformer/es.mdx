@@ -1,0 +1,18 @@
+---
+short: Arquitectura de neural network con bloques apilados de self-attention y pequeñas redes que actúan token a token, sin recurrencia.
+---
+
+El transformer (red que procesa toda la secuencia a la vez) es una arquitectura de [[neural-network|neural network]] formada por una pila de bloques idénticos. Su entrada es una secuencia de tokens, los fragmentos que produce la [[tokenization|tokenization]], cada uno convertido en un [[embedding|embedding]] al que se suma un [[positional-encoding|positional encoding]] para no perder el orden. Cada bloque tiene dos partes: una capa de [[self-attention|self-attention]], donde cada token recoge información de los demás, y un pequeño [[multilayer-perceptron|multilayer perceptron]] que se aplica a cada token por separado. Cada parte va envuelta en una [[residual-connection|residual connection]] y una layer normalization (que reescala el vector de cada token para mantener sus valores en un rango estable). A la salida hay un vector por token, que una última capa convierte en una predicción.
+
+El diseño original, del artículo de 2017 Attention Is All You Need, tenía un encoder (la parte que lee la entrada) y un decoder (la parte que escribe la salida), que consulta al encoder mediante [[attention|cross-attention]]. Muchos modelos posteriores se quedan solo con una mitad: los que usan solo encoder, como BERT, construyen representaciones para tareas como la clasificación, y los que usan solo decoder, como GPT, generan texto token a token.
+
+Los transformers desplazaron a las [[recurrent-neural-network|recurrent neural networks]] en la mayoría de las tareas con secuencias porque se entrenan en paralelo sobre todas las posiciones y siguen mejorando a medida que crecen los datos y el cálculo. Cuando un artículo dice que su modelo es un transformer estándar, conviene mirar el número de capas, la anchura, el número de heads (copias paralelas de la self-attention) y dónde va la normalización.
+
+## Intuition
+
+Una redacción que pule un reportaje por rondas: en cada una, cada periodista lee las notas de todos y luego retoca su propio párrafo por su cuenta, y el texto mejora con cada ronda.
+
+## Heard in the wild
+
+— A: Para el resumidor, ¿encoder-decoder o un transformer solo decoder?
+— B: Solo decoder. Una única pila escala mejor, y el documento entra tal cual como prompt.

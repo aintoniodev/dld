@@ -1,0 +1,22 @@
+---
+short: Parte de los datos que se deja fuera del entrenamiento para ajustar opciones y elegir el mejor modelo, distinta del test set.
+---
+
+El validation set (datos apartados para comprobar el modelo) es una parte de los datos etiquetados con la que el modelo nunca entrena y que sirve para tomar decisiones. Lo habitual es dividir los datos en tres: un training set (la parte de la que aprende el modelo), el validation set, para comprobar el progreso y elegir opciones, y un test set (la parte reservada para el resultado final). El validation set se evalúa con regularidad, por ejemplo al final de cada epoch (pasada completa por el training set), con la misma [[loss-function|loss function]] o métrica que el resto del proceso.
+
+Cumple dos funciones. La primera es detectar el [[overfitting|overfitting]]: si la pérdida de entrenamiento sigue bajando mientras la de validación empieza a subir, el modelo está memorizando sus ejemplos en lugar de aprender patrones que se generalicen. El early stopping (parar el entrenamiento a tiempo) conserva la versión del modelo con mejor resultado en validación. La segunda es ajustar los hyperparameters (opciones que el entrenamiento no aprende por sí mismo), como el [[learning-rate|learning rate]], la cantidad de [[dropout|dropout]] o el tamaño del modelo: se entrena cada candidato, se evalúa en validación y gana el mejor.
+
+Cada decisión tomada con el validation set filtra algo de información sobre él hacia el modelo, así que, tras muchos ajustes, su resultado peca de optimista. Por eso existe el test set, y por eso solo debería usarse una vez, al final. A veces los artículos dan resultados sobre la partición de validación de un [[benchmark|benchmark]] cuando las etiquetas de prueba están ocultas, y conviene tomarse esas cifras como un poco infladas. Cuando hay pocos datos, la cross-validation (evaluación por turnos) va rotando qué parte hace de validation set.
+
+## Intuition
+
+Los simulacros que hace un alumno antes de la selectividad: le dicen si su forma de estudiar funciona y cuál le va mejor, pero como se va adaptando a ellos, solo el examen de verdad mide lo que sabe.
+
+## Heard in the wild
+
+— A: El learning rate, el schedule y la arquitectura los hemos elegido mirando validación. ¿Publicamos ese número?
+— B: Ni de broma, con tanto ajuste está inflado. Pasa el test una sola vez y publica ese.
+
+## Avoid
+
+Usar «validation set» y «test set» como sinónimos. El validation set guía las decisiones durante el desarrollo; el test set se reserva para medir el modelo final una sola vez.

@@ -1,0 +1,18 @@
+---
+short: A fixed nonlinear function applied to each unit's weighted sum, which lets a network model more than straight-line relationships.
+---
+
+An activation function is the fixed, usually nonlinear function that a [[neural-network|neural network]] applies to each unit's output. A unit first computes a weighted sum of its inputs plus a bias; the activation function then takes that single number and returns another, such as zero for a negative value or a value squeezed between 0 and 1. It acts on each number separately and, in its common forms, has no parameters of its own.
+
+It sits between layers, right after each linear step. Without it, two layers in a row are equivalent to one linear layer, and so is a stack of a hundred. The nonlinearity is what lets depth add expressive power. Common choices are [[relu|ReLU]], which zeroes out negative inputs; the sigmoid and tanh, which squash inputs into a fixed range; and smooth variants of ReLU such as GELU and SiLU, used in most modern [[transformer|Transformers]]. The output layer often uses a different function, such as [[softmax|softmax]], which turns scores into probabilities.
+
+The choice affects how well gradients flow during [[backpropagation|backpropagation]]. The sigmoid and tanh go flat for large inputs, so their gradient shrinks towards zero, and deep stacks of them train slowly or stop learning, a problem known as vanishing gradients. ReLU and its variants keep a steady gradient for positive inputs, which is a large part of why very deep networks became trainable. Papers usually name the activation in a single line, but swapping it can change results noticeably.
+
+## Intuition
+
+Bending a straight piece of wire at a few points. Unbent, the wire can only trace a line; with enough bends in the right places, it can follow almost any shape.
+
+## Heard in the wild
+
+— A: Why did they swap tanh for GELU in the ablation?
+— B: Tanh saturates. Twenty layers deep, almost no gradient was reaching the first layer.

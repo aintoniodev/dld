@@ -1,0 +1,18 @@
+---
+short: A number that sets how big a step the optimizer takes each time it updates the model's parameters.
+---
+
+The learning rate is the number that scales each update in [[gradient-descent|gradient descent]] and in the optimizers built on it. Once the gradient of the [[loss-function|loss]] is computed, every parameter moves by that gradient multiplied by the learning rate. A larger value gives bigger steps; a smaller one gives shorter, more cautious steps.
+
+It is usually the most sensitive setting in training. Too high, and the updates overshoot: the loss jumps around or grows until it turns into NaN, a value that is not a number. Too low, and the loss falls so slowly that training runs out of time before the model is any good. Typical values range from about 0.1 down to 0.00001, depending on the model and the optimizer.
+
+Papers rarely keep it fixed. Most use a schedule: a short warm-up in which the learning rate climbs from almost zero, then a slow decay towards the end of training, often along a cosine curve. The original [[transformer|Transformer]] warmed up linearly and then decayed in proportion to the inverse square root of the step number, and warm-up has been standard for Transformers ever since. When a paper describes how it trained, the peak learning rate and its schedule are among the first details given, and reproducing a result often depends on getting them right.
+
+## Intuition
+
+Choosing your stride when walking down a hill at night: long strides get you down sooner but can carry you past the bottom, while short ones are safe but take all night.
+
+## Heard in the wild
+
+— A: Loss went to NaN after two hundred steps.
+— B: Halve the learning rate and add a warm-up. Big steps early on are blowing it up.

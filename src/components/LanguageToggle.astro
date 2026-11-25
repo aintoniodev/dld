@@ -1,0 +1,32 @@
+---
+import { getRelativeLocaleUrl } from "astro:i18n";
+import { LANGS, type Lang } from "../content/index.ts";
+import { LANGUAGE_NAMES, UI } from "../site/i18n.ts";
+
+interface Props {
+  lang: Lang;
+  /** Page to link to in the other language, relative to the language root; the home page by default. */
+  path?: string;
+}
+const { lang, path = "" } = Astro.props;
+---
+
+<nav aria-label={UI[lang].languageLabel}>
+  <ul class="language-toggle">
+    {
+      LANGS.map((target) => (
+        <li>
+          <a
+            href={getRelativeLocaleUrl(target, path)}
+            lang={target}
+            hreflang={target}
+            data-language={target}
+            aria-current={target === lang ? "page" : undefined}
+          >
+            {LANGUAGE_NAMES[target]}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>

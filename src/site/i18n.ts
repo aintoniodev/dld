@@ -1,0 +1,159 @@
+import type { Lang } from "../content/index.ts";
+
+export const LANGUAGE_STORAGE_KEY = "dld-language";
+
+export interface UiStrings {
+  siteTitle: string;
+  description: string;
+  languageLabel: string;
+  formula: string;
+  skipToContent: string;
+  notFoundTitle: string;
+  notFoundText: string;
+  mainNavigation: string;
+  dictionary: string;
+  papers: string;
+  paper: string;
+  readPaper: string;
+  terms: string;
+  authors: string;
+  year: string;
+  added: string;
+  colourBySection: string;
+  sectionLegend: string;
+  mute: string;
+  about: string;
+  aboutIntro: string;
+  aboutHow: string;
+  /** Contains `{link}`, where the link to the AI Coding Dictionary goes. */
+  aboutInspiration: string;
+  share: string;
+  copyMarkdown: string;
+  linkCopied: string;
+  markdownCopied: string;
+  copyFailed: string;
+  graphLabel: string;
+  graphHint: string;
+  allTerms: string;
+  panelLabel: string;
+  close: string;
+  previous: string;
+  next: string;
+  intuition: string;
+  heardInTheWild: string;
+  avoid: string;
+  connectsTo: string;
+  searchLabel: string;
+  searchPlaceholder: string;
+  searchResultsLabel: string;
+  /** Exactly one match. */
+  searchCountOne: string;
+  /** Several matches; `{count}` is replaced by the number. */
+  searchCountMany: string;
+  searchNone: string;
+}
+
+export const UI: Record<Lang, UiStrings> = {
+  es: {
+    siteTitle: "Diccionario de Deep Learning",
+    description: "Vocabulario de deep learning explicado en lenguaje claro, término a término.",
+    languageLabel: "Idioma",
+    formula: "Fórmula",
+    skipToContent: "Saltar al contenido",
+    notFoundTitle: "Página no encontrada",
+    notFoundText: "La página que buscas no existe. Vuelve al diccionario.",
+    mainNavigation: "Principal",
+    dictionary: "Diccionario",
+    paper: "Artículo",
+    papers: "Artículos",
+    readPaper: "Leer el artículo",
+    terms: "Términos",
+    authors: "Autores",
+    year: "Año",
+    added: "Añadido",
+    colourBySection: "Colorear por sección",
+    sectionLegend: "Leyenda de secciones",
+    mute: "Silenciar",
+    about: "Acerca de",
+    aboutIntro:
+      "Un diccionario personal de vocabulario de deep learning, escrito mientras leo artículos. Los nombres de los términos y de las secciones van siempre en inglés; cada definición se explica en español y en inglés. El grafo muestra cómo se relacionan los términos: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
+    aboutHow: "Los agentes redactan borradores, pero solo entra en el diccionario lo que reviso y acepto.",
+    aboutInspiration: "Está inspirado en {link}, que sirvió de modelo para su estructura y sus interacciones. La identidad visual y los textos son propios.",
+    share: "Compartir",
+    copyMarkdown: "Copiar como Markdown",
+    linkCopied: "Enlace copiado",
+    markdownCopied: "Markdown copiado",
+    copyFailed: "No se pudo copiar",
+    graphLabel: "Grafo de términos",
+    graphHint: "Cada nodo es un término; las líneas son conexiones. Pulsa un nodo para abrir su entrada.",
+    allTerms: "Todos los términos, en texto",
+    panelLabel: "Entrada del término",
+    close: "Cerrar",
+    previous: "Término anterior",
+    next: "Término siguiente",
+    intuition: "Intuición",
+    heardInTheWild: "Se oye por ahí",
+    avoid: "Ojo con",
+    connectsTo: "Conecta con",
+    searchLabel: "Buscar términos",
+    searchPlaceholder: "Por nombre o definición",
+    searchResultsLabel: "Resultados de la búsqueda",
+    searchCountOne: "1 resultado",
+    searchCountMany: "{count} resultados",
+    searchNone: "Sin resultados",
+  },
+  en: {
+    siteTitle: "Deep Learning Dictionary",
+    description: "Deep learning vocabulary explained in plain language, one term at a time.",
+    languageLabel: "Language",
+    formula: "Formula",
+    skipToContent: "Skip to content",
+    notFoundTitle: "Page not found",
+    notFoundText: "The page you are looking for does not exist. Go back to the dictionary.",
+    mainNavigation: "Main",
+    dictionary: "Dictionary",
+    paper: "Paper",
+    papers: "Papers",
+    readPaper: "Read the Paper",
+    terms: "Terms",
+    authors: "Authors",
+    year: "Year",
+    added: "Added",
+    colourBySection: "Colour by Section",
+    sectionLegend: "Section legend",
+    mute: "Mute",
+    about: "About",
+    aboutIntro:
+      "A personal dictionary of deep learning vocabulary, written while reading papers. Terms and Sections are named in English on both sites; every definition is written in Spanish and English. The graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
+    aboutHow: "Agents draft the entries, but only what I review and accept goes into the dictionary.",
+    aboutInspiration: "It is inspired by the {link}, which served as the model for its structure and interactions. The visual identity and the text are its own.",
+    share: "Share",
+    copyMarkdown: "Copy as Markdown",
+    linkCopied: "Link copied",
+    markdownCopied: "Markdown copied",
+    copyFailed: "Could not copy",
+    graphLabel: "Graph of Terms",
+    graphHint: "Each node is a Term; lines are Connections. Select a node to open its entry.",
+    allTerms: "All Terms, as text",
+    panelLabel: "Term entry",
+    close: "Close",
+    previous: "Previous Term",
+    next: "Next Term",
+    intuition: "Intuition",
+    heardInTheWild: "Heard in the wild",
+    avoid: "Avoid",
+    connectsTo: "Connects to",
+    searchLabel: "Search Terms",
+    searchPlaceholder: "By name or definition",
+    searchResultsLabel: "Search results",
+    searchCountOne: "1 result",
+    searchCountMany: "{count} results",
+    searchNone: "No results",
+  },
+};
+
+/** The AI Coding Dictionary, which this dictionary is modelled on (credited in the About panel). */
+export const INSPIRATION = { name: "AI Coding Dictionary", url: "https://aicodingdictionary.com" } as const;
+
+/** How each language names itself, in its own language. */
+export const LANGUAGE_NAMES: Record<Lang, string> = { es: "Español", en: "English" };

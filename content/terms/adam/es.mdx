@@ -1,0 +1,22 @@
+---
+short: Optimizador que ajusta el paso de cada parámetro con medias móviles de sus gradientes recientes y de los cuadrados de estos.
+---
+
+Adam es un optimizador que adapta el tamaño del paso a cada parámetro por separado. Como el [[stochastic-gradient-descent|stochastic gradient descent]], parte del gradiente de la [[loss-function|loss function]] en cada batch (lote de ejemplos). Pero guarda dos medias móviles por parámetro: una de los gradientes recientes, que hace de momentum (una inercia que suaviza el ruido), y otra de sus cuadrados, que lleva la cuenta de lo grandes que suelen ser. La actualización divide la primera entre la raíz cuadrada de la segunda y multiplica el resultado por el [[learning-rate|learning rate]]. Los parámetros con gradientes grandes y erráticos dan pasos más cortos; los que tienen gradientes pequeños y estables, pasos relativamente más largos.
+
+Las dos medias empiezan en cero, así que en los primeros pasos se quedan cortas. Adam corrige ese sesgo, y esa es en parte la razón de que entrene de forma fiable desde el principio. El resto de sus ajustes casi nunca hay que tocarlos, y un learning rate habitual es 0,001 o menos. El nombre viene de *adaptive moment estimation* (estimación adaptativa de momentos): las dos medias estiman el primer y el segundo momento del gradiente.
+
+Adam y su variante AdamW, que trata el [[weight-decay|weight decay]] aparte, son el optimizador por defecto para entrenar un [[transformer|transformer]] y casi cualquier otro modelo grande. Converge deprisa y con pocos ajustes. El precio es la memoria: guarda dos números extra por parámetro, de modo que su estado ocupa el doble que los propios pesos.
+
+## Intuition
+
+Hacer una ruta por el monte con dos apuntes en el bolsillo: hacia dónde vas últimamente y lo accidentado que está el terreno. Si el suelo es irregular, pisas con cuidado; si es llano y constante, alargas la zancada.
+
+## Heard in the wild
+
+— A: Al hacer fine-tuning con Adam me quedo sin memoria, y en inferencia cabe de sobra.
+— B: Adam guarda dos copias extra de cada peso. Baja el batch o pásate a un optimizador de 8 bits.
+
+## Avoid
+
+Suponer que con Adam no hace falta ajustar el learning rate porque es «adaptativo». Adapta el paso de cada parámetro respecto a los demás, pero la escala global sigue siendo el learning rate que fijes.

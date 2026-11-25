@@ -1,0 +1,18 @@
+---
+short: Número que fija el tamaño del paso que da el optimizador cada vez que actualiza los parámetros del modelo.
+---
+
+El learning rate (el tamaño de paso del optimizador) es el número que escala cada actualización en el [[gradient-descent|gradient descent]] y en los optimizadores que se basan en él. Una vez calculado el gradiente de la [[loss-function|loss function]], cada parámetro se mueve según ese gradiente multiplicado por el learning rate. Un valor mayor da pasos más grandes; uno menor, pasos más cortos y prudentes.
+
+Suele ser el ajuste más delicado del entrenamiento. Si es demasiado alto, las actualizaciones se pasan de largo: la pérdida da saltos o crece hasta convertirse en NaN, un valor que no es un número. Si es demasiado bajo, la pérdida baja tan despacio que el entrenamiento se queda sin tiempo antes de que el modelo sirva para algo. Los valores habituales van más o menos de 0,1 a 0,00001, según el modelo y el optimizador.
+
+Los artículos casi nunca lo dejan fijo. La mayoría usa un schedule (un plan de cómo cambia a lo largo del entrenamiento): un warm-up (arranque gradual) corto en el que el learning rate sube desde casi cero y, después, un descenso lento hacia el final del entrenamiento, a menudo siguiendo una curva de coseno. El [[transformer|transformer]] original hacía un warm-up lineal y después reducía el learning rate en proporción a la inversa de la raíz cuadrada del número de paso, y desde entonces el warm-up es habitual en los transformers. Cuando un artículo explica cómo entrenó, el learning rate máximo y su schedule están entre los primeros datos que da, y reproducir un resultado suele depender de acertar con ellos.
+
+## Intuition
+
+Elegir la zancada al bajar un monte de noche: con zancadas largas llegas antes, pero puedes pasarte del fondo; con zancadas cortas no hay peligro, pero se te hace de día.
+
+## Heard in the wild
+
+— A: La pérdida se ha ido a NaN a los doscientos pasos.
+— B: Baja el learning rate a la mitad y mete warm-up. Al principio los pasos grandes lo revientan.

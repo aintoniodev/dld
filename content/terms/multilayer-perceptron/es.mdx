@@ -1,0 +1,22 @@
+---
+short: Pila de capas totalmente conectadas, cada una un producto por una matriz de pesos seguido de una activation function.
+---
+
+El multilayer perceptron, o MLP (varias capas de unidades sencillas apiladas en serie), es una [[neural-network|neural network]] formada por capas totalmente conectadas, colocadas una detrás de otra. Cada capa recibe un vector, lo multiplica por una matriz de pesos, le suma un sesgo y pasa cada componente del resultado por una [[activation-function|activation function]], como la [[relu]]. La salida de una capa es la entrada de la siguiente, y la última da la predicción. Que una capa esté «totalmente conectada» quiere decir que cada número de entrada llega a cada número de salida a través de un peso propio.
+
+Sin las activation functions, toda la pila se reduciría a una única transformación lineal, por muchas capas que tuviera. La no linealidad entre capas es lo que permite al MLP trazar fronteras curvas entre clases y aproximar funciones complicadas. Sus pesos se aprenden con [[backpropagation|backpropagation]] y [[gradient-descent|gradient descent]].
+
+El nombre viene del perceptron (un clasificador de una sola unidad de finales de los años cincuenta); al apilar muchas de esas unidades en capas se obtiene la versión multicapa. Por sí solo, un MLP ve su entrada como una lista plana de números, sin saber qué píxeles son vecinos ni qué palabra va antes. Por eso las imágenes y el texto suelen confiarse a otras arquitecturas. Aun así, los MLP también viven dentro de ellas: el bloque feed-forward (la pequeña red que se aplica a cada posición por separado) de cada capa de un [[transformer|transformer]] y las capas finales que clasifican en una [[convolutional-neural-network|convolutional neural network]] son MLP pequeños.
+
+## Intuition
+
+Una cadena de comités: cada uno lee todas las notas del comité anterior, les da más o menos peso según lo que se fíe de quien las firma, se queda solo con las conclusiones que superan un mínimo y pasa sus propias notas al siguiente.
+
+## Heard in the wild
+
+— A: He quitado la ReLU entre las dos lineales. No parecía que hiciera nada.
+— B: Pues ahora tu MLP es una sola capa lineal escrita dos veces. Vuelve a ponerla.
+
+## Avoid
+
+Tomarse al pie de la letra el «perceptron» del nombre. El perceptron original usaba un escalón de todo o nada, sin un gradiente aprovechable; las unidades de un MLP usan activaciones suaves o lineales a trozos para que la red se pueda entrenar.

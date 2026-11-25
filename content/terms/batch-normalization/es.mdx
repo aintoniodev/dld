@@ -1,0 +1,22 @@
+---
+short: Lleva cada característica de una capa a media cero y varianza uno en el batch (lote de ejemplos) y luego la reescala con pesos aprendidos.
+---
+
+La batch normalization (normalizar cada característica con las estadísticas del lote de ejemplos) es una capa que estandariza los valores que circulan por una [[neural-network|neural network]] durante el entrenamiento. Para cada característica toma sus valores en los ejemplos del batch actual, les resta la media y los divide entre la desviación típica, de modo que la característica queda centrada en cero y con una dispersión cercana a uno. Después la multiplica por una escala aprendida y le suma un desplazamiento también aprendido, para que la red pueda deshacer la normalización allí donde le convenga.
+
+Suele colocarse entre una capa lineal o convolucional y la [[activation-function|activation function]] que la sigue, y es una pieza habitual de las [[convolutional-neural-network|convolutional neural networks]]. En inferencia puede haber un único ejemplo, así que las estadísticas del batch no tienen sentido. En su lugar, la capa usa medias móviles de la media y la varianza recogidas durante el entrenamiento. Esa diferencia entre los dos modos es una fuente clásica de errores.
+
+Añadirla permite entrenar con [[learning-rate|learning rates]] más altos y hace que la red dependa menos de cómo se inicializan los pesos, así que los modelos profundos convergen en menos pasos. Su dependencia del batch es también su punto débil: con batches pequeños las estadísticas salen ruidosas, y encaja mal con secuencias de longitud variable. Por eso el [[transformer|transformer]] usa en su lugar la layer normalization, que normaliza sobre las características de cada ejemplo por separado.
+
+## Intuition
+
+Igualar el volumen de todos los micrófonos en la mesa de mezclas antes de grabar y dejar después que el técnico suba o baje cada canal a su gusto.
+
+## Heard in the wild
+
+— A: Las predicciones cambian según qué otros ejemplos vayan en el batch. ¿Cómo puede ser?
+— B: No has pasado a modo eval. La batch norm sigue tirando de las estadísticas del propio batch.
+
+## Avoid
+
+Afirmar que la batch normalization funciona porque elimina el «internal covariate shift» (el cambio en la distribución de las entradas de cada capa), como defendía el artículo original. Estudios posteriores apuntan sobre todo a que suaviza el loss landscape (cómo varía la pérdida según los pesos), y la explicación sigue en debate.

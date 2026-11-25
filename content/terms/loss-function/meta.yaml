@@ -1,0 +1,3 @@
+name: Loss function
+section: fundamentals
+formula: '\mathcal{L}(\theta) = \frac{1}{N} \sum_{i=1}^{N} \ell\big(f_\theta(x_i), y_i\big)'

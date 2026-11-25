@@ -1,0 +1,18 @@
+---
+short: Espacio de vectores internos con el que un modelo describe sus entradas, donde la posición recoge lo que ha aprendido de ellas.
+---
+
+El latent space (espacio interno de representación de un modelo) es el espacio de vectores que un modelo usa por dentro para describir sus datos. «Latent» quiere decir oculto: estas coordenadas no se miden en los datos, sino que las deduce el modelo. Un encoder (la parte de la red que comprime la entrada) lleva cada entrada, por ejemplo una imagen, a un punto de este espacio, que suele tener muchas menos dimensiones que la entrada. Un decoder (la parte que la reconstruye) hace el camino inverso. Cada punto es una descripción compacta que conserva lo que el modelo necesita y descarta el resto.
+
+Donde más importa es en los modelos generativos. Un [[variational-autoencoder|variational autoencoder]] da forma a su latent space para que los puntos cercanos se decodifiquen en resultados parecidos y los puntos al azar en resultados verosímiles, y eso es lo que permite generar muestras. Una [[generative-adversarial-network|generative adversarial network]] convierte vectores latentes aleatorios en imágenes, y los [[diffusion-model|diffusion models]] latentes quitan el ruido en un latent space aprendido y no sobre los píxeles, lo que sale mucho más barato. Un [[embedding|embedding]] es un punto de un espacio así.
+
+Cuando un artículo interpola entre dos imágenes, cambia un atributo desplazándose en una dirección o agrupa sus entradas, está trabajando en un latent space. Lo bien organizado que esté ese espacio, si es suave y tiene direcciones con sentido, suele decidir hasta qué punto se pueden controlar los resultados del modelo.
+
+## Intuition
+
+Mezclar pintura a partir de unos pocos pigmentos básicos: cada color de la tienda es una receta con unas cuantas cantidades, y si retocas un poco la receta sale un tono parecido.
+
+## Heard in the wild
+
+— A: ¿Cómo consiguen que el gato se convierta en perro de forma tan suave?
+— B: Interpolan entre los dos latentes y decodifican cada paso. Si mezclas los píxeles sin más, te sale un fantasma superpuesto.

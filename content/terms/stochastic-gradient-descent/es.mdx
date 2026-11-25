@@ -1,0 +1,22 @@
+---
+short: Actualiza los parámetros de un modelo con el gradiente de la pérdida en un batch pequeño y aleatorio, no en todo el conjunto de datos.
+---
+
+El stochastic gradient descent o SGD (gradient descent con muestras aleatorias de los datos) es la variante del [[gradient-descent|gradient descent]] que estima el gradiente con una muestra pequeña y aleatoria de los datos de entrenamiento. En cada paso toma un batch (lote) de ejemplos al azar, a menudo entre 32 y unos pocos miles, calcula en ese batch la media de la [[loss-function|loss function]] y obtiene su gradiente mediante [[backpropagation|backpropagation]]. Después, cada parámetro se mueve en contra de su gradiente con un paso que escala el [[learning-rate|learning rate]]. Cada epoch (pasada completa por el conjunto de datos) encadena muchos de estos pasos.
+
+Como cada batch es una muestra distinta, el gradiente oscila de un paso a otro alrededor del verdadero y la curva de la pérdida sale dentada. El tamaño del batch reparte el peso entre coste y ruido: los batches grandes dan estimaciones más suaves, pero cada paso ocupa más memoria. Casi todas las versiones prácticas añaden momentum (inercia), una media acumulada de los gradientes anteriores que amortigua el zigzag y acelera el avance en las direcciones que se mantienen. Optimizadores como [[adam|Adam]] van más allá y adaptan el paso a cada parámetro.
+
+El SGD hizo posible entrenar con conjuntos de datos enormes, porque un paso ya no exige recorrerlos enteros. Sigue siendo habitual en modelos de imagen, donde a menudo logra mejor accuracy (proporción de aciertos) en el test set (datos reservados para la evaluación final) que los optimizadores adaptativos. Algunos trabajos apuntan a que el propio ruido ayuda, porque lleva el entrenamiento hacia zonas más planas de la pérdida, que aguantan mejor ante datos nuevos.
+
+## Intuition
+
+Probar una cucharada del cocido para decidir cuánta sal echarle, en vez de comerse la olla entera cada vez: es rápido, algo impreciso y basta tras muchas catas.
+
+## Heard in the wild
+
+— A: Hemos duplicado el batch size y el run ha ido a peor. Lo demás, igual.
+— B: Con SGD el learning rate suele escalar con el batch. Si doblas el batch, sube también el paso.
+
+## Avoid
+
+Entender «SGD» como un ejemplo por paso. En los artículos casi siempre significa minibatch SGD, con batches pequeños y normalmente con momentum.
