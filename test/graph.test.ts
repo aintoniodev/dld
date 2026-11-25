@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adjacentSlug, edgeId, emphasis, positionOf } from "../src/graph/model.ts";
+import { adjacentSlug, edgeId, emphasis, formatPosition, positionOf } from "../src/graph/model.ts";
 import { readTermParam, withTermParam } from "../src/graph/url.ts";
 
 const order = ["softmax", "dropout", "attention"];
@@ -22,6 +22,12 @@ describe("browsing order", () => {
   it("numbers positions from 1 out of the total", () => {
     expect(positionOf(order, "softmax")).toEqual({ position: 1, total: 3 });
     expect(positionOf(order, "attention")).toEqual({ position: 3, total: 3 });
+  });
+
+  it("writes the position as a zero-padded counter", () => {
+    expect(formatPosition({ position: 7, total: 35 })).toBe("07 / 35");
+    expect(formatPosition({ position: 35, total: 35 })).toBe("35 / 35");
+    expect(formatPosition({ position: 3, total: 120 })).toBe("003 / 120");
   });
 });
 

@@ -71,6 +71,8 @@ export interface UiStrings {
   /** Accessible name and description of that small graph. */
   termGraphLabel: string;
   termGraphHint: string;
+  /** The panel's one-time hint that ← → browse Terms. */
+  arrowHint: string;
   /** Accessible name of the loading screen while the graph loads. */
   loading: string;
 }
@@ -136,6 +138,7 @@ export const UI: Record<Lang, UiStrings> = {
     termGraphTitle: "Conexiones en el grafo",
     termGraphLabel: "Grafo de las conexiones directas del término",
     termGraphHint: "El término y sus conexiones directas, coloreados por sección. Pulsa un nodo para abrir su página.",
+    arrowHint: "Usa ← → para ir de un término a otro",
     loading: "Cargando",
   },
   en: {
@@ -198,6 +201,7 @@ export const UI: Record<Lang, UiStrings> = {
     termGraphTitle: "Connections in the graph",
     termGraphLabel: "Graph of the Term's direct Connections",
     termGraphHint: "The Term and its direct Connections, coloured by Section. Select a node to open its page.",
+    arrowHint: "Use ← → to move between Terms",
     loading: "Loading",
   },
 };

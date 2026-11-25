@@ -39,11 +39,15 @@ describe("a Term's blocks", () => {
     expect(ids).toEqual(["short", "definition", "intuition", "heard"]);
   });
 
+  it("put the formula right after the short definition, before the full one", () => {
+    expect(TERM_BLOCK_IDS).toEqual(["short", "formula", "definition", "intuition", "heard", "avoid", "connects", "papers"]);
+  });
+
   it("render the same entry for any view that picks a subset, keeping the order", () => {
     const blocks = buildTermBlocks(softmax, "es", context);
-    const list = renderTermBlocks(selectTermBlocks(blocks, ["formula", "short", "definition"]), { classPrefix: "term", idPrefix: "softmax", headingLevel: 4 });
-    expect(list.indexOf("term-short")).toBeLessThan(list.indexOf("term-definition"));
-    expect(list.indexOf("term-definition")).toBeLessThan(list.indexOf("term-formula"));
+    const list = renderTermBlocks(selectTermBlocks(blocks, ["definition", "formula", "short"]), { classPrefix: "term", idPrefix: "softmax", headingLevel: 4 });
+    expect(list.indexOf("term-short")).toBeLessThan(list.indexOf("term-formula"));
+    expect(list.indexOf("term-formula")).toBeLessThan(list.indexOf("term-definition"));
     expect(list).toContain('role="group" aria-label="Fórmula"');
     expect(list).toContain("katex-html");
     expect(list).not.toContain("Intuición");
@@ -57,7 +61,22 @@ describe("a Term's blocks", () => {
     expect(html).toContain("<h3>Intuición</h3>");
     expect(html).toContain('<nav aria-labelledby="panel-connects"><h3 id="panel-connects">Conecta con</h3>');
     expect(html).toContain('<a href="/papers/attention-is-all-you-need/">Attention Is All You Need (2017)</a>');
+    expect(html).toContain('<a href="?term=attention" data-term="attention"><span class="roll" data-roll="Attention"><span>Attention</span></span></a>');
     expect(renderTermBlocks(blocks, { ...view, headingLevel: 4, idPrefix: "softmax" })).toContain('<h4 id="softmax-connects">');
+  });
+});
+
+describe("Heard in the wild", () => {
+  it("keeps one paragraph per line in reading order, with each speaker's label marked", () => {
+    const html = renderTermBlocks(selectTermBlocks(buildTermBlocks(softmax, "en", context), ["heard"]), view);
+    expect(html).toContain(
+      '<p><span class="dialogue-speaker">— A: </span>What does it do?</p><p><span class="dialogue-speaker">— B: </span>Normalises.</p>',
+    );
+  });
+
+  it("leaves a line without a speaker label as it is", () => {
+    const loose: Term = { ...softmax, content: { ...softmax.content, en: { ...softmax.content.en, heardInTheWild: "Just a line." } } };
+    expect(renderTermBlocks(selectTermBlocks(buildTermBlocks(loose, "en", context), ["heard"]), view)).toContain("<p>Just a line.</p>");
   });
 });
 

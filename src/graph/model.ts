@@ -11,6 +11,11 @@ export function positionOf(order: readonly string[], slug: string): { position: 
   return { position: order.indexOf(slug) + 1, total: order.length };
 }
 
+/** The panel's counter, zero-padded to the width of the total (at least two digits): «07 / 35». */
+export function formatPosition({ position, total }: { position: number; total: number }): string {
+  return `${String(position).padStart(Math.max(2, String(total).length), "0")} / ${total}`;
+}
+
 /**
  * How a set of focused Terms (the open Term, or search matches) lights up the graph.
  * An edge lights up when it touches a focused Term; the Term at its other end is "near".

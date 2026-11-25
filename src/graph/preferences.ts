@@ -3,6 +3,8 @@
 
 export const MUTE_STORAGE_KEY = "dld-muted";
 export const COLOUR_STORAGE_KEY = "dld-colour-by-section";
+/** Set once the ← → hint has been shown, so it never comes back. */
+export const HINT_STORAGE_KEY = "dld-hint-seen";
 /** Also read by `public/theme.js` before first paint: keep the key and the values in step. */
 export const THEME_STORAGE_KEY = "dld-theme";
 
@@ -19,6 +21,8 @@ export interface Preferences {
   readonly muted: boolean;
   readonly colourBySection: boolean;
   readonly theme: Theme;
+  /** The one-time hint that ← → browse Terms has been shown. */
+  readonly arrowHintSeen: boolean;
 }
 
 export interface PreferenceStore {
@@ -28,6 +32,7 @@ export interface PreferenceStore {
   setMuted(muted: boolean): void;
   setColourBySection(on: boolean): void;
   setTheme(theme: Theme): void;
+  markArrowHintSeen(): void;
 }
 
 function read(storage: StorageLike | null, key: string): boolean {
@@ -60,6 +65,7 @@ export function createPreferences(storage: StorageLike | null): PreferenceStore 
     muted: read(storage, MUTE_STORAGE_KEY),
     colourBySection: read(storage, COLOUR_STORAGE_KEY),
     theme: readTheme(storage),
+    arrowHintSeen: read(storage, HINT_STORAGE_KEY),
   };
   const listeners = new Set<() => void>();
 
@@ -89,6 +95,11 @@ export function createPreferences(storage: StorageLike | null): PreferenceStore 
         // Blocked or full: the choice still applies until the page closes.
       }
       change({ theme });
+    },
+    markArrowHintSeen() {
+      if (current.arrowHintSeen) return;
+      write(storage, HINT_STORAGE_KEY, true);
+      change({ arrowHintSeen: true });
     },
   };
 }

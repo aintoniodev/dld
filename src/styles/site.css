@@ -261,123 +261,7 @@ h2 {
   display: none;
 }
 
-.panel {
-  flex: none;
-  width: min(28rem, 40%);
-  overflow-y: auto;
-  padding: 0 1.25rem 2rem;
-  border-left: 1px solid var(--rule);
-  background: var(--bg);
-  outline: none;
-}
-
-.panel-bar {
-  position: sticky;
-  top: 0;
-  z-index: 1;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 0;
-  background: var(--bg);
-  border-bottom: 1px solid var(--rule);
-}
-
-.panel-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin: 0;
-}
-
-.panel-actions {
-  display: flex;
-  gap: 0.375rem;
-}
-
-.panel-actions button {
-  min-width: 2.5rem;
-  height: 2.5rem;
-  border: 1px solid var(--rule);
-  border-radius: 0.375rem;
-  background: var(--surface);
-  color: var(--fg);
-  font: inherit;
-  cursor: pointer;
-}
-
-.panel-actions button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.panel-name {
-  margin: 1rem 0 0.25rem;
-  font-size: 1.5rem;
-}
-
-.panel-short {
-  margin-top: 0;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.panel h3 {
-  margin: 1.5rem 0 0.25rem;
-}
-
-.panel-formula {
-  margin-top: 1rem;
-  overflow-x: auto;
-}
-
-.panel-dialogue p {
-  margin: 0.25rem 0;
-}
-
-.panel-avoid {
-  padding: 0 0.75rem 0.5rem;
-  border-left: 3px solid var(--accent);
-}
-
-.panel-chips,
-.panel-papers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 0.5rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.panel-chips a {
-  display: inline-block;
-  padding: 0.25rem 0.625rem;
-  border: 1px solid var(--rule);
-  border-radius: 999px;
-  text-decoration: none;
-}
-
-.panel-papers {
-  flex-direction: column;
-}
-
-/* Phone: the panel covers the graph; closing it returns to the graph. */
-@media (max-width: 47.99rem) {
-  .explorer {
-    height: max(34rem, 75svh);
-  }
-
-  .panel {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    width: auto;
-    border-left: 0;
-    overflow-x: hidden;
-  }
-}
+/* The Term panel's styles are in panel.css. */
 
 /* Search */
 
@@ -616,12 +500,7 @@ h2 {
   }
 }
 
-/* The panel's link to the Term's own page, and the Term headings in the text list */
-
-.panel-full {
-  display: inline-block;
-  margin: 1.5rem 0 0.5rem;
-}
+/* The Term headings in the text list link to the Terms' own pages */
 
 .term h3 a {
   color: inherit;

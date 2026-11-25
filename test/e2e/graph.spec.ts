@@ -16,9 +16,10 @@ test.describe("graph", () => {
 
     const before = await canvas(page).screenshot();
     // A press on empty space and a drag turns the graph; with reduced motion nothing else would change the picture.
-    await page.mouse.move(box.x + 40, box.y + 60);
+    // (the search sits over the top left, so the drag starts at the top right)
+    await page.mouse.move(box.x + box.width - 40, box.y + 60);
     await page.mouse.down();
-    await page.mouse.move(box.x + 240, box.y + 110, { steps: 8 });
+    await page.mouse.move(box.x + box.width - 240, box.y + 110, { steps: 8 });
     await page.mouse.up();
     await expect(panel(page)).toHaveCount(0);
     await expect.poll(async () => (await canvas(page).screenshot()).equals(before)).toBe(false);
@@ -61,7 +62,7 @@ test.describe("Term panel", () => {
     const entry = panel(page);
     await expect(entry).toBeVisible();
     await expect(entry.getByText("Attention & Transformers")).toBeVisible();
-    await expect(entry.getByText(`${slugs.indexOf("attention") + 1} / ${slugs.length}`)).toBeVisible();
+    await expect(entry.getByText(`${String(slugs.indexOf("attention") + 1).padStart(2, "0")} / ${slugs.length}`)).toBeVisible();
     await expect(entry.getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
     await expect(entry.getByText("Permite que cada posición de una secuencia recoja información")).toBeVisible();
     await expect(entry.getByText("construye cada salida como una media ponderada")).toBeVisible();
