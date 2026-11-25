@@ -43,10 +43,15 @@ export async function clickNode(page: Page, slug: string) {
 /**
  * What the graph looks like right now, as image bytes. The scene has no DOM per node, so "lit", "dimmed" and
  * "coloured" are checked as a changed (or unchanged) picture. The page is scrolled to the top first so the same
- * view always lands on the same pixels, and anything laid over the graph (legend, settings) can be masked out.
+ * view always lands on the same pixels, and anything laid over the graph is masked out: the search pill always, the legend and settings on request.
  */
 export async function picture(page: Page, options: { maskTools?: boolean } = {}): Promise<Buffer> {
   await expect(canvas(page)).toBeVisible();
-  await page.evaluate(() => window.scrollTo(0, 0));
-  return canvas(page).screenshot({ mask: options.maskTools ? [page.locator(".graph-tools")] : [] });
+  // Let the search pill fold back up (it opens while hovered or focused), so the same area is masked every time.
+  await page.mouse.move(0, 0);
+  await page.evaluate(() => {
+    window.scrollTo(0, 0);
+    if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+  });
+  return canvas(page).screenshot({ mask: [page.locator(".search-pill, .search-results"), ...(options.maskTools ? [page.locator(".graph-tools")] : [])] });
 }
