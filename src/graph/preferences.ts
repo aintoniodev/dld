@@ -6,8 +6,6 @@ import { browserStorage, safeStorage, type StorageLike } from "../site/storage.t
 export const MUTE_STORAGE_KEY = "dld-muted";
 export const COLOUR_STORAGE_KEY = "dld-colour-by-section";
 
-export type { StorageLike };
-
 export interface Preferences {
   readonly muted: boolean;
   readonly colourBySection: boolean;

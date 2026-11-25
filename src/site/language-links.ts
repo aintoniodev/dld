@@ -1,15 +1,15 @@
 // The language toggle is a plain link. These helpers keep the reader's state (open Term, search) in it,
 // so switching language keeps both. Client-side only.
 
-import { URL_STATE_PARAMS as CARRIED } from "./url-state.ts";
+import { URL_STATE_PARAMS } from "./url-state.ts";
 
 /** `href` with the carried parameters of `search` (the current query string) applied; its other parameters are kept. */
 export function carryParams(href: string, search: string, origin = "http://localhost"): string {
   const url = new URL(href, origin);
-  for (const key of CARRIED) url.searchParams.delete(key);
+  for (const key of URL_STATE_PARAMS) url.searchParams.delete(key);
   // In the order they have in the current URL, so the link's query reads like the page's.
   for (const [key, value] of new URLSearchParams(search)) {
-    if ((CARRIED as readonly string[]).includes(key)) url.searchParams.set(key, value);
+    if ((URL_STATE_PARAMS as readonly string[]).includes(key)) url.searchParams.set(key, value);
   }
   return url.pathname + url.search + url.hash;
 }

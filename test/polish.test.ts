@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { createPreferences, type StorageLike } from "../src/graph/preferences.ts";
+import { createPreferences } from "../src/graph/preferences.ts";
+import type { StorageLike } from "../src/site/storage.ts";
 import { legendItems, sectionColours } from "../src/graph/sections.ts";
 import { copyText, shareLink, termShareUrl } from "../src/graph/share.ts";
 import { labelTermLinks, resolveTermLinks, termToMarkdown, type MarkdownTerm } from "../src/graph/markdown.ts";

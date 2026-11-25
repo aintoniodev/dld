@@ -4,8 +4,6 @@ import katex from "katex";
 import { parse as parseYaml } from "yaml";
 import { parseTermLinks, termLinks } from "./links.ts";
 
-export { termLinks, type TermLink } from "./links.ts";
-
 export const LANGS = ["es", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 

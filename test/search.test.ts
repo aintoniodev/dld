@@ -1,11 +1,11 @@
 import { describe, expect, it } from "vitest";
-import { normalize, search, type SearchTerm } from "../src/search/match.ts";
+import { normalize, search, type SearchRecord } from "../src/search/match.ts";
 import { readQueryParam, withQueryParam } from "../src/site/url-state.ts";
 import { buildSearchIndex, plainText } from "../src/site/search-index.ts";
 import type { Dictionary, Term } from "../src/content/index.ts";
 import { carryParams } from "../src/site/language-links.ts";
 
-const terms: SearchTerm[] = [
+const terms: SearchRecord[] = [
   { slug: "softmax", name: "Softmax", text: "Convierte puntuaciones en probabilidades que suman uno." },
   { slug: "attention", name: "Attention", text: "La attention (mezclar información prestando atención a lo relevante) construye cada salida como una media ponderada." },
   { slug: "dropout", name: "Dropout", text: "Apaga neuronas al azar durante el entrenamiento para reducir el overfitting (memorizar los datos de entrenamiento)." },
@@ -52,7 +52,7 @@ describe("search", () => {
   });
 
   it("ranks name matches before definition matches, then keeps dictionary order", () => {
-    const list: SearchTerm[] = [
+    const list: SearchRecord[] = [
       { slug: "a", name: "Alpha", text: "mentions beta here" },
       { slug: "b", name: "Beta", text: "plain" },
       { slug: "c", name: "Gamma", text: "also beta" },

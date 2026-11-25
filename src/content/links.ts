@@ -16,14 +16,13 @@ export interface TermLink {
 
 const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 
+function termLink(source: string, slug: string, text: string | undefined, index: number): TermLink {
+  return { slug: slug.trim(), text, source, index };
+}
+
 /** Every Term link in Markdown, in order of appearance. */
 export function parseTermLinks(markdown: string): TermLink[] {
-  return [...markdown.matchAll(TERM_LINK)].map((m) => ({
-    slug: m[1]!.trim(),
-    text: m[2],
-    source: m[0],
-    index: m.index,
-  }));
+  return [...markdown.matchAll(TERM_LINK)].map((m) => termLink(m[0], m[1]!, m[2], m.index));
 }
 
 /** Term slugs linked from Markdown with `[[slug]]` or `[[slug|text]]`, in order of appearance. */
@@ -35,6 +34,6 @@ export function termLinks(markdown: string): string[] {
 export function replaceTermLinks(markdown: string, replace: (link: TermLink) => string): string {
   return markdown.replace(TERM_LINK, (...args) => {
     const [source, slug, text] = args as [string, string, string | undefined];
-    return replace({ slug: slug.trim(), text, source, index: args[3] as number });
+    return replace(termLink(source, slug, text, args[3] as number));
   });
 }

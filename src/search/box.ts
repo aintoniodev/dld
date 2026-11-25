@@ -3,7 +3,7 @@
 import { openTerm, setHighlight } from "../graph/store.ts";
 import { syncLanguageLinks } from "../site/language-links.ts";
 import { readQueryParam, withQueryParam } from "../site/url-state.ts";
-import { search, type SearchTerm } from "./match.ts";
+import { search, type SearchRecord } from "./match.ts";
 
 /** Wires up the server-rendered search form `form` (see `SearchBox.astro`). Hides it again if the index can't be loaded. */
 export async function mountSearch(form: HTMLFormElement) {
@@ -13,7 +13,7 @@ export async function mountSearch(form: HTMLFormElement) {
   const list = form.querySelector<HTMLElement>(".search-results");
   if (!src || !input || !status || !list) return;
 
-  let terms: readonly SearchTerm[] | null = null;
+  let terms: readonly SearchRecord[] | null = null;
   const names = new Map<string, string>();
 
   const countText = (count: number) => {
@@ -70,7 +70,7 @@ export async function mountSearch(form: HTMLFormElement) {
   try {
     const response = await fetch(src);
     if (!response.ok) return;
-    terms = (await response.json()) as SearchTerm[];
+    terms = (await response.json()) as SearchRecord[];
   } catch {
     return;
   }

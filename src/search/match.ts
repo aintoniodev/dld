@@ -1,8 +1,8 @@
-// Pure search over the Terms' names and definitions, No DOM, no React.
+// Pure search over the Terms' names and definitions. No DOM, no React.
 // The same code builds nothing at runtime: the index itself is built at deploy time (`src/site/search-index.ts`).
 
 /** One Term in a language's search index: its name, and its short and full definition as plain text. */
-export interface SearchTerm {
+export interface SearchRecord {
   slug: string;
   name: string;
   text: string;
@@ -18,7 +18,7 @@ export function normalize(text: string): string {
  * Every word of the query must appear in the Term's name or definition, in any order. Terms whose
  * name matches come first; ties keep the order of `terms` (dictionary order).
  */
-export function search(terms: readonly SearchTerm[], query: string): string[] | null {
+export function search(terms: readonly SearchRecord[], query: string): string[] | null {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
 
