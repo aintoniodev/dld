@@ -1,5 +1,5 @@
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { canvas, listedSlugs, panel } from "./graph-helpers.ts";
+import { canvas, listedHeadings, listedSlugs, panel } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
 // The slide-over panel as a reader sees it: where it sits, what it shows and in which order, the chat bubbles,
@@ -140,7 +140,7 @@ for (const lang of LANGS) {
     test("pages through the Terms in dictionary order and stops at the ends", async ({ page }) => {
       await page.goto(`${BASE}${lang.path}/`);
       const slugs = await listedSlugs(page);
-      const names = await page.locator("article.term h3").allTextContents();
+      const names = await listedHeadings(page).allTextContents();
 
       const entry = await openedTerm(page, lang.path, slugs[0]!);
       await expect(entry.getByRole("button", { name: lang.previous })).toBeDisabled();
@@ -160,7 +160,7 @@ for (const lang of LANGS) {
 
     test("← and → move between Terms, and Esc closes the panel", async ({ page }) => {
       await page.goto(`${BASE}${lang.path}/`);
-      const names = await page.locator("article.term h3").allTextContents();
+      const names = await listedHeadings(page).allTextContents();
       const slugs = await listedSlugs(page);
       const at = slugs.indexOf("attention");
 

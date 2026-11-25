@@ -47,13 +47,14 @@ for (const lang of LANGUAGES) {
       await page.goto(`${BASE}${lang.path}/`);
 
       await expect(screen(page, lang.loading)).toHaveCount(0);
-      await expect(page.locator("article.term").first()).toBeVisible();
+      await expect(page.getByRole("article").first()).toBeVisible();
     });
   });
 }
 
 test.describe("loading screen motion", () => {
-  const wordAnimation = (page: Page) => page.locator(".loading-word").first().evaluate((el) => getComputedStyle(el).animationName);
+  /** How many animations are running on (or have run on) the loading screen: the title's words, when they are revealed. */
+  const animations = (page: Page, loading: string) => screen(page, loading).evaluate((el) => el.getAnimations({ subtree: true }).length);
 
   test.describe("reduced motion", () => {
     test.use({ reducedMotion: "reduce" });
@@ -62,7 +63,7 @@ test.describe("loading screen motion", () => {
       const release = await holdGraphData(page, "es");
       await page.goto(`${BASE}/`);
       await expect(screen(page, "Cargando")).toBeVisible();
-      expect(await wordAnimation(page)).toBe("none");
+      expect(await animations(page, "Cargando")).toBe(0);
       release();
       await expect(screen(page, "Cargando")).toHaveCount(0);
     });
@@ -75,7 +76,7 @@ test.describe("loading screen motion", () => {
       const release = await holdGraphData(page, "es");
       await page.goto(`${BASE}/`);
       await expect(screen(page, "Cargando")).toBeVisible();
-      expect(await wordAnimation(page)).not.toBe("none");
+      expect(await animations(page, "Cargando")).toBeGreaterThan(0);
       release();
       await expect(screen(page, "Cargando")).toHaveCount(0);
     });

@@ -1,4 +1,4 @@
-// A Term's entry as Markdown, for the "copy as Markdown" button. Pure text in, text out.
+// A Term as Markdown, for the "copy as Markdown" button. Pure text in, text out.
 // Built at deploy time (so the page ships no Markdown logic for it) with Term links kept as
 // `[[slug|label]]`; the browser turns them into real links once it knows the site's address.
 
@@ -31,7 +31,7 @@ export interface MarkdownLabels {
 
 const TERM_LINK = /\[\[([^\]|]+)(?:\|([^\]]*))?\]\]/g;
 
-/** The Term's entry in one language, with the headings in `labels`. Term links stay as `[[slug|label]]`. */
+/** The Term in one language, with the headings in `labels`. Term links stay as `[[slug|label]]`. */
 export function termToMarkdown(term: MarkdownTerm, labels: MarkdownLabels): string {
   const blocks = [
     `# ${term.name}`,

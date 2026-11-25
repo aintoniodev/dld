@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { layoutGraph, neighbourhood } from "../src/graph/layout3d.ts";
-import type { GraphEdge, GraphNode } from "../src/graph/types.ts";
+import type { GraphConnection, GraphNode } from "../src/graph/types.ts";
 
 // A small dictionary: a hub (attention) in one Section, a leaf (dropout) and an isolated Term.
 const sections = ["fundamentals", "regularization", "attention"];
@@ -13,7 +13,7 @@ const nodes: GraphNode[] = [
   { slug: "attention", name: "Attention", section: "attention", degree: 4 },
   { slug: "transformer", name: "Transformer", section: "attention", degree: 1 },
 ];
-const edges: GraphEdge[] = [
+const edges: GraphConnection[] = [
   { source: "attention", target: "softmax" },
   { source: "attention", target: "dropout" },
   { source: "attention", target: "logit" },
@@ -84,17 +84,17 @@ describe("determinism", () => {
     expect(layoutGraph(nodes, edges, sections)).toEqual(layoutGraph(nodes, edges, sections));
   });
 
-  it("does not depend on the order the Terms and edges arrive in", () => {
+  it("does not depend on the order the Terms and Connections arrive in", () => {
     const shuffled = layoutGraph([...nodes].reverse(), [...edges].reverse(), sections);
     const original = layoutGraph(nodes, edges, sections);
     expect(bySlug(shuffled)).toEqual(bySlug(original));
   });
 
-  it("returns every edge once, between Terms that exist", () => {
+  it("returns every Connection once, between Terms that exist", () => {
     const layout = layoutGraph(nodes, edges, sections);
-    expect(layout.edges).toHaveLength(edges.length);
+    expect(layout.connections).toHaveLength(edges.length);
     const slugs = new Set(layout.nodes.map((node) => node.slug));
-    for (const edge of layout.edges) expect([slugs.has(edge.source), slugs.has(edge.target)]).toEqual([true, true]);
+    for (const connection of layout.connections) expect([slugs.has(connection.source), slugs.has(connection.target)]).toEqual([true, true]);
   });
 });
 
@@ -102,12 +102,12 @@ describe("neighbourhood", () => {
   it("is the Term and exactly its direct Connections", () => {
     const hood = neighbourhood({ nodes, edges }, "attention");
     expect(hood.nodes.map((node) => node.slug).sort()).toEqual(["attention", "dropout", "logit", "softmax", "transformer"]);
-    expect(hood.edges).toHaveLength(4);
-    for (const edge of hood.edges) expect([edge.source, edge.target]).toContain("attention");
+    expect(hood.connections).toHaveLength(4);
+    for (const connection of hood.connections) expect([connection.source, connection.target]).toContain("attention");
   });
 
-  it("follows an edge in either direction", () => {
-    // `softmax` is only the target of its edge.
+  it("follows a Connection in either direction", () => {
+    // `softmax` is only the target of its Connection.
     expect(neighbourhood({ nodes, edges }, "softmax").nodes.map((node) => node.slug).sort()).toEqual(["attention", "softmax"]);
   });
 
@@ -118,11 +118,11 @@ describe("neighbourhood", () => {
 
   it("is just the Term when it has no Connections, and empty for an unknown Term", () => {
     expect(neighbourhood({ nodes, edges }, "isolated").nodes.map((node) => node.slug)).toEqual(["isolated"]);
-    expect(neighbourhood({ nodes, edges }, "nope")).toEqual({ nodes: [], edges: [] });
+    expect(neighbourhood({ nodes, edges }, "nope")).toEqual({ nodes: [], connections: [] });
   });
 
   it("can itself be laid out for a small graph", () => {
-    const layout = layoutGraph(neighbourhood({ nodes, edges }, "attention").nodes, neighbourhood({ nodes, edges }, "attention").edges, sections);
+    const layout = layoutGraph(neighbourhood({ nodes, edges }, "attention").nodes, neighbourhood({ nodes, edges }, "attention").connections, sections);
     expect(layout.nodes).toHaveLength(5);
   });
 });

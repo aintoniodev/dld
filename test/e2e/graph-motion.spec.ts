@@ -12,9 +12,15 @@ import { BASE } from "./helpers.ts";
  * software renderer is.
  */
 async function frozenAt(page: Page, url: string) {
+  // The ← → hint fades after a few seconds of the page's clock, so when it goes depends on how slowly the page loaded:
+  // mark it seen, so no picture has it in.
+  await page.addInitScript(() => localStorage.setItem("dld-hint-seen", "1"));
   await page.clock.install();
   await page.goto(url);
   await expect(canvas(page)).toBeVisible();
+  // The loading screen covers the canvas until it has faded out. Wait for it (the clock still runs) so no picture is of the
+  // overlay, and so a picture can't change just because the overlay went away.
+  await expect(page.getByRole("group", { name: /^(Cargando|Loading)$/ })).toHaveCount(0);
   await page.clock.pauseAt(new Date(Date.now() + 2000));
 }
 
@@ -23,12 +29,17 @@ test.describe("motion", () => {
     test.use({ reducedMotion: "no-preference" });
 
     test("the graph turns slowly by itself", { tag: "@webgl" }, async ({ page }) => {
-      await frozenAt(page, `${BASE}/`);
+      // Real time, not the held clock: all that is asked is that the picture changes on its own, and a held clock
+      // would make the browser queue hundreds of software-rendered frames to get there.
+      await page.goto(`${BASE}/`);
+      await expect(canvas(page)).toBeVisible();
+      // Only once the loading screen is gone: a picture of the overlay going away would pass for movement.
+      await expect(page.getByRole("group", { name: /^(Cargando|Loading)$/ })).toHaveCount(0);
 
       const first = await picture(page);
-      await page.clock.runFor(3000);
 
-      expect((await picture(page)).equals(first)).toBe(false);
+      // It starts turning 2.5s after the page was last touched.
+      await expect.poll(async () => (await picture(page)).equals(first), { timeout: 20_000, intervals: [1000] }).toBe(false);
     });
 
     test("glides to the next Term when browsing with the arrow keys", { tag: "@webgl" }, async ({ page }) => {
@@ -61,12 +72,10 @@ test.describe("motion", () => {
     test.use({ reducedMotion: "reduce" });
 
     test("the graph does not turn by itself", { tag: "@webgl" }, async ({ page }) => {
-      await page.goto(`${BASE}/`);
-      await expect(canvas(page)).toBeVisible();
-      await page.waitForTimeout(500);
+      await frozenAt(page, `${BASE}/`);
 
       const first = await picture(page);
-      await page.waitForTimeout(3500);
+      await page.clock.runFor(4000);
       expect((await picture(page)).equals(first)).toBe(true);
     });
 
@@ -86,6 +95,7 @@ test.describe("motion", () => {
     test("dragging still rotates it", { tag: "@webgl" }, async ({ page }) => {
       await page.goto(`${BASE}/`);
       await expect(canvas(page)).toBeVisible();
+      await expect(page.getByRole("group", { name: /^(Cargando|Loading)$/ })).toHaveCount(0);
       const box = (await canvas(page).boundingBox())!;
       const before = await picture(page);
 

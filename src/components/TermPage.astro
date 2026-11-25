@@ -6,7 +6,7 @@ import { adjacentSlug, positionOf } from "../graph/model.ts";
 import Base from "../layouts/Base.astro";
 import { buildTermBlocks } from "../site/build-term-blocks.ts";
 import { loadSiteDictionary } from "../site/dictionary.ts";
-import { buildTermMarkdown, termHref, termPageHref } from "../site/graph-data.ts";
+import { buildTermMarkdown, paperPageHref, termHref, termPageHref } from "../site/graph-data.ts";
 import { UI } from "../site/i18n.ts";
 import { renderTermBlocks } from "../site/term-blocks.ts";
 
@@ -28,7 +28,7 @@ const blocks = buildTermBlocks(term, lang, {
   termsBySlug,
   papersBySlug,
   termHref: (other) => termPageHref(lang, other),
-  paperHref: (paper) => getRelativeLocaleUrl(lang, `papers/${paper}/`),
+  paperHref: (paper) => paperPageHref(lang, paper),
 });
 const html = renderTermBlocks(blocks, { classPrefix: "term-page", idPrefix: "term-page", headingLevel: 2 });
 

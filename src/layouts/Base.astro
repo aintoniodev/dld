@@ -8,6 +8,7 @@ import "../styles/carousel.css";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import BrandMark from "../components/BrandMark.astro";
 import LanguageToggle from "../components/LanguageToggle.astro";
+import SettingsMenu from "../components/SettingsMenu.astro";
 import { LANGS, type Lang } from "../content/index.ts";
 import { UI } from "../site/i18n.ts";
 
@@ -18,8 +19,10 @@ interface Props {
   title?: string;
   /** The page's meta description; the site's own by default. */
   description?: string;
+  /** Whether the page has the graph, so the settings menu offers Section colours. */
+  graph?: boolean;
 }
-const { lang, path = "", title, description } = Astro.props;
+const { lang, path = "", title, description, graph = false } = Astro.props;
 const ui = UI[lang];
 const defaultLang = LANGS[0];
 ---
@@ -51,12 +54,14 @@ const defaultLang = LANGS[0];
         </ul>
       </nav>
       <LanguageToggle lang={lang} path={path} />
+      <SettingsMenu lang={lang} graph={graph} />
     </header>
     <main id="content">
       <slot />
     </main>
     <script>
       import "../scripts/language-preference.ts";
+      import "../scripts/settings-menu.ts";
     </script>
   </body>
 </html>

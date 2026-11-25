@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { listedSlugs } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
 // Term pages: /terms/<slug>/ and /en/terms/<slug>/, against the real content.
@@ -51,10 +52,10 @@ const LANGUAGES = [
   },
 ] as const;
 
-/** Term slugs in dictionary order, read from the accessible text list (already ordered by Section, then Term). */
-async function listedSlugs(page: Page): Promise<string[]> {
+/** Term slugs in dictionary order, read from the accessible text list on the home page. */
+async function homeSlugs(page: Page): Promise<string[]> {
   await page.goto(`${BASE}/`);
-  return page.locator("article.term").evaluateAll((els) => els.map((el) => el.id));
+  return listedSlugs(page);
 }
 
 const panel = (page: Page) => page.getByRole("complementary");
@@ -65,7 +66,7 @@ for (const lang of LANGUAGES) {
 
   test.describe(`${lang.code}: Term page`, () => {
     test("is built for every Term", async ({ page, request }) => {
-      const slugs = await listedSlugs(page);
+      const slugs = await homeSlugs(page);
       expect(slugs.length).toBeGreaterThan(10);
       const statuses = await Promise.all(slugs.map(async (slug) => (await request.get(url(slug), { maxRedirects: 0 })).status()));
       expect(statuses.filter((status) => status !== 200)).toEqual([]);
@@ -117,7 +118,7 @@ for (const lang of LANGUAGES) {
     });
 
     test("links to the previous and next Term in Section order, and stops at the ends", async ({ page }) => {
-      const slugs = await listedSlugs(page);
+      const slugs = await homeSlugs(page);
       const at = slugs.indexOf("attention");
       await page.goto(url("attention"));
 
@@ -181,7 +182,7 @@ for (const lang of LANGUAGES) {
       });
     });
 
-    test("copy as Markdown puts the entry on the clipboard, with links to Term pages", async ({ page }) => {
+    test("copy as Markdown puts the Term on the clipboard, with links to Term pages", async ({ page }) => {
       await page.goto(url("attention"));
       const origin = new URL(page.url()).origin;
 

@@ -46,6 +46,12 @@ export async function mountSearch(form: HTMLFormElement) {
     list.hidden = !matches || matches.length === 0;
   };
 
+  const clear = () => {
+    input.value = "";
+    writeUrl();
+    apply();
+  };
+
   const writeUrl = () => {
     history.replaceState(history.state, "", `${location.pathname}${withQueryParam(location.search, input.value)}${location.hash}`);
     syncLanguageLinks();
@@ -56,17 +62,6 @@ export async function mountSearch(form: HTMLFormElement) {
     sounds.play("type");
     writeUrl();
     apply();
-  });
-  // Esc undoes the last thing: first the query, then the open panel, then the field itself.
-  input.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    event.preventDefault(); // the browser's own Esc would clear a search field and skip the order
-    if (input.value !== "") {
-      input.value = "";
-      writeUrl();
-      apply();
-    } else if (getExplorerState().selected) closeTerm();
-    else input.blur();
   });
   list.addEventListener("click", (event) => {
     const slug = (event.target as Element).closest<HTMLElement>("button[data-term]")?.dataset["term"];
@@ -95,6 +90,8 @@ export async function mountSearch(form: HTMLFormElement) {
   for (const { slug, name } of entries) names.set(slug, name);
   form.hidden = false;
   addEventListener("keydown", focusOnShortcut(input));
+  // In the capture phase, so the query is cleared before the explorer's own Esc (which closes the panel) sees the key.
+  addEventListener("keydown", undoOnEscape(input, clear), true);
   syncLanguageLinks();
   apply();
 }
@@ -113,5 +110,24 @@ function focusOnShortcut(input: HTMLInputElement) {
     event.preventDefault();
     input.focus();
     input.select();
+  };
+}
+
+/**
+ * Esc undoes the last thing, wherever the focus is: first the query, then the open panel, then (from the field) the focus.
+ * The settings menu and the About dialog own Esc while they are open.
+ */
+function undoOnEscape(input: HTMLInputElement, clear: () => void) {
+  return (event: KeyboardEvent) => {
+    if (event.key !== "Escape" || event.defaultPrevented || document.querySelector("dialog[open]")) return;
+    if (event.target instanceof Element && event.target.closest(".settings")) return;
+    if (input.value !== "") {
+      event.preventDefault(); // the browser's own Esc would clear a search field a second time
+      clear();
+    } else if (document.activeElement === input) {
+      event.preventDefault();
+      if (getExplorerState().selected) closeTerm();
+      else input.blur();
+    }
   };
 }

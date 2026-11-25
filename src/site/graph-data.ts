@@ -16,7 +16,12 @@ export function termPageHref(lang: Lang, slug: string): string {
   return getRelativeLocaleUrl(lang, `terms/${slug}/`);
 }
 
-/** One Term's entry as Markdown in `lang`, Term links kept as `[[slug|label]]` (see `graph/markdown.ts`). */
+/** The Paper's own page in `lang`, under the base path. */
+export function paperPageHref(lang: Lang, slug: string): string {
+  return getRelativeLocaleUrl(lang, `papers/${slug}/`);
+}
+
+/** One Term as Markdown in `lang`, Term links kept as `[[slug|label]]` (see `graph/markdown.ts`). */
 export function buildTermMarkdown(
   term: Term,
   lang: Lang,
@@ -76,12 +81,12 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
         termsBySlug,
         papersBySlug,
         termHref: href,
-        paperHref: (slug) => getRelativeLocaleUrl(lang, `papers/${slug}/`),
+        paperHref: (slug) => paperPageHref(lang, slug),
       }),
       connectsTo: term.connectsTo.map((slug) => ({ slug, name: termsBySlug.get(slug)?.name ?? slug, href: href(slug) })),
       papers: term.papers.flatMap((slug) => {
         const paper = papersBySlug.get(slug);
-        return paper ? [{ slug, title: paper.title, year: paper.year, href: getRelativeLocaleUrl(lang, `papers/${slug}/`) }] : [];
+        return paper ? [{ slug, title: paper.title, year: paper.year, href: paperPageHref(lang, slug) }] : [];
       }),
       markdown: buildTermMarkdown(term, lang, termsBySlug, papersBySlug, sectionName),
     };

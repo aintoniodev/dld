@@ -11,13 +11,13 @@ export interface GraphNode {
   degree: number;
 }
 
-/** Undirected; `source` sorts before `target`. */
-export interface GraphEdge {
+/** A Connection between two Terms. Undirected; `source` sorts before `target`. (The JSON field that holds them is still `edges`: the public endpoint.) */
+export interface GraphConnection {
   source: string;
   target: string;
 }
 
-/** A Term's entry in one language. Prose and formula fields are HTML rendered at build time. */
+/** A Term in one language. Prose and formula fields are HTML rendered at build time. */
 export interface PanelTerm {
   slug: string;
   name: string;
@@ -33,9 +33,9 @@ export interface PanelTerm {
   avoidHtml: string | undefined;
   connectsTo: { slug: string; name: string; href: string }[];
   papers: { slug: string; title: string; year: number; href: string }[];
-  /** The entry's blocks in the shared order (`site/term-blocks.ts`); the panel renders these. The `*Html` fields above stay for older readers of the JSON. */
+  /** The Term's blocks in the shared order (`site/term-blocks.ts`); the panel renders these. The `*Html` fields above stay for older readers of the JSON. */
   blocks: TermBlock[];
-  /** The whole entry as Markdown, for "copy as Markdown". Term links are still `[[slug|label]]` (see `markdown.ts`). */
+  /** The whole Term as Markdown, for "copy as Markdown". Term links are still `[[slug|label]]` (see `markdown.ts`). */
   markdown: string;
 }
 
@@ -47,6 +47,6 @@ export interface GraphData {
   /** Term slugs in browsing order: Section order, then Term order. */
   order: string[];
   nodes: GraphNode[];
-  edges: GraphEdge[];
+  edges: GraphConnection[];
   terms: Record<string, PanelTerm>;
 }

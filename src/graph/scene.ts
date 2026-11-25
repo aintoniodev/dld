@@ -106,7 +106,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
 
   const positions = new Map(layout.nodes.map((node) => [node.slug, node.position]));
   const edgePoints: number[] = [];
-  for (const { source, target } of layout.edges) edgePoints.push(...positions.get(source)!, ...positions.get(target)!);
+  for (const { source, target } of layout.connections) edgePoints.push(...positions.get(source)!, ...positions.get(target)!);
   const edgeGeometry = new BufferGeometry();
   edgeGeometry.setAttribute("position", new Float32BufferAttribute(edgePoints, 3));
   const edgeColours = new Float32BufferAttribute(new Float32Array(edgePoints.length), 3);
@@ -150,7 +150,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
 
   function applyColours() {
     const focus = state.highlight ?? (state.selected ? new Set([state.selected]) : new Set<string>());
-    const lit = emphasis(focus, layout.edges);
+    const lit = emphasis(focus, layout.connections);
     const filtering = state.highlight !== null || focus.size > 0;
     for (const { node, mesh, label } of nodes) {
       const base = state.colourBySection ? (sectionRgb.get(node.section) ?? palette.neutral) : palette.neutral;
@@ -167,8 +167,8 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       label.classList.toggle("is-focus", isFocus);
       label.classList.toggle("is-dim", filtering && !isFocus && !isNear);
     }
-    for (let index = 0; index < layout.edges.length; index++) {
-      const { source, target } = layout.edges[index]!;
+    for (let index = 0; index < layout.connections.length; index++) {
+      const { source, target } = layout.connections[index]!;
       const isLit = lit.edges.has(`${source}--${target}`);
       const colour = isLit ? palette.accent : filtering ? mix(palette.edge, palette.background, 0.6) : palette.edge;
       for (const vertex of [index * 2, index * 2 + 1]) edgeColours.setXYZ(vertex, ...colour);

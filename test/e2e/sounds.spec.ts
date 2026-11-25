@@ -47,6 +47,9 @@ test("no audio plays, or is even set up, before the first user gesture", async (
     dispatchEvent(new PopStateEvent("popstate"));
   });
   await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
+  // The explorer reacts to the Term change in an effect, and that is where it would play a sound. The language toggle
+  // is brought up to date by the next effect in the same pass, so once it carries the new Term the sound effect has run too.
+  await expect(page.getByRole("link", { name: "English" })).toHaveAttribute("href", /term=softmax/);
   expect(await tones(page)).toBe(0);
   expect(await contexts(page)).toBe(0);
 
@@ -78,7 +81,8 @@ test("typing in the search box is heard", async ({ page }) => {
 
   await box.pressSequentially("soft");
 
-  expect(await tones(page)).toBeGreaterThanOrEqual(4);
+  // One short tone per key; poll, since each is played from the input handler and the audio set-up is asynchronous.
+  await expect.poll(() => tones(page)).toBeGreaterThanOrEqual(4);
 });
 
 test("the sound switch turns every sound off and the choice is remembered across reloads", async ({ page }) => {
@@ -98,6 +102,9 @@ test("the sound switch turns every sound off and the choice is remembered across
   await clickNode(page, "attention");
   await expect(panel(page)).toBeVisible();
   await page.keyboard.press("ArrowRight");
+  // Each of these would play a sound if it weren't muted. Wait until the Term has really moved on, and the explorer's
+  // effects for it have run (the language toggle carries the new Term), so "no new tone" is about something that happened.
+  await expect(page.getByRole("link", { name: "English" })).toHaveAttribute("href", /term=(?!attention(&|$))/);
   expect(await tones(page)).toBe(heard);
 
   await (await soundSwitch(page)).click(); // back on
