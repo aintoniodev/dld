@@ -1,11 +1,9 @@
 import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { syncLanguageLinks } from "../site/language-links.ts";
-import { AboutDialog } from "./AboutDialog.tsx";
 import { adjacentSlug } from "./model.ts";
 import { pagePreferences } from "./preferences.ts";
 import { sectionColours } from "./sections.ts";
 import { sounds } from "./sounds.ts";
-import { applyTheme } from "./theme.ts";
 import { useArrowHint } from "./useArrowHint.ts";
 import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./store.ts";
 import { Toolbar } from "./Toolbar.tsx";
@@ -25,16 +23,12 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
   const { selected, highlight } = useSyncExternalStore(subscribeToExplorer, getExplorerState);
   const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
   const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
-  const [aboutOpen, setAboutOpen] = useState(false);
   // False when the browser can't make a WebGL context: the graph goes away and the text list is the way in.
   const [graphAvailable, setGraphAvailable] = useState(true);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
   const narrow = useNarrowScreen();
   const arrowHint = useArrowHint(selected !== null && !narrow); // there are no arrow keys on a phone
-
-  // Keep the page's theme in step with the setting (`public/theme.js` already applied the stored one before first paint).
-  useEffect(() => applyTheme(document.documentElement, preferences.theme), [preferences.theme]);
 
   // Keyboard: ←/→ browse Terms in dictionary order, Esc closes.
   useEffect(() => {
@@ -84,7 +78,7 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
       className={`explorer${selected ? " has-panel" : ""}${preferences.colourBySection ? " by-section" : ""}${graphAvailable ? "" : " no-graph"}`}
       ref={root}
     >
-      <Toolbar data={data} preferences={preferences} onAbout={() => setAboutOpen(true)} />
+      <Toolbar data={data} preferences={preferences} />
       {graphAvailable && (
         <Suspense fallback={null}>
           <GraphView
@@ -104,7 +98,6 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
       )}
       {selected && !narrow && <TermPanel data={data} slug={selected} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
       {selected && narrow && <PanelCarousel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
-      {aboutOpen && <AboutDialog ui={data.ui} onClose={() => setAboutOpen(false)} />}
     </div>
   );
 }

@@ -1,32 +1,23 @@
 import { legendEntries } from "./sections.ts";
-import { SettingsMenu } from "./SettingsMenu.tsx";
 import type { Preferences } from "./preferences.ts";
 import type { GraphData } from "./types.ts";
 
-interface Props {
-  data: GraphData;
-  preferences: Preferences;
-  onAbout(): void;
-}
-
-/** Over the graph's corner: the Section legend (while colouring) and the settings menu. */
-export function Toolbar({ data, preferences, onAbout }: Props) {
+/** Over the graph's corner: the Section legend, while Section colours are on. (The settings menu is in the page header.) */
+export function Toolbar({ data, preferences }: { data: GraphData; preferences: Preferences }) {
   const { ui } = data;
   const legend = preferences.colourBySection ? legendEntries(data.sections, data.terms) : [];
+  if (legend.length === 0) return null;
 
   return (
     <div className="graph-tools">
-      {legend.length > 0 && (
-        <ul className="legend" aria-label={ui.sectionLegend}>
-          {legend.map((entry) => (
-            <li key={entry.slug}>
-              <span className="legend-swatch" style={{ background: entry.colour }} aria-hidden="true" />
-              {entry.name}
-            </li>
-          ))}
-        </ul>
-      )}
-      <SettingsMenu ui={ui} preferences={preferences} onAbout={onAbout} />
+      <ul className="legend" aria-label={ui.sectionLegend}>
+        {legend.map((entry) => (
+          <li key={entry.slug}>
+            <span className="legend-swatch" style={{ background: entry.colour }} aria-hidden="true" />
+            {entry.name}
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

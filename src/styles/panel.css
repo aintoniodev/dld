@@ -4,8 +4,8 @@
  */
 
 :root {
-  /* Header: one 1.75rem mark with 0.625rem above and below, and its 1px rule. */
-  --site-header-height: 3.0625rem;
+  /* Header: the 2rem settings button (taller than the 1.75rem mark) with 0.625rem above and below, and its 1px rule. */
+  --site-header-height: 3.3125rem;
   --panel-warn-colour: #b3261e;
 }
 
