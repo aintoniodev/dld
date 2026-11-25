@@ -16,6 +16,8 @@ export default defineConfig({
   use: {
     baseURL: REMOTE_ORIGIN ?? `http://127.0.0.1:${PORT}`,
     trace: "retain-on-failure",
+    // The 3D graph needs WebGL: with no GPU in CI, let Chromium fall back to its software renderer (SwiftShader).
+    launchOptions: { args: ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] },
   },
   webServer: REMOTE_ORIGIN
     ? undefined

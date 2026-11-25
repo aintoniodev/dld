@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { clickNode, panel, picture as graphPicture } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
 // Section colours, sounds, share, copy as Markdown and the About panel, in both languages, against the built site.
@@ -43,10 +44,8 @@ const LANGUAGES = [
   },
 ] as const;
 
-const node = (page: Page, name: string) => page.getByRole("group", { name: /Grafo|Graph/ }).getByRole("button", { name, exact: true });
-const panel = (page: Page) => page.getByRole("complementary");
-const dotFill = (page: Page, slug: string) =>
-  page.locator(`[data-term="${slug}"] .node-dot`).evaluate((el) => getComputedStyle(el).fill);
+// The legend and settings sit over the graph; keep them out of the comparison so only the nodes count.
+const picture = (page: Page) => graphPicture(page, { maskTools: true });
 const clipboard = (page: Page) => page.evaluate(() => navigator.clipboard.readText());
 
 /** The settings menu's button, after making sure the menu is open (it closes on Esc, outside clicks and About). */
@@ -86,22 +85,12 @@ for (const lang of LANGUAGES) {
       const toggle = await setting(page, lang, lang.colour);
       await expect(toggle).toHaveAttribute("aria-pressed", "false");
       await expect(page.getByRole("list", { name: lang.legend })).toHaveCount(0);
-      const plain = await dotFill(page, "attention");
-      expect(await dotFill(page, "dropout")).toBe(plain);
+      const plain = await picture(page);
 
       await toggle.click();
 
       await expect(toggle).toHaveAttribute("aria-pressed", "true");
-      const attention = await dotFill(page, "attention");
-      const dropout = await dotFill(page, "dropout");
-      expect(attention).not.toBe(plain);
-      expect(dropout).not.toBe(plain);
-      expect(attention).not.toBe(dropout);
-      // Terms of one Section share a colour.
-      const sameSection = await page.locator('[data-section="attention-transformers"]').evaluateAll((els) => els.map((el) => el.getAttribute("data-term")));
-      expect(sameSection.length).toBeGreaterThan(1);
-      for (const slug of sameSection) expect(await dotFill(page, slug!)).toBe(attention);
-
+      await expect.poll(async () => (await picture(page)).equals(plain)).toBe(false);
       const legend = page.getByRole("list", { name: lang.legend });
       await expect(legend).toBeVisible();
       await expect(legend.getByText(lang.attentionSection)).toBeVisible();
@@ -109,7 +98,7 @@ for (const lang of LANGUAGES) {
 
       await toggle.click();
       await expect(toggle).toHaveAttribute("aria-pressed", "false");
-      expect(await dotFill(page, "attention")).toBe(plain);
+      await expect.poll(async () => (await picture(page)).equals(plain)).toBe(true);
       await expect(legend).toHaveCount(0);
     });
 
@@ -131,14 +120,14 @@ for (const lang of LANGUAGES) {
       await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "false");
       expect(await tones(page)).toBe(0); // nothing plays on load
 
-      await node(page, "Attention").click();
+      await clickNode(page, "attention");
       await expect(panel(page)).toBeVisible();
       expect(await tones(page)).toBeGreaterThan(0);
 
       await (await setting(page, lang, lang.mute)).click();
       await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       const heard = await tones(page);
-      await node(page, "Softmax").click();
+      await clickNode(page, "softmax");
       await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
       await (await setting(page, lang, lang.colour)).click();
       expect(await tones(page)).toBe(heard);
@@ -146,12 +135,12 @@ for (const lang of LANGUAGES) {
       await page.reload();
       await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       const afterReload = await tones(page);
-      await node(page, "Dropout").click();
+      await clickNode(page, "diffusion-model");
       await expect(panel(page)).toBeVisible();
       expect(await tones(page)).toBe(afterReload);
 
       await (await setting(page, lang, lang.mute)).click();
-      await node(page, "Attention").click();
+      await clickNode(page, "attention");
       await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
       expect(await tones(page)).toBeGreaterThan(afterReload);
     });
@@ -172,7 +161,7 @@ for (const lang of LANGUAGES) {
       await (await setting(page, lang, lang.mute)).click();
       await expect(await setting(page, lang, lang.colour)).toHaveAttribute("aria-pressed", "true");
       await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
-      await node(page, "Attention").click();
+      await clickNode(page, "attention");
       await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
       expect(errors).toEqual([]);
     });
@@ -290,7 +279,7 @@ test.describe("phone width", () => {
     expect(box!.x + box!.width).toBeLessThanOrEqual(375);
 
     await page.getByRole("dialog").getByRole("button", { name: "Cerrar" }).click();
-    await node(page, "Attention").click();
+    await clickNode(page, "attention");
     await expect(panel(page).getByRole("button", { name: "Compartir" })).toBeVisible();
     await expect(panel(page).getByRole("button", { name: "Copiar como Markdown" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
