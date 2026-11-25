@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent } from "react";
 import { createLayout, type Layout } from "./layout.ts";
-import { edgeId, emphasis, nodeRadius } from "./model.ts";
+import { connectionId, emphasis, nodeRadius } from "./model.ts";
 import type { GraphData } from "./types.ts";
 
 interface Props {
@@ -14,12 +14,12 @@ interface Props {
 
 const prefersReducedMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-/** The animated graph: one labelled node per Term, one edge per Connection. */
+/** The animated graph: one labelled node per Term, one line per Connection. */
 export function GraphView({ data, selected, highlight, colours, onSelect }: Props) {
   const wrapper = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ width: 0, height: 0 });
   const nodeEls = useRef(new Map<string, SVGGElement>());
-  const edgeEls = useRef(new Map<string, SVGLineElement>());
+  const connectionEls = useRef(new Map<string, SVGLineElement>());
   const layout = useRef<Layout | null>(null);
 
   useLayoutEffect(() => {
@@ -41,15 +41,15 @@ export function GraphView({ data, selected, highlight, colours, onSelect }: Prop
       const current = layout.current;
       if (!current) return;
       for (const node of current.nodes) nodeEls.current.get(node.slug)?.setAttribute("transform", `translate(${node.x.toFixed(1)} ${node.y.toFixed(1)})`);
-      for (const { source, target } of current.edges) {
-        const line = edgeEls.current.get(edgeId(source.slug, target.slug));
+      for (const { source, target } of current.connections) {
+        const line = connectionEls.current.get(connectionId(source.slug, target.slug));
         line?.setAttribute("x1", source.x.toFixed(1));
         line?.setAttribute("y1", source.y.toFixed(1));
         line?.setAttribute("x2", target.x.toFixed(1));
         line?.setAttribute("y2", target.y.toFixed(1));
       }
     };
-    layout.current = createLayout(data.nodes, data.edges, size, { animate: !prefersReducedMotion(), onTick: paint });
+    layout.current = createLayout(data.nodes, data.connections, size, { animate: !prefersReducedMotion(), onTick: paint });
     return () => layout.current?.stop();
     // The layout is rebuilt only for new data; resizing goes through `resize` below.
   }, [data, ready]);
@@ -59,7 +59,7 @@ export function GraphView({ data, selected, highlight, colours, onSelect }: Prop
   }, [size.width, size.height, ready]);
 
   const focus = useMemo(() => highlight ?? (selected ? new Set([selected]) : new Set<string>()), [highlight, selected]);
-  const lit = useMemo(() => emphasis(focus, data.edges), [focus, data.edges]);
+  const lit = useMemo(() => emphasis(focus, data.connections), [focus, data.connections]);
   // A search with no matches still dims everything, so the graph shows that nothing matched.
   const filtering = highlight !== null || focus.size > 0;
 
@@ -80,17 +80,17 @@ export function GraphView({ data, selected, highlight, colours, onSelect }: Prop
         height={size.height}
         viewBox={`0 0 ${size.width || 1} ${size.height || 1}`}
       >
-        <g className="edges">
-          {data.edges.map(({ source, target }) => {
-            const id = edgeId(source, target);
+        <g className="connections">
+          {data.connections.map(({ source, target }) => {
+            const id = connectionId(source, target);
             return (
               <line
                 key={id}
-                data-edge={id}
-                className={lit.edges.has(id) ? "edge is-lit" : "edge"}
+                data-connection={id}
+                className={lit.connections.has(id) ? "connection is-lit" : "connection"}
                 ref={(el) => {
-                  if (el) edgeEls.current.set(id, el);
-                  else edgeEls.current.delete(id);
+                  if (el) connectionEls.current.set(id, el);
+                  else connectionEls.current.delete(id);
                 }}
               />
             );

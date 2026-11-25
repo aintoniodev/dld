@@ -2,7 +2,7 @@
 // The same code builds nothing at runtime: the index itself is built at deploy time (`src/site/search-index.ts`).
 
 /** One Term in a language's search index: its name, and its short and full definition as plain text. */
-export interface SearchEntry {
+export interface SearchTerm {
   slug: string;
   name: string;
   text: string;
@@ -16,14 +16,14 @@ export function normalize(text: string): string {
 /**
  * The slugs of the Terms that match `query`, or null when the query is blank (nothing to search).
  * Every word of the query must appear in the Term's name or definition, in any order. Terms whose
- * name matches come first; ties keep the order of `entries` (dictionary order).
+ * name matches come first; ties keep the order of `terms` (dictionary order).
  */
-export function search(entries: readonly SearchEntry[], query: string): string[] | null {
+export function search(terms: readonly SearchTerm[], query: string): string[] | null {
   const words = normalize(query).split(/\s+/).filter(Boolean);
   if (words.length === 0) return null;
 
   const ranked: { slug: string; rank: number; index: number }[] = [];
-  entries.forEach(({ slug, name, text }, index) => {
+  terms.forEach(({ slug, name, text }, index) => {
     const inName = normalize(name);
     const inText = normalize(text);
     if (!words.every((word) => inName.includes(word) || inText.includes(word))) return;
