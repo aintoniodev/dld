@@ -1,10 +1,13 @@
 import { expect, test, type Page } from "@playwright/test";
-import { canvas, panel, picture } from "./graph-helpers.ts";
+import { canvas, panel, picture as graphPicture } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
 // How the graph moves, as a reader sees it: the picture on the canvas, a moment apart.
 // These drive the real WebGL canvas (software rendering in CI). Tagged @webgl so they can be skipped
 // with `--grep-invert @webgl` if software GL proves flaky on a runner.
+
+// The panel's formula tile can repaint subpixel corners even while the camera stays still.
+const picture = (page: Page) => graphPicture(page, { maskPanel: true });
 
 /**
  * Opens `url` with the page's clock under the test's control, then pauses it. The scene's animation then only moves

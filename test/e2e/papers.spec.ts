@@ -73,7 +73,7 @@ for (const { lang, prefix, list, terms, read } of LANGUAGES) {
     });
 
     test("a Paper page keeps the look of the dictionary: its theme background and fonts", async ({ page }) => {
-      await page.emulateMedia({ colorScheme: "dark" });
+      await page.addInitScript(() => localStorage.setItem("dld-theme", "dark"));
       await page.goto(`${prefix}/papers/${PAPER}/`);
 
       expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(7, 7, 7)");

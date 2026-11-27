@@ -10,7 +10,7 @@ interface Props {
 }
 const { lang, graph = false } = Astro.props;
 const ui = UI[lang];
-const themeLabel = { system: ui.themeSystem, light: ui.themeLight, dark: ui.themeDark };
+const themeLabel = { color: ui.themeColor, light: ui.themeLight, dark: ui.themeDark };
 const [aboutBefore = "", aboutAfter = ""] = ui.aboutInspiration.split("{link}");
 ---
 

@@ -49,8 +49,8 @@ const defaultLang = LANGS[0];
       <a class="brand" href="https://aintonio.dev/" aria-label={ui.homeLink}><BrandMark /></a>
       <nav aria-label={ui.mainNavigation}>
         <ul class="main-nav">
-          <li><a href={getRelativeLocaleUrl(lang)}>{ui.dictionary}</a></li>
-          <li><a href={getRelativeLocaleUrl(lang, "papers/")}>{ui.papers}</a></li>
+          <li><a href={getRelativeLocaleUrl(lang)} aria-current={graph && path === "" ? "page" : path.startsWith("terms/") ? "location" : undefined}>{ui.dictionary}</a></li>
+          <li><a href={getRelativeLocaleUrl(lang, "papers/")} aria-current={path === "papers/" ? "page" : path.startsWith("papers/") ? "location" : undefined}>{ui.papers}</a></li>
         </ul>
       </nav>
       <LanguageToggle lang={lang} path={path} />
