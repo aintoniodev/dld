@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useLayoutEffect, useRef } from "react";
 import { followTermLinks, panelTint, TermPanelSheet } from "./TermPanelSheet.tsx";
 import type { GraphData } from "./types.ts";
 
@@ -17,7 +17,7 @@ export function TermPanel({ data, slug, closing, hint, onOpen, onClose }: Props)
   const root = useRef<HTMLElement>(null);
 
   // A new Term starts at the top of the panel.
-  useEffect(() => {
+  useLayoutEffect(() => {
     root.current?.scrollTo({ top: 0 });
   }, [slug]);
 

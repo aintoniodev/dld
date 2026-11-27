@@ -82,7 +82,11 @@
 }
 
 .by-section .panel :focus-visible {
-  outline-color: currentColor;
+  outline-color: var(--panel-ink);
+}
+
+.by-section .panel-dialogue p:nth-child(even) :focus-visible {
+  outline-color: var(--panel-surface);
 }
 
 .panel a {
