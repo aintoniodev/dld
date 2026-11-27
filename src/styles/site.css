@@ -82,6 +82,15 @@ main {
   height: 1.75rem;
 }
 
+/* The mark takes the theme's colours (the author's own, in light and dark). */
+.brand-mark rect {
+  fill: var(--mark-bg);
+}
+
+.brand-mark path {
+  fill: var(--mark-ink);
+}
+
 .language-toggle {
   display: flex;
   gap: 0.25rem;
@@ -498,7 +507,7 @@ h2 {
 .about-bar button {
   min-height: 2.5rem;
   padding: 0 0.75rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: var(--radius-control);
   background: var(--surface);
   color: var(--fg);
@@ -591,7 +600,7 @@ h2 {
   gap: 0.25rem;
   margin: 0 0 0.25rem;
   padding: 0.25rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--control-line);
   border-radius: var(--radius-control);
   background: var(--bg);
 }

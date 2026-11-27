@@ -356,8 +356,6 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   // --- theme: the palette is read from CSS, so follow the page's theme -----------------------
   const themeObserver = new MutationObserver(refreshPalette);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const scheme = matchMedia("(prefers-color-scheme: dark)");
-  scheme.addEventListener("change", refreshPalette);
   reducedMotion.addEventListener("change", invalidate);
 
   refreshPalette();
@@ -390,7 +388,6 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       observer.disconnect();
       visibility.disconnect();
       themeObserver.disconnect();
-      scheme.removeEventListener("change", refreshPalette);
       reducedMotion.removeEventListener("change", invalidate);
       sphere.dispose();
       edgeGeometry.dispose();

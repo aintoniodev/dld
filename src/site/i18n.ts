@@ -28,7 +28,7 @@ export interface UiStrings {
   mute: string;
   settings: string;
   theme: string;
-  themeSystem: string;
+  themeColor: string;
   themeLight: string;
   themeDark: string;
   about: string;
@@ -102,7 +102,7 @@ export const UI: Record<Lang, UiStrings> = {
     mute: "Silenciar",
     settings: "Ajustes",
     theme: "Tema",
-    themeSystem: "Sistema",
+    themeColor: "Color",
     themeLight: "Claro",
     themeDark: "Oscuro",
     about: "Acerca de",
@@ -165,7 +165,7 @@ export const UI: Record<Lang, UiStrings> = {
     mute: "Mute",
     settings: "Settings",
     theme: "Theme",
-    themeSystem: "System",
+    themeColor: "Colour",
     themeLight: "Light",
     themeDark: "Dark",
     about: "About",
