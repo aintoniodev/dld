@@ -9,6 +9,7 @@ const SETTLE_MS = 120;
 interface Props {
   data: GraphData;
   slug: string;
+  closing: boolean;
   onOpen(slug: string): void;
   onClose(): void;
 }
@@ -19,7 +20,7 @@ interface Props {
  * that Term (and so the URL), and a Term opened any other way (pager, link, back button) is scrolled into view.
  * Only the slides near the open one hold their content; the rest are empty shells that keep the row the right length.
  */
-export function PanelCarousel({ data, slug, onOpen, onClose }: Props) {
+export function PanelCarousel({ data, slug, closing, onOpen, onClose }: Props) {
   const root = useRef<HTMLElement>(null);
   const index = data.order.indexOf(slug);
   const openIndex = useRef(index);
@@ -30,7 +31,7 @@ export function PanelCarousel({ data, slug, onOpen, onClose }: Props) {
 
   const settle = useCallback(() => {
     const row = root.current;
-    if (!row || touching.current) return; // a finger on the glass is still choosing
+    if (!row || row.inert || touching.current) return; // a finger on the glass is still choosing
     const landed = carouselIndexAt(row.scrollLeft, row.clientWidth, data.order.length);
     const target = data.order[landed];
     if (target !== undefined && landed !== openIndex.current) onOpen(target);
@@ -76,6 +77,8 @@ export function PanelCarousel({ data, slug, onOpen, onClose }: Props) {
     <aside
       className="carousel"
       data-panel
+      data-closing={closing || undefined}
+      inert={closing}
       aria-label={data.ui.panelLabel}
       ref={root}
       tabIndex={-1}

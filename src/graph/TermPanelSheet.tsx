@@ -17,7 +17,7 @@ export function panelTint(data: GraphData, slug: string): CSSProperties | undefi
 }
 
 /** The inside of a Term's panel: its bar (Section, counter, close), the whole Term and its pager. Shared by the slide-over and the phone carousel. */
-export function TermPanelSheet({ data, slug, onOpen, onClose }: { data: GraphData; slug: string; onOpen(slug: string): void; onClose(): void }) {
+export function TermPanelSheet({ data, slug, hint, onOpen, onClose }: { data: GraphData; slug: string; hint?: string; onOpen(slug: string): void; onClose(): void }) {
   const { ui } = data;
   const term = data.terms[slug];
   if (!term) return null;
@@ -31,21 +31,25 @@ export function TermPanelSheet({ data, slug, onOpen, onClose }: { data: GraphDat
       <div className="panel-bar">
         <p className="panel-meta">
           <span className="panel-section">{term.sectionName}</span>
-          <span className="panel-position">{formatPosition(positionOf(data.order, slug))}</span>
+          <span className="panel-position">
+            <span className="panel-swipe" aria-hidden="true">‹ </span>
+            {formatPosition(positionOf(data.order, slug))}
+            <span className="panel-swipe" aria-hidden="true"> ›</span>
+          </span>
         </p>
         <button type="button" className="panel-close" onClick={onClose} aria-label={ui.close}>
           ×
         </button>
       </div>
 
-      {/* Keyed by Term, so each Term's blocks are revealed afresh while the panel itself stays put. */}
-      <div className="panel-body" key={slug}>
+      <div className="panel-body">
+        {hint && <p className="panel-hint">{hint}</p>}
         <h2 className="panel-name">{term.name}</h2>
-        <div className="panel-blocks" dangerouslySetInnerHTML={{ __html: renderTermBlocks(term.blocks, VIEW) }} />
+        <div className="panel-blocks" dangerouslySetInnerHTML={{ __html: renderTermBlocks(term.blocks, { ...VIEW, idPrefix: `panel-${slug}` }) }} />
         <a className="panel-full" href={term.pageHref}>
           {ui.readFullEntry}
         </a>
-        <TermActions ui={ui} term={term} pageHrefOf={(other) => data.terms[other]?.pageHref ?? term.pageHref} />
+        <TermActions key={slug} ui={ui} term={term} pageHrefOf={(other) => data.terms[other]?.pageHref ?? term.pageHref} />
         <PanelPager ui={ui} previous={nameOf(adjacentSlug(data.order, slug, -1))} next={nameOf(adjacentSlug(data.order, slug, 1))} onOpen={onOpen} />
       </div>
     </>
