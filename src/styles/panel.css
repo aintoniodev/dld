@@ -435,7 +435,6 @@ button:not(:disabled):focus-visible > .roll::after {
   letter-spacing: var(--tracking-label);
   text-transform: uppercase;
   pointer-events: none;
-
 }
 
 /* Motion: the panel enters and exits independently of the Term it displays. */
