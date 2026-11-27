@@ -799,7 +799,7 @@ h2 {
 }
 
 .explorer-stage:has(.loading-screen) {
-  min-height: var(--stage-height);
+  min-height: calc(var(--stage-height) + 1px);
 }
 
 @media (scripting: none) {

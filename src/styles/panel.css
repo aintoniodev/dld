@@ -192,13 +192,13 @@
 
 /* Heard in the wild: chat bubbles. Document order stays the reading order; only the look alternates. */
 
-.panel-dialogue {
+:is(.panel-dialogue, .term-page-dialogue) {
   display: flex;
   flex-direction: column;
   gap: 0.625rem;
 }
 
-.panel-dialogue p {
+:is(.panel-dialogue, .term-page-dialogue) p {
   max-width: 88%;
   margin: 0;
   padding: 0.625rem 0.875rem;
@@ -207,26 +207,26 @@
 }
 
 /* The question: outlined, on the left. */
-.panel-dialogue p:nth-child(odd) {
+:is(.panel-dialogue, .term-page-dialogue) p:nth-child(odd) {
   align-self: flex-start;
   border: 1px solid var(--panel-rule);
   border-bottom-left-radius: 0.25rem;
 }
 
 /* The answer: filled, on the right. */
-.panel-dialogue p:nth-child(even) {
+:is(.panel-dialogue, .term-page-dialogue) p:nth-child(even) {
   align-self: flex-end;
   border-bottom-right-radius: 0.25rem;
   background: var(--panel-fg);
   color: var(--panel-surface);
 }
 
-.panel-dialogue p:nth-child(even) a {
+:is(.panel-dialogue, .term-page-dialogue) p:nth-child(even) a {
   color: inherit;
 }
 
 /* The speaker's label stays for screen readers; the bubble's side already says who is talking. */
-.panel-dialogue .dialogue-speaker {
+:is(.panel-dialogue, .term-page-dialogue) .dialogue-speaker {
   position: absolute;
   width: 1px;
   height: 1px;
