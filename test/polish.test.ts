@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { createPreferences } from "../src/graph/preferences.ts";
+import { THEMES, createPreferences } from "../src/graph/preferences.ts";
 import type { StorageLike } from "../src/site/storage.ts";
 import { legendItems, sectionColours } from "../src/graph/sections.ts";
 import { copyText, shareLink, termPageUrl } from "../src/graph/share.ts";
@@ -47,7 +47,7 @@ const blockedStorage: StorageLike = {
 
 describe("preferences", () => {
   it("defaults to sounds on and plain colours", () => {
-    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false, theme: "system", arrowHintSeen: false });
+    expect(createPreferences(memoryStorage()).get()).toEqual({ muted: false, colourBySection: false, theme: "color", arrowHintSeen: false });
   });
 
   it("remembers mute and colour in storage and reads them back in a new session", () => {
@@ -89,21 +89,28 @@ describe("preferences", () => {
     storage.setItem("dld-muted", "banana");
     storage.setItem("dld-theme", "sepia");
     expect(createPreferences(storage).get().muted).toBe(false);
-    expect(createPreferences(storage).get().theme).toBe("system");
+    expect(createPreferences(storage).get().theme).toBe("color");
   });
 
-  it("follows the system theme until the reader picks light or dark, and can go back to following it", () => {
+  it("starts in Colour, keeps a stored light or dark, and maps the retired system choice to Colour", () => {
     const storage = memoryStorage();
     const prefs = createPreferences(storage);
-    expect(prefs.get().theme).toBe("system");
+    expect(prefs.get().theme).toBe("color");
+    expect(THEMES).toEqual(["color", "light", "dark"]);
+
+    storage.setItem("dld-theme", "system");
+    expect(createPreferences(storage).get().theme).toBe("color");
 
     prefs.setTheme("light");
     expect(prefs.get().theme).toBe("light");
     expect(storage.data.get("dld-theme")).toBe("light");
     expect(createPreferences(storage).get().theme).toBe("light");
 
-    prefs.setTheme("system");
-    expect(createPreferences(storage).get().theme).toBe("system");
+    prefs.setTheme("dark");
+    expect(createPreferences(storage).get().theme).toBe("dark");
+
+    prefs.setTheme("color");
+    expect(createPreferences(storage).get().theme).toBe("color");
   });
 
   it("remembers that the ← → hint was shown, so a later visit does not show it again", () => {

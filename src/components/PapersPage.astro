@@ -31,34 +31,36 @@ const pad = (n: number) => String(n).padStart(2, "0");
           {...Object.fromEntries(LANGS.map((target) => [`data-href-${target}`, paperPageHref(target, paper.slug)]))}
           aria-labelledby={`paper-${paper.slug}`}
         >
-          <p class="paper-item-meta">
-            <span>{ui.paper}</span>
-            <span>{pad(index + 1)} / {pad(papers.length)}</span>
-          </p>
-          <h2 id={`paper-${paper.slug}`}>
-            <a href={paperPageHref(lang, paper.slug)}>{paper.title}</a>
-          </h2>
-          <p class="paper-item-authors">{paper.authors.join(", ")}</p>
-          <p class="paper-item-details">
-            <span>{paper.year}</span>
-            <span>
-              {ui.added} <time datetime={paper.added}>{paper.added}</time>
-            </span>
-          </p>
-          {
-            paper.terms.length > 0 && (
-              <ul class="paper-pills" aria-label={ui.terms}>
-                {termsOf(paper.terms).map((term) => (
-                  <li>
-                    <a href={termPageHref(lang, term.slug)}>{term.name}</a>
-                  </li>
-                ))}
-              </ul>
-            )
-          }
-          <p>
-            <a class="paper-item-read" href={paper.url} rel="noopener">{ui.readPaper}</a>
-          </p>
+          <div class="paper-item-inner">
+            <p class="paper-item-meta">
+              <span>{ui.paper}</span>
+              <span>{pad(index + 1)} / {pad(papers.length)}</span>
+            </p>
+            <h2 id={`paper-${paper.slug}`}>
+              <a href={paperPageHref(lang, paper.slug)}>{paper.title}</a>
+            </h2>
+            <p class="paper-item-authors">{paper.authors.join(", ")}</p>
+            <p class="paper-item-details">
+              <span>{paper.year}</span>
+              <span>
+                {ui.added} <time datetime={paper.added}>{paper.added}</time>
+              </span>
+            </p>
+            <p class="paper-item-action">
+              <a class="paper-item-read" href={paper.url} rel="noopener">{ui.readPaper} <span aria-hidden="true">↗</span></a>
+            </p>
+            {
+              paper.terms.length > 0 && (
+                <ul class="paper-pills" aria-label={ui.terms}>
+                  {termsOf(paper.terms).map((term) => (
+                    <li>
+                      <a href={termPageHref(lang, term.slug)}>{term.name}</a>
+                    </li>
+                  ))}
+                </ul>
+              )
+            }
+          </div>
         </article>
       ))
     }

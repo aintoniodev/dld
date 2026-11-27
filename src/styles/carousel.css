@@ -12,14 +12,16 @@
     left: 0;
     z-index: 10;
     display: flex;
-    height: 72svh;
+    height: min(64svh, calc(100svh - var(--site-header-height)));
+    padding-bottom: env(safe-area-inset-bottom);
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
     scroll-snap-type: x mandatory;
     scrollbar-width: none;
     border-top: 1px solid var(--line-strong);
-    border-radius: 1rem 1rem 0 0;
+    border-radius: var(--radius-popover) var(--radius-popover) 0 0;
+    box-shadow: var(--shadow-sheet);
     background: var(--panel);
     outline: none;
     animation: sheet-rise var(--dur-panel) var(--ease-out);
@@ -41,11 +43,48 @@
     scroll-snap-stop: always; /* a fast fling lands on the next Term, not three further on */
     overscroll-behavior-x: auto; /* a sideways swipe on a slide must pass up to the row (the panel's `contain` would stop it) */
     animation: none;
+    box-shadow: none;
+  }
+
+  .carousel .panel-position {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
+  .panel-swipe {
+    display: inline;
+  }
+
+  .carousel .panel-formula {
+    font-size: clamp(0.8rem, 3.4vw, 1rem);
+  }
+
+  .carousel .panel-name,
+  .carousel .panel-blocks > * {
+    animation: none;
+  }
+
+  .carousel[data-closing] {
+    animation: sheet-exit var(--dur-fast) ease-in both;
+  }
+
+  .explorer > .graph {
+    transition: translate var(--dur-panel) var(--ease-out);
+  }
+
+  .explorer.has-panel > .graph {
+    translate: 0 calc(-32svh + var(--site-header-height) / 2);
   }
 }
 
 @keyframes sheet-rise {
   from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes sheet-exit {
+  to {
     transform: translateY(100%);
   }
 }

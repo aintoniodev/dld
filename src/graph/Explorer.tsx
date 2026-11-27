@@ -28,6 +28,21 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
   const narrow = useNarrowScreen();
+  const [shown, setShown] = useState(selected);
+  if (selected && shown !== selected) setShown(selected);
+  const closing = !selected && shown !== null;
+
+  useEffect(() => {
+    if (!closing) return;
+    let current = true;
+    const exit = root.current?.querySelector("[data-panel]")?.getAnimations() ?? [];
+    void Promise.allSettled(exit.map((animation) => animation.finished)).then(() => {
+      if (current) setShown(null);
+    });
+    return () => {
+      current = false;
+    };
+  }, [closing, narrow]);
   const arrowHint = useArrowHint(selected !== null && !narrow); // there are no arrow keys on a phone
 
   // Keyboard: ←/→ browse Terms in dictionary order, Esc closes.
@@ -96,8 +111,8 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
           />
         </Suspense>
       )}
-      {selected && !narrow && <TermPanel data={data} slug={selected} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
-      {selected && narrow && <PanelCarousel data={data} slug={selected} onOpen={openTerm} onClose={closeTerm} />}
+      {shown && !narrow && <TermPanel data={data} slug={shown} closing={closing} hint={arrowHint.visible} onOpen={openTerm} onClose={closeTerm} />}
+      {shown && narrow && <PanelCarousel data={data} slug={shown} closing={closing} onOpen={openTerm} onClose={closeTerm} />}
     </div>
   );
 }

@@ -3,14 +3,15 @@
 .term-page {
   max-width: 44rem;
   margin: 0 auto;
-  padding: 2rem 1rem 4rem;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem) 4rem;
 }
 
 .term-page-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 0.75rem;
-  margin: 0 0 0.75rem;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0 0 clamp(1.25rem, 4vw, 2.25rem);
   padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
   color: var(--muted);
@@ -22,7 +23,9 @@
 }
 
 .term-page h1 {
-  margin: 0 0 0.75rem;
+  margin: 0 0 1rem;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
   font-size: var(--text-title);
   line-height: 1;
 }
@@ -41,14 +44,19 @@
 
 .term-page-short {
   margin-top: 0;
-  color: var(--muted);
-  font-size: 1.25rem;
-  font-weight: 600;
+  color: var(--fg);
+  font-size: clamp(1.2rem, 2.4vw, 1.375rem);
+  line-height: 1.45;
+  font-weight: 500;
 }
 
 .term-page-formula {
-  margin-top: 1rem;
+  margin: 1.5rem 0;
   overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  font-size: clamp(0.85rem, 3.6vw, 1rem);
 }
 
 .term-page-dialogue p {
@@ -56,8 +64,15 @@
 }
 
 .term-page-avoid {
-  padding: 0 0.75rem 0.5rem;
-  border-left: 3px solid var(--accent);
+  margin-top: 2rem;
+  padding: 0 1rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+
+.term-page .term-page-avoid h2 {
+  margin-top: 0.75rem;
 }
 
 .term-page-share {
@@ -73,19 +88,32 @@
 }
 
 .term-page-share button {
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
-  border: 1px solid var(--line);
-  border-radius: 0.375rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--control-line);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--fg);
   font: inherit;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.term-page-share button:hover {
+  background: var(--surface-2);
 }
 
 .term-page-graph {
-  margin: 1.5rem 0 0;
+  margin-inline-start: auto;
+  padding-block: 0.25rem;
+  letter-spacing: 0.07em;
+  text-underline-offset: 0.25em;
 }
+
+.term-page-definition {
+  color: var(--body);
+}
+
 
 .term-page-pager {
   display: flex;
@@ -120,7 +148,7 @@
 .term-page-neighbour {
   font-family: var(--font-heading);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* The small graph of this Term's Connections. */
@@ -131,10 +159,21 @@
 .term-page-neighbours-graph {
   height: 18rem;
   border: 1px solid var(--rule);
-  border-radius: 0.5rem;
+  border-radius: var(--radius-popover);
   overflow: hidden;
 }
 
 .term-page-neighbours-graph .graph {
   height: 100%;
+}
+
+.term-page {
+  --panel-fg: var(--fg);
+  --panel-surface: var(--panel);
+  --panel-rule: var(--line-strong);
+}
+
+.term-page .panel-chips a:hover,
+.term-page .panel-chips a:focus-visible {
+  color: var(--panel);
 }

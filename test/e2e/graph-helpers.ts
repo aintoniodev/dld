@@ -84,7 +84,7 @@ export async function clickNode(page: Page, slug: string) {
  * view always lands on the same pixels, and anything laid over the graph is masked out: the search pill and its
  * results always, the Section legend on request.
  */
-export async function picture(page: Page, options: { maskTools?: boolean } = {}): Promise<Buffer> {
+export async function picture(page: Page, options: { maskTools?: boolean; maskPanel?: boolean } = {}): Promise<Buffer> {
   await expect(canvas(page)).toBeVisible();
   // The labels are drawn in the page's fonts: a picture taken before they load would differ from one taken after.
   await page.evaluate(() => document.fonts.ready);
@@ -106,6 +106,7 @@ export async function picture(page: Page, options: { maskTools?: boolean } = {})
       // The pill is the one thing with no user-facing handle of its own: its form is zero-height (the pill floats), so
       // the form's role has no box to mask, and the input inside it is clipped away while the pill is folded.
       page.locator(".search-pill"),
+      ...(options.maskPanel ? [panel(page)] : []),
       page.getByRole("list", { name: /Resultados de la búsqueda|Search results/ }),
       ...(options.maskTools ? [page.getByRole("list", { name: /Leyenda de secciones|Section legend/ })] : []),
     ],

@@ -2,4 +2,5 @@
 import { mountExplorer } from "../graph/mount.tsx";
 
 const container = document.getElementById("explorer");
-if (container) void mountExplorer(container);
+const screen = document.querySelector<HTMLElement>(".loading-screen");
+if (container && screen) void mountExplorer(container, screen);

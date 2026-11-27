@@ -99,8 +99,20 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     label.className = "graph-label";
     label.textContent = names[node.slug] ?? node.slug;
     labelLayer.append(label);
-    return { node, material, mesh, label };
+    return { node, material, mesh, label, width: 0, height: 0 };
   });
+  const byLabel = new Map(nodes.map((entry) => [entry.label, entry]));
+  const labelSize = new ResizeObserver((entries) => {
+    for (const { target, contentRect } of entries) {
+      if (!(target instanceof HTMLSpanElement)) continue;
+      const entry = byLabel.get(target);
+      if (!entry) continue;
+      entry.width = contentRect.width;
+      entry.height = contentRect.height;
+    }
+    invalidate();
+  });
+  for (const { label } of nodes) labelSize.observe(label);
   const bySlug = new Map(nodes.map((entry) => [entry.node.slug, entry]));
   const nodeColours = new Map<string, RGB>(); // each node's colour for its state, before the depth fade
 
@@ -111,8 +123,10 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   edgeGeometry.setAttribute("position", new Float32BufferAttribute(edgePoints, 3));
   const edgeColours = new Float32BufferAttribute(new Float32Array(edgePoints.length), 3);
   edgeGeometry.setAttribute("color", edgeColours);
-  const edgeMaterial = new LineBasicMaterial({ vertexColors: true });
-  scene.add(new LineSegments(edgeGeometry, edgeMaterial));
+  const edgeMaterial = new LineBasicMaterial({ vertexColors: true, depthWrite: false });
+  const edges = new LineSegments(edgeGeometry, edgeMaterial);
+  edges.renderOrder = -1; // Draw Connections behind node faces, even where they cross in projection.
+  scene.add(edges);
 
   // --- state ---------------------------------------------------------------------------------
   let state: SceneState = { selected: null, highlight: null, colourBySection: false };
@@ -122,6 +136,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   let hovered: string | null = null;
   let lastTouch = -Infinity;
   let frameId = 0;
+  let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let disposed = false;
   let userHasZoomed = false;
   let firstUpdate = true;
@@ -139,7 +154,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       neutral: resolve("var(--muted)").rgb,
       accent: resolve("var(--accent)").rgb,
       background,
-      edge: mix(background, edge.rgb, edge.alpha),
+      edge: mix(background, edge.rgb, edge.alpha * 0.65),
     };
     sectionRgb = new Map(Object.entries(colours).map(([section, css]) => [section, resolve(css).rgb]));
     applyColours();
@@ -149,49 +164,66 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   const setColour = (target: Color, [r, g, b]: RGB) => target.setRGB(r, g, b, SRGBColorSpace);
 
   function applyColours() {
-    const focus = state.highlight ?? (state.selected ? new Set([state.selected]) : new Set<string>());
-    const lit = emphasis(focus, layout.connections);
-    const filtering = state.highlight !== null || focus.size > 0;
+    const primary = hovered ?? state.selected;
+    const primarySet = new Set(primary ? [primary] : []);
+    const focus = state.highlight ?? primarySet;
+    const lit = emphasis(primarySet, layout.connections);
+    const filtering = state.highlight !== null || primary !== null;
     for (const { node, mesh, label } of nodes) {
       const base = state.colourBySection ? (sectionRgb.get(node.section) ?? palette.neutral) : palette.neutral;
-      const isFocus = focus.has(node.slug);
-      const isNear = lit.near.has(node.slug);
+      const isFocus = focus.has(node.slug) || node.slug === primary;
+      const isNear = state.highlight === null && lit.near.has(node.slug);
       let colour = base;
       if (isFocus && !state.colourBySection) colour = palette.accent;
-      else if (isNear && !state.colourBySection) colour = mix(palette.neutral, palette.accent, 0.5);
-      else if (filtering && !isFocus && !isNear) colour = mix(base, palette.background, 0.8);
+      else if (isNear && !state.colourBySection) colour = mix(palette.neutral, palette.accent, 0.25);
+      else if (filtering && !isFocus && !isNear) colour = mix(base, palette.background, 0.78);
       nodeColours.set(node.slug, colour);
       const selected = node.slug === state.selected;
       mesh.scale.setScalar(node.radius * (selected ? 1.35 : isFocus ? 1.2 : 1));
       label.classList.toggle("is-selected", selected);
+      label.classList.toggle("is-hovered", node.slug === hovered);
       label.classList.toggle("is-focus", isFocus);
       label.classList.toggle("is-dim", filtering && !isFocus && !isNear);
     }
     for (let index = 0; index < layout.connections.length; index++) {
       const { source, target } = layout.connections[index]!;
       const isLit = lit.connections.has(`${source}--${target}`);
-      const colour = isLit ? palette.accent : filtering ? mix(palette.edge, palette.background, 0.6) : palette.edge;
+      const colour = isLit ? mix(palette.edge, palette.accent, 0.55) : filtering ? mix(palette.edge, palette.background, 0.55) : palette.edge;
       for (const vertex of [index * 2, index * 2 + 1]) edgeColours.setXYZ(vertex, ...colour);
     }
     edgeColours.needsUpdate = true;
   }
 
   // --- drawing -------------------------------------------------------------------------------
-  /** Draws the labels, and fades each node a little with its distance so the 3D reads. */
+  function labelPriority({ node }: (typeof nodes)[number]) {
+    if (node.slug === hovered) return 4;
+    if (node.slug === state.selected) return 3;
+    if (state.highlight?.has(node.slug)) return 2;
+    return 1;
+  }
+
+  /** Keep the strongest label when two would collide; all nodes remain selectable. */
   function drawLabels() {
-    for (const { node, material, label } of nodes) {
+    const placed: { left: number; right: number; top: number; bottom: number }[] = [];
+    const ordered = [...nodes].sort((a, b) => labelPriority(b) - labelPriority(a) || b.node.radius - a.node.radius);
+    for (const { node, mesh, material, label, width, height } of ordered) {
       const screen = project(node.position, pose, viewport);
       if (!screen) {
         label.style.opacity = "0";
         continue;
       }
       const far = Math.max(0, Math.min(1, (screen.depth - pose.distance + layout.extent) / (2 * layout.extent)));
-      setColour(material.color, mix(nodeColours.get(node.slug) ?? palette.neutral, palette.background, far * 0.5));
-      const near = Math.max(0.25, Math.min(1, 1.5 - screen.depth / (pose.distance * 1.6)));
-      const dimmed = label.classList.contains("is-dim") ? 0.25 : 1;
-      label.style.opacity = String(near * dimmed);
-      label.style.transform = `translate(${screen.x.toFixed(1)}px, ${(screen.y + node.radius * screen.scale + 5).toFixed(1)}px) translateX(-50%)`;
-      label.classList.toggle("is-hovered", node.slug === hovered);
+      const focus = label.classList.contains("is-focus");
+      setColour(material.color, mix(nodeColours.get(node.slug) ?? palette.neutral, palette.background, far * (focus ? 0.12 : 0.45)));
+      const top = screen.y + mesh.scale.x * screen.scale + 5;
+      const left = screen.x - width / 2;
+      const right = left + width;
+      const bottom = top + height;
+      const clear = !label.classList.contains("is-dim") && left >= 0 && right <= viewport.width && top >= 0 && bottom <= viewport.height &&
+        !placed.some((box) => left < box.right + 5 && right + 5 > box.left && top < box.bottom + 3 && bottom + 3 > box.top);
+      label.style.opacity = clear ? (focus ? "1" : "0.88") : "0";
+      if (clear) placed.push({ left, right, top, bottom });
+      label.style.transform = `translate(${screen.x.toFixed(1)}px, ${top.toFixed(1)}px) translateX(-50%)`;
     }
   }
 
@@ -215,11 +247,14 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     drawLabels();
     renderer.render(scene, camera);
     // Keep drawing while something moves (or is about to start rotating); otherwise rest until the next change.
-    if ((travel || spinnable) && onScreen) frameId = requestAnimationFrame(frame);
+    if (!onScreen) return;
+    if (travel || rotating) frameId = requestAnimationFrame(frame);
+    else if (spinnable) idleTimer = setTimeout(invalidate, Math.max(0, IDLE_BEFORE_ROTATING - (now - lastTouch)));
   }
   let lastFrame = performance.now();
 
   function invalidate() {
+    clearTimeout(idleTimer);
     if (disposed || frameId) return;
     lastFrame = performance.now();
     frameId = requestAnimationFrame(frame);
@@ -257,6 +292,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     pressed = { id: event.pointerId, x: event.clientX, y: event.clientY, dragged: false };
     canvas.setPointerCapture(event.pointerId);
     lastTouch = performance.now();
+    invalidate();
   });
   canvas.addEventListener("pointermove", (event) => {
     if (pressed && event.pointerId === pressed.id) {
@@ -276,6 +312,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const over = pickNode(layout.nodes, pose, viewport, at.x, at.y);
     if (over !== hovered) {
       hovered = over;
+      applyColours();
       canvas.style.cursor = over ? "pointer" : "grab";
       invalidate();
     }
@@ -298,6 +335,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   canvas.addEventListener("pointerleave", () => {
     if (!hovered) return;
     hovered = null;
+    applyColours();
     invalidate();
   });
   // Ctrl + wheel (and a trackpad pinch) zooms. A plain wheel still scrolls the page past the graph.
@@ -318,8 +356,6 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   // --- theme: the palette is read from CSS, so follow the page's theme -----------------------
   const themeObserver = new MutationObserver(refreshPalette);
   themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-  const scheme = matchMedia("(prefers-color-scheme: dark)");
-  scheme.addEventListener("change", refreshPalette);
   reducedMotion.addEventListener("change", invalidate);
 
   refreshPalette();
@@ -347,10 +383,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     dispose() {
       disposed = true;
       cancelAnimationFrame(frameId);
+      clearTimeout(idleTimer);
+      labelSize.disconnect();
       observer.disconnect();
       visibility.disconnect();
       themeObserver.disconnect();
-      scheme.removeEventListener("change", refreshPalette);
       reducedMotion.removeEventListener("change", invalidate);
       sphere.dispose();
       edgeGeometry.dispose();
