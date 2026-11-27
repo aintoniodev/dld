@@ -10,9 +10,10 @@ export const HINT_STORAGE_KEY = "dld-hint-seen";
 /** Also read by `public/theme.js` before first paint: keep the key and the values in step. */
 export const THEME_STORAGE_KEY = "dld-theme";
 
-/** `system` follows the device's light or dark setting; the others override it. */
-export type Theme = "system" | "light" | "dark";
-export const THEMES: readonly Theme[] = ["system", "light", "dark"];
+/** `color` is the default: white on deep purple. */
+export type Theme = "color" | "light" | "dark";
+export const THEMES: readonly Theme[] = ["color", "light", "dark"];
+export const DEFAULT_THEME: Theme = "color";
 
 export interface Preferences {
   readonly muted: boolean;
@@ -38,7 +39,8 @@ export function createPreferences(storage: StorageLike | null): PreferenceStore 
   const write = (key: string, value: boolean) => store.set(key, value ? "1" : "0");
   const readTheme = (): Theme => {
     const value = store.get(THEME_STORAGE_KEY);
-    return THEMES.find((theme) => theme === value) ?? "system";
+    // Anything else, including the retired "system" choice, becomes the default.
+    return THEMES.find((theme) => theme === value) ?? DEFAULT_THEME;
   };
   let current: Preferences = {
     muted: read(MUTE_STORAGE_KEY),

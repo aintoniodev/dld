@@ -41,7 +41,7 @@ body:has(.papers-feed) main {
   padding: clamp(1.5rem, 7svh, 4rem) clamp(1.25rem, 6vw, 4rem);
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  background: color-mix(in srgb, var(--paper-tone) 8%, var(--bg));
+  background: color-mix(in srgb, var(--paper-tone) var(--paper-tint), var(--bg));
   color: var(--fg);
 }
 

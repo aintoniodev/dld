@@ -6,13 +6,12 @@
 :root {
   /* Header: the 2rem settings button (taller than the 1.75rem mark) with 0.625rem above and below, and its 1px rule. */
   --site-header-height: calc(3.25rem + 1px);
-  --panel-warn-colour: #b3261e;
+  /* The "Avoid" tone: white on purple (no other hue in the Colour theme), a red in light and a pale red in dark. */
+  --panel-warn-colour: #ffffff;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --panel-warn-colour: #ff8f87;
-  }
+:root[data-theme="light"] {
+  --panel-warn-colour: #b3261e;
 }
 
 :root[data-theme="dark"] {

@@ -245,17 +245,18 @@ function contrast(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-test.describe("light and dark, with Section colours on and off", () => {
-  for (const scheme of ["light", "dark"] as const) {
+test.describe("Colour, light and dark, with Section colours on and off", () => {
+  for (const theme of ["color", "light", "dark"] as const) {
     for (const colours of [false, true]) {
-      test(`stays readable in ${scheme} with Section colours ${colours ? "on" : "off"}`, async ({ page }) => {
-        await page.emulateMedia({ colorScheme: scheme });
+      test(`stays readable in ${theme} with Section colours ${colours ? "on" : "off"}`, async ({ page }) => {
+        // The system's own scheme is beside the point: the stored theme decides.
+        await page.emulateMedia({ colorScheme: theme === "dark" ? "light" : "dark" });
         await page.addInitScript(
-          ([theme, on]) => {
-            localStorage.setItem("dld-theme", theme!);
+          ([stored, on]) => {
+            localStorage.setItem("dld-theme", stored!);
             localStorage.setItem("dld-colour-by-section", on!);
           },
-          [scheme, colours ? "1" : "0"],
+          [theme, colours ? "1" : "0"],
         );
         const entry = await openedTerm(page, "", "attention");
 
