@@ -44,6 +44,7 @@ const next = adjacentSlug(order, slug, 1);
     <p class="term-page-meta">
       <span>{sectionName}</span>
       <span>{String(position).padStart(2, "0")} / {total}</span>
+      <a class="term-page-graph" href={termHrefInLang(lang, slug)}>{ui.viewInGraph} <span aria-hidden="true">↗</span></a>
     </p>
     <h1 id="term-page-name">{term.name}</h1>
     <Fragment set:html={html} />
@@ -72,7 +73,6 @@ const next = adjacentSlug(order, slug, 1);
       <p class="panel-status" role="status"></p>
     </div>
 
-    <p class="term-page-graph"><a href={termHrefInLang(lang, slug)}>{ui.viewInGraph}</a></p>
 
     <nav class="term-page-pager" aria-label={ui.termNavigation}>
       {
