@@ -1,5 +1,6 @@
 ---
 import type { Lang } from "../content/index.ts";
+import { titleWords } from "../graph/loading.ts";
 import Base from "../layouts/Base.astro";
 import { loadSiteDictionary } from "../site/dictionary.ts";
 import { UI } from "../site/i18n.ts";
@@ -28,9 +29,15 @@ const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
       id="explorer"
       class="explorer-mount"
       data-src={`${import.meta.env.BASE_URL}data/${lang}.json`}
-      data-title={ui.siteTitle}
-      data-loading={ui.loading}
     ></div>
+    <div class="loading-screen" role="group" aria-label={ui.loading}>
+      <p class="loading-title" aria-hidden="true">
+        {titleWords(ui.siteTitle).map((word, index) => (
+          <><span class="loading-word" style={`--word: ${index}`}>{word}</span>{" "}</>
+        ))}
+      </p>
+      <progress class="loading-bar" max="1" value="0" aria-label={ui.loading}></progress>
+    </div>
     <!-- Bottom-left of the graph, on wide screens only (CSS); it never takes a click. -->
     <p class="corner-mark"><BrandMark />{ui.siteTitle}</p>
   </div>

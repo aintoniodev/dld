@@ -5,7 +5,7 @@
 
 :root {
   /* Header: the 2rem settings button (taller than the 1.75rem mark) with 0.625rem above and below, and its 1px rule. */
-  --site-header-height: 3.3125rem;
+  --site-header-height: calc(3.25rem + 1px);
   --panel-warn-colour: #b3261e;
 }
 
@@ -34,19 +34,12 @@
 
 .explorer {
   position: relative;
-  overflow: hidden;
+  overflow: clip;
   border: 0;
+  height: var(--stage-height);
 }
 
-@media (min-width: 50rem) {
-  .explorer {
-    height: max(26rem, calc(100svh - var(--site-header-height)));
-  }
 
-  .explorer.no-graph {
-    height: auto;
-  }
-}
 
 /* Colours of the panel: the theme's, or (Section colours on) its Section's colour with an ink that contrasts with it. */
 
@@ -493,11 +486,4 @@ button:not(:disabled):focus-visible > .roll::after {
 
 .panel-pager {
   --i: 12;
-}
-
-/* Phone: the explorer is a little shorter; the panel is the carousel in carousel.css. */
-@media (max-width: 49.99rem) {
-  .explorer {
-    height: max(34rem, 75svh);
-  }
 }
