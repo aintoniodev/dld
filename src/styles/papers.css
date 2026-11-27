@@ -41,7 +41,7 @@ body:has(.papers-feed) main {
   padding: clamp(1.5rem, 7svh, 4rem) clamp(1.25rem, 6vw, 4rem);
   scroll-snap-align: start;
   scroll-snap-stop: always;
-  background: radial-gradient(ellipse at 18% 28%, color-mix(in srgb, var(--paper-tone) 13%, var(--panel)), var(--bg) 80%);
+  background: color-mix(in srgb, var(--paper-tone) 8%, var(--bg));
   color: var(--fg);
 }
 
@@ -58,7 +58,7 @@ body:has(.papers-feed) main {
 .paper-item-inner {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  gap: 1rem;
   width: min(100%, 52rem);
   margin: auto;
 }
@@ -82,19 +82,9 @@ body:has(.papers-feed) main {
 
 .paper-item-meta {
   justify-content: space-between;
-  padding-bottom: 0.875rem;
+  padding-bottom: 1rem;
   border-bottom: 1px solid var(--line-strong);
   color: var(--muted);
-}
-
-.paper-item-meta span:first-child::before {
-  display: inline-block;
-  width: 0.5rem;
-  height: 0.5rem;
-  margin-inline-end: 0.625rem;
-  border-radius: 50%;
-  background: var(--paper-tone);
-  content: "";
 }
 
 .paper-item h2 {
@@ -127,7 +117,7 @@ body:has(.papers-feed) main {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin: 0.5rem 0 0;
-  padding: 0.875rem 0 0;
+  padding: 1rem 0 0;
   border-top: 1px solid var(--line);
   list-style: none;
 }

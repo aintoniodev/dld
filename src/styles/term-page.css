@@ -23,7 +23,7 @@
 }
 
 .term-page h1 {
-  margin: 0 0 0.875rem;
+  margin: 0 0 1rem;
   overflow-wrap: anywhere;
   text-wrap: balance;
   font-size: var(--text-title);
@@ -64,8 +64,15 @@
 }
 
 .term-page-avoid {
-  padding: 0 0.75rem 0.5rem;
-  border-left: 3px solid var(--accent);
+  margin-top: 2rem;
+  padding: 0 1rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+}
+
+.term-page .term-page-avoid h2 {
+  margin-top: 0.75rem;
 }
 
 .term-page-share {
@@ -81,14 +88,15 @@
 }
 
 .term-page-share button {
-  min-height: 2.5rem;
-  padding: 0 0.75rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
   border: 1px solid var(--line);
-  border-radius: var(--radius-control);
+  border-radius: 999px;
   background: var(--surface);
   color: var(--fg);
   font: inherit;
   cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
 }
 
 .term-page-share button:hover {
@@ -140,7 +148,7 @@
 .term-page-neighbour {
   font-family: var(--font-heading);
   font-size: 1.25rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 /* The small graph of this Term's Connections. */
