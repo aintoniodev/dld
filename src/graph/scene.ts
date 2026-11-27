@@ -123,8 +123,10 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   edgeGeometry.setAttribute("position", new Float32BufferAttribute(edgePoints, 3));
   const edgeColours = new Float32BufferAttribute(new Float32Array(edgePoints.length), 3);
   edgeGeometry.setAttribute("color", edgeColours);
-  const edgeMaterial = new LineBasicMaterial({ vertexColors: true });
-  scene.add(new LineSegments(edgeGeometry, edgeMaterial));
+  const edgeMaterial = new LineBasicMaterial({ vertexColors: true, depthWrite: false });
+  const edges = new LineSegments(edgeGeometry, edgeMaterial);
+  edges.renderOrder = -1; // Draw Connections behind node faces, even where they cross in projection.
+  scene.add(edges);
 
   // --- state ---------------------------------------------------------------------------------
   let state: SceneState = { selected: null, highlight: null, colourBySection: false };
@@ -193,11 +195,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   }
 
   // --- drawing -------------------------------------------------------------------------------
-  function labelPriority({ node, label }: (typeof nodes)[number]) {
+  function labelPriority({ node }: (typeof nodes)[number]) {
     if (node.slug === hovered) return 4;
     if (node.slug === state.selected) return 3;
     if (state.highlight?.has(node.slug)) return 2;
-    return label.classList.contains("is-dim") ? 0 : 1;
+    return 1;
   }
 
   /** Keep the strongest label when two would collide; all nodes remain selectable. */
@@ -217,10 +219,9 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       const left = screen.x - width / 2;
       const right = left + width;
       const bottom = top + height;
-      const clear = left >= 0 && right <= viewport.width && top >= 0 && bottom <= viewport.height &&
+      const clear = !label.classList.contains("is-dim") && left >= 0 && right <= viewport.width && top >= 0 && bottom <= viewport.height &&
         !placed.some((box) => left < box.right + 5 && right + 5 > box.left && top < box.bottom + 3 && bottom + 3 > box.top);
-      const dimmed = label.classList.contains("is-dim");
-      label.style.opacity = clear ? (dimmed ? "0.23" : focus ? "1" : "0.88") : "0";
+      label.style.opacity = clear ? (focus ? "1" : "0.88") : "0";
       if (clear) placed.push({ left, right, top, bottom });
       label.style.transform = `translate(${screen.x.toFixed(1)}px, ${top.toFixed(1)}px) translateX(-50%)`;
     }

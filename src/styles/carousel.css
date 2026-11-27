@@ -46,6 +46,11 @@
     box-shadow: none;
   }
 
+  .carousel .panel-position {
+    padding-inline-start: 0;
+    border-inline-start: 0;
+  }
+
   .panel-swipe {
     display: inline;
   }
