@@ -225,6 +225,14 @@
       "skillPath": "skills/engineering/triage/SKILL.md",
       "computedHash": "4342a07c9ebe0696713ec93a883c46e56503a587a34d824fabab5ca61e3bdfbb"
     },
+    "unslop-design": {
+      "source": "aintoniodev/autoskilling",
+      "ref": "main",
+      "commit": "1a9d19bfed2a20f5c35e7c17de5e69a2d79e5a59",
+      "sourceType": "github",
+      "skillPath": "unslop-design/SKILL.md",
+      "computedHash": "d297534912d162a99a53772d52f717c5056df232c82147432d433119525c800c"
+    },
     "wait-what": {
       "source": "mattpocock/skills",
       "commit": "d65391149dbb5fe76478e76fa8d5122b2aa5a70e",
