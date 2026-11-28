@@ -1,0 +1,3 @@
+name: Gradient descent
+section: training-optimization
+formula: '\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)'
