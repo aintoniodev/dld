@@ -1,0 +1,18 @@
+# The 8 fixed Sections, in dictionary order. A new Section arrives only as a reviewed Candidate.
+# A Section has one name, in English on every language of the site (ADR 0004).
+- slug: fundamentals
+  name: Fundamentals
+- slug: training-optimization
+  name: Training & Optimization
+- slug: regularization
+  name: Regularization
+- slug: architectures
+  name: Architectures
+- slug: attention-transformers
+  name: Attention & Transformers
+- slug: generative-models
+  name: Generative Models
+- slug: representations-embeddings
+  name: Representations & Embeddings
+- slug: evaluation
+  name: Evaluation

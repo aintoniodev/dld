@@ -1,6 +1,6 @@
 # Style guide
 
-This is the single brief for writing a Term in both languages. `/add-term` and `/read-paper` follow it, and so does anyone who writes or edits a Term by hand. The reference entry is `content/terms/gradient-descent/`. When a rule leaves room for choice, match that entry.
+This is the single brief for writing a Term in both languages. `/add-term` and `/read-paper` follow it, and so does anyone who writes or edits a Term by hand. The reference entry is `docs/examples/gradient-descent/`, kept outside `content/` so it is a model to copy and never part of the dictionary. When a rule leaves room for choice, match that entry.
 
 ## The reader
 

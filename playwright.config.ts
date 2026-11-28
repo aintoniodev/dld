@@ -4,6 +4,8 @@ const PORT = Number(process.env.E2E_PORT ?? 4327);
 // Set E2E_BASE_URL (e.g. https://aintonio.dev) to run the specs against a deployed origin instead of a local `wrangler dev`.
 const REMOTE_ORIGIN = process.env.E2E_BASE_URL;
 export const BASE_PATH = "/deeplearningdictionary";
+// The specs run over a fixed fixture dictionary, never the real `content/`, so they don't depend on what the Editor has accepted.
+const E2E_CONTENT_DIR = "test/fixtures/e2e";
 
 // Seam 2: browser smoke tests against the production build, served by the real Worker (`wrangler dev`)
 // under the base path, so the security headers, the base-path mapping and the 404 page are the deployed ones.
@@ -28,7 +30,7 @@ export default defineConfig({
     ? undefined
     : {
         command: `pnpm build && pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT}`,
-        env: { WRANGLER_SEND_METRICS: "false", CI: "1" },
+        env: { WRANGLER_SEND_METRICS: "false", CI: "1", DLD_CONTENT_DIR: E2E_CONTENT_DIR },
         url: `http://127.0.0.1:${PORT}${BASE_PATH}/`,
         reuseExistingServer: false,
         timeout: 180_000,
