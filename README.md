@@ -17,11 +17,13 @@ Created in [T3 Code](https://t3.codes).
 | `pnpm validate`  | Validates `content/` and prints every error                                                    |
 | `pnpm typecheck` | Type-checks the TypeScript                                                                     |
 | `pnpm test`      | Vitest: the content module                                                                     |
-| `pnpm test:e2e`  | Builds the site and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken, or `E2E_BASE_URL=https://aintonio.dev` to test the live site |
+| `pnpm test:e2e`  | Builds the site from the fixture dictionary in `test/fixtures/e2e/` (not `content/`) and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken, or `E2E_BASE_URL=https://aintonio.dev` to test the live site |
 
 ## Layout
 
 - `content/`: the dictionary's files. Only `src/content/` reads them.
+- `docs/examples/`: reference entries the style guide points to. They are not part of the dictionary.
+- `test/fixtures/`: sample dictionaries for tests. `valid/` is a small one for the content tests; `e2e/` is the fuller one the Playwright specs build the site from.
 - `src/content/`: the content module (`loadDictionary`) and the validation CLI.
 - `src/site/`: what the site does with the Dictionary: loading it for the build (`dictionary.ts`), rendering prose and formulas (`prose.ts`), UI strings (`i18n.ts`).
 - `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
