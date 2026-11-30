@@ -6,7 +6,7 @@ El hidden state (estado interno de la red) es el vector de números que una [[ne
 
 El nombre viene de las recurrent networks (redes que recorren una secuencia paso a paso), que arrastran un único hidden state de un paso al siguiente y calculan cada estado nuevo a partir del anterior y de la entrada actual. En un transformer (modelo en el que cada token consulta a los demás), cada token tiene en cambio una pila de hidden states, uno por capa, y los trabajos de interpretabilidad llaman residual stream (el vector acumulado que las capas leen y escriben) a ese vector que va pasando. Las librerías los dan tal cual: los modelos de Hugging Face devuelven uno por capa si se les pide.
 
-Cuando un artículo dice que una capa refina un token, o que un modelo con bucles vuelve a pasar ciertas capas por los mismos estados, está hablando de hidden states. Son lo que leen y modifican los experimentos de interpretabilidad, y de ellos sale la [[kv-cache|KV cache]]: cada capa de attention (el mecanismo de consulta entre tokens) los convierte en keys (lo que cada token ofrece para que lo encuentren) y values (lo que transmite).
+Cuando un artículo dice que una capa refina un token, o que un [[looped-transformer|looped transformer]] vuelve a pasar ciertas capas por los mismos estados, está hablando de hidden states. Son lo que leen y modifican los experimentos de interpretabilidad, y de ellos sale la [[kv-cache|KV cache]]: cada capa de attention (el mecanismo de consulta entre tokens) los convierte en keys (lo que cada token ofrece para que lo encuentren) y values (lo que transmite).
 
 ## Intuition
 

@@ -6,7 +6,7 @@ A hidden state is the vector of numbers a [[neural-network|neural network]] hold
 
 The word comes from recurrent networks, which carry one hidden state from step to step and compute each new state from the previous one and the current input. In a transformer each token instead has a stack of hidden states, one per layer, and interpretability papers call the running vector that layers read from and write to the residual stream. Libraries expose them directly: Hugging Face models return one per layer when asked.
 
-When a paper says a layer refines a token, or that a looped model runs some layers again on the same states, it is talking about hidden states. They are what interpretability experiments read and edit, and what the [[kv-cache|KV cache]] is built from: each attention layer turns them into keys and values.
+When a paper says a layer refines a token, or that a [[looped-transformer|looped transformer]] runs some layers again on the same states, it is talking about hidden states. They are what interpretability experiments read and edit, and what the [[kv-cache|KV cache]] is built from: each attention layer turns them into keys and values.
 
 ## Intuition
 
