@@ -1,0 +1,22 @@
+---
+short: Machine learning (aprender de ejemplos) con muchas capas apiladas que aprenden sus propias features (rasgos que medir) de los datos.
+---
+
+El deep learning (aprendizaje con modelos de muchas capas) es una familia de métodos de machine learning en la que el modelo se construye con muchas capas apiladas una tras otra. Por abajo entran los datos en bruto, por ejemplo los valores de los píxeles de una imagen. Cada capa recibe la salida de la anterior y la convierte en una descripción algo más abstracta: las primeras capas reaccionan a bordes; las intermedias, a combinaciones de bordes y a partes de objetos; las últimas, a objetos enteros. Arriba sale la respuesta, que puede ser una etiqueta, un número o un texto.
+
+Forma parte del machine learning y, dentro de él, del representation learning (métodos que también aprenden qué medir en los datos). Los modelos son neural networks (redes de neuronas artificiales), y «deep» se refiere a cuántas capas apilan, no a que entiendan nada a fondo. Todas las capas se entrenan a la vez con ejemplos, mediante un único procedimiento general: el gradient descent (ajustar los pesos poco a poco para reducir el error).
+
+Lo importante es que nadie diseña las features a mano. Los sistemas anteriores necesitaban que un experto decidiera qué medir en una imagen o en un sonido antes de empezar a aprender, y esa elección limitaba lo bien que funcionaban. El deep learning aprende las features de los propios datos; por eso se impuso en el reconocimiento de imágenes a partir de 2012, y después en la voz y el lenguaje. Casi todos los modelos de los artículos recientes son de deep learning, así que la pregunta suele ser qué capas apilar y cómo entrenarlas.
+
+## Intuition
+
+Una cadena de montaje en la que cada operario solo ve lo que le pasa el anterior y le da un poco más de forma, hasta que el último tiene el producto acabado. Nadie les da un manual: aprenden su tarea viendo qué productos salen bien.
+
+## Heard in the wild
+
+— A: Para los logs de los sensores, ¿diseñamos features a mano o tiramos de deep learning?
+— B: Deep learning solo si tenemos muchísimos datos etiquetados. Si no, un modelo pequeño con buenas features te gana.
+
+## Avoid
+
+Decir que el deep learning hace que el modelo «entienda a fondo». «Deep» cuenta capas; no dice nada de comprensión.
