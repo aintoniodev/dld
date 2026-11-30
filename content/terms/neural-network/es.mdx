@@ -1,0 +1,18 @@
+---
+short: Modelo formado por capas de neurons (unidades de cálculo básicas), en el que cada capa recibe las salidas de la anterior.
+---
+
+Una neural network (red de unidades de cálculo organizadas en capas) es un modelo formado por [[neuron|neurons]] dispuestas en capas. La capa de entrada contiene los datos en bruto, por ejemplo un número por cada píxel de una imagen. Cada capa siguiente recibe todas las activaciones de la anterior, y cada una de sus neurons calcula su propia suma ponderada, le añade su bias (ajuste fijo) y aplica una activation function (transformación no lineal de la suma). La capa de salida da la respuesta, por ejemplo una puntuación por cada clase posible.
+
+Las capas entre la entrada y la salida se llaman capas ocultas, porque los ejemplos de entrenamiento solo dicen qué debe salir al final, nunca qué debe producir cada capa intermedia. Lo que calculan esas capas lo descubre la red durante el entrenamiento, que ajusta a la vez todos los pesos y biases. Incluso las redes pequeñas tienen muchos: un lector de dígitos clásico con 784 entradas, dos capas ocultas de 16 neurons y 10 salidas tiene 13.002.
+
+Una red con muchas capas ocultas es lo que entrena el [[deep-learning|deep learning]], y su número de capas es su profundidad. Cuando un artículo presenta un modelo nuevo, casi siempre describe una forma concreta de ordenar y conectar capas. La disposición totalmente conectada que se describe aquí es la más sencilla, y suele llamarse multilayer perceptron o MLP (red de capas totalmente conectadas).
+
+## Intuition
+
+Una cadena de oficinas en la que cada mesa lee todas las notas de la oficina anterior, escribe su propio resumen y lo pasa, hasta que la última firma la respuesta final.
+
+## Heard in the wild
+
+— A: ¿Por qué dicen que es una red de dos capas? En la figura yo cuento tres.
+— B: La de entrada no se cuenta nunca. Dos capas de pesos, dos capas.
