@@ -1,0 +1,22 @@
+---
+short: Guarda las keys y values (vectores que cada trozo de texto ofrece a los demás) ya calculados para no repetirlos al generar.
+---
+
+La KV cache (memoria de cálculos ya hechos) es lo que un transformer (la arquitectura de los modelos de lenguaje actuales) guarda mientras genera texto token (trozo de texto) a token. En la attention (mecanismo con el que cada token consulta a los demás), el [[hidden-state|hidden state]] de cada token se convierte en tres vectores: una query (consulta), que dice qué buscar; una key, que dice qué ofrece el token, y un value, que lleva lo que transmite. Cada token nuevo compara su query con las keys de todos los anteriores y toma una mezcla ponderada de sus values. Como esas keys y values no cambian, el modelo no los recalcula: los guarda capa a capa y en cada paso añade una key y un value por capa.
+
+Es cosa de la inference (usar el modelo ya entrenado), no del entrenamiento, y cada capa de attention de un decoder (la parte del modelo que genera) tiene la suya. Crece con el número de capas y de attention heads (atenciones en paralelo dentro de una capa), con la longitud del contexto y con el batch (ejemplos procesados a la vez). Con contextos largos y batches grandes puede superar a los pesos del modelo: un estudio sobre un modelo de 500.000 millones de parámetros midió una caché tres veces mayor que sus parámetros.
+
+Buena parte del trabajo reciente sobre attention consiste en reducirla. La multi-query attention (un único juego de keys y values para todas las heads) los comparte, la latent attention de DeepSeek-V2 los comprime en un vector más pequeño y las sliding windows (ventanas que solo ven los tokens recientes) descartan lo antiguo. Cuando un artículo habla de memoria con contextos largos, de velocidad de generación o de una variante nueva de attention, casi siempre ahorra KV cache.
+
+## Intuition
+
+Un camarero que apunta en la libreta lo que pide cada comensal según llega. Cuando se sienta uno nuevo, mira la libreta en vez de volver a preguntar a toda la mesa, y la libreta se llena a medida que crece la mesa.
+
+## Heard in the wild
+
+— A: Si los pesos caben de sobra, ¿por qué el run con 1M de tokens se queda sin memoria?
+— B: Es la KV cache, no los pesos. Recorta el contexto o tira de un modelo con menos KV heads.
+
+## Avoid
+
+Decir que la KV cache guarda el texto anterior. Guarda las keys y values de cada capa para esos tokens; por eso crece con la profundidad además de con la longitud.
