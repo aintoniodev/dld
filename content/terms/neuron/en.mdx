@@ -1,0 +1,22 @@
+---
+short: A unit that multiplies each input by a weight, adds the results and a bias, and passes the sum through an activation function.
+---
+
+A neuron is the smallest working part of a [[neural-network|neural network]]. It takes a list of numbers as input, multiplies each one by its own weight, adds the products together, adds one more number called the bias, and passes the total through an activation function: the sigmoid, which squashes any number into a value between 0 and 1, or ReLU, which keeps positive numbers and turns negative ones into zero. The result is a single number, the neuron's activation, which becomes an input for the neurons in the next layer.
+
+Each weight says how much one input matters and in which direction. A large positive weight pushes the neuron to activate, a negative one holds it back, and one near zero means the input barely counts. The bias sets how easily the neuron activates, whatever its inputs. Training adjusts the weights and biases; the inputs come from the data, and the activation function is chosen when the network is designed.
+
+The activation function is what makes stacking neurons worthwhile. Without it, a layer is a weighted sum, and a chain of weighted sums collapses into one, so extra layers would add nothing to [[deep-learning|deep learning]]. When papers give a model's size in parameters, they are mostly counting its weights and biases. The name comes from a loose analogy with brain cells, but a neuron is defined by this computation, not by biology.
+
+## Intuition
+
+A friend deciding whether to come to the beach: each reason counts for more or less, some reasons count against, and some friends need more convincing than others before they say yes.
+
+## Heard in the wild
+
+— A: Half the neurons in this layer output zero for every input.
+— B: Dead ReLUs. The learning rate was too high, their biases went far negative, and now they never fire.
+
+## Avoid
+
+Saying a neuron "works like a brain cell". The name is a loose analogy; what defines it is the weighted sum, the bias and the activation function.
