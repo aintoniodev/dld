@@ -1,0 +1,23 @@
+---
+short: A model that runs the same block of transformer layers several times in a row, gaining depth without adding parameters.
+---
+
+A looped transformer runs the same block of layers several times in a row, and each pass refines the [[hidden-state|hidden states]] left by the previous pass. In an ordinary transformer, the architecture behind most language models, every layer has its own weights and runs once. The looped block reuses its weights on every pass, so depth grows while the parameter count stays put.
+
+The idea goes back to the Universal Transformer of 2018. Many designs loop only the middle layers; the first and last few run once. Saunshi and colleagues found in 2025 that, on reasoning tasks, a small block looped many times nearly matches a model with that many distinct layers; memorization tracks parameter count instead. The price is compute, which grows with every pass, and memory: a naive version keeps a separate [[kv-cache|KV cache]] for each pass.
+
+Papers use looping to buy reasoning depth without more parameters. Z.ai reports that a looped model trained from scratch falls behind an unshared one given the same training compute, so its GLM-5.4 adapts the pretrained GLM-5 instead: layers 27 to 54 run twice, per-token gates set how much each pass writes, and the second pass reuses the first pass's cache plus a short window. On a 30-billion-parameter test model, Z.ai reports higher math and science scores and shorter answers, as if part of the reasoning moved into the loop.
+
+## Intuition
+
+Handing the same draft back to the same editor, who fixes a little more on each read. You get more polish without hiring anyone new, but every read-through takes another afternoon.
+
+## Heard in the wild
+
+— A: If the loop runs twice, doesn't the KV cache double?
+— B: Done naively, yes. GLM-5.4's second pass reuses the first pass's cache and adds only a small window.
+— A: So the extra loop costs a window of memory, not a whole cache.
+
+## Avoid
+
+Calling a looped transformer "a smaller, cheaper model". It has fewer parameters than a stack of the same depth, but every extra pass costs as much compute as running those layers again.
