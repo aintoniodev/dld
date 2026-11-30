@@ -1,0 +1,23 @@
+---
+short: Repite varias veces un mismo bloque de capas de transformer (arquitectura de capas apiladas) y gana profundidad sin más parámetros.
+---
+
+Un looped transformer (modelo que repite parte de sus capas) ejecuta varias veces seguidas el mismo bloque, y cada pasada refina los [[hidden-state|hidden states]] que dejó la anterior. En un transformer corriente, base de casi todos los modelos de lenguaje, cada capa tiene sus propios pesos y se ejecuta una sola vez. El bloque reutiliza sus pesos en todas las pasadas, así que la red gana profundidad y conserva el mismo número de parámetros.
+
+La idea viene del Universal Transformer de 2018. Muchos diseños solo repiten las capas centrales; las primeras y las últimas se ejecutan una vez. En 2025, Saunshi y sus coautores mostraron que, al razonar, un bloque pequeño repetido muchas veces casi iguala a un modelo con ese número de capas distintas; la memorización, en cambio, depende más de los parámetros. El precio es el cómputo, que crece con cada pasada, y la memoria: una implementación ingenua guarda una [[kv-cache|KV cache]] por pasada.
+
+Los artículos usan el bucle para comprar profundidad de razonamiento sin más parámetros. Según Z.ai, un modelo en bucle entrenado desde cero se queda por detrás de uno sin pesos compartidos con el mismo cómputo de entrenamiento. Por eso su GLM-5.4 adapta, entrenándolo más, el GLM-5 ya salido del pre-training (primer entrenamiento a gran escala): las capas 27 a 54 se ejecutan dos veces, unas gates (compuertas) deciden en cada token (fragmento de texto) cuánto escribe cada pasada, y la segunda reutiliza la cache de la primera más una ventana corta. En un modelo de prueba de 30.000 millones de parámetros, Z.ai informa de mejores resultados en matemáticas y ciencias y respuestas más cortas, como si parte del razonamiento se trasladara al bucle.
+
+## Intuition
+
+Devolver el mismo borrador a la misma correctora, que lo pule un poco más en cada lectura. Ganas calidad sin contratar a nadie, pero cada repaso es otra tarde de trabajo.
+
+## Heard in the wild
+
+— A: Si el bucle da dos vueltas, ¿no se duplica la KV cache?
+— B: Si lo haces a lo bruto, sí. En GLM-5.4 la segunda vuelta tira de la cache de la primera y solo añade una ventanita.
+— A: Vale, o sea que la vuelta extra te cuesta una ventana de memoria, no una cache entera.
+
+## Avoid
+
+Decir que un looped transformer es «un modelo más pequeño y barato». Tiene menos parámetros que una pila de capas de la misma profundidad, pero cada pasada extra cuesta tanto cómputo como volver a ejecutar esas capas.
