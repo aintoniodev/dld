@@ -1,0 +1,22 @@
+---
+short: Vector que la red guarda para cada token (trozo de texto) en una capa, con lo que el modelo ha deducido de él hasta ese punto.
+---
+
+El hidden state (estado interno de la red) es el vector de números que una [[neural-network|neural network]] mantiene en una de sus capas intermedias, entre la entrada que lee y la salida que da. Se llama «oculto» porque los datos de entrenamiento nunca dicen qué debe contener: eso lo aprende la red. En un modelo de lenguaje cada token tiene su propio hidden state, un vector de unos pocos miles de números. El primero es el embedding (vector inicial que representa al token). Cada capa lo lee, calcula una corrección y se la suma, y el vector que sale de la última capa es el que se usa para predecir el siguiente token.
+
+El nombre viene de las recurrent networks (redes que recorren una secuencia paso a paso), que arrastran un único hidden state de un paso al siguiente y calculan cada estado nuevo a partir del anterior y de la entrada actual. En un transformer (modelo en el que cada token consulta a los demás), cada token tiene en cambio una pila de hidden states, uno por capa, y los trabajos de interpretabilidad llaman residual stream (el vector acumulado que las capas leen y escriben) a ese vector que va pasando. Las librerías los dan tal cual: los modelos de Hugging Face devuelven uno por capa si se les pide.
+
+Cuando un artículo dice que una capa refina un token, o que un modelo con bucles vuelve a pasar ciertas capas por los mismos estados, está hablando de hidden states. Son lo que leen y modifican los experimentos de interpretabilidad, y de ellos sale la [[kv-cache|KV cache]]: cada capa de attention (el mecanismo de consulta entre tokens) los convierte en keys (lo que cada token ofrece para que lo encuentren) y values (lo que transmite).
+
+## Intuition
+
+Un borrador que pasa por una fila de correctores: cada uno lee la versión actual, apunta correcciones al margen y lo pasa al siguiente. Nadie les dice cómo deben quedar los borradores intermedios; solo se juzga el texto final.
+
+## Heard in the wild
+
+— A: ¿Por qué se disparan las activaciones después de la segunda pasada del loop?
+— B: Porque machacamos los hidden states en vez de sumarles un update con gate. Las capas de después reciben valores a una escala que nunca han visto.
+
+## Avoid
+
+Decir que un transformer «no tiene hidden state» porque no es recurrente. Cada capa de un transformer produce un hidden state por token.

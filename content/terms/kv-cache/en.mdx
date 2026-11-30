@@ -1,0 +1,22 @@
+---
+short: Stores the keys and values of earlier tokens so that generating each new token doesn't recompute them.
+---
+
+The KV cache is the memory a transformer keeps while it generates text one token at a time. In attention, each token's [[hidden-state|hidden state]] is turned into three vectors: a query that says what to look for, a key that says what the token offers, and a value that carries what it passes on. A new token compares its query with the keys of every earlier token and takes a weighted mix of their values. Those earlier keys and values never change, so instead of recomputing them at every step the model stores them, layer by layer, and appends one key and one value per layer at each step.
+
+It belongs to inference, not training, and every attention layer of a decoder has its own. Its size grows with the number of layers, the number of attention heads, the context length and the batch size. At long contexts and large batches it can outgrow the model's weights: one study of a 500-billion-parameter model measured a cache three times the size of its parameters.
+
+Much recent work on attention is about shrinking it. Multi-query attention shares one set of keys and values across all heads, DeepSeek-V2's latent attention compresses them into a smaller vector, and sliding windows keep only recent tokens. When a paper reports long-context memory, generation throughput or a new attention variant, the KV cache is usually what it saves.
+
+## Intuition
+
+A waiter writing each guest's order on a notepad as they arrive. When a new guest sits down, he reads the pad instead of asking the whole table again, and the pad fills up as the table grows.
+
+## Heard in the wild
+
+— A: The weights fit easily, so why does the 1M-token run run out of memory?
+— B: That's the KV cache, not the weights. Cut the context or use a model with fewer KV heads.
+
+## Avoid
+
+Saying the KV cache stores the earlier text. It stores each layer's keys and values for those tokens, which is why it grows with depth as well as length.
