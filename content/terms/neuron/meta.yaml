@@ -1,0 +1,3 @@
+name: Neuron
+section: fundamentals
+formula: 'a = \sigma\left(\sum_i w_i x_i + b\right)'

@@ -1,0 +1,18 @@
+---
+short: A model built from layers of neurons, where each layer takes the outputs of the layer before it as its inputs.
+---
+
+A neural network is a model made of [[neuron|neurons]] arranged in layers. The input layer holds the raw data, such as one number per pixel of an image. Each following layer receives every activation of the layer before it, and each of its neurons computes its own weighted sum, adds its bias and applies an activation function. The output layer gives the answer, for example one score per possible class.
+
+The layers between input and output are called hidden layers, because the training examples only say what the final output should be, never what each middle layer should produce. The network works out what those layers compute during training, which adjusts all the weights and biases at once. Even small networks have many: a classic digit reader with 784 inputs, two hidden layers of 16 neurons and 10 outputs has 13,002.
+
+A network with many hidden layers is what [[deep-learning|deep learning]] trains, and its number of layers is its depth. When a paper presents a new model, it mostly describes a particular way of arranging and connecting layers. The fully connected layout described here is the simplest, and is often called a multilayer perceptron, or MLP.
+
+## Intuition
+
+A chain of offices where each desk reads every note from the previous office, writes its own summary and passes it on, until the last office signs off the final answer.
+
+## Heard in the wild
+
+— A: Why do they call this a two-layer network? I count three layers in the figure.
+— B: Nobody counts the input layer. Two layers of weights, two layers.

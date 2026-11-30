@@ -1,0 +1,22 @@
+---
+short: Unidad que pondera cada entrada con un peso, suma un bias (ajuste fijo) y pasa el total por una activation function (transformación).
+---
+
+La neuron (unidad de cálculo básica) es la pieza más pequeña de una [[neural-network|neural network]]. Recibe una lista de números, multiplica cada uno por su propio peso, suma los productos, añade un número más, el bias, y pasa el total por una activation function: la sigmoid (curva que lleva cualquier número a un valor entre 0 y 1) o la ReLU (deja los positivos y convierte los negativos en cero). El resultado es un único número, la activación, que pasa a ser una entrada de las neurons de la capa siguiente.
+
+Cada peso indica cuánto importa una entrada y en qué sentido. Un peso grande y positivo empuja a activarse, uno negativo frena y uno cercano a cero hace que esa entrada apenas cuente. El bias marca lo fácil que resulta activarse, sean cuales sean las entradas. El entrenamiento ajusta los pesos y los biases; las entradas vienen de los datos, y la activation function se elige al diseñar la red.
+
+La activation function es lo que da sentido a apilar neurons. Sin ella, una capa es una suma ponderada, y varias sumas ponderadas encadenadas se reducen a una sola, así que añadir capas no aportaría nada al [[deep-learning|deep learning]]. Cuando un artículo da el tamaño de un modelo en parámetros, cuenta sobre todo sus pesos y biases. El nombre viene de una analogía lejana con las células del cerebro, pero lo que define una neuron es este cálculo, no la biología.
+
+## Intuition
+
+Un amigo decidiendo si se viene a la playa: cada motivo pesa más o menos, algunos restan, y a unos amigos cuesta más convencerlos que a otros.
+
+## Heard in the wild
+
+— A: La mitad de las neuronas de esta capa dan cero con cualquier entrada.
+— B: ReLUs muertas. Con ese learning rate los biases se fueron muy a negativo y ya no se activan nunca.
+
+## Avoid
+
+Decir que una neuron «funciona como una célula del cerebro». El nombre es una analogía lejana; lo que la define es la suma ponderada, el bias y la activation function.
