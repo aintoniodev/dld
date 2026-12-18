@@ -104,8 +104,8 @@ describe("theme tokens", () => {
     }
   });
 
-  it("gives all eight Sections a colour, a panel background and an ink that reads on it", () => {
-    expect(PALETTE_SIZE).toBe(8);
+  it("gives all twelve Sections a colour, a panel background and an ink that reads on it", () => {
+    expect(PALETTE_SIZE).toBe(12);
     const copied = ["#4500b3", "#eb4347", "#9dd395", "#d3c2fe", "#0f7a6b", "#ffd23f", "#2d3dcf"];
     for (let i = 0; i < PALETTE_SIZE; i++) {
       const background = token(tokens, `--section-${i}-bg`);
@@ -116,7 +116,7 @@ describe("theme tokens", () => {
     expect(copied).not.toContain(token(tokens, "--section-7-bg").toLowerCase());
   });
 
-  it("hands out a Section's panel colours by its position, reusing the palette beyond eight", () => {
+  it("hands out a Section's panel colours by its position, reusing the palette beyond twelve", () => {
     expect(sectionPanel(1)).toEqual({ background: "var(--section-1-bg)", ink: "var(--section-1-ink)" });
     expect(sectionPanel(PALETTE_SIZE + 1)).toEqual(sectionPanel(1));
   });

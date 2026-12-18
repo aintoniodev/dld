@@ -38,7 +38,9 @@ describe("a valid content directory", () => {
       definition: "Attention scores inputs and mixes them using [[softmax]] weights.",
       intuition: "Like skimming a page for the words that matter.",
       heardInTheWild: "— A: Is attention the bottleneck here?\n— B: Sure.",
+      check: "Shuffle the inputs; the output must change.",
       avoid: undefined,
+      replaces: [],
     });
     expect(attention.content.es.short).toBe(
       "Pondera cada entrada según su relevancia para la actual.",

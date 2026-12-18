@@ -1,6 +1,6 @@
 # Deep Learning Dictionary
 
-A personal dictionary of deep learning vocabulary, built while reading papers. It is modelled on the AI Coding Dictionary.
+A personal dictionary of deep learning vocabulary, built while reading papers, and of the terms of art that give the Editor's coding agents a precise word for what used to be vague. It is modelled on the AI Coding Dictionary.
 
 ## Language
 
@@ -22,6 +22,18 @@ _Avoid_: Translation, rendering
 A relationship between two Terms that exists because one Term's English text links to the other. Connections are what the dictionary's graph draws.
 _Avoid_: Link, edge, relation
 
+**Vague word**:
+A word or phrase a user says when they cannot name a concept, such as *más visual* or *the model doesn't learn*. A Term lists the vague words it replaces, in each language, so an agent can search by them.
+_Avoid_: Synonym, keyword, alias
+
+**Check**:
+The test, measurement or observable that turns a Term into an acceptance criterion: how to tell that the Term was applied and worked. Required for every Term a Spell lists.
+_Avoid_: Test, criterion, example
+
+**Spell**:
+A named problem, the vague words used for it and the Terms cast together to solve it. It comes from one `/op-spells` run, is reviewed like any Candidate, and does not create Connections.
+_Avoid_: Recipe, playbook, bundle, Connection
+
 ### Adding content
 
 **Editor**:
@@ -33,7 +45,7 @@ A research publication that the Editor gives to an agent so it can extract Candi
 _Avoid_: Source, article, document
 
 **Candidate**:
-A proposed new Term, Section or Paper, or a change to an existing Term, that is waiting for Review. Every addition starts as a Candidate, whether the Editor asked for it directly or an agent extracted it from a Paper.
+A proposed new Term, Section, Paper or Spell, or a change to an existing Term, that is waiting for Review. Every addition starts as a Candidate, whether the Editor asked for it directly or an agent extracted it from a Paper.
 _Avoid_: Draft, suggestion, proposal
 
 **Review**:

@@ -30,7 +30,7 @@
   --rule: var(--line);
   --connection: var(--line-strong);
 
-  /* Section colours, in Section order: the seven copied ones plus our 8th (orange). Theme-independent. */
+  /* Section colours, in Section order: the seven copied ones, our 8th (orange) and four more for the agent Sections. Theme-independent. */
   --section-0-bg: #4500b3;
   --section-0-ink: #ffffff;
   --section-1-bg: #eb4347;
@@ -47,6 +47,14 @@
   --section-6-ink: #ffffff;
   --section-7-bg: #f58220;
   --section-7-ink: #0a0a0a;
+  --section-8-bg: #ff8fc8;
+  --section-8-ink: #0a0a0a;
+  --section-9-bg: #5ad2f4;
+  --section-9-ink: #0a0a0a;
+  --section-10-bg: #b5e84a;
+  --section-10-ink: #0a0a0a;
+  --section-11-bg: #d9d4c7;
+  --section-11-ink: #0a0a0a;
 
   /* The same colours as marks on the page (graph nodes, legend swatches). On purple, the purple itself and the darker
    Sections (0, 1, 4, 6) are lightened so every mark stays visible against the page (3:1). */
@@ -58,6 +66,10 @@
   --section-5: var(--section-5-bg);
   --section-6: #98a2ff;
   --section-7: var(--section-7-bg);
+  --section-8: var(--section-8-bg);
+  --section-9: var(--section-9-bg);
+  --section-10: var(--section-10-bg);
+  --section-11: var(--section-11-bg);
 
   /* Type */
   --font-text: "Instrument Sans Variable", system-ui, sans-serif;

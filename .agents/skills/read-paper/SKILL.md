@@ -43,7 +43,7 @@ Read every `content/terms/*/meta.yaml`, every English definition, `content/secti
 - **New Term**: a load-bearing concept with no Term yet. It becomes a `new Term` Candidate with the Paper's slug in its `papers:` list.
 - **Skipped**: everything else.
 
-Propose every load-bearing concept the dictionary lacks, however many that is: the Paper's density sets the count, from none for a Paper built on familiar ideas to a dozen or more for one that founds a field. When the new Terms fit none of the 8 Sections, propose a new Section as the style guide describes, as its own `new Section` Candidate.
+Propose every load-bearing concept the dictionary lacks, however many that is: the Paper's density sets the count, from none for a Paper built on familiar ideas to a dozen or more for one that founds a field. When the new Terms fit none of the 12 Sections, propose a new Section as the style guide describes, as its own `new Section` Candidate.
 
 Then list the link targets for the new Terms: the existing Terms each one's definition will mention, plus the other new Terms in this run. Finally, find existing Terms whose English definition mentions a new Term in plain text. Each becomes a `change to Term` Candidate that turns that first mention into a link, in both languages.
 

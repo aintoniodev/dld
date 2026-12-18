@@ -1,0 +1,9 @@
+name: Compare two language models
+problem:
+  en: Two language models need a fair, repeatable comparison.
+  es: Hay que comparar dos modelos de lenguaje de forma justa y repetible.
+vague:
+  - which model is better
+  - cuál va mejor
+terms: [perplexity, benchmark]
+cast: 2026-12-17

@@ -288,6 +288,22 @@
   color: var(--panel-surface);
 }
 
+/* Spells: each Spell the Term is cast in, with its sibling Terms as chips */
+
+.panel-spells {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.panel-spell-name {
+  margin: 0 0 0.5rem;
+  font-weight: 600;
+}
+
 /* Rolling text: the label slides up and out while a copy of it slides up in. */
 
 .roll {

@@ -4,7 +4,7 @@
 // This module only decides which Section gets which.
 
 /** How many colours `tokens.css` defines. */
-export const PALETTE_SIZE = 8;
+export const PALETTE_SIZE = 12;
 
 const colourAt = (index: number) => `var(--section-${index % PALETTE_SIZE})`;
 

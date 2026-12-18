@@ -126,3 +126,31 @@ describe("neighbourhood", () => {
     expect(layout.nodes).toHaveLength(5);
   });
 });
+
+describe("twelve Sections, some of them empty", () => {
+  const twelve = [
+    "fundamentals", "training-optimization", "regularization", "architectures", "attention-transformers", "generative-models",
+    "representations-embeddings", "evaluation", "statistics-inference", "decision-search", "vision-imaging", "visualization-interaction",
+  ];
+  const spread: GraphNode[] = twelve.map((section, i) => ({ slug: `term-${i}`, name: `Term ${i}`, section, degree: 0 }));
+
+  it("gives one non-overlapping cluster to each Section that has Terms", () => {
+    const layout = layoutGraph(spread, [], twelve);
+    expect(layout.clusters.map((cluster) => cluster.section)).toEqual(twelve);
+    for (const a of layout.clusters) {
+      for (const b of layout.clusters) {
+        if (a.section < b.section) expect(distance(a.centre, b.centre)).toBeGreaterThan(a.radius + b.radius);
+      }
+    }
+  });
+
+  it("skips the empty ones and keeps the order of the rest", () => {
+    const populated = spread.filter((_, i) => i % 3 === 0);
+    const layout = layoutGraph(populated, [], twelve);
+    expect(layout.clusters.map((cluster) => cluster.section)).toEqual(populated.map((node) => node.section));
+  });
+
+  it("lays out an empty dictionary without failing", () => {
+    expect(layoutGraph([], [], twelve)).toMatchObject({ nodes: [], clusters: [], connections: [] });
+  });
+});

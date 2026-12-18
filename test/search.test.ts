@@ -156,9 +156,10 @@ describe("buildSearchIndex", () => {
     papers: [],
     formula: undefined,
     connectsTo: [],
+    spells: [],
     content: {
-      es: { short: `Corto ${name}`, definition: `Definición de [[${slug}|${name}]] con atención.`, intuition: "i", heardInTheWild: "h", avoid: undefined },
-      en: { short: `Short ${name}`, definition: `Definition of ${name}.`, intuition: "i", heardInTheWild: "h", avoid: undefined },
+      es: { short: `Corto ${name}`, definition: `Definición de [[${slug}|${name}]] con atención.`, intuition: "i", heardInTheWild: "h", check: undefined, avoid: undefined, replaces: [] },
+      en: { short: `Short ${name}`, definition: `Definition of ${name}.`, intuition: "i", heardInTheWild: "h", check: undefined, avoid: undefined, replaces: [] },
     },
   });
   const dictionary = { terms: [term("a", "Alpha"), term("b", "Beta")] } as unknown as Dictionary;
