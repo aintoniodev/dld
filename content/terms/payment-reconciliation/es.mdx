@@ -1,0 +1,28 @@
+---
+short: Casa cada pago que llega con el pedido que paga, para que el estado de cada pedido dependa del dinero recibido de verdad.
+replaces:
+  - "con pago por adelantado para que luego no dejen tirado al [organizador]"
+  - saber quién ha pagado de verdad
+  - cuadrar las transferencias con los pedidos
+---
+
+La payment reconciliation (cuadrar cada pago con su pedido) es el proceso de casar cada pago que llega con el pedido o la factura que liquida, y señalar lo que no encaja. Es la versión cotidiana de la conciliación bancaria de la contabilidad, en la que una empresa compara sus propios registros con el extracto del banco línea a línea. Cada pedido lleva una referencia única y un importe. Cuando entra dinero, la referencia identifica el pedido, se comprueba el importe y el pedido se marca como pagado una vez y solo una.
+
+Importa sobre todo cuando el pago no pasa por una pasarela que lo confirme sola, como con las transferencias o las apps de pago con el móvil, en las que una persona revisa los pagos que llegan y los confirma a mano. La referencia es lo que hace que el emparejamiento no sea ambiguo: sin ella, dos compradores que pagan el mismo importe el mismo día no se pueden distinguir. El paso de confirmar tiene que ser idempotente, es decir, confirmar dos veces el mismo pago debe dar el mismo resultado que confirmarlo una, y solo debe poder hacerlo quien esté autorizado a manejar el dinero.
+
+En una venta [[build-to-order|build-to-order]], la compra vale lo que vale el recuento de pedidos pagados. La reconciliación convierte «esta gente dijo que pagaría» en «estos pedidos están pagados», que es la cifra sobre la que el vendedor puede actuar sin riesgo.
+
+## Intuition
+
+Ir tachando nombres en la lista de una excursión del colegio a medida que cada familia entrega un sobre con el nombre del niño. Un sobre sin nombre va a otro montón hasta que alguien lo reclame.
+
+## Heard in the wild
+
+— A: Han entrado dos transferencias de 35 euros sin concepto. ¿De quién son?
+— B: Por eso la reconciliación necesita una referencia por pedido. Pon el código en la pantalla de pago.
+— A: ¿Y el botón de confirmar?
+— B: Idempotente y solo para staff. Un doble clic no puede contar dos veces.
+
+## Check
+
+Enseña a cada comprador una referencia de pago única con el importe exacto. Confirmar dos veces el mismo pago debe dejar igual el recuento de pagados, un pago sin referencia que coincida debe quedarse sin asignar, y solo el personal autorizado puede confirmar.

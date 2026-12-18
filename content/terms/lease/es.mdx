@@ -1,0 +1,28 @@
+---
+short: Derecho sobre un recurso compartido que dura un tiempo fijo y caduca solo si quien lo tiene no lo renueva.
+replaces:
+  - apartar la unidad unos minutos mientras paga
+  - una reserva que caduque sola
+  - los carritos abandonados bloquean el stock
+---
+
+Un lease (derecho sobre un recurso que caduca solo) es una concesión de un recurso que expira tras un plazo fijo salvo que quien lo tiene lo renueve. Gray y Cheriton lo propusieron en 1989 para las cachés de ficheros en sistemas distribuidos: un servidor deja que un cliente guarde una copia de un fichero durante unos segundos, y si el cliente se cae o deja de responder, el lease se agota y el servidor puede actuar sin tener noticias de él. Lo esencial es que la caducidad no necesita que nadie haga nada.
+
+La misma idea sirve para reservar existencias. Cuando un comprador empieza a pagar un artículo escaso, el sistema registra una reserva con hora de caducidad, y el artículo cuenta como ocupado hasta que el comprador paga o la reserva vence. La disponibilidad se calcula con las reservas vigentes más las ventas cerradas, así que una reserva vencida libera su unidad en cuanto pasa la hora, sin ninguna tarea de limpieza. Las reservas deben concederse de forma atómica frente al tope, para que dos compradores que se disputan la última unidad no se la lleven los dos. En una venta [[build-to-order|build-to-order]] con un número fijo de unidades, los leases mantienen el recuento fiel mientras los pedidos se terminan de pagar.
+
+Importa allí donde una reserva abandonada bloquearía a todos los demás: un asiento, una entrada, la última unidad de una tirada limitada. Sin caducidad, un carrito abierto bloquea el stock para siempre; sin concesión atómica, una avalancha vende más de lo que hay.
+
+## Intuition
+
+Dejar la toalla en una tumbona de una piscina donde retiran las toallas a los veinte minutos. Si vuelves a tiempo, la tumbona sigue siendo tuya; si te despistas, se la queda otro, sin que nadie tenga que discutir.
+
+## Heard in the wild
+
+— A: La venta dice agotado, pero solo han pagado catorce.
+— B: Carritos abandonados. Dale a cada reserva un lease de diez minutos y cuenta solo las vivas.
+— A: ¿Hace falta un cron para limpiarlas?
+— B: Qué va. Si la disponibilidad filtra por caducidad, las viejas dejan de contar solas.
+
+## Check
+
+Lanza a la vez más peticiones de reserva que unidades haya: deben salir bien exactamente tantas como unidades. Deja que una reserva caduque sin pagar: su unidad debe volver a estar disponible sin que se ejecute ninguna tarea programada.
