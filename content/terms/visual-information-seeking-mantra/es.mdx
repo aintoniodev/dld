@@ -1,0 +1,24 @@
+---
+short: La regla de diseño «primero el panorama, luego zoom y filtro, y el detalle a demanda» para pantallas con muchos elementos.
+replaces: ["tiene muchísimo texto, imáginate 60 [tarjetas de retirada]", "un muro de tarjetas", "que se vea el resumen y el resto al pulsar"]
+---
+
+El visual information-seeking mantra (la consigna de mostrar primero el conjunto y después el detalle) es la regla que Ben Shneiderman formuló en 1996 para interfaces con muchos elementos: primero el panorama, luego zoom y filtro, y el detalle a demanda. La pantalla enseña antes que nada la colección entera en forma compacta, para que se vean su tamaño, su forma y sus casos raros. Después quien la mira la acota, acercándose a una zona o filtrando lo que no le interesa. Solo entonces se abre un elemento completo, normalmente con un toque o un clic.
+
+Shneiderman la enunció en un artículo que clasifica las visualizaciones por tipo de dato y por tarea, y la rodeó de otras tareas: relacionar elementos, guardar un historial de acciones y extraer subconjuntos. La consigna va mucho más allá de los gráficos. Un feed (lista de publicaciones en orden), una lista de tarjetas o una clasificación la cumplen cuando cada fila es un resumen compacto y el texto completo queda a un toque. Funciona junto a la [[progressive-disclosure|progressive disclosure]], que aplaza del mismo modo los controles y las opciones, y a los [[glyph|glyphs]], que condensan un registro en una marca pequeña para el panorama.
+
+Importa porque el orden contrario falla en cuanto la colección crece. Una lista que muestra cada elemento entero se lee bien con cinco y se convierte en un muro con sesenta: no se ve qué hay, no se pueden comparar elementos ni encontrar el que se busca. Dejar el detalle para el final mantiene legible el panorama sea cual sea el tamaño.
+
+## Intuition
+
+Mirar una ciudad desde un mirador, bajar luego a un barrio y llamar por fin a una sola puerta. Eliges bien la puerta porque antes has visto la ciudad entera.
+
+## Heard in the wild
+
+— A: Cada tarjeta suelta la nota entera. Con sesenta, la lista es una maratón de scroll.
+— B: Panorama primero: nombre, fecha y una línea. La nota completa, al tocar.
+— A: Y mete un filtro por parada, o nadie encuentra la suya.
+
+## Check
+
+Rellena la lista con 60 elementos. Ninguna tarjeta puede pasar de tres líneas, al menos cinco tarjetas deben caber en una pantalla de móvil y el texto completo debe abrirse con un toque.

@@ -1,0 +1,7 @@
+name: Parimutuel betting
+section: decision-search
+papers: [parimutuel-betting-markets-racetracks-and-lotteries]
+sources:
+  - title: Parimutuel betting (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Parimutuel_betting
+formula: 'o_k = \frac{(1 - t)\,P}{P_k}'

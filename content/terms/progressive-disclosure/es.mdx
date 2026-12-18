@@ -1,0 +1,24 @@
+---
+short: Muestra primero solo las opciones y explicaciones esenciales, y descubre las avanzadas o poco usadas cuando la persona las pide.
+replaces: ["demasiado texto de entrada", "las reglas ocupan toda la pantalla", "que el detalle salga solo si lo pido", "esconder lo avanzado"]
+---
+
+La progressive disclosure (revelar la información por capas, a petición) es una técnica de interfaz que muestra solo las pocas opciones y explicaciones que necesita la mayoría, y lleva todo lo demás a un segundo paso que se abre a petición. La primera capa contiene lo esencial; un botón de «más», una fila que se despliega, un enlace de «avanzado» o una segunda pantalla guardan el resto. El artículo de Jakob Nielsen de 2006 para el Nielsen Norman Group la presenta como una forma de mantener sencilla la pantalla principal apartando a un paso las funciones poco usadas, para que quien llega aprenda antes la interfaz y se equivoque menos.
+
+Plantea dos preguntas de diseño: qué elementos van en la primera capa y lo claro que está el camino a la segunda. Acertar con el reparto exige datos sobre lo que la gente usa de verdad, y Nielsen desaconseja pasar de dos capas, porque en las más profundas la gente se pierde. Es la versión para interfaces del [[visual-information-seeking-mantra|visual information-seeking mantra]], que aplaza igual el detalle cuando se muestran datos, y evita que las funciones exteriores abarroten el [[core-loop|core loop]].
+
+Importa porque cada opción visible y cada párrafo de explicación compiten por la atención. Una pantalla que se abre con un bloque de reglas se salta, no se lee. Llevar las reglas detrás de un toque, con una línea breve a la vista, mantiene la pantalla usable para quien llega sin esconder nada a quien ya la conoce.
+
+## Intuition
+
+Un restaurante que pone en la mesa una carta corta de platos y trae la de vinos solo si alguien la pide. Casi nadie necesita la segunda carta, y quien la quiere la tiene al momento.
+
+## Heard in the wild
+
+— A: La pantalla de apuestas abre con ocho líneas de reglas antes de los botones.
+— B: Progressive disclosure: una línea y un enlace pequeño de «cómo funciona».
+— A: Vale, pero que el enlace se vea, o las reglas simplemente desaparecen.
+
+## Check
+
+Abre cada pantalla desde cero: no puede haber más de dos líneas de explicación a la vista antes de tocar nada. Toda explicación más larga debe quedar detrás de un control bien rotulado que la abra con un solo toque.

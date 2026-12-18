@@ -1,0 +1,24 @@
+---
+short: Construir los logros de un juego como metas con nombre cuya condición, progreso y recompensa el jugador puede ver.
+replaces: ["lo refrasearía a logros o algo así, y los pondría más claro", "títulos que nadie entiende", "no se sabe cómo se consigue", "insignias sin explicación"]
+---
+
+El achievement design (diseño de logros con condición visible) es el oficio de construir logros: metas con nombre, aparte del objetivo principal de un juego, que el jugador desbloquea al cumplir una condición declarada. Juho Hamari y Veikko Eranti describen cada logro en tres partes: un elemento que le da nombre y lo muestra al jugador, una lógica que decide cuándo se ha conseguido y una recompensa, que muchas veces es solo la insignia o unos puntos. El buen diseño hace legibles las tres, de modo que el jugador ve qué tiene que hacer, cuánto le falta y qué se lleva.
+
+Los logros se colocan encima del [[core-loop|core loop]] como una capa exterior. Llevan al jugador hacia partes del juego que se saltaría, premian la habilidad o guardan momentos que merece la pena enseñar. Su estado es [[derived-state|derived state]]: el sistema lo calcula a partir de lo que hizo el jugador, así que nunca lo elige él en un menú. Lo habitual es mostrar cada logro como conseguido, como progreso parcial, del tipo tres de cinco, o como pendiente.
+
+Los logros importan porque una recompensa vaga no funciona como meta. Una condición oculta o sin explicar deja al jugador adivinando, y una lista de títulos ingeniosos sin regla escrita se lee como ruido. Hamari y Eranti construyeron su marco para comparar y evaluar conjuntos de logros entre juegos, y da a los diseñadores una lista breve para cada uno: cómo se llama, qué lo consigue y qué da.
+
+## Intuition
+
+La banda de insignias de un scout, con el requisito impreso junto a cada hueco vacío. Se ve de un golpe qué insignias tiene, cuáles lleva a medias y qué pide la siguiente.
+
+## Heard in the wild
+
+— A: Nadie mira la pantalla de títulos. No se sabe cómo se consigue ninguno.
+— B: Conviértelos en logros: cada uno con su regla y un contador de progreso.
+— A: Y nada de elegirlos a mano. Los da el sistema o no valen nada.
+
+## Check
+
+Cada logro debe mostrar su condición antes de conseguirse y uno de tres estados: conseguido, progreso como n de m, o pendiente. Un logro sin condición declarada no pasa la prueba.

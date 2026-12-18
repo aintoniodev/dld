@@ -1,0 +1,24 @@
+---
+short: Un valor que una app calcula a partir de datos que ya tiene, en lugar de guardarlo aparte o dejar que el usuario lo elija.
+replaces: ["no tendría que ser algo seleccionable", "esto debería salir solo", "el usuario elige algo que el sistema ya sabe", "dos sitios dicen cosas distintas"]
+---
+
+El derived state (valor calculado a partir de otros datos) es cualquier valor que una interfaz calcula a partir de los datos que ya tiene, en lugar de guardarlo como un valor propio. Un total sacado de una lista, una posición sacada de las puntuaciones o un título ganado con el historial de un jugador son valores derivados. Los datos de origen son el único sitio donde vive la verdad; el valor derivado se recalcula cada vez que esos datos cambian, así que nunca puede contradecirlos. La documentación de Svelte nombra el concepto tal cual y le da su propia declaración, y las guías de React y Redux dan el mismo consejo con otras palabras: no guardes lo que puedes calcular.
+
+Lo contrario es el redundant state (una copia guardada que hay que actualizar a mano), que se desajusta la primera vez que se olvida una actualización. En un producto, el mismo error aparece como un control que deja al usuario elegir un valor que el sistema podría deducir, como escoger su propia insignia o su posición. Entonces el valor elegido y el real pueden no coincidir, y la pantalla carga con un selector que no necesita.
+
+El derived state importa porque quita de golpe una familia de errores y un trozo de interfaz. Cuando un valor se puede calcular, el diseño limpio lo muestra y no ofrece nada para cambiarlo. Los logros, en el sentido del [[achievement-design|achievement design]], son un caso típico: el jugador los gana y el sistema los muestra.
+
+## Intuition
+
+La cuenta de un restaurante cuyo total sale de sumar los platos, no de lo que apunte el camarero. Si cambias un plato, el total cambia con él; nadie puede escribir otra cifra.
+
+## Heard in the wild
+
+— A: Hay un desplegable donde el usuario elige su título, y un proceso que también le asigna uno.
+— B: Dos fuentes de verdad. Haz el título derived state y fuera el desplegable.
+— A: El perfil lo sigue enseñando. Solo que ya no se puede editar.
+
+## Check
+
+Busca en la interfaz cualquier control que fije el valor derivado: no debe quedar ninguno. El valor debe seguir mostrándose, y al cambiar los datos de origen debe actualizarse sin hacer nada más.
