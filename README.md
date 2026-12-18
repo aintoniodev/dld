@@ -17,6 +17,9 @@ Created in [T3 Code](https://t3.codes).
 | `pnpm validate`  | Validates `content/` and prints every error                                                    |
 | `pnpm embed`     | Computes the embedding of every Term that is new or changed and writes `content/embeddings.json`. Loads a model (about 34 MB, downloaded on first run), so run it by hand after changing a Term; `pnpm validate` fails until you do |
 | `pnpm suggest`   | Lists the most similar Term pairs that are not Connections yet, for the Editor to review. Suggestions never become Connections |
+| `pnpm neighbors` | `--query-file <json> [--k 8]`: for each `{name, definition}`, the k nearest Terms by cosine, each with `n`, the number of Spells that cast it. Loads the model; prints JSON. See `docs/agents/spell-tools.md` |
+| `pnpm rank`      | `--pool-file <json> [--c 1.4142] [--lambda 0.7] [--size k]`: scores candidate Terms (relevance plus an exploration bonus for rarely cast Terms) and picks by maximal marginal relevance. Prints JSON |
+| `pnpm concentration` | How concentrated the Spells' casts are on a few Terms: the share held by the most-cast 10%, flagged above 0.5. Prints JSON |
 | `pnpm typecheck` | Type-checks the TypeScript                                                                     |
 | `pnpm test`      | Vitest: the content module                                                                     |
 | `pnpm test:e2e`  | Builds the site from the fixture dictionary in `test/fixtures/e2e/` (not `content/`) and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken, or `E2E_BASE_URL=https://aintonio.dev` to test the live site |
@@ -26,7 +29,7 @@ Created in [T3 Code](https://t3.codes).
 - `content/`: the dictionary's files. Only `src/content/` reads them.
 - `docs/examples/`: reference entries the style guide points to. They are not part of the dictionary.
 - `test/fixtures/`: sample dictionaries for tests. `valid/` is a small one for the content tests; `e2e/` is the fuller one the Playwright specs build the site from.
-- `src/content/`: the content module (`loadDictionary`: Terms, Papers, Spells), the embeddings module (hashes, nearest neighbours; pure) and the validation CLI. `scripts/` holds `pnpm embed` and `pnpm suggest`.
+- `src/content/`: the content module (`loadDictionary`: Terms, Papers, Spells), the embeddings module (hashes, nearest neighbours; pure) and the validation CLI. `src/content/spell-tools.ts` holds the math of `pnpm neighbors`, `pnpm rank` and `pnpm concentration`. `scripts/` holds the CLIs.
 - `src/site/`: what the site does with the Dictionary: loading it for the build (`dictionary.ts`), rendering prose and formulas (`prose.ts`), UI strings (`i18n.ts`).
 - `src/site/agent-export.ts`: the export for coding agents, served at `/llms.txt` and `/data/terms.json` (ADR 0007).
 - `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
