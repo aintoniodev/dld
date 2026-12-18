@@ -1,0 +1,3 @@
+interface:
+  display_name: "Add Spell"
+  short_description: "Turn an op-spells run into a Spell and its Terms, in one PR for Review"

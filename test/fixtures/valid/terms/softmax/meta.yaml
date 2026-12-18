@@ -1,3 +1,8 @@
 name: Softmax
 section: fundamentals
 papers: [attention-is-all-you-need]
+sources:
+  - title: Softmax function
+    url: https://en.wikipedia.org/wiki/Softmax_function
+  - title: PyTorch documentation, torch.nn.Softmax
+    url: https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html

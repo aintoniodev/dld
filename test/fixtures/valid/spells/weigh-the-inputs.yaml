@@ -1,0 +1,9 @@
+name: Weigh the inputs
+problem:
+  en: A model has to focus on the inputs that matter and ignore the rest.
+  es: Un modelo tiene que centrarse en las entradas que importan e ignorar el resto.
+vague:
+  - que mire lo importante
+  - más foco
+terms: [attention, softmax]
+cast: 2026-12-17

@@ -15,18 +15,23 @@ export interface MarkdownTerm {
   formula: string | undefined;
   /** One line per speaker. */
   heardInTheWild: string;
+  check: string | undefined;
   avoid: string | undefined;
   connectsTo: { slug: string; name: string }[];
   papers: { title: string; year: number; url: string }[];
+  /** Sources that are not Papers. */
+  sources: { title: string; url: string }[];
 }
 
 export interface MarkdownLabels {
   intuition: string;
   formula: string;
   heardInTheWild: string;
+  check: string;
   avoid: string;
   connectsTo: string;
   papers: string;
+  sources: string;
   siteTitle: string;
 }
 
@@ -46,12 +51,16 @@ export function termToMarkdown(term: MarkdownTerm, labels: MarkdownLabels): stri
     .filter(Boolean)
     .join("\n\n");
   blocks.push(`## ${labels.heardInTheWild}\n\n${dialogue}`);
+  if (term.check) blocks.push(`## ${labels.check}\n\n${term.check.trim()}`);
   if (term.avoid) blocks.push(`## ${labels.avoid}\n\n${term.avoid.trim()}`);
   if (term.connectsTo.length > 0) {
     blocks.push(`## ${labels.connectsTo}\n\n${term.connectsTo.map((other) => `- [[${other.slug}|${other.name}]]`).join("\n")}`);
   }
   if (term.papers.length > 0) {
     blocks.push(`## ${labels.papers}\n\n${term.papers.map((paper) => `- [${paper.title}](${paper.url}) (${paper.year})`).join("\n")}`);
+  }
+  if (term.sources.length > 0) {
+    blocks.push(`## ${labels.sources}\n\n${term.sources.map((source) => `- [${source.title}](${source.url})`).join("\n")}`);
   }
   return `${blocks.join("\n\n")}\n`;
 }

@@ -1,5 +1,8 @@
 ---
 short: "Measures how surprised a language model is by a text: the exponential of its average negative log-probability per token."
+replaces:
+  - how well it predicts text
+  - is the model surprised
 ---
 
 Perplexity scores a language model by how well it predicts a text it did not train on. The model reads the text one token at a time and, at each position, gives a probability to the token that actually comes next. Perplexity takes the average of the negative logarithms of those probabilities, which is the cross-entropy [[loss-function|loss]], and raises e to that power. A lower number means the model found the text less surprising.
@@ -16,6 +19,10 @@ Guessing how a friend will finish their sentences. With someone you know well, y
 
 — A: Train perplexity keeps dropping, but validation perplexity has been rising since epoch three.
 — B: Textbook overfitting. Keep the checkpoint with the best validation number and stop there.
+
+## Check
+
+Score two models on the same held-out text with the same tokenizer; the lower number must also read better.
 
 ## Avoid
 

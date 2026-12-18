@@ -17,6 +17,8 @@ export interface UiStrings {
   mainNavigation: string;
   dictionary: string;
   papers: string;
+  /** Heading of a Term's non-Paper sources (standards, documentation, books). */
+  sources: string;
   paper: string;
   readPaper: string;
   terms: string;
@@ -50,8 +52,12 @@ export interface UiStrings {
   next: string;
   intuition: string;
   heardInTheWild: string;
+  /** Heading of a Term's Check; "Check" in both languages, as it is in the files. */
+  check: string;
   avoid: string;
   connectsTo: string;
+  /** Heading of the Spells a Term is cast in; "Spells" in both languages. */
+  spells: string;
   searchLabel: string;
   searchPlaceholder: string;
   searchResultsLabel: string;
@@ -92,6 +98,7 @@ export const UI: Record<Lang, UiStrings> = {
     dictionary: "Diccionario",
     paper: "Artículo",
     papers: "Artículos",
+    sources: "Fuentes",
     readPaper: "Leer el artículo",
     terms: "Términos",
     authors: "Autores",
@@ -124,8 +131,10 @@ export const UI: Record<Lang, UiStrings> = {
     next: "Término siguiente",
     intuition: "Intuición",
     heardInTheWild: "Se oye por ahí",
+    check: "Check",
     avoid: "Ojo con",
     connectsTo: "Conecta con",
+    spells: "Spells",
     searchLabel: "Buscar términos",
     searchPlaceholder: "Por nombre o definición",
     searchResultsLabel: "Resultados de la búsqueda",
@@ -155,6 +164,7 @@ export const UI: Record<Lang, UiStrings> = {
     dictionary: "Dictionary",
     paper: "Paper",
     papers: "Papers",
+    sources: "Sources",
     readPaper: "Read the Paper",
     terms: "Terms",
     authors: "Authors",
@@ -187,8 +197,10 @@ export const UI: Record<Lang, UiStrings> = {
     next: "Next Term",
     intuition: "Intuition",
     heardInTheWild: "Heard in the wild",
+    check: "Check",
     avoid: "Avoid",
     connectsTo: "Connects to",
+    spells: "Spells",
     searchLabel: "Search Terms",
     searchPlaceholder: "By name or definition",
     searchResultsLabel: "Search results",

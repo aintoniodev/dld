@@ -15,6 +15,8 @@ Created in [T3 Code](https://t3.codes).
 | `pnpm build`     | Builds the static site into `dist/`. Fails if the content has validation errors.               |
 | `pnpm preview`   | Serves `dist/` with the real Worker (`wrangler dev`), like the deployed site. Run `pnpm build` first |
 | `pnpm validate`  | Validates `content/` and prints every error                                                    |
+| `pnpm embed`     | Computes the embedding of every Term that is new or changed and writes `content/embeddings.json`. Loads a model (about 34 MB, downloaded on first run), so run it by hand after changing a Term; `pnpm validate` fails until you do |
+| `pnpm suggest`   | Lists the most similar Term pairs that are not Connections yet, for the Editor to review. Suggestions never become Connections |
 | `pnpm typecheck` | Type-checks the TypeScript                                                                     |
 | `pnpm test`      | Vitest: the content module                                                                     |
 | `pnpm test:e2e`  | Builds the site from the fixture dictionary in `test/fixtures/e2e/` (not `content/`) and runs the Playwright tests against it through `wrangler dev` (run `pnpm exec playwright install chromium` once). Set `E2E_PORT` if 4327 is taken, or `E2E_BASE_URL=https://aintonio.dev` to test the live site |
@@ -24,8 +26,9 @@ Created in [T3 Code](https://t3.codes).
 - `content/`: the dictionary's files. Only `src/content/` reads them.
 - `docs/examples/`: reference entries the style guide points to. They are not part of the dictionary.
 - `test/fixtures/`: sample dictionaries for tests. `valid/` is a small one for the content tests; `e2e/` is the fuller one the Playwright specs build the site from.
-- `src/content/`: the content module (`loadDictionary`) and the validation CLI.
+- `src/content/`: the content module (`loadDictionary`: Terms, Papers, Spells), the embeddings module (hashes, nearest neighbours; pure) and the validation CLI. `scripts/` holds `pnpm embed` and `pnpm suggest`.
 - `src/site/`: what the site does with the Dictionary: loading it for the build (`dictionary.ts`), rendering prose and formulas (`prose.ts`), UI strings (`i18n.ts`).
+- `src/site/agent-export.ts`: the export for coding agents, served at `/llms.txt` and `/data/terms.json` (ADR 0007).
 - `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
 - `worker/`: the Cloudflare Worker (`worker/index.ts`), configured by `wrangler.jsonc`.
 - `src/graph/`: the 3D graph and Term panel (React + Three.js, ADR 0006). `layout3d.ts` (positions, radii, Section clusters, a Term's 1-hop `neighbourhood`) and `camera3d.ts` (orbit camera, projection, picking) are pure; `scene.ts` draws a layout with Three.js and `GraphCanvas.tsx` mounts it (also meant for the small graph on Term pages); Three.js loads as its own chunk. `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); URL state (`?term=`, `?q=`) lives in `src/site/url-state.ts`. Built from `/data/<lang>.json` (`src/pages/data/`).

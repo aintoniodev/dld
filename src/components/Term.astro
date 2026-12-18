@@ -19,6 +19,7 @@ const blocks = selectTermBlocks(
   buildTermBlocks(term, lang, {
     termsBySlug,
     papersBySlug,
+    spellsBySlug: new Map(),
     termHref: (slug) => `#${slug}`,
     paperHref: (slug) => paperPageHref(lang, slug),
   }),
