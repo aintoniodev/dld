@@ -1,0 +1,33 @@
+---
+short: Gathers estimates from experts in anonymous rounds, feeding back a summary of the group's answers each time, until they settle.
+replaces:
+  - ask everyone separately first
+  - not just add to it, but learn from it
+  - get a second opinion without groupthink
+  - let it revise after seeing the others
+  - the loudest voice wins
+---
+
+The Delphi method is a way to pool expert judgment without a meeting. Each expert answers a questionnaire alone. A coordinator summarises the answers, usually as the median and the spread, together with the reasons given for the most extreme views, and sends the summary back. The experts revise their answers in a new round, knowing the group's position but not who said what. After a few rounds the answers usually move closer, and the median of the last round is the group's estimate. Dalkey and Helmer, at the RAND Corporation, reported an early experiment in a 1962 memorandum, in which a small panel estimated a military quantity over several rounds of questionnaires.
+
+It sits among methods for drawing out judgments under uncertainty. Its three features are anonymity, controlled feedback and statistical aggregation. Anonymity removes the pull of a senior voice or of the first number spoken, a form of [[anchoring|anchoring]]. Controlled feedback lets people learn from the others' arguments without open debate. Aggregation keeps dissent visible instead of forcing agreement.
+
+Machine learning papers use it to build expert-agreed criteria, label taxonomies and evaluation rubrics, and for forecasting. The same pattern, an independent first round followed by revision against shared feedback, appears when several models or annotators answer separately before seeing one another. Agreement is not accuracy: a panel can converge on a wrong answer, and a coordinator who chooses what to feed back can steer it.
+
+## Intuition
+
+Tasting wine blind with friends. Everyone writes a score on a card, the host reads out the average and the reasons behind the oddest scores, and everyone may change their card before the final count. Nobody knows whose card said what.
+
+## Heard in the wild
+
+— A: If the agent reads the dictionary first, it just copies it.
+— B: Run it like Delphi: a blind first round, the dictionary as feedback, then one revision.
+— A: And every change between rounds gets a one-line reason, or it doesn't count.
+
+## Check
+
+Keep each round's answers on record. The first round must be complete before any feedback is visible, and every answer that changes between rounds must carry a written reason. Report the spread of answers in each round.
+
+## Avoid
+
+Calling any group survey "a Delphi". Without anonymity, several rounds and controlled feedback between them, it is a plain poll.

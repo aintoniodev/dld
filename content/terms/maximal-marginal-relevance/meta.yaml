@@ -1,0 +1,4 @@
+name: Maximal marginal relevance
+section: decision-search
+papers: [the-use-of-mmr-diversity-based-reranking-for-reordering-documents-and-producing-summaries]
+formula: '\arg\max_{D_i \in R \setminus S} \left[ \lambda \, \mathrm{Sim}_1(D_i, Q) - (1 - \lambda) \max_{D_j \in S} \mathrm{Sim}_2(D_i, D_j) \right]'

@@ -1,0 +1,3 @@
+name: Hypothetical document embeddings
+section: representations-embeddings
+papers: [precise-zero-shot-dense-retrieval-without-relevance-labels]

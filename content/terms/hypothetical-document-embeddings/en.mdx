@@ -1,0 +1,33 @@
+---
+short: Retrieves documents by embedding an invented answer written by a language model, instead of embedding the short query itself.
+replaces:
+  - search with the draft instead of the question
+  - the query looks nothing like the documents
+  - use my own guess to find the matches
+  - learn from it, not just add to it
+---
+
+Hypothetical document embeddings, or HyDE, is a retrieval method that searches with an invented answer rather than with the question. Given a query, an instruction-following language model writes a short passage that would answer it. It may contain wrong facts. An encoder turns the passage into an embedding, a vector of numbers that places similar texts close together, and the system returns the real documents nearest to that vector. Gao and colleagues proposed it in 2022, sampling several passages and averaging their vectors with the query's.
+
+HyDE belongs to dense retrieval, where queries and documents are compared as vectors instead of by shared words. The language model supplies the shape of a good answer, and an encoder trained without labels, only to pull related texts together, supplies the sense of closeness. The compressed vector tends to lose the invented details and keep the topic and the form. The retrieved list is often reranked afterwards, for example with [[maximal-marginal-relevance|maximal marginal relevance]] to drop near-duplicates.
+
+It matters because a question and its answer look different: a short query shares few words and little structure with the document that answers it. Writing the answer first moves the search into the space where documents live. Without any labelled data, the paper reports clear gains over the same encoder searched with raw queries, and results close to retrievers fine-tuned on labels. It fails when the language model knows nothing about the topic and writes a passage that points the wrong way.
+
+## Intuition
+
+Looking for a book in a library by first sketching the cover and blurb you expect, then walking to the shelf whose books look most like your sketch. The sketch can get details wrong; it only has to resemble the right books.
+
+## Heard in the wild
+
+— A: Querying the glossary with the user's prompt returns junk. Prompts don't look like entries.
+— B: Do HyDE: let the agent draft its own entries first, then embed the drafts.
+— A: And if a draft is wrong?
+— B: Fine, as long as it's wrong in the right shape. It only has to land near the real entry.
+
+## Check
+
+Take a set of queries with known relevant documents and compare recall in the top ten when searching with the raw query and with the generated passage; the passage search must score at least as high. Log the text actually embedded and confirm it is the passage, not the query.
+
+## Avoid
+
+Treating the hypothetical passage as "the answer". It is only a search key and is thrown away; what the user gets is the real documents it retrieves.

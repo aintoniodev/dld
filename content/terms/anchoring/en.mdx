@@ -1,0 +1,33 @@
+---
+short: Estimating a quantity by starting from a value seen first, even an irrelevant one, and adjusting away from it too little.
+replaces:
+  - it only copies what it was shown
+  - the first number sticks
+  - don't let it limit itself to what's already there
+  - it gets boxed in by the examples
+  - think for itself before looking
+---
+
+Anchoring is the bias in which a value seen before a judgment pulls the judgment towards it. A person starts from that value, the anchor, and adjusts up or down, but stops too soon, so the final estimate stays close to where it began. Tversky and Kahneman described it in 1974 as one of three heuristics people rely on under uncertainty. In one of their experiments a wheel of fortune that stopped at 10 or at 65 shifted people's estimates of the share of African countries in the United Nations: the median answers were 25 and 45.
+
+It belongs to the study of judgment and decision making, beside the availability and representativeness heuristics. The anchor can be handed over, as with the wheel, or produced by the person, as with a partial calculation. People asked to estimate in a few seconds the product of the numbers from one to eight gave much larger answers when the product was written starting from eight, and both groups fell far short of the true value. Later work found the effect in prices, court sentences and expert forecasts.
+
+For anyone who runs experiments or reads them, anchoring explains why the first number in the room matters: a baseline shown first, a default setting, a previous estimate. Elicitation methods guard against it by collecting independent judgments before anyone sees the others, as the [[delphi-method|Delphi method]] does. Language models show a similar pull, copying the form and the values of examples placed in their prompt.
+
+## Intuition
+
+Haggling at a flea market after the seller names a price. Even when you know it is absurd, your counteroffer lands closer to it than it would have if you had never heard it.
+
+## Heard in the wild
+
+— A: I showed the agent our dictionary first, and it only proposed terms already in it.
+— B: Anchoring. Have it write its own list blind and save it, then show the dictionary.
+— A: And after that the dictionary can only add or drop terms, each with a reason.
+
+## Check
+
+Record the independent answer before the anchor is shown, and the revised answer after. In the trace, the independent answer must be written before the first read of the anchor, and changing the anchor across runs must leave the independent answers unchanged.
+
+## Avoid
+
+Mixing it up with "anchors" or "anchor boxes" in object detection, which are preset reference boxes a detector refines. Here an anchor is a starting value that biases a judgment.
