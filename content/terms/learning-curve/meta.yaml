@@ -1,0 +1,4 @@
+name: Learning curve
+section: evaluation
+papers: [deep-learning-scaling-is-predictable-empirically]
+formula: '\varepsilon(N) \approx \alpha \, N^{-\beta} + \gamma'

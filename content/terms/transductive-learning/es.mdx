@@ -1,0 +1,32 @@
+---
+short: Predice etiquetas para un conjunto fijo de entradas de prueba sin etiquetar que ya ve al entrenar, en vez de aprender una regla general.
+replaces:
+  - no tenemos etiquetas del lote nuevo
+  - nadie puede etiquetar esto
+  - usar los datos nuevos sin etiquetas
+  - qué ejemplos le pedimos
+---
+
+El transductive learning (aprender solo para unas entradas concretas que ya se conocen) predice etiquetas para un conjunto determinado de entradas sin etiquetar, y las ve mientras aprende. Recibe un conjunto de entrenamiento etiquetado más las entradas de prueba sin etiquetas, y devuelve una etiqueta para cada una de esas entradas, no una función general. El inductive learning (aprender una regla válida para cualquier entrada futura), que es el caso habitual, saca una regla del conjunto de entrenamiento y la aplica a lo que llegue después.
+
+Vapnik lo defendió con un principio: si solo necesitas respuestas en ciertos puntos, no resuelvas antes el problema general, que es más difícil. La disposición de las entradas de prueba, como sus grupos o los huecos entre ellos, puede orientar por dónde pasa la frontera de decisión. La transductive support vector machine (máquina de vectores de soporte que usa también los datos de prueba) de Joachims coloca la frontera por las zonas donde hay pocas entradas de prueba. El artículo «Learning by Transduction», de Gammerman, Vovk y Vapnik, añadió una medida de confianza a cada una de esas predicciones. Los métodos sobre grafos suelen ser transductivos: todos los nodos están en el grafo durante el entrenamiento y solo algunos llevan etiqueta.
+
+Los artículos hablan de «transductive setting» cuando las entradas de prueba están disponibles al entrenar, y sus resultados no se pueden comparar directamente con los inductivos. La idea también sirve para adaptarse a un lote nuevo que nadie puede etiquetar: ese lote sin etiquetas es el único contexto disponible. El [[test-time-adaptation|test-time adaptation]] es un pariente cercano que ajusta un modelo ya entrenado a medida que llegan entradas de prueba sin etiquetar.
+
+## Intuition
+
+Organizar las mesas de una boda cuando ya tienes la lista de invitados. Colocas a esas personas en concreto, fijándote en quién viene con quién, en vez de inventar reglas para cualquier invitado que pudiera aparecer.
+
+## Heard in the wild
+
+— A: El lote nuevo no tiene etiquetas y nadie nos las va a dar. ¿Nos quedamos con el modelo viejo?
+— B: Hazlo transductivo. Entrena con las etiquetas viejas y las entradas del lote nuevo; sus clusters algo te cuentan.
+— A: Pues hay que decirlo en el paper, o los revisores nos compararán con números inductivos.
+
+## Check
+
+Comprueba que el método lee las entradas de prueba sin etiquetar al ajustarse y no usa ninguna etiqueta de prueba. Compáralo con una línea base inductiva entrenada con los mismos datos etiquetados.
+
+## Avoid
+
+Llamarlo «active learning al revés». El active learning elige qué entradas debe etiquetar alguien; el transductive learning no pide ninguna etiqueta y usa las propias entradas de prueba sin etiquetar como contexto.

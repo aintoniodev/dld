@@ -1,0 +1,4 @@
+name: Bayes error
+section: evaluation
+papers: [is-the-performance-of-my-deep-network-too-good-to-be-true]
+formula: '\varepsilon^{*} = \mathbb{E}_{x}\left[ 1 - \max_{y} p(y \mid x) \right]'

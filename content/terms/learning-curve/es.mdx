@@ -1,0 +1,31 @@
+---
+short: Gráfica del error de un modelo en datos reservados frente a la cantidad de datos de entrenamiento, para estimar cuánto ayudarían más datos.
+replaces:
+  - ¿cuántos datos más necesitamos?
+  - ¿ayudarán más ejemplos?
+  - ¿merece la pena etiquetar más?
+---
+
+Una learning curve (curva del error frente a la cantidad de datos) representa el error de un modelo en datos reservados frente al número de ejemplos de entrenamiento. Para dibujarla, se entrena el mismo modelo con subconjuntos cada vez mayores, por ejemplo una décima parte, la mitad y todos los datos, y se mide el error de test en cada tamaño. La curva suele bajar rápido al principio y luego aplanarse. También se llama así a la pérdida frente a los pasos de entrenamiento, pero esa es una curva de entrenamiento; aquí se trata del tamaño de los datos.
+
+Hestness y sus coautores mostraron en 2017 que, en modelos de [[deep-learning|deep learning]] para traducción, modelado del lenguaje, clasificación de imágenes y reconocimiento de voz, el tramo central de la curva sigue una ley de potencias: en escala logarítmica en ambos ejes, el error frente al tamaño de los datos es casi una recta, y los modelos mejores bajan la recta sin cambiar su pendiente. Antes de ese tramo hay una zona con pocos datos en la que el modelo apenas mejora el azar; después, el error se estanca en un suelo irreducible, a menudo cerca del [[bayes-error|Bayes error]]. Las scaling laws (leyes de escala del error con datos, tamaño y cómputo) llevan la misma idea al tamaño del modelo y al cómputo, y los ajustan juntos para planificar grandes entrenamientos.
+
+Responde a una pregunta práctica: ¿ayudarán más datos, y cuánto? Ajustar a los puntos medidos una ley de potencias más un suelo y prolongarla predice los datos necesarios para llegar a un error objetivo. La extrapolación es frágil: los puntos con pocos datos tienen ruido, el suelo cuesta de fijar y las curvas pueden torcerse, así que una previsión lejos del rango medido necesita barras de error anchas.
+
+## Intuition
+
+Aprender un idioma y apuntar la nota del examen al final de cada mes de clases. Los primeros meses dan saltos grandes y los siguientes, avances pequeños, y lo que se van encogiendo esos avances te dice más o menos cuánto falta para llegar a un nivel.
+
+## Heard in the wild
+
+— A: Con doce datasets estamos en un error de 5. ¿Cuántos más para llegar a 3?
+— B: Ajusta la learning curve. Se aplana cerca de 4,5; ni con todos los datos del mundo llegamos a 3.
+— A: Entonces la palanca no son más datos. Hacen falta mejores entradas.
+
+## Check
+
+Entrena con subconjuntos anidados de al menos cinco tamaños repartidos en escala logarítmica, con repeticiones. Ajusta una ley de potencias con suelo y comprueba que predice un tamaño mayor reservado antes de fiarte de cualquier extrapolación.
+
+## Avoid
+
+Llamar «learning curve» a la gráfica de pérdida frente a pasos cuando se discute sobre datos. Esa gráfica muestra el avance del entrenamiento; la learning curve varía la cantidad de datos.

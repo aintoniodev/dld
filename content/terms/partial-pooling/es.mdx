@@ -1,0 +1,33 @@
+---
+short: Estima el valor de cada grupo mezclando sus propios datos con la media de todos los grupos, y se fía menos de los grupos pequeños.
+replaces:
+  - la regla cambia en cada caso
+  - aprender de los otros casos
+  - para este no hay datos suficientes
+  - tirar de grupos parecidos
+---
+
+El partial pooling (estimar cada grupo acercándolo a la media común) calcula una cantidad para cada uno de varios grupos, como colegios, comarcas o clientes, y atrae la estimación propia de cada grupo hacia la media de todos. Un grupo con muchos datos se queda cerca de su propia media; uno con pocos se desplaza más hacia la media general. Cuánto se mueve cada uno depende de dos dispersiones: el ruido dentro del grupo y la variación real entre grupos. Si los grupos son de verdad muy distintos, se prestan poco entre sí.
+
+Queda entre dos extremos. El no pooling (ajustar cada grupo por separado) sobreajusta los grupos pequeños. El complete pooling (un único valor para todos) pasa por alto diferencias reales. Un modelo jerárquico, o multinivel, produce partial pooling porque trata los valores de los grupos como extracciones de una distribución compartida. El empirical Bayes (estimar la distribución a priori con los propios datos) es una forma de ajustarlo: se estima esa distribución compartida a partir de los datos y luego se usa como a priori de cada grupo. El estimador de James-Stein es el caso clásico. El enfoque bayesiano completo va un paso más allá y pone también un a priori sobre la distribución compartida. El artículo de Gelman de 2006 sobre modelos multinivel compara los tres ajustes uno al lado del otro.
+
+En machine learning, el partial pooling es la forma fundamentada de transferir entre tareas o dominios relacionados. Dice cuánto deben contar las lecciones de un grupo para otro y, cuando hay muchos grupos y algunos son pequeños, suele predecir mejor que cualquiera de los dos extremos en grupos que no ha visto.
+
+## Intuition
+
+Juzgar un restaurante nuevo con tres reseñas mezclándolas con lo que ya sabes de los restaurantes de esa calle. Cuantas más reseñas acumula, menos pesa la calle.
+
+## Heard in the wild
+
+— A: La tienda nueva lleva doce ventas y su media dice que vende el doble que la cadena.
+— B: Con doce ventas, el partial pooling la devuelve casi entera a la media de la cadena.
+— A: ¿Y si sigue vendiendo así?
+— B: Pues mandan los datos. El shrinkage se va diluyendo según crece la muestra.
+
+## Check
+
+Reserva grupos enteros y compara el partial pooling con el no pooling y el complete pooling. Debe ganar a los dos de media, y el encogimiento hacia la media común debe ser mayor en los grupos más pequeños.
+
+## Avoid
+
+Decir que el «partial pooling» y el «empirical Bayes» son lo mismo. El partial pooling es el resultado, estimaciones encogidas hacia una media común; el empirical Bayes es una forma de obtenerlo, junto a los modelos jerárquicos bayesianos completos.

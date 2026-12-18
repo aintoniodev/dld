@@ -1,0 +1,27 @@
+---
+short: Optimiza una función cara combinando muchas evaluaciones baratas y aproximadas con unas pocas exactas y costosas.
+replaces:
+  - cada prueba tarda demasiado
+  - probar ideas más rápido
+  - usar primero una aproximación barata
+---
+
+La multi-fidelity optimization (optimización que combina evaluaciones de distinta precisión y coste) busca la mejor entrada de una función cara usando también versiones más baratas y menos precisas de ella. Esas versiones, llamadas fidelidades, forman una escalera: abajo, una simulación tosca, un entrenamiento corto o un subconjunto pequeño de los datos; arriba, la evaluación completa y costosa. El optimizador usa los niveles baratos para descartar rápido las zonas malas y reserva el nivel caro para unas pocas candidatas prometedoras. Algunos métodos aprenden además a predecir el resultado caro a partir del barato.
+
+Hay dos familias principales. Los métodos de tipo bandit, como el [[successive-halving|successive halving]] y Hyperband (variante que lo repite con distintos presupuestos iniciales), arrancan muchas candidatas con fidelidad baja, por ejemplo pocas épocas de entrenamiento, y solo pasan al nivel siguiente la mejor fracción. Los métodos basados en modelos ajustan sobre entradas y fidelidades un surrogate (modelo barato que imita la función cara), normalmente un proceso gaussiano, que predice junto con su incertidumbre, y eligen a la vez la siguiente entrada y cuánto gastar en ella; el método MF-GP-UCB de Kandasamy y sus coautores, de 2016, es un ejemplo. Un uso habitual es ajustar los hiperparámetros de [[neural-network|neural networks]] con entrenamientos cortos.
+
+Importa cuando cada evaluación completa lleva horas. Puede reducir el coste de una búsqueda en órdenes de magnitud, pero solo si las fidelidades baratas ordenan las candidatas más o menos como la cara. Cuando discrepan, por ejemplo con una configuración que empieza mal pero gana al final, la búsqueda tira candidatas buenas.
+
+## Intuition
+
+Hacer el casting de una obra viendo primero vídeos cortos de audición, llamando después a unos pocos a una lectura en persona y dejando el ensayo completo para los finalistas. Casi todos quedan fuera sin gastar mucho, pero una estrella con nervios puede caer en la primera criba.
+
+## Heard in the wild
+
+— A: Cada render completo tarda quince minutos. Así no podemos puntuar todas las ideas.
+— B: Tira de multi-fidelity: un proxy rápido para todas y render completo para las cinco mejores.
+— A: Pero antes comprueba que el proxy ordena las ideas igual que el render completo.
+
+## Check
+
+En una muestra de candidatas, mide la correlación de rangos entre cada fidelidad barata y la evaluación completa. Después confirma que la búsqueda multi-fidelity llega a la misma mejor puntuación que las evaluaciones completas con una fracción del coste.

@@ -1,0 +1,28 @@
+---
+short: Picks the output with the lowest expected loss against the model's own spread of plausible outputs, instead of the most probable one.
+replaces:
+  - pick the safest answer
+  - the most likely output scores badly
+  - a middle ground between the options
+---
+
+Minimum Bayes risk decoding, or MBR decoding, chooses an output by asking which candidate would score best on average if the true answer were drawn from the model's own distribution. It takes a set of candidate outputs, usually samples or an N-best list (the top few outputs) from the model, and a loss that measures how bad one output is when another is correct. For each candidate it adds up the loss against every other candidate, weighted by that candidate's probability, and returns the one with the lowest total. The result is a consensus output: the one closest, on average, to all the plausible ones.
+
+It sits at the decoding step, after the model has learned its distribution. The usual alternative, MAP or beam search decoding, returns the single most probable output and ignores how the result will be scored. Kumar and Byrne brought MBR from speech recognition to machine translation in 2004, with BLEU and other translation metrics as the loss. Modern text generation uses it with learned metrics, and the same rule works for continuous outputs, where it picks a point near the centre of the plausible ones.
+
+It matters because the most likely output and the best output under the metric are often different. When probability is spread over many similar outputs, the single most probable one can be an outlier, while MBR rewards what the plausible outputs agree on. The price is compute: comparing every pair of candidates grows with the square of their number.
+
+## Intuition
+
+Choosing where to meet friends scattered across a city. Instead of the neighbourhood where most of them live, you pick the spot with the shortest average trip for everyone.
+
+## Heard in the wild
+
+— A: Beam search gives the most probable translation, but its BLEU is worse than sampling's. Why?
+— B: The mode isn't what the metric rewards. Try MBR over 32 samples.
+— A: That's a thousand metric calls per sentence.
+— B: Yep, that's the bill. Prune with a cheap metric first.
+
+## Check
+
+Draw a candidate set, score each candidate by its average loss against the others, and confirm on held-out data that the MBR choice beats the most probable output on the target metric.

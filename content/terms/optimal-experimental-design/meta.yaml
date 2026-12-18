@@ -1,0 +1,4 @@
+name: Optimal experimental design
+section: statistics-inference
+papers: [modern-bayesian-experimental-design]
+formula: '\mathrm{EIG}(\xi) = \mathbb{E}_{p(y \mid \xi)}\left[ \mathrm{H}[p(\theta)] - \mathrm{H}[p(\theta \mid y, \xi)] \right]'

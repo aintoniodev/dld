@@ -1,0 +1,33 @@
+---
+short: Estimates each group's value as a mix of its own data and the average of all groups, trusting small groups less.
+replaces:
+  - the rule changes from case to case
+  - learn from the other cases
+  - not enough data for this one
+  - borrow from similar groups
+---
+
+Partial pooling estimates a quantity for each of several groups, such as schools, counties or customers, by pulling each group's own estimate toward the average across groups. A group with plenty of data stays close to its own mean; a group with little data moves further toward the overall mean. How far each one moves depends on two spreads: the noise within a group and the real variation between groups. When groups truly differ a lot, they borrow little from each other.
+
+It sits between two extremes. No pooling fits every group on its own and overfits the small ones. Complete pooling fits one value for everyone and ignores real differences. A hierarchical, or multilevel, model produces partial pooling by treating the group values as draws from a shared distribution. Empirical Bayes is one way to fit it: estimate that shared distribution from the data, then use it as the prior for every group. The James-Stein estimator is the classic case. Full Bayes goes one step further and puts a prior on the shared distribution too. Gelman's 2006 paper on multilevel modeling shows the three fits side by side.
+
+For machine learning, partial pooling is the principled form of transfer between related tasks or domains. It says how much the lessons of one group should count for another, and it usually predicts held-out groups better than either extreme when there are many groups and some are small.
+
+## Intuition
+
+Judging a new restaurant from three reviews by blending them with what you know about restaurants on that street. The more reviews it collects, the less the street matters.
+
+## Heard in the wild
+
+— A: The new store has twelve sales. Its own average says demand is double the chain's.
+— B: With twelve sales, partial pooling pulls it most of the way back to the chain mean.
+— A: And if it keeps selling like that?
+— B: Then the data win. Shrinkage fades as the sample grows.
+
+## Check
+
+Hold out whole groups and compare partial pooling with no pooling and complete pooling. It should beat both on average, and the shrinkage toward the shared mean should be largest for the smallest groups.
+
+## Avoid
+
+Saying "partial pooling" and "empirical Bayes" are the same thing. Partial pooling is the result, estimates shrunk toward a shared mean; empirical Bayes is one way to get it, alongside full Bayesian hierarchical models.

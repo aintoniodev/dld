@@ -1,0 +1,31 @@
+---
+short: Updates a trained model on the unlabelled test inputs themselves, at prediction time, to cope with data unlike its training data.
+replaces:
+  - the model breaks on new data
+  - adjust to each new batch
+  - it was trained on different photos
+---
+
+Test-time adaptation adjusts a trained model while it makes predictions, using only the unlabelled inputs it is asked about. Training is over and no labels are available; what has changed is that the test data come from a different distribution, such as a new camera, new weather or a new domain. The model takes a batch of test inputs, computes an objective that needs no labels, updates a small part of itself, and then predicts. Tent, by Wang and colleagues in 2020, made this concrete: it minimizes the entropy of the model's predictions, which rewards confident outputs, and updates only the normalization statistics and their scale and shift parameters.
+
+It sits between training and inference. It differs from domain adaptation, which uses the original training data alongside the new data, and from fine-tuning, which needs labels. It is close to [[transductive-learning|transductive learning]], which also exploits the specific test inputs, but test-time adaptation keeps one trained model and changes it on the fly. The simplest versions only re-estimate statistics such as feature means on the new batch; others shrink a per-domain correction toward a shared one, much as [[partial-pooling|partial pooling]] does.
+
+It matters because models often fail under distribution shift, and labels for the new domain may never arrive. The risk is drift: with no labels to correct it, a model can grow confident and wrong, so papers limit what gets updated, reset the model periodically, or filter out unreliable inputs.
+
+## Intuition
+
+Arriving in a region with a strong accent and tuning your ear over the first few conversations. Nobody tells you what was said; you adjust from the talk itself, and trusting your own guesses too much can lock in a mishearing.
+
+## Heard in the wild
+
+— A: Predictions for each new photo shoot come out shifted in colour, and we have no edited examples from it.
+— B: Test-time adaptation. Estimate the shift from that shoot's own unedited photos first.
+— A: Shrink it toward zero, though, or one odd batch drags everything.
+
+## Check
+
+On a shifted test set, compare error before and after adaptation over a stream of batches. Adaptation must lower error there and must not raise it on data from the original distribution.
+
+## Avoid
+
+Calling any fine-tuning on new data "test-time adaptation". Test-time adaptation uses no labels and happens on the test inputs, at prediction time.

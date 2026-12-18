@@ -1,0 +1,27 @@
+---
+short: Chooses which measurements to take, before taking them, so the data collected say the most about the unknowns of interest.
+replaces:
+  - which samples should we measure
+  - get the most out of few tests
+  - where to put the measurements
+---
+
+Optimal experimental design chooses the settings of an experiment before running it, so that the data it yields are as informative as possible about the quantities one wants to learn. Its inputs are a model linking settings to outcomes, a description of what is unknown, and a budget: how many measurements, and which conditions are allowed. Its output is a design, either a list of settings or a rule for picking the next one, that scores best on a chosen criterion.
+
+Classical design assumes a linear model and uses criteria computed from the Fisher information matrix, which summarizes how tightly the data pin down each parameter: D-optimality maximizes its determinant, A-optimality minimizes the average variance of the estimates. Bayesian experimental design, reviewed by Rainforth and colleagues in 2023, uses the expected information gain instead: how much the uncertainty about the unknowns is expected to shrink once the outcome is seen. Choosing designs one at a time with this score underlies active learning and Bayesian optimization. Its decision-theoretic cousin, [[value-of-information|value of information]], scores a measurement by how much it improves a decision rather than knowledge.
+
+It matters wherever measurements are expensive: lab assays, clinical trials, user studies, labelling budgets for a model. A good design can match the precision of a much larger naive one, while a poor one can leave a parameter [[non-identifiability|non-identifiable]] however much data is collected.
+
+## Intuition
+
+Choosing your questions in a game of twenty questions. A question that splits the remaining possibilities in half teaches you more than one whose answer you can almost guess.
+
+## Heard in the wild
+
+— A: We can afford 200 more labels. Random sample?
+— B: Random spends half on easy cases. Pick the 200 with the highest expected information gain.
+— A: Fine, but rescore after each batch; the gains change as the model learns.
+
+## Check
+
+Compare the chosen design with a random or evenly spaced design of the same size. The posterior uncertainty, or the error on the quantity of interest, must be clearly lower for the chosen design.

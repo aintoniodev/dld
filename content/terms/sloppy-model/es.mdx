@@ -1,0 +1,31 @@
+---
+short: Modelo con muchos parámetros cuyas predicciones dependen solo de unas pocas combinaciones de ellos; el resto apenas importa.
+replaces:
+  - los parámetros no importan
+  - los coeficientes bailan
+  - demasiados ajustes
+---
+
+Un sloppy model (modelo cuyas predicciones ignoran casi todas las combinaciones de parámetros) es un modelo con muchos parámetros cuyas predicciones dependen mucho de unas pocas combinaciones de ellos y casi nada del resto. Sus sensibilidades, medidas con los autovalores de la matriz de información de Fisher (lo rápido que empeora el ajuste al mover los parámetros), se reparten de forma bastante uniforme en escala logarítmica a lo largo de muchos órdenes de magnitud. Los datos fijan las pocas direcciones rígidas; en las muchas direcciones laxas, los parámetros pueden moverse mucho sin que las predicciones apenas cambien.
+
+La idea viene de la biología de sistemas y de la física. Sethna, Transtrum y sus coautores encontraron el patrón en muchos modelos, desde redes de señalización celular hasta ajustes de curvas en física, y lo describieron con geometría: el conjunto de todas las predicciones que un modelo puede hacer parece una cinta larga y fina, ancha en unas pocas direcciones y muy estrecha en las demás. Ser sloppy es la versión gradual de la [[non-identifiability|non-identifiability]]: ninguna dirección es plana del todo, pero muchas lo son tanto que unos datos realistas no pueden medirlas.
+
+Importa por dos motivos. Primero, los parámetros sueltos de un sloppy model suelen estar mal determinados aunque sus predicciones sean fiables, así que interpretar un valor ajustado concreto es arriesgado. Segundo, explica por qué los modelos más simples a menudo funcionan igual de bien: quitar o fusionar las direcciones laxas apenas cuesta nada. Algo parecido ocurre en el [[deep-learning|deep learning]], donde la pérdida de una [[neural-network|neural network]] entrenada es plana en casi todas las direcciones del espacio de parámetros y empinada en unas pocas.
+
+## Intuition
+
+Manejar una mesa de mezclas con cuarenta faders de los que solo tres cambian de verdad el sonido. Puedes mover mucho casi todos los demás y nadie en la sala nota la diferencia.
+
+## Heard in the wild
+
+— A: Cada vez que reentrenamos, los coeficientes cambian un montón, pero las predicciones casi no se mueven.
+— B: Sloppy model de libro. Importan unas pocas combinaciones rígidas; el resto va por libre.
+— A: Pues reportamos esas combinaciones y dejamos de discutir coeficientes sueltos.
+
+## Check
+
+Calcula los autovalores de la información de Fisher, o de la hessiana de la pérdida, en los parámetros ajustados. El modelo es sloppy si se reparten de forma bastante uniforme en varios órdenes de magnitud, con unos pocos grandes y muchos diminutos.
+
+## Avoid
+
+Entender «sloppy» como «mal hecho». Describe cómo dependen las predicciones de los parámetros, y muchos modelos precisos y bien contrastados lo son.

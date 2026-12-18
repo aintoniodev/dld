@@ -1,0 +1,31 @@
+---
+short: How much a decision is expected to improve if some information is obtained before deciding, in the decision's own units.
+replaces:
+  - is it worth measuring
+  - what should we test next
+  - do we need more data first
+---
+
+The value of information is the expected gain in the outcome of a decision from learning something before making it. First compute the best expected payoff of deciding now, under current uncertainty. Then, for each possible result of the measurement, find the best decision given that result, and average those payoffs by how likely each result is. The difference between the two is the value of that information, in the units of the payoff: money, error, hours. When the measurement would reveal the uncertain quantity exactly, the difference is the expected value of perfect information, an upper bound on what any measurement of that quantity can be worth.
+
+Ronald Howard set out the theory in 1966 in a paper called Information Value Theory, which joined the probabilistic and economic sides of a decision in one framework. It belongs to decision analysis and is closely tied to [[optimal-experimental-design|optimal experimental design]], which scores measurements by how much they teach rather than by how much they change a decision. Variants include the expected value of sample information, for noisy measurements, and the acquisition functions of active learning and Bayesian optimization that pick the next query.
+
+It matters because information is worth paying for only if it could change what you do. A measurement whose every outcome leads to the same action has a value of zero, however much it reduces uncertainty. Comparing that value with the measurement's cost tells you whether to measure, which measurement to take first, and when to stop collecting.
+
+## Intuition
+
+Deciding whether to pay a mechanic to inspect a second-hand car before buying it. The inspection is worth its fee only if what the mechanic might find could make you walk away or haggle the price down.
+
+## Heard in the wild
+
+— A: Should we run the big user study before choosing the layout?
+— B: Only if a result could flip the choice. If one layout wins either way, the value of information is zero.
+— A: Then let's study only the screen where the two are close.
+
+## Check
+
+For each candidate measurement, simulate its possible outcomes, recompute the best decision for each, and estimate the expected improvement. Measure only when that value exceeds the cost.
+
+## Avoid
+
+Treating "more information" as always worth having. Information that cannot change the decision is worth nothing, even when it reduces uncertainty a lot.

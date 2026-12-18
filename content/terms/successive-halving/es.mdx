@@ -1,0 +1,33 @@
+---
+short: Da poco presupuesto a muchas configuraciones, se queda con la mejor mitad, les dobla el presupuesto y repite hasta que queda una.
+replaces:
+  - cómo repartimos el presupuesto de cómputo
+  - demasiadas ideas para probarlas todas
+  - probarlo todo rápido
+  - descartar pronto las malas ideas
+---
+
+El successive halving (eliminar la peor mitad en cada ronda) reparte un presupuesto fijo de cómputo entre muchas candidatas, normalmente configuraciones de hiperparámetros. Empieza dándoles a todas un presupuesto pequeño, como unas pocas epochs (pasadas completas por los datos de entrenamiento), las ordena por una puntuación de validación, descarta la peor mitad y da a las supervivientes el doble de presupuesto. Repite hasta que queda una. Cada ronda cuesta más o menos lo mismo, así que el gasto total solo crece con el logaritmo del número de candidatas.
+
+Karnin y sus coautores lo propusieron en 2013 para la best-arm identification (encontrar la mejor de varias opciones con el menor número de pruebas), un problema de bandits. Jamieson y Talwalkar lo aplicaron en 2015 a la optimización de hiperparámetros, tratando cada modelo a medio entrenar como un brazo cuya puntuación sigue cambiando mientras entrena. Hyperband ejecuta varias copias con tamaños de partida distintos, para cubrirse frente a una mala elección del número de candidatas iniciales, y las versiones asíncronas dejan que las ejecuciones terminen en cualquier orden. Es el caso más sencillo de [[multi-fidelity-optimization|multi-fidelity optimization]]: evaluaciones baratas y aproximadas filtran candidatas antes de lanzar las caras.
+
+Todo depende de que las puntuaciones tempranas anticipen las finales. Cuando lo hacen, encuentra una buena configuración unas diez veces más deprisa que si se diera a cada candidata el presupuesto completo. Cuando no, como pasa con los learning rates (tamaños de paso del entrenamiento) bajos que arrancan despacio, elimina en la primera ronda a la que habría ganado.
+
+## Intuition
+
+Un concurso de cocina en el que cada cocinero prepara primero un plato pequeño. La peor mitad se va a casa y el resto recibe más tiempo e ingredientes para la siguiente ronda, hasta que solo queda uno.
+
+## Heard in the wild
+
+— A: Trescientas configuraciones y presupuesto para unas quince ejecuciones completas.
+— B: Successive halving. Dos epochs cada una, te quedas con la mitad buena, doblas y vuelta a empezar.
+— A: Las que llevan mucho warmup a las dos epochs dan pena.
+— B: Pues dales un presupuesto mínimo mayor, o caen en la primera ronda.
+
+## Check
+
+Lleva unas cuantas candidatas hasta el final y comprueba que su orden con el presupuesto barato coincide con su orden con el presupuesto completo. Solo entonces fíate del embudo, e informa de la puntuación de la ganadora con presupuesto completo.
+
+## Avoid
+
+Decir que el successive halving «encuentra la mejor configuración». Se queda con lo que parece mejor en cada corte, así que una candidata que arranca despacio puede caer antes de demostrar lo que vale.
