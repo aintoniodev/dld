@@ -1,0 +1,24 @@
+---
+short: The design rule "overview first, zoom and filter, then details on demand" for screens that show many items.
+replaces: ["way too much text in the list", "a wall of cards", "imagine sixty of these", "show a summary and open the rest"]
+---
+
+The visual information-seeking mantra is Ben Shneiderman's 1996 rule for interfaces that show many items: overview first, zoom and filter, then details on demand. The screen first shows the whole collection in a compact form, so the reader sees its size, its shape and its outliers. The reader then narrows it down, by zooming into one region or filtering out what doesn't matter. Only then does a single item open in full, usually on a tap or a click.
+
+Shneiderman stated it in a paper that classifies visualizations by data type and by task, and he placed further tasks around it: relating items, keeping a history of actions and extracting subsets. The mantra reaches well beyond charts. A feed of messages, a list of cards or a leaderboard follows it when each row is a compact summary and the full text sits one tap away. It works alongside [[progressive-disclosure|progressive disclosure]], which defers controls and options in the same way, and [[glyph|glyphs]], which pack one record into a small mark for the overview.
+
+It matters because the opposite order fails as soon as the collection grows. A list that shows every item in full reads fine with five items and becomes a wall with sixty: the reader cannot see what is there, compare items or find the one they want. Putting details last keeps the overview readable at any size.
+
+## Intuition
+
+Looking at a city from a hilltop, then walking into one neighbourhood, then knocking on a single door. You pick the door well because you saw the whole city first.
+
+## Heard in the wild
+
+— A: Each card prints the whole note. With sixty of them, the list is a scroll marathon.
+— B: Overview first: name, date, one line. The full note opens on tap.
+— A: Then add a filter by stop, or nobody finds their own.
+
+## Check
+
+Seed the list with 60 items. No card may run longer than three lines, at least five cards must fit on one phone screen, and the full text must open on a tap.

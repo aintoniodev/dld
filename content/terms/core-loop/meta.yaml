@@ -1,0 +1,9 @@
+name: Core loop
+section: visualization-interaction
+sources:
+  - title: "Advanced Game Design: A Systems Approach (Michael Sellers, 2017)"
+    url: https://books.google.com/books/about/Advanced_Game_Design.html?id=gLg7DwAAQBAJ
+  - title: "Jump, match, build, or explore? How to find your core game loop (Unity)"
+    url: https://unity.com/blog/find-your-core-game-loop
+  - title: Core loops (Roblox Creator Hub)
+    url: https://create.roblox.com/docs/production/game-design/core-loops

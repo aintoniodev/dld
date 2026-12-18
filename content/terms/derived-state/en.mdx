@@ -1,0 +1,24 @@
+---
+short: A value an app computes from data it already holds, instead of storing it separately or letting the user set it.
+replaces: ["it shouldn't be something you can select", "this should be automatic", "users can pick a value the system already knows", "two places say different things"]
+---
+
+Derived state is any value an interface computes from data it already has, instead of storing it as a value of its own. A total computed from a list of items, a rank computed from scores and a title earned from a player's record are all derived. The source data is the one place where the truth lives; the derived value is recomputed whenever that data changes, so it can never disagree with it. Svelte's documentation names the concept directly and gives it its own declaration, and the React and Redux guides give the same advice in other words: don't store what you can calculate.
+
+The opposite is redundant state, a stored copy that has to be updated by hand and drifts the first time an update is missed. In a product, the same mistake shows up as a control that lets the user choose a value the system could work out, such as picking one's own badge or rank. Then the chosen value and the real one can differ, and the screen carries a selector it doesn't need.
+
+Derived state matters because it removes a class of bugs and a piece of interface at once. When a value can be computed, the clean design shows it and offers nothing to change it. [[achievement-design|Achievements]] are a typical case: the player earns them, and the system displays them.
+
+## Intuition
+
+A restaurant bill whose total is added up from the dishes rather than written in by the waiter. Change a dish and the total changes with it; nobody can write in a different number.
+
+## Heard in the wild
+
+— A: There's a dropdown where users pick their title, and a job that also assigns one.
+— B: Two sources of truth. Make the title derived state and delete the dropdown.
+— A: The profile still shows it. It just can't be edited any more.
+
+## Check
+
+Search the interface for any control that sets the derived value: none may remain. The value must still be displayed, and changing the source data must update it with no further action.

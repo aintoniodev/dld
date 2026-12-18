@@ -1,0 +1,5 @@
+name: Derived state
+section: visualization-interaction
+sources:
+  - title: "$derived (Svelte documentation)"
+    url: https://svelte.dev/docs/svelte/$derived

@@ -1,0 +1,24 @@
+---
+short: Betting in which every stake on an event goes into one pool, shared among the winning bets after a fixed cut.
+replaces: ["something simpler, like bets", "odds that come from what people bet", "a betting game anyone can follow", "the market is confusing"]
+---
+
+Parimutuel betting pools every stake placed on an event and shares the pool among the winning bets in proportion to their stakes. The operator first keeps a fixed percentage, called the take. What remains is divided by the total staked on the winning outcome, which gives the payout per unit staked. Nobody sets the odds in advance: they come out of the pool itself and keep moving until betting closes. An outcome few people back pays well; a favourite that most people back pays little.
+
+The system runs most horse-race betting, where it began in nineteenth-century France, and it is the usual design for office pools and in-app prediction games played for points instead of money. It differs from fixed-odds betting, where a bookmaker sets a price in advance and carries the risk. In a parimutuel pool the operator cannot lose: whatever the result, the payouts plus the take equal the total staked. Richard Thaler and William Ziemba's survey of racetrack and lottery markets uses these pools to study how bettors misjudge favourites and long shots.
+
+For a product, the appeal is that the rules fit in one sentence and the odds explain themselves, since they reflect what the other players did. The detail to get right is rounding: when payouts are cut to whole points, the leftovers must go somewhere stated, such as back to the operator, and a pool with no winning bet needs a stated rule too.
+
+## Intuition
+
+Friends dropping coins into jars labelled with the team each one backs. After the match, all the jars are emptied together and the coins are shared out among those who picked the winner, more to those who put in more.
+
+## Heard in the wild
+
+— A: The odds are hardcoded at two to one for every option?
+— B: Make it parimutuel. The odds come from the pool, so there's nothing to tune.
+— A: Then test the rounding. Leftover points can't just vanish.
+
+## Check
+
+Write a unit test that settles a pool with several bets on several outcomes: the payouts plus the take must equal the total staked, apart from a documented rounding remainder. The odds shown before closing must match the current pool.

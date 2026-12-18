@@ -1,0 +1,24 @@
+---
+short: Building a game's achievements as named goals whose unlock condition, progress and reward the player can see.
+replaces: ["rephrase them as achievements or something, and make them clearer", "titles nobody understands", "how do I unlock this", "badges with no explanation"]
+---
+
+Achievement design is the craft of building achievements: named goals, separate from a game's main objective, that a player unlocks by meeting a stated condition. Juho Hamari and Veikko Eranti describe each achievement as three parts: a signifier that names it and shows it to the player, completion logic that decides when it is earned, and a reward, often only the badge itself or some points. Good design makes all three legible, so the player sees what to do, how far along they are and what they get.
+
+Achievements sit on top of the [[core-loop|core loop]] as an outer layer. They point players at parts of the game they might skip, reward skill or record moments worth showing to others. Their state is [[derived-state|derived state]]: the system computes it from what the player did, so the player never picks it from a menu. A common display shows each achievement as earned, as partial progress such as three of five, or as pending.
+
+Achievements matter because a vague reward does not work as a goal. A hidden or unexplained condition leaves players guessing, and a list of witty titles with no stated rule reads as noise. Hamari and Eranti built their framework to compare and evaluate achievement sets across games, and it gives designers a short checklist for each one: what it is called, what earns it and what it gives.
+
+## Intuition
+
+A scout's badge sash where each empty patch has its requirement printed beside it. The scout sees which badges are done, which are halfway and what the next one asks for.
+
+## Heard in the wild
+
+— A: Players ignore the titles screen. Nobody knows how you get any of them.
+— B: Turn them into achievements: each one shows its rule and a progress counter.
+— A: And no hand-picking. The system awards them, or they mean nothing.
+
+## Check
+
+Every achievement must show its unlock condition before it is earned, and must display one of three states: earned, progress as n of m, or pending. An achievement without a stated condition fails.
