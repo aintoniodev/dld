@@ -1,0 +1,4 @@
+name: Within-group centering
+section: statistics-inference
+papers: [centering-predictor-variables-in-cross-sectional-multilevel-models, the-disaggregation-of-within-person-and-between-person-effects]
+formula: '\tilde{x}_{ij} = x_{ij} - \bar{x}_{j}'

@@ -1,0 +1,28 @@
+---
+short: Cross-validation in which each fold holds out every example from one group, so the model is always tested on a group it never saw.
+replaces: ["unseen events", "does it work on new users", "the score looks too good", "it only works on what it has seen"]
+---
+
+Leave-one-group-out cross-validation splits data by group rather than by example. Each example carries a group label, such as the patient, speaker, session or site it came from. Each fold holds out all the examples of one group, trains on the rest and tests on the held-out group, so with twenty groups there are twenty folds. The averaged score estimates how a model performs on a group it has never seen.
+
+Plain cross-validation assumes the examples are independent. When several examples come from the same source, they share quirks, and a random split puts near-copies on both sides of it. The model then scores well by recognizing the source instead of learning the task, and the estimate comes out too optimistic. Roberts and colleagues call the general remedy block cross-validation and recommend it whenever the data have dependence structure. Group k-fold is the variant that holds out several groups per fold when there are too many groups to give each one its own fold; scikit-learn provides both.
+
+The right group is the unit the model will meet fresh in use. Grouping by a smaller unit leaks information; grouping by a much larger one can make the test harder than real use. It combines with [[nested-cross-validation|nested cross-validation]] when tuning must also respect the groups, and with [[partial-pooling|partial pooling]] when the model itself shares information across groups.
+
+## Intuition
+
+Testing a trainee cook on one cuisine she never practised, then the next, and so on. Practising with dishes from the exam menu would teach her the menu, not how to cook.
+
+## Heard in the wild
+
+— A: Random split gives 92 percent; on new users it falls to 70.
+— B: Your folds share users. Run leave-one-group-out with the user as the group.
+— A: Now it says 71. At least the number is honest.
+
+## Check
+
+No group may appear on both the training and the test side of any fold; assert it in code. Report each held-out group's score, not only the mean, and state in how many groups the gain holds.
+
+## Avoid
+
+Calling it "leave-one-out cross-validation". Leave-one-out holds out a single example per fold; this holds out a whole group.

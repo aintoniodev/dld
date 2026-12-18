@@ -1,0 +1,28 @@
+---
+short: Scores a feature by shuffling it only among examples that agree on its correlated features, then measuring how much the loss rises.
+replaces: ["which signal really matters", "does the model actually use this", "is it really per-instance", "is it just a proxy"]
+---
+
+Conditional permutation importance measures how much a model's accuracy depends on one feature beyond what the features correlated with it already tell. Like [[permutation-feature-importance|permutation feature importance]], it shuffles the feature's values on held-out data and records how much the loss rises. The difference is where the shuffle happens: values move only between examples that agree on the correlated features, so every shuffled row still looks like a row the model could meet.
+
+Strobl and colleagues proposed it in 2008 for random forests, ensembles of decision trees. They grouped the examples into cells using the forest's own split points on the correlated features and permuted inside each cell. Later work replaces the cells with matched pairs, subgroups or a model of the feature's conditional distribution. It is a restricted shuffle, the same idea that [[multi-level-block-permutation|multi-level block permutation]] formalizes for hypothesis tests.
+
+The plain shuffle has a known flaw. When two features move together, swapping one alone creates combinations that never occur, and the model's behaviour on those impossible rows inflates the scores of correlated features. Conditioning answers a narrower question: does this feature carry information its neighbours do not? A feature that scores high under the plain shuffle and near zero under the conditional one is mostly standing in for something else.
+
+## Intuition
+
+Testing whether one singer matters by swapping her only with singers of the same voice type. If the choir still sounds worse, it was her voice, not just the missing soprano range.
+
+## Heard in the wild
+
+— A: The per-case prediction wins. Is it really specific to each case?
+— B: Swap predictions only between comparable cases in the same session. If the score holds, it isn't per-case.
+— A: And a constant prediction must come out exactly even under that swap.
+
+## Check
+
+Shuffle the feature only within strata of its correlated features and report the loss increase beside the plain permutation score. A constant prediction must score zero. Count the feature as useful only if the conditional increase stays clearly above zero across folds.
+
+## Avoid
+
+Calling a feature "unimportant" because its conditional importance is near zero. It may matter a lot; it just adds little beyond the features it is correlated with.

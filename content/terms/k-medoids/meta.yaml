@@ -1,0 +1,7 @@
+name: k-medoids
+section: statistics-inference
+papers: [finding-groups-in-data]
+formula: '\min_{M \subseteq \{x_1, \dots, x_N\},\ |M| = k} \ \sum_{i=1}^{N} \min_{m \in M} \delta(x_i, m)'
+sources:
+  - title: "R cluster package: pam (Partitioning Around Medoids)"
+    url: https://stat.ethz.ch/R-manual/R-devel/library/cluster/html/pam.html

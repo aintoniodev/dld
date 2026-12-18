@@ -1,0 +1,28 @@
+---
+short: Resta a una variable la media de su propio grupo, para que lo que queda mida diferencias dentro del grupo y no entre grupos.
+replaces: ["hábitos fijos frente a decisiones puntuales", "respecto a lo habitual en él", "¿es la persona o la situación?", "separar el estilo del contexto"]
+---
+
+El within-group centering (restar a cada valor la media de su grupo) resta a cada valor de un predictor la media de ese predictor en su propio grupo. El valor centrado dice cuánto se aleja una observación, por arriba o por abajo, del nivel habitual de su grupo. Las medias de grupo se conservan como un predictor aparte. En una regresión, la variable centrada estima entonces el efecto dentro del grupo y las medias de grupo estiman el efecto entre grupos, en lugar de un solo coeficiente que mezcla ambos.
+
+En los multilevel models (modelos para datos con grupos dentro de grupos) también se llama group-mean centering o centering within cluster, el nombre que usan Enders y Tofighi en su artículo de 2007 sobre cuándo elegirlo frente al grand-mean centering (restar la media global). Cuando los grupos son personas medidas varias veces, se llama person-mean centering; la revisión de Curran y Bauer de 2011 muestra cómo separa la variación de una persona de un momento a otro de las diferencias estables entre personas. Encaja bien con el [[partial-pooling|partial pooling]], que estima el nivel de cada grupo apoyándose también en los demás.
+
+Los dos efectos pueden tener distinto tamaño e incluso distinto signo. Entre personas, quienes hacen más ejercicio suelen tener menos pulsaciones en reposo; dentro de una misma persona, el pulso sube durante el ejercicio. Un modelo que mezcla ambos no responde a ninguna de las dos preguntas. Centrar dentro de cada grupo también elimina los desplazamientos constantes de cada grupo, así que un predictor no puede puntuar bien solo por delatar de qué grupo viene una observación.
+
+## Intuition
+
+Juzgar el día de una corredora frente a su propio ritmo habitual, no frente al de todo el club. Un día flojo de una campeona puede superar la mejor marca de los demás, y solo su propia media revela que fue flojo.
+
+## Heard in the wild
+
+— A: El brillo predice muy bien la corrección, pero es que hay sesiones más oscuras sin más.
+— B: Céntralo dentro de cada sesión y mete la media de la sesión como predictor aparte.
+— A: El efecto dentro de la sesión se queda en la mitad. Eso es lo que se traslada a fotos nuevas.
+
+## Check
+
+Tras centrar, la media del predictor centrado en cada grupo debe ser cero. Ajusta las partes dentro del grupo y entre grupos como coeficientes separados e informa de ambas; si difieren en tamaño o signo, di cuál necesita la pregunta.
+
+## Avoid
+
+Centrar en la media global y llamarlo «controlar por el grupo». El grand-mean centering solo desplaza la escala; lo que elimina las diferencias entre grupos es el within-group centering.

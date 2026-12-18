@@ -1,0 +1,28 @@
+---
+short: Puntúa una variable según cuánto sube la pérdida de un modelo entrenado al barajar los valores de esa variable en ejemplos reservados.
+replaces: ["qué señal importa", "en qué se fija el modelo", "qué entradas cuentan de verdad", "ranking de variables"]
+---
+
+La permutation feature importance (importancia de una variable medida al barajarla) puntúa cada variable de entrada de un modelo entrenado rompiendo su relación con el objetivo. Se toman datos reservados y se anota la pérdida del modelo. Después se baraja la columna de una variable, de modo que sus valores caen en filas al azar, y se vuelve a anotar la pérdida. Lo que sube la pérdida, o el cociente entre las dos, es la importancia de esa variable. Repetir el barajado varias veces da una dispersión además de una media.
+
+Breiman propuso la idea en 2001 para los random forests (conjuntos de árboles de decisión): barajaba cada variable en los ejemplos con los que un árbol no se había entrenado. El método no necesita ver el interior del modelo, así que sirve para cualquiera, también para una [[neural-network|neural network]]. Fisher, Rudin y Dominici llaman model reliance (dependencia del modelo respecto a una variable) a la versión del cociente y se preguntan cuánto puede variar esa dependencia entre todos los modelos que se ajustan a los datos casi igual de bien.
+
+Los artículos la usan para decir qué señales usa de verdad un modelo. Tiene dos salvedades. Mide la dependencia de este modelo concreto, no cuánto importa la variable en el mundo, y en el conjunto de entrenamiento un modelo puede apoyarse en variables que solo le ayudan a memorizar. Además, cuando las variables están correlacionadas, el barajado crea filas irreales; la [[conditional-permutation-importance|conditional permutation importance]] lo corrige barajando solo entre ejemplos parecidos.
+
+## Intuition
+
+Desenchufar un micrófono en un concierto y escuchar cuánto empeora el sonido. Si nadie lo echa de menos, no sostenía la actuación, aunque quizá el de al lado recogía la misma voz.
+
+## Heard in the wild
+
+— A: La importancia dice que la columna del ID de usuario lo domina todo.
+— B: La has calculado sobre el train. Ahí la permutation importance premia memorizar.
+— A: En el fold de validación se queda casi en nada.
+
+## Check
+
+En datos reservados, baraja cada variable al menos cinco veces e informa del aumento medio de la pérdida con su dispersión. Una variable que el modelo nunca lee debe puntuar cero dentro de esa dispersión. Ordena solo las variables cuyo aumento la supera con claridad.
+
+## Avoid
+
+Leer la permutation importance como «cuánto causa esta variable el resultado». Mide cuánto depende este modelo concreto de la variable; otro modelo igual de bueno puede depender de ella mucho menos.

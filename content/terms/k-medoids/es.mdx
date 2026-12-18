@@ -1,0 +1,28 @@
+---
+short: Divide los datos en k grupos y representa cada uno con un miembro real, elegido para que la distancia total a los demás sea mínima.
+replaces: ["con lo que tenemos", "generar mejores alternativas", "unas pocas opciones representativas", "ejemplos reales, no medias"]
+---
+
+k-medoids (agrupamiento cuyos centros son puntos reales de los datos) reparte un conjunto de datos en k grupos y representa cada grupo con un medoid (miembro que hace de representante): el miembro cuya distancia total a los otros de su grupo es la menor. Recibe los datos, un número k y cualquier medida de disimilitud entre pares de puntos. Devuelve k puntos reales como representantes y asigna cada punto restante al más cercano. El objetivo es la suma, sobre todos los puntos, de la distancia a su representante más próximo.
+
+El algoritmo de referencia es Partitioning Around Medoids, o PAM, del libro de Kaufman y Rousseeuw de 1990. Una fase de construcción elige k medoids iniciales de forma voraz; una fase de intercambio prueba a cambiar cada medoid por un punto que no lo es y se queda con todo cambio que reduzca la distancia total. Su pariente más conocido, k-means (agrupamiento que pone cada centro en la media de sus puntos), coloca cada centro en el promedio de su grupo, lo que exige un espacio donde promediar tenga sentido y deja que los valores atípicos arrastren el centro. k-medoids solo necesita distancias entre pares y aguanta mejor los atípicos. PAM cuesta más cómputo, así que con muchos datos se usan variantes por muestreo como CLARA.
+
+Los artículos recurren a él cuando una media no tendría sentido o no sería válida: la media de varias secuencias, recetas o configuraciones puede no ser un objeto válido. Como cada representante es un ejemplo observado, el resultado se puede inspeccionar, reutilizar y ejecutar tal cual. La distancia decide qué significa «parecido», así que medirla sobre lo que hace cada objeto, y no sobre sus ajustes en bruto, suele cambiar los grupos.
+
+## Intuition
+
+Elegir unas cuantas casas de un pueblo como puntos de encuentro para que todo el mundo camine lo menos posible. Los puntos de encuentro son puertas reales, nunca un sitio en mitad de un campo.
+
+## Heard in the wild
+
+— A: Si promedio las configs de cada cluster me salen ajustes que no ha usado nadie.
+— B: Pásate a k-medoids. Cada representante es una config real de las que ya tienes.
+— A: Y agrupa por la salida que produce cada una, no por los valores de los parámetros.
+
+## Check
+
+Cada representante debe ser un miembro real del conjunto de datos, comprobable con una búsqueda. Informa de la distancia total de los puntos a sus medoids y confirma que ningún intercambio entre un medoid y otro punto la reduce.
+
+## Avoid
+
+Llamar a k-medoids «k-means con otra distancia». Sus centros tienen que ser puntos de los datos, y minimiza distancias simples, no distancias al cuadrado hasta una media.

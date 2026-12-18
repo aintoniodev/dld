@@ -1,0 +1,28 @@
+---
+short: La puntuación de un selector imaginario que siempre elige la mejor opción disponible en cada instancia; sirve de cota superior.
+replaces: ["hemos tocado techo", "no sabe qué más optimizar", "¿merece la pena elegir mejor?", "cuánto podríamos ganar"]
+---
+
+El virtual best solver (selector ideal que siempre acierta con la mejor opción) es el rendimiento que alcanzaría una cartera de opciones si, en cada instancia del problema, eligiera siempre la que resulta mejor en esa instancia. Se calcula a posteriori: se ejecuta cada candidato en cada instancia, se guarda el mejor resultado de cada una y se suman. Ningún sistema real lo alcanza, porque elegir así exige conocer los resultados antes de ejecutar nada; por eso también se le llama el oráculo.
+
+Viene de la algorithm selection (elegir, para cada instancia, qué algoritmo usar), el estudio de cómo escoger un solver (programa que resuelve el problema) por instancia dentro de una cartera. Va siempre junto al single best solver (la mejor opción fija para todas las instancias): la opción única con mejor puntuación global en las instancias de entrenamiento. El single best es lo que se consigue sin elegir caso a caso; el virtual best es el techo. Las competiciones de algorithm selection de 2015 y 2017 puntuaban cada participante según qué parte de la distancia entre ambos cerraba, y selectores como el [[cost-sensitive-pairwise-ranking|cost-sensitive pairwise ranking]] se juzgan igual.
+
+Esa distancia importa antes de entrenar ningún selector. Si el virtual best apenas mejora al single best, las opciones se parecen demasiado y ningún selector puede ayudar; el trabajo está en generar opciones más variadas. Si la distancia es grande y un selector capta poca, el problema está en las variables o en el selector. El [[noise-ceiling|noise ceiling]] fija un límite parecido, pero por el ruido de los datos y no por las opciones disponibles.
+
+## Intuition
+
+Repasar cada trayecto al trabajo como si hubieras sabido el tráfico de esa mañana, tomando siempre la ruta que resultó más rápida. Nadie puede conducir así, pero compararlo con tu ruta de siempre dice cuánto podrías ganar eligiendo.
+
+## Heard in the wild
+
+— A: El selector lleva semanas estancado. ¿Le metemos más features?
+— B: Mira antes el virtual best. Si el oráculo apenas mejora al single best, no hay selector que valga.
+— A: Entonces el cuello de botella sería generar opciones, no elegir entre ellas.
+
+## Check
+
+Antes de entrenar un selector, calcula en validación el mejor resultado por instancia entre todos los candidatos y el mejor candidato fijo. Sigue solo si la distancia entre ambos supera un margen fijado de antemano; después informa de qué parte de esa distancia cierra el selector.
+
+## Avoid
+
+Presentar el virtual best solver como «el resultado de nuestro sistema». Es una cota de oráculo calculada a toro pasado, nunca un método que se pueda desplegar.

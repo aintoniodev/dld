@@ -1,0 +1,28 @@
+---
+short: Cross-validation (evaluación por turnos) en la que cada parte deja fuera todos los ejemplos de un grupo, que el modelo nunca ha visto.
+replaces: ["eventos no vistos", "¿funciona con usuarios nuevos?", "la métrica sale demasiado buena", "solo funciona con lo que ya ha visto"]
+---
+
+La leave-one-group-out cross-validation (evaluación que deja fuera un grupo entero cada vez) divide los datos por grupos y no por ejemplos. Cada ejemplo lleva la etiqueta de su grupo, como el paciente, el hablante, la sesión o el lugar del que procede. Cada fold (parte que se aparta para probar) deja fuera todos los ejemplos de un grupo, entrena con el resto y prueba con el grupo apartado, así que con veinte grupos hay veinte folds. La media de las puntuaciones estima cómo funciona un modelo con un grupo que no ha visto nunca.
+
+La cross-validation corriente supone que los ejemplos son independientes. Cuando varios ejemplos vienen de la misma fuente, comparten rarezas, y un reparto al azar pone casi copias a ambos lados. El modelo puntúa bien porque reconoce la fuente, no porque haya aprendido la tarea, y la estimación sale demasiado optimista. Roberts y sus coautores llaman al remedio general block cross-validation (validación que reparte bloques enteros de datos) y la recomiendan siempre que los datos tengan dependencias. Group k-fold (reparto en k partes por grupos) es la variante que aparta varios grupos por fold cuando hay demasiados para dar a cada uno el suyo; scikit-learn ofrece las dos.
+
+El grupo adecuado es la unidad que el modelo encontrará nueva al usarse. Agrupar por una unidad más pequeña filtra información; agrupar por una mucho mayor puede hacer la prueba más dura que el uso real. Se combina con la [[nested-cross-validation|nested cross-validation]] cuando el ajuste también tiene que respetar los grupos, y con el [[partial-pooling|partial pooling]] cuando el propio modelo comparte información entre grupos.
+
+## Intuition
+
+Examinar a una cocinera en prácticas de una cocina que nunca ha practicado, luego de otra, y así sucesivamente. Practicar con los platos del menú del examen le enseñaría el menú, no a cocinar.
+
+## Heard in the wild
+
+— A: Con split aleatorio saco un 92 %; con usuarios nuevos baja a 70.
+— B: Tus folds comparten usuarios. Haz leave-one-group-out con el usuario como grupo.
+— A: Ahora da 71. Por lo menos es un número honesto.
+
+## Check
+
+Ningún grupo puede aparecer a la vez en el lado de entrenamiento y en el de prueba de ningún fold; compruébalo en el código. Informa de la puntuación de cada grupo apartado, no solo de la media, e indica en cuántos grupos se mantiene la mejora.
+
+## Avoid
+
+Llamarla «leave-one-out cross-validation». La leave-one-out aparta un solo ejemplo por fold; esta aparta un grupo entero.

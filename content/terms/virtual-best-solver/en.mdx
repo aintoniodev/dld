@@ -1,0 +1,28 @@
+---
+short: The score of an imaginary selector that always picks the best available option for each instance, used as an upper bound.
+replaces: ["we hit a ceiling", "it doesn't know what else to optimize", "is choosing better worth it", "how much could we gain"]
+---
+
+The virtual best solver is the performance a portfolio of options would reach if, on every problem instance, it always chose the option that turns out best on that instance. It is computed after the fact: run every candidate on every instance, keep the best result per instance and add them up. No real system reaches it, because choosing that well means knowing the results before running anything, which is why it is also called the oracle.
+
+It comes from algorithm selection, the study of picking one solver per instance from a portfolio. It is paired with the single best solver: the one fixed option with the best overall score on the training instances. The single best is what you get without choosing per instance; the virtual best is the ceiling. The 2015 and 2017 algorithm selection competitions scored each entry by how much of the gap between the two it closed, and selectors such as [[cost-sensitive-pairwise-ranking|cost-sensitive pairwise ranking]] are judged the same way.
+
+The gap matters before any selector is trained. If the virtual best barely beats the single best, the options are too similar and no selector can help; the work is to generate more diverse options. If the gap is large and a selector captures little of it, the problem lies in the features or the selector. The [[noise-ceiling|noise ceiling]] sets a similar bound, but from noise in the data rather than from the options on offer.
+
+## Intuition
+
+Planning every past commute as if you had known that morning's traffic, always taking whichever route turned out fastest. Nobody can drive like that, but comparing it with your usual route shows how much choosing could ever save.
+
+## Heard in the wild
+
+— A: The selector has been stuck for weeks. Should we add more features?
+— B: Check the virtual best first. If the oracle barely beats the single best, no selector will help.
+— A: So the bottleneck would be generating options, not choosing among them.
+
+## Check
+
+Before training a selector, compute on validation data the per-instance best over all candidates and the best single fixed candidate. Proceed only if the gap between them clears a margin fixed in advance; then report the share of that gap the selector closes.
+
+## Avoid
+
+Reporting the virtual best solver as "our system's result". It is an oracle bound computed with hindsight, never a method you can deploy.
