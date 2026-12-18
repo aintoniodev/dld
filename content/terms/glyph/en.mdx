@@ -1,0 +1,28 @@
+---
+short: A small visual mark that stands for one data record, with its shape, colour, size or angle each encoding one of its values.
+replaces: ["more visual", "icons instead of text", "readable at a glance", "less text-heavy"]
+---
+
+A glyph is a small visual mark that stands for one data record, and each of its visual features carries one of that record's values. A weather symbol is a familiar case: the icon gives the sky, a number the temperature, and an arrow's angle the wind. In glyph-based visualization a dataset becomes a collection of such marks, one per record, and the reader compares records by comparing marks. The design work is the mapping: which variable goes to shape, which to colour, which to size or orientation, and how many variables one mark can carry before it turns into a puzzle.
+
+Glyphs sit between plain text and full charts. A table row can carry a glyph beside its label, a map can place one glyph per city, and a scatter plot can swap its dots for glyphs to show extra variables. Good glyphs lean on features the eye separates fast, so one odd mark can [[pop-out|pop out]] of a long list. They often pair colour with shape, a [[redundant-encoding|redundant encoding]] that survives colour blindness and grey-scale screens. A fixed glyph set used the same way everywhere is the core idea of [[isotype|Isotype]].
+
+Glyphs matter because they let a reader see a pattern across many records without reading each one. Their risk is overload: when every feature encodes something, nothing reads clearly. An icon that looks the same on every row encodes nothing, so it is decoration rather than a glyph.
+
+## Intuition
+
+Weather symbols on a forecast map: a cloud, a sun, a raindrop and an arrow, each telling you one thing, so you read the whole country's weather without a single sentence.
+
+## Heard in the wild
+
+— A: The cards column just says "yellow" and "red". It reads like a log file.
+— B: Make it a glyph: a small card shape, coloured by type, with a corner mark when it's under appeal.
+— A: Fine, but cover the text and check you can still tell every state apart.
+
+## Check
+
+Take a screenshot with every text label hidden and name what each glyph says; every distinct value must be recognisable, in colour and in grey-scale. Remove any glyph whose removal loses no information.
+
+## Avoid
+
+Calling any icon "a glyph". A glyph encodes data that varies from record to record; an icon that never changes is decoration.
