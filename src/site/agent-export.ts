@@ -2,7 +2,7 @@
 // Pure: the routes pass in where pages live, so the base path is respected without importing Astro here.
 import type { Embeddings } from "../content/embeddings.ts";
 import { topNeighbours } from "../content/embeddings.ts";
-import type { Dictionary, Lang, Term } from "../content/index.ts";
+import type { Dictionary, Lang, Paper, Source, Term } from "../content/index.ts";
 import { LANGS } from "../content/index.ts";
 import { resolveTermLinks } from "../graph/markdown.ts";
 
@@ -26,11 +26,22 @@ export interface ExportedLanguage {
   replaces: string[];
 }
 
+/** A Paper of a Term, resolved from its slug. */
+export interface ExportedPaper {
+  slug: string;
+  title: string;
+  authors: string[];
+  year: number;
+  url: string;
+}
+
 export interface ExportedTerm {
   slug: string;
   name: string;
   section: string;
-  papers: string[];
+  papers: ExportedPaper[];
+  /** Sources that are not Papers: standards, documentation, books. */
+  sources: Source[];
   connections: string[];
   spells: string[];
   similar: { slug: string; score: number }[];
@@ -64,9 +75,17 @@ function exportLanguage(term: Term, lang: Lang, ctx: ExportContext): ExportedLan
   return { short, definition: resolve(definition), intuition, check: check ?? null, replaces };
 }
 
+function resolvePapers(term: Term, papersBySlug: ReadonlyMap<string, Paper>): ExportedPaper[] {
+  return term.papers.flatMap((slug) => {
+    const paper = papersBySlug.get(slug);
+    return paper ? [{ slug, title: paper.title, authors: paper.authors, year: paper.year, url: paper.url }] : [];
+  });
+}
+
 /** `/data/terms.json`: every Term and Spell, with both languages. `embeddings` may be missing, then `similar` is empty. */
 export function buildTermsExport(dictionary: Dictionary, embeddings: Embeddings | undefined, ctx: ExportContext): TermsExport {
   const known = new Set(dictionary.terms.map((term) => term.slug));
+  const papersBySlug = new Map(dictionary.papers.map((paper) => [paper.slug, paper]));
   const terms = dictionary.terms.map((term): ExportedTerm => {
     const similar = embeddings
       ? topNeighbours(embeddings, term.slug, Object.keys(embeddings.terms).length)
@@ -78,7 +97,8 @@ export function buildTermsExport(dictionary: Dictionary, embeddings: Embeddings 
       slug: term.slug,
       name: term.name,
       section: term.section,
-      papers: term.papers,
+      papers: resolvePapers(term, papersBySlug),
+      sources: term.sources,
       connections: term.connectsTo,
       spells: term.spells,
       similar,
@@ -106,10 +126,11 @@ export function buildTermsExport(dictionary: Dictionary, embeddings: Embeddings 
 export function buildLlmsTxt(dictionary: Dictionary, ctx: ExportContext): string {
   const lines = ["# Deep Learning Dictionary", "", `> ${SUMMARY}`, ""];
   lines.push(
-    "Term names are English. Each entry gives the short definition; the line under it lists the vague words the Term replaces, as people actually say them. Full definitions and the Check of each Term are in the JSON linked at the end.",
+    "Term names are English. Each entry gives the short definition; the lines under it list the vague words the Term replaces, as people actually say them, and the Papers and other sources it rests on. Full definitions and the Check of each Term are in the JSON linked at the end.",
     "",
   );
   const nameOf = new Map(dictionary.terms.map((term) => [term.slug, term.name]));
+  const papersBySlug = new Map(dictionary.papers.map((paper) => [paper.slug, paper]));
   for (const section of dictionary.sections) {
     const terms = dictionary.terms.filter((term) => term.section === section.slug);
     if (terms.length === 0) continue;
@@ -118,6 +139,11 @@ export function buildLlmsTxt(dictionary: Dictionary, ctx: ExportContext): string
       lines.push(`- [${term.name}](${ctx.termUrl("en", term.slug)}): ${term.content.en.short}`);
       const { replaces } = term.content.en;
       if (replaces.length > 0) lines.push(`  Vague words: ${replaces.join("; ")}`);
+      const sources = [
+        ...resolvePapers(term, papersBySlug).map((paper) => `${paper.title} (${paper.year}) <${paper.url}>`),
+        ...term.sources.map((source) => `${source.title} <${source.url}>`),
+      ];
+      if (sources.length > 0) lines.push(`  Sources: ${sources.join("; ")}`);
     }
     lines.push("");
   }

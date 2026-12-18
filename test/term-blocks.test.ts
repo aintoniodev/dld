@@ -8,6 +8,7 @@ const softmax: Term = {
   name: "Softmax",
   section: "basics",
   papers: ["attention-is-all-you-need"],
+  sources: [{ title: "Softmax <function>", url: "https://en.wikipedia.org/wiki/Softmax_function" }],
   formula: "\\sigma(z)_i = \\frac{e^{z_i}}{\\sum_j e^{z_j}}",
   content: {
     es: { short: "Convierte <números> en probabilidades.", definition: "Ver [[attention]].", intuition: "Un reparto.", heardInTheWild: "— A: ¿Qué hace?\n— B: Normaliza.", check: "Las salidas suman 1.", avoid: "Confundir con [[attention|atención]].", replaces: [] },
@@ -22,6 +23,7 @@ const attention: Term = {
   name: "Attention",
   formula: undefined,
   papers: [],
+  sources: [],
   connectsTo: [],
   spells: [],
   content: { es: { ...softmax.content.es, check: undefined, avoid: undefined }, en: { ...softmax.content.en, check: undefined } },
@@ -42,8 +44,8 @@ describe("a Term's blocks", () => {
   it("come in the shared order, with the headings of the language", () => {
     const blocks = buildTermBlocks(softmax, "es", context);
     expect(blocks.map((block) => block.id)).toEqual([...TERM_BLOCK_IDS]);
-    expect(blocks.flatMap((block) => block.heading ?? [])).toEqual(["Intuición", "Se oye por ahí", "Check", "Ojo con", "Conecta con", "Spells", "Artículos"]);
-    expect(buildTermBlocks(softmax, "en", context).flatMap((block) => block.heading ?? [])).toEqual(["Intuition", "Heard in the wild", "Check", "Connects to", "Spells", "Papers"]);
+    expect(blocks.flatMap((block) => block.heading ?? [])).toEqual(["Intuición", "Se oye por ahí", "Check", "Ojo con", "Conecta con", "Spells", "Artículos", "Fuentes"]);
+    expect(buildTermBlocks(softmax, "en", context).flatMap((block) => block.heading ?? [])).toEqual(["Intuition", "Heard in the wild", "Check", "Connects to", "Spells", "Papers", "Sources"]);
   });
 
   it("leave out the blocks the Term has nothing for", () => {
@@ -52,7 +54,7 @@ describe("a Term's blocks", () => {
   });
 
   it("put the formula right after the short definition, before the full one", () => {
-    expect(TERM_BLOCK_IDS).toEqual(["short", "formula", "definition", "intuition", "heard", "check", "avoid", "connects", "spells", "papers"]);
+    expect(TERM_BLOCK_IDS).toEqual(["short", "formula", "definition", "intuition", "heard", "check", "avoid", "connects", "spells", "papers", "sources"]);
   });
 
   it("show the Check after Heard in the wild, and each Spell with links to its sibling Terms", () => {
@@ -82,6 +84,10 @@ describe("a Term's blocks", () => {
     expect(html).toContain("<h3>Intuición</h3>");
     expect(html).toContain('<nav aria-labelledby="panel-connects"><h3 id="panel-connects">Conecta con</h3>');
     expect(html).toContain('<a href="/papers/attention-is-all-you-need/">Attention Is All You Need (2017)</a>');
+    expect(html).toContain(
+      '<h3>Fuentes</h3><ul class="panel-papers"><li><a href="https://en.wikipedia.org/wiki/Softmax_function" rel="noopener">Softmax &lt;function&gt;</a></li></ul>',
+    );
+    expect(html.indexOf("Artículos")).toBeLessThan(html.indexOf("Fuentes"));
     expect(html).toContain('<a href="?term=attention" data-term="attention"><span class="roll" data-roll="Attention"><span>Attention</span></span></a>');
     expect(renderTermBlocks(blocks, { ...view, headingLevel: 4, idPrefix: "softmax" })).toContain('<h4 id="softmax-connects">');
   });

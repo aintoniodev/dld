@@ -27,11 +27,20 @@ export interface TermContent {
   replaces: string[];
 }
 
+/** A source that is not a research publication: a standard, documentation, a design system, an encyclopedia page, a book. */
+export interface Source {
+  title: string;
+  /** An http or https URL. */
+  url: string;
+}
+
 export interface Term {
   slug: string;
   name: string;
   section: string;
   papers: string[];
+  /** Sources that are not Papers, in the order written. */
+  sources: Source[];
   formula: string | undefined;
   content: Record<Lang, TermContent>;
   /** Slugs of Terms sharing a Connection with this one, in dictionary order. */
@@ -145,7 +154,54 @@ interface TermMeta {
   name: string;
   section: string;
   papers?: string[];
+  sources?: unknown;
   formula?: string;
+}
+
+/** The `sources:` list of a `meta.yaml`: optional `{title, url}` entries, each url http(s) and used once. */
+function parseSources(value: unknown, file: string, errors: Errors): Source[] {
+  if (value === undefined || value === null) return [];
+  if (!Array.isArray(value)) {
+    errors.add(file, "sources must be a list of entries with a title and a url");
+    return [];
+  }
+  const sources: Source[] = [];
+  const seen = new Set<string>();
+  value.forEach((item: unknown, index) => {
+    const label = `Source ${index + 1}`;
+    if (typeof item !== "object" || item === null || Array.isArray(item)) {
+      errors.add(file, `${label} must have a title and a url`);
+      return;
+    }
+    const { title, url } = item as Record<string, unknown>;
+    const validTitle = typeof title === "string" && title.trim() !== "";
+    if (!validTitle) errors.add(file, `${label} needs a non-empty title`);
+    if (typeof url !== "string" || url.trim() === "") {
+      errors.add(file, `${label} needs a url`);
+      return;
+    }
+    const trimmed = url.trim();
+    if (!isHttpUrl(trimmed)) {
+      errors.add(file, `Source url "${trimmed}" must be an http or https URL`);
+      return;
+    }
+    if (seen.has(trimmed)) {
+      errors.add(file, `Duplicate source url "${trimmed}"`);
+      return;
+    }
+    seen.add(trimmed);
+    if (validTitle) sources.push({ title: title.trim(), url: trimmed });
+  });
+  return sources;
+}
+
+function isHttpUrl(text: string): boolean {
+  try {
+    const { protocol } = new URL(text);
+    return protocol === "http:" || protocol === "https:";
+  } catch {
+    return false;
+  }
 }
 
 const LANG_NAMES: Record<Lang, string> = { es: "Spanish", en: "English" };
@@ -228,6 +284,8 @@ async function loadTerm(slug: string, errors: Errors): Promise<Term> {
     }
   }
 
+  const sources = parsedMeta === undefined ? [] : parseSources(meta.sources, metaFile, errors);
+
   const content = {} as Record<Lang, TermContent>;
   for (const lang of LANGS) {
     const file = `terms/${slug}/${lang}.mdx`;
@@ -260,6 +318,7 @@ async function loadTerm(slug: string, errors: Errors): Promise<Term> {
     name: meta.name ?? slug,
     section: meta.section ?? "",
     papers: meta.papers ?? [],
+    sources,
     formula: meta.formula,
     content,
     connectsTo: [],

@@ -154,6 +154,7 @@ describe("buildSearchIndex", () => {
     name,
     section: "s",
     papers: [],
+    sources: [],
     formula: undefined,
     connectsTo: [],
     spells: [],

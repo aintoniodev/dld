@@ -298,8 +298,9 @@ const attention: MarkdownTerm = {
     { slug: "transformer", name: "Transformer" },
   ],
   papers: [{ title: "Attention Is All You Need", year: 2017, url: "https://arxiv.org/abs/1706.03762" }],
+  sources: [{ title: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/" }],
 };
-const labels = { intuition: "Intuition", formula: "Formula", heardInTheWild: "Heard in the wild", check: "Check", avoid: "Avoid", connectsTo: "Connects to", papers: "Papers", siteTitle: "Deep Learning Dictionary" };
+const labels = { intuition: "Intuition", formula: "Formula", heardInTheWild: "Heard in the wild", check: "Check", avoid: "Avoid", connectsTo: "Connects to", papers: "Papers", sources: "Sources", siteTitle: "Deep Learning Dictionary" };
 
 describe("Term as Markdown", () => {
   const markdown = termToMarkdown(attention, labels);
@@ -311,7 +312,7 @@ describe("Term as Markdown", () => {
   });
 
   it("carries every field, under the active language's headings, in the panel's order", () => {
-    const order = ["Weights come from", "## Intuition", "Looking for answers", "## Formula", "$$", "## Heard in the wild", "— A: Is it broken?", "## Check", "Shuffle the keys", "## Avoid", "Reading weights", "## Connects to", "## Papers"];
+    const order = ["Weights come from", "## Intuition", "Looking for answers", "## Formula", "$$", "## Heard in the wild", "— A: Is it broken?", "## Check", "Shuffle the keys", "## Avoid", "Reading weights", "## Connects to", "## Papers", "## Sources"];
     const positions = order.map((part) => markdown.indexOf(part));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect([...positions].sort((a, b) => a - b)).toEqual(positions);
@@ -329,11 +330,12 @@ describe("Term as Markdown", () => {
   it("lists connections as Term links and papers as links to their source", () => {
     expect(markdown).toContain("- [[softmax|Softmax]]");
     expect(markdown).toContain("- [Attention Is All You Need](https://arxiv.org/abs/1706.03762) (2017)");
+    expect(markdown).toContain("## Sources\n\n- [The Illustrated Transformer](https://jalammar.github.io/illustrated-transformer/)");
   });
 
   it("omits the blocks a Term does not have", () => {
-    const bare = termToMarkdown({ ...attention, formula: undefined, avoid: undefined, check: undefined, connectsTo: [], papers: [] }, labels);
-    for (const heading of ["## Formula", "## Check", "## Avoid", "## Connects to", "## Papers"]) expect(bare).not.toContain(heading);
+    const bare = termToMarkdown({ ...attention, formula: undefined, avoid: undefined, check: undefined, connectsTo: [], papers: [], sources: [] }, labels);
+    for (const heading of ["## Formula", "## Check", "## Avoid", "## Connects to", "## Papers", "## Sources"]) expect(bare).not.toContain(heading);
     expect(bare).toContain("## Intuition");
   });
 

@@ -19,6 +19,7 @@ const LANGUAGES = [
     avoid: "Ojo con",
     connects: "Conecta con",
     papers: "Artículos",
+    sources: "Fuentes",
     graph: "Ver en el grafo",
     nav: "Navegación entre términos",
     previous: "Término anterior",
@@ -43,6 +44,7 @@ const LANGUAGES = [
     avoid: "Avoid",
     connects: "Connects to",
     papers: "Papers",
+    sources: "Sources",
     graph: "View in the graph",
     nav: "Term navigation",
     previous: "Previous Term",
@@ -93,6 +95,12 @@ for (const lang of LANGUAGES) {
         await expect(page.getByRole("navigation", { name: lang.connects }).getByRole("link", { name: "Softmax" })).toHaveAttribute("href", url("softmax"));
         await expect(page.getByRole("heading", { level: 2, name: lang.papers })).toBeVisible();
         await expect(page.getByRole("link", { name: /Attention Is All You Need/ })).toBeVisible();
+        const sources = page.getByRole("heading", { level: 2, name: lang.sources });
+        await expect(sources).toBeVisible();
+        const source = page.getByRole("link", { name: "The Illustrated Transformer" });
+        await expect(source).toHaveAttribute("href", "https://jalammar.github.io/illustrated-transformer/");
+        await expect(source).toHaveAttribute("rel", "noopener");
+        expect((await sources.boundingBox())!.y).toBeGreaterThan((await page.getByRole("heading", { level: 2, name: lang.papers }).boundingBox())!.y);
       });
 
       test("shows the Check after Heard in the wild, and the Spells the Term is cast in with links to its sibling Terms", async ({ page }) => {
@@ -126,6 +134,7 @@ for (const lang of LANGUAGES) {
         await expect(page.locator(".katex")).toHaveCount(0);
         await expect(page.getByRole("heading", { level: 2, name: lang.avoid })).toHaveCount(0);
         await expect(page.getByRole("heading", { level: 2, name: lang.papers })).toHaveCount(0);
+        await expect(page.getByRole("heading", { level: 2, name: lang.sources })).toHaveCount(0);
       });
 
       test("links a Term mentioned in the text to that Term's page", async ({ page }) => {

@@ -35,7 +35,19 @@ describe("/data/terms.json", () => {
       slug: "softmax",
       name: "Softmax",
       section: "fundamentals",
-      papers: ["attention-is-all-you-need"],
+      papers: [
+        {
+          slug: "attention-is-all-you-need",
+          title: "Attention Is All You Need",
+          authors: ["Ashish Vaswani", "Noam Shazeer"],
+          year: 2017,
+          url: "https://arxiv.org/abs/1706.03762",
+        },
+      ],
+      sources: [
+        { title: "Softmax function", url: "https://en.wikipedia.org/wiki/Softmax_function" },
+        { title: "PyTorch documentation, torch.nn.Softmax", url: "https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html" },
+      ],
       connections: ["attention"],
       spells: ["weigh-the-inputs"],
       url: { en: `${BASE}/en/terms/softmax/`, es: `${BASE}/terms/softmax/` },
@@ -58,6 +70,8 @@ describe("/data/terms.json", () => {
     expect(softmax.es.replaces).toEqual(["que las puntuaciones sumen uno"]);
     expect(softmax.es.definition).toContain(`(${BASE}/terms/attention/)`);
     const dropout = data.terms.find((t) => t.slug === "dropout")!;
+    expect(dropout.papers).toEqual([]);
+    expect(dropout.sources).toEqual([]);
     expect(dropout.en.check).toBeNull();
     expect(dropout.en.replaces).toEqual([]);
   });
@@ -105,6 +119,17 @@ describe("/llms.txt", () => {
     );
     // A Term with no vague words gets no such line.
     expect(text).toMatch(/\[Dropout\]\([^)]*\): [^\n]*\n(?!  Vague)/);
+  });
+
+  it("lists a Term's Papers first, then its other sources, on one Sources line, and none for a Term without", async () => {
+    const text = buildLlmsTxt(await load(), ctx);
+    expect(text).toContain(
+      "  Sources: Attention Is All You Need (2017) <https://arxiv.org/abs/1706.03762>; Softmax function <https://en.wikipedia.org/wiki/Softmax_function>; PyTorch documentation, torch.nn.Softmax <https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html>\n",
+    );
+    expect(text).toContain("  Sources: Attention Is All You Need (2017) <https://arxiv.org/abs/1706.03762>\n");
+    expect(text.split("\n").filter((line) => line.startsWith("  Sources:"))).toHaveLength(2);
+    const dropout = text.split("\n").findIndex((line) => line.startsWith("- [Dropout]"));
+    expect(text.split("\n")[dropout + 1]).not.toMatch(/^  Sources:/);
   });
 
   it("lists each Spell as its problem and the Terms cast", async () => {

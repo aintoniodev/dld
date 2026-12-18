@@ -14,6 +14,7 @@ test.describe("/llms.txt", () => {
     expect(text).toContain("## Evaluation");
     expect(text).toMatch(/- \[Perplexity\]\(https:\/\/aintonio\.dev\/deeplearningdictionary\/en\/terms\/perplexity\/\): Measures how surprised/);
     expect(text).toContain("  Vague words: how well it predicts text; is the model surprised");
+    expect(text).toContain("  Sources: Attention Is All You Need (2017) <https://arxiv.org/abs/1706.03762>; The Illustrated Transformer <https://jalammar.github.io/illustrated-transformer/>");
     expect(text).toContain("## Spells");
     expect(text).toContain("- Compare two language models: Two language models need a fair, repeatable comparison. -> [Perplexity]");
     expect(text).toContain("(https://aintonio.dev/deeplearningdictionary/data/terms.json)");
@@ -45,6 +46,9 @@ test.describe("/data/terms.json", () => {
     expect(perplexity.en.check).toContain("same held-out text");
     expect(perplexity.es.check).toContain("mismo texto de validación");
     expect(perplexity.en.replaces).toEqual(["how well it predicts text", "is the model surprised"]);
+    const attention = data.terms.find((term: { slug: string }) => term.slug === "attention");
+    expect(attention.papers).toMatchObject([{ slug: "attention-is-all-you-need", year: 2017 }]);
+    expect(attention.sources).toEqual([{ title: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/" }]);
     expect(data.spells.map((spell: { slug: string }) => spell.slug)).toEqual(["compare-two-language-models"]);
     expect(data.spells[0].terms).toEqual(["perplexity", "benchmark"]);
   });

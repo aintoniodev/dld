@@ -49,6 +49,7 @@ export function buildTermMarkdown(
         const paper = papersBySlug.get(slug);
         return paper ? [{ title: paper.title, year: paper.year, url: paper.url }] : [];
       }),
+      sources: term.sources,
     },
     UI[lang],
   );

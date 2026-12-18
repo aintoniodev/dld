@@ -17,6 +17,8 @@ export interface UiStrings {
   mainNavigation: string;
   dictionary: string;
   papers: string;
+  /** Heading of a Term's non-Paper sources (standards, documentation, books). */
+  sources: string;
   paper: string;
   readPaper: string;
   terms: string;
@@ -96,6 +98,7 @@ export const UI: Record<Lang, UiStrings> = {
     dictionary: "Diccionario",
     paper: "Artículo",
     papers: "Artículos",
+    sources: "Fuentes",
     readPaper: "Leer el artículo",
     terms: "Términos",
     authors: "Autores",
@@ -161,6 +164,7 @@ export const UI: Record<Lang, UiStrings> = {
     dictionary: "Dictionary",
     paper: "Paper",
     papers: "Papers",
+    sources: "Sources",
     readPaper: "Read the Paper",
     terms: "Terms",
     authors: "Authors",
