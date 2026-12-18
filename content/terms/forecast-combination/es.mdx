@@ -1,0 +1,26 @@
+---
+short: Une varias previsiones de la misma cantidad en una sola, casi siempre una media ponderada con pesos sacados de sus errores pasados.
+replaces:
+  - mezclar las dos previsiones
+  - promediamos los modelos o nos quedamos con el mejor
+---
+
+La forecast combination (unir varias previsiones en una) junta dos o más previsiones de la misma cantidad en una sola, casi siempre con una media ponderada. Los pesos salen de cómo acertó cada previsión en el pasado: las que fallaron menos pesan más, y los pesos dependen también de cuánto se mueven juntos sus errores. La combinación puede tener un error cuadrático medio menor que el de cualquiera de sus partes, porque los errores de previsiones distintas se compensan en parte.
+
+Bates y Granger plantearon la idea en 1969: combinaron dos previsiones del número de pasajeros de una aerolínea con pesos calculados a partir de los errores pasados y compararon varias formas de fijarlos. Es la versión, en previsión, de un ensemble (conjunto de modelos cuyas predicciones se promedian), y la [[ambiguity-decomposition|ambiguity decomposition]] explica por qué gana: la combinación mejora a la parte media en tanto como discrepan las partes. Hay variantes como la media simple con pesos iguales, los pesos que cambian con el tiempo y el stacking (un segundo modelo que aprende los pesos).
+
+Importa porque la previsión que se descarta casi nunca es inútil; a menudo tiene información que a la mejor le falta. Un resultado que se repite es que los pesos óptimos estimados no suelen superar a la media simple cuando se evalúan con datos nuevos, porque esos pesos también se estiman con error. Un modelo nuevo merece entrar si sus errores se parecen poco a los del resto, aunque por sí solo acierte menos.
+
+## Intuition
+
+Preguntar a dos fruteros del mercado a cuánto estará el tomate la semana que viene y quedarte con una mezcla, inclinada hacia el que más ha acertado últimamente. Si uno siempre se pasa y el otro se queda corto, la mezcla gana a los dos.
+
+## Heard in the wild
+
+— A: El modelo nuevo pierde contra el actual todos los meses.
+— B: Combínalos igualmente. Si falla en días distintos, la mezcla aún puede ganar.
+— A: Pero los pesos, con el año pasado, no con los meses que estamos evaluando.
+
+## Check
+
+Elige los pesos de la combinación en un periodo anterior y evalúa la previsión combinada en un periodo posterior que los pesos no hayan visto. En ese periodo debe superar tanto a la mejor previsión por separado como a la media con pesos iguales.

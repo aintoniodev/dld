@@ -18,6 +18,10 @@ Handing the same draft back to the same editor, who fixes a little more on each 
 — B: Done naively, yes. GLM-5.4's second pass reuses the first pass's cache and adds only a small window.
 — A: So the extra loop costs a window of memory, not a whole cache.
 
+## Check
+
+Run the looped model and an unshared stack of the same depth on the same task and budget. Report accuracy, parameter count, compute and memory per token for both; the loop pays off only if accuracy stays close while parameters fall.
+
 ## Avoid
 
 Calling a looped transformer "a smaller, cheaper model". It has fewer parameters than a stack of the same depth, but every extra pass costs as much compute as running those layers again.

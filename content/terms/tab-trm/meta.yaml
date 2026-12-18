@@ -1,0 +1,3 @@
+name: Tab-TRM
+section: architectures
+papers: [tab-trm-tiny-recursive-model-for-insurance-pricing-on-tabular-data, less-is-more-recursive-reasoning-with-tiny-networks]

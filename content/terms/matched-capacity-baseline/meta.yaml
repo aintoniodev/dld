@@ -1,0 +1,3 @@
+name: Matched-capacity baseline
+section: evaluation
+papers: [capacity-and-trainability-in-recurrent-neural-networks, on-the-state-of-the-art-of-evaluation-in-neural-language-models]

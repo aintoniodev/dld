@@ -1,0 +1,30 @@
+---
+short: Trains a model that refines its answer over several steps by scoring the answer and updating the weights after every step.
+replaces:
+  - make every pass improve the answer
+  - the extra iterations don't help
+---
+
+Deep supervision trains a model that improves its answer step by step by applying the loss after each step, not only at the end. The model starts from a guess and a latent state, a vector of working notes. In each supervision step it refines both, the loss compares the current answer with the target, and the weights are updated. The answer and latent state then pass, detached from the gradient, to the next step as its starting point. Each step learns to turn a worse answer into a better one.
+
+In the recursive reasoning models HRM and the Tiny Recursive Model, it runs up to sixteen supervision steps per example, each wrapping several inner recursion steps. The ARC Prize analysis of HRM, which the TRM paper cites, found that deep supervision drove most of the gain, more than the recursion inside each step. [[tab-trm|Tab-TRM]] drops it, because its unrolled steps are few enough to train end to end. It belongs with other ways of training [[looped-transformer|looped transformers]] and recursive nets, where the same weights must work at every depth.
+
+It matters because without it a recursive model may learn to rely on one final pass and gain nothing from the extra steps. It also lets inference stop early, once the answer stops changing. A [[recursion-depth-ablation|recursion-depth ablation]] tells apart the gain from supervising every step and the gain from recursion itself.
+
+## Intuition
+
+Marking a student's essay after every draft, not only the final one. Each round of corrections teaches the student how to turn the draft in front of them into a better one.
+
+## Heard in the wild
+
+— A: Validation error goes up after step four. Is the model overthinking?
+— B: Are you supervising every step or just the last?
+— A: Just the last. I'll put the loss on each one.
+
+## Check
+
+Record the validation error of the answer after every refinement step. It must not rise from one step to the next, and the last step must be clearly better than the first.
+
+## Avoid
+
+Saying deep supervision "adds losses to the hidden layers". That is the sense of Deeply-Supervised Nets, from 2015; in recursive models it scores the final answer after each refinement step, with the same weights every time.

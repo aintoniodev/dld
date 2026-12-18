@@ -1,0 +1,29 @@
+---
+short: Splits an averaging ensemble's squared error into the members' average error minus how much the members disagree.
+replaces:
+  - does adding this model to the mix actually help
+  - the models all make the same mistakes
+---
+
+The ambiguity decomposition writes the squared error of an ensemble that averages its members as two terms. The first is the weighted average of the members' own squared errors. The second, the ambiguity, is the weighted average of how far each member's prediction sits from the ensemble's prediction, squared. The ensemble's error equals the first term minus the second. Because the ambiguity cannot be negative, the averaged prediction is never worse than the members' average, and it beats it by exactly how much they disagree.
+
+Krogh and Vedelsby derived it in 1995 for ensembles of [[neural-network|neural networks]] used for regression. It holds for any weights that are positive and sum to one, so it applies to a [[forecast-combination|forecast combination]] as well. The ambiguity needs no labels: it can be measured on unlabeled inputs, which the paper used to estimate the ensemble's error and to pick new examples to label.
+
+It matters when deciding whether a new member is worth adding. A member helps only if it brings more disagreement than it adds to the average error. An accurate model that copies the others' mistakes adds little ambiguity and barely moves the ensemble; a weaker model whose errors point elsewhere can lower the ensemble's error more. Papers on ensemble diversity build on this split, and a [[seed-variance|seed variance]] study shows how much ambiguity comes from initialization alone.
+
+## Intuition
+
+Asking several friends to guess the weight of a cake and averaging the guesses. The average lands closer than a typical guess by an amount that depends on how much the guesses differ; five friends who all overestimate together gain nothing from averaging.
+
+## Heard in the wild
+
+— A: The new model is worse than the others on its own. Why does the ensemble improve?
+— B: Its errors don't line up with theirs. The ambiguity term grew more than the average error did.
+
+## Check
+
+For the ensemble with and without the candidate member, report the members' weighted average error, the ambiguity and the ensemble's error, and confirm the first minus the second equals the third. Also report the correlation between the candidate's errors and the ensemble's errors.
+
+## Avoid
+
+Calling ambiguity "variance" in the bias-variance sense. Ambiguity is measured across the members of one ensemble on the same inputs, not across retrainings on different training sets.

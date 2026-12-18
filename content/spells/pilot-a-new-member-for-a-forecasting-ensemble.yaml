@@ -1,0 +1,8 @@
+name: Pilot a new member for a forecasting ensemble
+problem:
+  en: Decide whether a tiny recursive network is worth adding to an ensemble that forecasts hourly electricity demand a day ahead, with a cheap pilot and a stop rule fixed before it runs.
+  es: Decidir si merece la pena añadir una red recursiva diminuta a un ensemble que prevé la demanda eléctrica horaria del día siguiente, con un piloto barato y una regla de parada fijada antes de lanzarlo.
+vague: ["smoke test", "tendría sentido", "podría aplicar", "financier/regresivo"]
+terms: [tab-trm, go-no-go-gate, ambiguity-decomposition, recursion-depth-ablation, matched-capacity-baseline, multi-fidelity-optimization, seed-variance, forecast-combination, deep-supervision]
+alsoConsidered: [value-of-information, looped-transformer]
+cast: 2026-12-18

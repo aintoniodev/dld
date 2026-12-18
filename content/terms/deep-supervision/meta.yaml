@@ -1,0 +1,3 @@
+name: Deep supervision
+section: training-optimization
+papers: [less-is-more-recursive-reasoning-with-tiny-networks]

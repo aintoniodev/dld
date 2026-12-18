@@ -1,0 +1,26 @@
+---
+short: Cuánto cambia la puntuación de un modelo cuando solo cambia la semilla aleatoria, con los datos, el código y los ajustes fijos.
+replaces:
+  - cada vez que lo lanzo sale distinto
+  - esa diferencia es real o es suerte
+---
+
+La seed variance (variación debida a la semilla aleatoria) es la dispersión de una métrica entre entrenamientos que solo se diferencian en su semilla, el número que fija todas las decisiones aleatorias de una ejecución. La semilla decide los pesos iniciales, el orden en que se presentan los ejemplos, las máscaras de dropout (apagado al azar de neuronas al entrenar) y cualquier partición o aumento de datos aleatorio. Si se entrena el mismo modelo con los mismos datos y ajustes con varias semillas y se puntúa cada ejecución, la varianza de esas puntuaciones es la seed variance. Los artículos suelen dar su raíz cuadrada, la desviación típica.
+
+Se nota sobre todo en [[neural-network|neural networks]] pequeñas y con pocos datos, porque un mal comienzo puede llevar al modelo a una solución peor. En un ensemble (conjunto de modelos cuyas predicciones se promedian), las distintas semillas de los miembros son una fuente gratuita de desacuerdo, el término al que la [[ambiguity-decomposition|ambiguity decomposition]] atribuye la mejora del conjunto. En 2021, Bouthillier y sus coautores midieron cuánto se mueven los resultados de un benchmark (conjunto de pruebas de referencia) con las semillas, el muestreo de datos y el ajuste de hiperparámetros, y vieron que variar solo la semilla subestima la dispersión total; recomiendan aleatorizar todas esas fuentes que se pueda.
+
+Importa siempre que dos métodos se comparan con una sola ejecución cada uno. Si dos semillas del mismo modelo difieren más que la distancia entre los métodos, esa distancia no dice nada. Los informes con media y desviación típica sobre varias semillas permiten distinguir una mejora real del ruido; la mejor ejecución aislada, no.
+
+## Intuition
+
+Cronometrar a una corredora en el mismo circuito varias mañanas antes de decir que las zapatillas nuevas la hacen más rápida. El viento y el sueño mueven el tiempo cada día; una mejora menor que ese vaivén no demuestra nada de las zapatillas.
+
+## Heard in the wild
+
+— A: Nuestra variante saca 0,3 más que el baseline.
+— B: ¿Con cuántas seeds? El baseline solo ya se mueve 0,5 de una seed a otra.
+— A: Con una. Lanzo cinco de cada.
+
+## Check
+
+Ejecuta cada configuración comparada con al menos tres semillas, mejor cinco o más, y da la media y la desviación típica. Trata como ruido cualquier diferencia menor que la desviación típica entre semillas.

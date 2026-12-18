@@ -1,0 +1,29 @@
+---
+short: Separa el error cuadrático de un ensemble (conjunto de modelos promediados) en el error medio de sus miembros menos su desacuerdo.
+replaces:
+  - meter este modelo en la mezcla ayuda de verdad
+  - todos los modelos fallan en lo mismo
+---
+
+La ambiguity decomposition (reparto del error de un ensemble en dos partes) escribe el error cuadrático de un ensemble que promedia a sus miembros como dos términos. El primero es la media ponderada de los errores cuadráticos de cada miembro. El segundo, la ambiguity (cuánto discrepan los miembros), es la media ponderada de lo lejos que queda la predicción de cada miembro de la del ensemble, al cuadrado. El error del ensemble es el primero menos el segundo. Como la ambiguity nunca es negativa, la predicción promediada nunca es peor que la media de los miembros, y la mejora justo en lo que discrepan.
+
+Krogh y Vedelsby la dedujeron en 1995 para ensembles de [[neural-network|neural networks]] usados en regresión. Vale para cualquier conjunto de pesos positivos que sumen uno, así que se aplica también a una [[forecast-combination|forecast combination]]. La ambiguity no necesita etiquetas: se mide sobre entradas sin etiquetar, y el artículo la usaba para estimar el error del ensemble y para elegir qué ejemplos etiquetar después.
+
+Importa cuando hay que decidir si un miembro nuevo merece la pena. Solo ayuda si aporta más desacuerdo del que suma al error medio. Un modelo preciso que copia los fallos de los demás apenas añade ambiguity y casi no mueve el ensemble; uno más flojo, con errores que van hacia otro lado, puede bajar más el error conjunto. Los trabajos sobre diversidad en ensembles parten de esta separación, y un estudio de [[seed-variance|seed variance]] muestra cuánta ambiguity sale solo de la inicialización.
+
+## Intuition
+
+Pedir a varios amigos que adivinen cuánto pesa una tarta y quedarse con la media. La media acierta más que una conjetura típica en una cantidad que depende de cuánto difieren; si los cinco se pasan a la vez, promediar no gana nada.
+
+## Heard in the wild
+
+— A: El modelo nuevo es peor que los otros por separado. ¿Por qué mejora el ensemble?
+— B: Porque no falla donde fallan ellos. La ambiguity ha subido más que el error medio.
+
+## Check
+
+Para el ensemble con y sin el miembro candidato, da el error medio ponderado de los miembros, la ambiguity y el error del ensemble, y comprueba que el primero menos la segunda da el tercero. Da también la correlación entre los errores del candidato y los del ensemble.
+
+## Avoid
+
+Llamar a la ambiguity «varianza» en el sentido del dilema sesgo-varianza. La ambiguity se mide entre los miembros de un mismo ensemble sobre las mismas entradas, no entre reentrenamientos con conjuntos de datos distintos.

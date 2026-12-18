@@ -1,0 +1,25 @@
+---
+short: Modelo de comparación con los mismos parámetros y el mismo presupuesto de entrenamiento que el nuevo, para que solo cambie el diseño.
+replaces:
+  - es una comparación justa
+  - el modelo nuevo simplemente es más grande
+---
+
+Un matched-capacity baseline (modelo de referencia del mismo tamaño) es un modelo de comparación dimensionado y entrenado con los mismos recursos que el modelo nuevo, para que la comparación mida el diseño y nada más. La capacidad es aquí el número de parámetros entrenables y, a menudo, también el presupuesto de entrenamiento: épocas, pruebas de ajuste y cómputo. Se elige la anchura o la profundidad de la referencia para que sus parámetros queden lo más cerca posible de los del modelo nuevo, se le dan los mismos datos, variables y esfuerzo de ajuste, y se comparan los dos errores.
+
+En 2017, Collins, Sohl-Dickstein y Sussillo defendieron que las [[neural-network|neural networks]] recurrentes se comparen con el mismo número de parámetros y no con el mismo número de unidades, y vieron que las arquitecturas habituales rendían casi igual una vez igualadas. Después, Melis, Dyer y Blunsom reajustaron modelos de lenguaje antiguos con presupuestos fijos de 10 y 24 millones de parámetros, y un diseño clásico bien ajustado superó a varios más nuevos. Una [[recursion-depth-ablation|recursion-depth ablation]] aplica la misma idea dentro de un solo modelo: deja fijos los parámetros y quita la repetición.
+
+Importa porque un modelo más grande o entrenado durante más tiempo suele ganar, sea cual sea su diseño. Un artículo que compara su modelo con una referencia más pequeña y poco ajustada no ha demostrado que el diseño ayude. Igualar solo los parámetros tampoco basta: un modelo recursivo o un [[looped-transformer|looped transformer]] reutiliza sus pesos, así que gasta más cómputo por parámetro, y ese coste también entra en la comparación.
+
+## Intuition
+
+Juzgar dos recetas de pan horneando cada una con la misma harina, el mismo horno y la misma hora. Si a una le das un horno mejor, aprendes sobre hornos, no sobre recetas.
+
+## Heard in the wild
+
+— A: El modelo nuevo le saca dos puntos a la red de siempre.
+— B: Ya, con diez veces más parámetros. Encógelo o agranda el baseline, y vuelve a lanzarlo.
+
+## Check
+
+Pon en una misma tabla, para los dos modelos, los parámetros, las épocas, las pruebas de ajuste y el cómputo por predicción. Deben coincidir con un margen de unos pocos puntos porcentuales, o la diferencia debe constar junto al resultado.

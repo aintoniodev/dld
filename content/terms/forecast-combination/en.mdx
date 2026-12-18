@@ -1,0 +1,26 @@
+---
+short: Merges several forecasts of the same quantity into one, usually as a weighted average with weights set from their past errors.
+replaces:
+  - blend the two forecasts
+  - should we average the models or pick the best one
+---
+
+Forecast combination merges two or more forecasts of the same quantity into a single forecast, most often a weighted average. The weights come from how each forecast performed in the past: forecasts with smaller errors get more weight, and the weights also depend on how far their errors move together. A combination can have a lower mean squared error than any of its inputs, because the errors of different forecasts partly cancel.
+
+Bates and Granger set out the idea in 1969, combining two forecasts of airline passenger numbers with weights derived from past errors and comparing several ways to set them. It is the forecasting form of an ensemble, a set of models whose predictions are averaged, and the [[ambiguity-decomposition|ambiguity decomposition]] explains its gain: the combination beats the average input by as much as the inputs disagree. Variants include the plain equal-weight average, weights that change over time and stacking, where a second model learns the weights.
+
+It matters because the forecast to drop is rarely worthless; it often holds information the better one lacks. A recurring finding is that estimated optimal weights often do no better than a simple average once they are scored on new data, since the weights themselves are estimated with error. A new model is worth adding when its errors are weakly correlated with the rest, even if it is less accurate alone.
+
+## Intuition
+
+Asking two market traders the price of tomatoes next week and taking a mix of their answers, leaning towards whoever was closer lately. When one always guesses high and the other low, the mix beats both.
+
+## Heard in the wild
+
+— A: The new model loses to the current one on every month.
+— B: Combine them anyway. If its misses fall on different days, the blend can still win.
+— A: Set the weights on last year, though, not on the months we're scoring.
+
+## Check
+
+Choose the combination weights on an earlier period and score the combined forecast on a later period the weights never saw. It must beat both the best single forecast and the equal-weight average on that later period.

@@ -1,0 +1,26 @@
+---
+short: How much a model's score changes when only the random seed changes, with data, code and settings held fixed.
+replaces:
+  - the result changes every time I rerun it
+  - is that difference real or luck
+---
+
+Seed variance is the spread of a metric across training runs that differ only in their random seed, the number that fixes every random choice in a run. The seed sets the initial weights, the order in which examples are shown, which neurons dropout switches off at random, and any random data split or augmentation. Train the same model with the same data and settings under several seeds, score each run, and the variance of those scores is the seed variance. Papers usually report its square root, the standard deviation.
+
+Small [[neural-network|neural networks]] and small datasets show it most, because one unlucky start can land the model in a worse solution. In an ensemble, a set of models whose predictions are averaged, the members' different seeds are a free source of disagreement, the term that the [[ambiguity-decomposition|ambiguity decomposition]] credits for an ensemble's gain. Bouthillier and colleagues measured in 2021 how much benchmark results move with seeds, data sampling and hyperparameter tuning, and found that varying the seed alone understates the total spread; they recommend randomizing as many of these sources as possible.
+
+It matters whenever two methods are compared by one run each. If two seeds of the same model differ by more than the gap between the methods, the gap says nothing. Reports that give a mean and a standard deviation over seeds let a reader tell a real gain from noise; a single best run cannot.
+
+## Intuition
+
+Timing a runner over the same course on several mornings before claiming new shoes made them faster. Wind and sleep move the time each day; a gain smaller than that daily wobble proves nothing about the shoes.
+
+## Heard in the wild
+
+— A: Our variant is 0.3 better than the baseline.
+— B: Over how many seeds? The baseline alone moves 0.5 between seeds.
+— A: One. I'll run five each.
+
+## Check
+
+Run every compared configuration with at least three seeds, ideally five or more, and report the mean and standard deviation. Treat any difference smaller than the seed standard deviation as noise.

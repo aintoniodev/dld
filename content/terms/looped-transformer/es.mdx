@@ -18,6 +18,10 @@ Devolver el mismo borrador a la misma correctora, que lo pule un poco más en ca
 — B: Si lo haces a lo bruto, sí. En GLM-5.4 la segunda vuelta tira de la cache de la primera y solo añade una ventanita.
 — A: Vale, o sea que la vuelta extra te cuesta una ventana de memoria, no una cache entera.
 
+## Check
+
+Ejecuta el modelo en bucle y una pila sin pesos compartidos de la misma profundidad, con la misma tarea y el mismo presupuesto. Da para los dos el acierto, los parámetros, el cómputo y la memoria por token; el bucle solo compensa si el acierto se mantiene cerca mientras bajan los parámetros.
+
 ## Avoid
 
 Decir que un looped transformer es «un modelo más pequeño y barato». Tiene menos parámetros que una pila de capas de la misma profundidad, pero cada pasada extra cuesta tanto cómputo como volver a ejecutar esas capas.

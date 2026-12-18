@@ -1,0 +1,3 @@
+name: Go/no-go gate
+section: decision-search
+papers: [informing-efficient-randomised-controlled-trials]

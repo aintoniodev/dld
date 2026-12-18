@@ -1,0 +1,29 @@
+---
+short: Modelo de regresión para datos tabulares que afina una respuesta y un estado de razonamiento en muchos pasos con dos redes diminutas.
+replaces:
+  - podría aplicar
+  - financier/regresivo
+---
+
+Tab-TRM (versión para tablas del Tiny Recursive Model) es un modelo de regresión para datos en tabla que predice afinando una estimación muchas veces, en lugar de pasar la entrada una sola vez por una pila profunda de capas. Cada columna de entrada se convierte en un token (vector corto que la representa). Delante se colocan dos tokens más, aprendidos: uno de respuesta y un estado de razonamiento. En cada paso externo, un bucle interno actualiza unas cuantas veces el estado de razonamiento a partir de todos los tokens, y después se actualiza la respuesta a partir de ese estado. Las dos actualizaciones salen de dos [[neural-network|neural networks]] diminutas, simples pilas de capas, cuyos pesos se reutilizan en todos los pasos. Una capa lineal lee la respuesta final y da la predicción.
+
+Adapta ese modelo, que Jolicoeur-Martineau propuso en 2025 para puzles como el sudoku o ARC. En 2026, Padayachy, Richman y Wüthrich lo cambiaron en tres puntos para predecir la frecuencia de siniestros de seguros: redes simples en vez de attention (mecanismo que pondera unas entradas frente a otras), una red distinta para cada actualización y sin [[deep-supervision|deep supervision]], porque hay pocos pasos y se pueden entrenar de principio a fin. Como un [[looped-transformer|looped transformer]], gana profundidad repitiendo, no añadiendo parámetros.
+
+Importa como prueba de si la recursión sirve fuera de los puzles de razonamiento. El artículo da un error fuera de muestra menor que el de sus modelos tabulares de referencia, con unos quince mil parámetros. Si la mejora viene de la recursión se comprueba con una [[recursion-depth-ablation|recursion-depth ablation]].
+
+## Intuition
+
+Rellenar la declaración de la renta apuntando un total, releyendo las casillas para corregir tus notas y retocando el total, varias veces seguidas. Los mismos dos hábitos hacen todo el trabajo; solo crece el número de vueltas.
+
+## Heard in the wild
+
+— A: El Tab-TRM le gana a nuestra red, pero ha hecho seis pasos externos de tres internos.
+— B: Pues lánzalo con un solo paso y la misma anchura. Si no, no sabes si el bucle aporta algo.
+
+## Check
+
+Entrénalo exactamente con las mismas variables, particiones y calendario de reentrenamiento que la red de referencia, sin ningún dato posterior al corte de la previsión. Su error fuera de muestra debe mejorar al de la referencia en más de lo que varía entre semillas aleatorias.
+
+## Avoid
+
+Decir que Tab-TRM «usa una única red compartida, como TRM». Usa dos redes pequeñas, una por actualización, y cada una se reutiliza en todos los pasos.

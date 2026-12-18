@@ -1,0 +1,29 @@
+---
+short: A tabular regression model that refines an answer and a reasoning state over many steps with two tiny networks reused at every step.
+replaces:
+  - could that tiny reasoning model work on my spreadsheet data
+  - a small recursive net for regression
+---
+
+Tab-TRM is a model for regression on tabular data that predicts by refining a guess many times instead of passing the input once through a deep stack. Each input column becomes a token, a short vector. Two extra learned tokens sit in front of them: an answer token and a reasoning state. In each outer step, an inner loop updates the reasoning state a few times from all the tokens, then the answer token is updated from the reasoning state. Both updates come from two tiny [[neural-network|neural networks]], plain stacks of layers, whose weights are shared across every step. A linear head reads the final answer token and gives the prediction.
+
+It adapts the Tiny Recursive Model, which Jolicoeur-Martineau proposed in 2025 for puzzles such as Sudoku and ARC. Padayachy, Richman and Wüthrich made three changes for insurance claim frequency in 2026: plain stacks of layers instead of attention (the mechanism that weighs inputs against each other), separate networks for the two updates, and no [[deep-supervision|deep supervision]], since the unrolled steps are few enough to train end to end. Like a [[looped-transformer|looped transformer]], it buys depth with repetition rather than parameters.
+
+It matters as a test of whether recursion helps outside reasoning puzzles. The paper reports a lower out-of-sample error than its tabular baselines with about fifteen thousand parameters. Whether the gain comes from the recursion is a question for a [[recursion-depth-ablation|recursion-depth ablation]].
+
+## Intuition
+
+Filling in a tax form by drafting the total, then rereading the boxes to update your notes, then correcting the total, several times over. The same two habits do all the work; only the number of passes grows.
+
+## Heard in the wild
+
+— A: Tab-TRM beat our feed-forward net, but it ran six outer steps of three inner ones.
+— B: Then rerun it with one step and the same width. Otherwise you don't know if the loop did anything.
+
+## Check
+
+Train it on exactly the same features, splits and refit schedule as the baseline network, with no input from after the forecast cut-off. Its out-of-sample error must then beat the baseline's by more than the spread between random seeds.
+
+## Avoid
+
+Saying Tab-TRM "uses one shared network, like TRM". It uses two small networks, one for each update, each shared across all steps.

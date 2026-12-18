@@ -1,0 +1,25 @@
+---
+short: A comparison model given the same number of parameters and the same training budget as the new one, so only the architecture differs.
+replaces:
+  - is it a fair comparison
+  - the new model is just bigger
+---
+
+A matched-capacity baseline is a reference model sized and trained to match a new model's resources, so that a comparison between them measures the design and nothing else. Capacity here means the number of trainable parameters, and often the training budget too: epochs, tuning trials and compute. You pick the baseline's width or depth so its parameter count lands as close as possible to the new model's, give it the same data, features and tuning effort, and compare the two errors.
+
+Collins, Sohl-Dickstein and Sussillo argued in 2017 that recurrent [[neural-network|neural networks]] should be compared at equal parameter counts rather than equal numbers of units, and found that common architectures performed almost the same once matched. Melis, Dyer and Blunsom then retuned older language models at fixed budgets of 10 and 24 million parameters and found that a well-tuned standard design beat several newer ones. A [[recursion-depth-ablation|recursion-depth ablation]] applies the same idea within one model, holding the parameters fixed while removing the repetition.
+
+It matters because a bigger or longer-trained model usually wins, whatever its design. A paper that compares its new model with a smaller, lightly tuned baseline has not shown that the design helps. Matching only the parameter count is not enough either: a recursive or [[looped-transformer|looped]] model reuses its weights, so it spends more compute per parameter, and that cost belongs in the comparison too.
+
+## Intuition
+
+Judging two bread recipes by baking each with the same flour, the same oven and the same hour. Give one recipe a better oven and you learn about ovens, not recipes.
+
+## Heard in the wild
+
+— A: The new model wins by two points against the old net.
+— B: It has ten times the parameters. Shrink it, or grow the baseline, and rerun.
+
+## Check
+
+Put both models' parameter counts, epochs, tuning trials and compute per prediction side by side in one table. They must match within a few percent, or the difference must be stated next to the result.

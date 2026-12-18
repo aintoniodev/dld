@@ -1,0 +1,4 @@
+name: Ambiguity decomposition
+section: evaluation
+papers: [neural-network-ensembles-cross-validation-and-active-learning]
+formula: 'E = \bar{E} - \bar{A}'

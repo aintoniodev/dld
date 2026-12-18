@@ -1,0 +1,25 @@
+---
+short: Retrains a recursive model with fewer refinement steps but the same weights and budget, to test whether the repetition causes the gain.
+replaces:
+  - is the loop doing anything
+  - would a single pass work just as well
+---
+
+A recursion-depth ablation tests whether a recursive model's results come from its repetition. A recursive model applies the same small network several times, each pass refining the last one's output. The ablation trains a copy with fewer passes, often one, while keeping the parameter count, the features, the data and the training budget fixed. Since only the number of passes differs, any gap in error is the price of removing the recursion.
+
+It is one kind of ablation study, where a paper removes one part of a method at a time and measures the loss. In the Tiny Recursive Model paper from 2025, cutting the recursion of a five-million-parameter model from three outer steps of six inner ones to two of two dropped Sudoku accuracy from about 87% to 74%, with the parameter count unchanged. The same test applies to [[tab-trm|Tab-TRM]], to a [[looped-transformer|looped transformer]] and to any model with [[deep-supervision|deep supervision]] over steps. It is the recursion counterpart of a [[matched-capacity-baseline|matched-capacity baseline]], which fixes the parameter count to compare architectures.
+
+It matters because a recursive model can win for reasons unrelated to recursion: a better tuned learning rate, a different input encoding, a luckier seed. Without the ablation, a paper cannot claim that thinking for more steps is what helps. A gain that vanishes at one pass is evidence for the recursion; a gain that survives is evidence against it.
+
+## Intuition
+
+Testing whether a slow-cooked stew really needs its four hours by cooking a second pot from the same ingredients, on the same stove, for one hour. If both taste the same, the long simmer was never the secret.
+
+## Heard in the wild
+
+— A: Depth one is within a hair of depth six on our validation set.
+— B: Then the recursion buys nothing here. The win came from the token encoding.
+
+## Check
+
+Train the model at one step and at its full depth, with the same parameters, data and budget, over several seeds. Report the paired difference in error per seed with a confidence interval; the recursion earns its cost only if the interval excludes zero.

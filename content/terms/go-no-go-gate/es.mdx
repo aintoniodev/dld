@@ -1,0 +1,31 @@
+---
+short: Punto de decisión tras un piloto barato en el que los resultados se comparan con umbrales fijados antes, y si no se alcanzan se para.
+replaces:
+  - tendría sentido
+  - smoke test
+  - hasta cuándo seguimos con esta idea
+---
+
+Un go/no-go gate (punto en el que se decide seguir o parar) es una decisión situada tras una etapa de trabajo pequeña y barata, como un piloto, en la que los resultados se comparan con criterios escritos antes de empezarla. Si los cumplen, el trabajo pasa a la etapa cara. Si no, se para, o se cambia y se prueba una vez más. Los criterios son números concretos: una mejora mínima, un coste máximo, una fecha límite.
+
+La idea viene de la gestión de proyectos y de la investigación clínica. Los ensayos que empiezan con una fase piloto interna fijan de antemano unos criterios de progresión, a menudo con tres niveles: parar, modificar o seguir. Avery y sus coautores revisaron en 2017 cómo se eligen y se publican esos criterios. En machine learning el piloto es un entrenamiento corto, un subconjunto de los datos o unas pocas semillas, cerca de los niveles baratos de la [[multi-fidelity-optimization|multi-fidelity optimization]]. El [[value-of-information|value of information]] dice si el piloto merece siquiera lo que cuesta.
+
+Importa porque un umbral elegido después de ver los resultados se dobla para encajar con ellos. Una mejora pequeña que parece prometedora con los números delante se habría llamado ruido antes de verlos. Escribir el criterio primero convierte una exploración abierta en una apuesta de precio fijo, y hace que parar sea un resultado previsto y no un fracaso.
+
+## Intuition
+
+Quedar contigo mismo, antes de una primera cita, en que solo habrá segunda si la conversación fluye y te ríes al menos una vez. Si lo decides en el postre, te convences de cualquier cosa.
+
+## Heard in the wild
+
+— A: El piloto mejora una décima. ¿Lo escalamos?
+— B: El gate que escribimos pedía medio punto en los últimos meses. Es un no-go.
+— A: Vale. Lo archivamos y apuntamos por qué.
+
+## Check
+
+Antes de lanzar el piloto, escribe la regla de parada con sus números y ponle fecha. Después, aplícala tal como está escrita: si el resultado queda por debajo del umbral, el trabajo se para, tenga el aspecto que tenga.
+
+## Avoid
+
+Tratar un «go/no-go» como una reunión que decide por impresiones. Un gate sin umbrales escritos de antemano es una conversación, no un gate.

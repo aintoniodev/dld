@@ -4,6 +4,7 @@ replaces:
   - cada prueba tarda demasiado
   - probar ideas más rápido
   - usar primero una aproximación barata
+  - smoke test
 ---
 
 La multi-fidelity optimization (optimización que combina evaluaciones de distinta precisión y coste) busca la mejor entrada de una función cara usando también versiones más baratas y menos precisas de ella. Esas versiones, llamadas fidelidades, forman una escalera: abajo, una simulación tosca, un entrenamiento corto o un subconjunto pequeño de los datos; arriba, la evaluación completa y costosa. El optimizador usa los niveles baratos para descartar rápido las zonas malas y reserva el nivel caro para unas pocas candidatas prometedoras. Algunos métodos aprenden además a predecir el resultado caro a partir del barato.

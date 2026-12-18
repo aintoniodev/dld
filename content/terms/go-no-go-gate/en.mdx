@@ -1,0 +1,31 @@
+---
+short: A decision point after a cheap pilot where results are compared with thresholds fixed in advance, and the work stops if they are missed.
+replaces:
+  - would it make sense to try this
+  - smoke test
+  - when do we give up on this idea
+---
+
+A go/no-go gate is a decision point placed after a small, cheap stage of work, such as a pilot run, where the results are compared with criteria written down before the stage started. If the results meet the criteria, the work goes on to the expensive stage. If they miss, it stops, or is changed and tried once more. The criteria are concrete numbers: a minimum gain, a maximum cost, a deadline.
+
+The idea comes from project management and clinical research. Trials that begin with an internal pilot phase set progression criteria in advance, often with three levels: stop, amend, or go. Avery and colleagues reviewed how such criteria are chosen and reported in 2017. In machine learning the pilot is a short training run, a subset of the data or a few seeds, close to the cheap levels of [[multi-fidelity-optimization|multi-fidelity optimization]]. The [[value-of-information|value of information]] tells you whether the pilot is worth its cost at all.
+
+It matters because a threshold chosen after seeing the results bends to fit them. A small gain that looks promising once the numbers are in would have been called noise beforehand. Writing the gate first turns an open-ended exploration into a bet with a fixed price, and it makes stopping a planned outcome rather than a failure.
+
+## Intuition
+
+Agreeing before a first date that you will only plan a second one if the conversation flows and you laugh at least once. Deciding over dessert, you would talk yourself into anything.
+
+## Heard in the wild
+
+— A: The pilot gains a tenth of a percent. Shall we scale it up?
+— B: The gate we wrote said half a percent on the recent months. It's a no-go.
+— A: Fair. Archive it and note why.
+
+## Check
+
+Before running the pilot, write the stop rule with its numbers and date it. After the pilot, apply the rule as written: if the result is below the threshold, the work stops, whatever the result looks like.
+
+## Avoid
+
+Treating a "go/no-go" as a review meeting that decides on impressions. A gate without thresholds written in advance is a discussion, not a gate.

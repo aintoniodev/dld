@@ -4,6 +4,7 @@ replaces:
   - each test takes too long
   - try ideas faster
   - use a cheap approximation first
+  - smoke test
 ---
 
 Multi-fidelity optimization searches for the best input to an expensive function by also using cheaper, less accurate versions of it. The versions, called fidelities, form a ladder: a coarse simulation, a short training run or a small subset of the data at the bottom, and the full, costly evaluation at the top. The optimizer uses the cheap levels to discard poor regions quickly and saves the expensive level for a few promising candidates. Some methods also learn how a cheap result predicts the expensive one.

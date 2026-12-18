@@ -1,0 +1,25 @@
+---
+short: Reentrena un modelo recursivo con menos pasos de refinado pero los mismos pesos y presupuesto, para ver si la repetición causa la mejora.
+replaces:
+  - el bucle sirve de algo
+  - con una sola pasada daría lo mismo
+---
+
+Una recursion-depth ablation (prueba de quitar pasos de recursión) comprueba si los resultados de un modelo recursivo salen de su repetición. Un modelo recursivo aplica varias veces la misma red pequeña, y cada pasada refina lo que dejó la anterior. La prueba entrena una copia con menos pasadas, a menudo una sola, y mantiene fijos el número de parámetros, las variables, los datos y el presupuesto de entrenamiento. Como solo cambia el número de pasadas, cualquier diferencia de error es lo que cuesta quitar la recursión.
+
+Es un tipo de ablation study (estudio que quita piezas de un método una a una), en el que un artículo elimina una parte cada vez y mide cuánto se pierde. En el artículo del Tiny Recursive Model, de 2025, reducir la recursión de un modelo de cinco millones de parámetros de tres pasos externos de seis internos a dos de dos bajó el acierto en sudokus de un 87 % a un 74 %, sin cambiar los parámetros. La misma prueba vale para [[tab-trm|Tab-TRM]], para un [[looped-transformer|looped transformer]] y para cualquier modelo con [[deep-supervision|deep supervision]] por pasos. Es la versión para la recursión de un [[matched-capacity-baseline|matched-capacity baseline]], que fija los parámetros para comparar arquitecturas.
+
+Importa porque un modelo recursivo puede ganar por motivos que no tienen que ver con la recursión: un learning rate (tamaño del paso de entrenamiento) mejor ajustado, otra forma de codificar la entrada, una semilla con más suerte. Sin esta prueba, un artículo no puede afirmar que pensar más pasos es lo que ayuda. Una mejora que desaparece con una sola pasada respalda la recursión; una que sobrevive la desmiente.
+
+## Intuition
+
+Comprobar si un cocido necesita de verdad sus cuatro horas haciendo otra olla con los mismos ingredientes, en el mismo fogón, durante una hora. Si saben igual, el fuego lento nunca fue el secreto.
+
+## Heard in the wild
+
+— A: Con profundidad uno sale casi igual que con seis en validación.
+— B: Entonces la recursión aquí no aporta nada. La mejora venía del encoding de los tokens.
+
+## Check
+
+Entrena el modelo con un paso y con toda su profundidad, con los mismos parámetros, datos y presupuesto, en varias semillas. Da la diferencia de error emparejada por semilla con su intervalo de confianza; la recursión solo compensa si el intervalo excluye el cero.

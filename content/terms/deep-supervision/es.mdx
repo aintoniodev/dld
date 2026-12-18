@@ -1,0 +1,30 @@
+---
+short: Entrena un modelo que afina su respuesta en varios pasos puntuando la respuesta y actualizando los pesos tras cada paso.
+replaces:
+  - que cada pasada mejore la respuesta
+  - las iteraciones de más no sirven
+---
+
+La deep supervision (aplicar la pérdida en cada paso de refinado) entrena un modelo que mejora su respuesta paso a paso aplicando la pérdida tras cada paso, no solo al final. El modelo parte de una estimación y de un estado latente, un vector de notas de trabajo. En cada paso de supervisión afina los dos, la pérdida compara la respuesta actual con el objetivo y se actualizan los pesos. Después, la respuesta y el estado latente pasan al paso siguiente como punto de partida, desconectados del gradiente. Cada paso aprende a convertir una respuesta peor en una mejor.
+
+En los modelos de razonamiento recursivo HRM y Tiny Recursive Model se hacen hasta dieciséis pasos de supervisión por ejemplo, y cada uno envuelve varios pasos de recursión internos. El análisis de HRM del ARC Prize, que cita el artículo de TRM, vio que la deep supervision explicaba la mayor parte de la mejora, más que la recursión dentro de cada paso. [[tab-trm|Tab-TRM]] prescinde de ella, porque tiene pocos pasos y puede entrenarse de principio a fin. Va de la mano de otras formas de entrenar [[looped-transformer|looped transformers]] y redes recursivas, en las que los mismos pesos tienen que funcionar a cualquier profundidad.
+
+Importa porque sin ella un modelo recursivo puede aprender a fiarlo todo a la última pasada y no sacar nada de los pasos extra. Además, permite parar antes en inferencia, cuando la respuesta deja de cambiar. Una [[recursion-depth-ablation|recursion-depth ablation]] separa la mejora que viene de supervisar cada paso de la que viene de la propia recursión.
+
+## Intuition
+
+Corregir la redacción de una alumna después de cada borrador, no solo la versión final. Cada ronda de correcciones le enseña a convertir el borrador que tiene delante en uno mejor.
+
+## Heard in the wild
+
+— A: El error de validación sube a partir del paso cuatro. ¿El modelo piensa de más?
+— B: ¿Estás supervisando todos los pasos o solo el último?
+— A: Solo el último. Le meto la loss en cada uno.
+
+## Check
+
+Registra el error de validación de la respuesta tras cada paso de refinado. No debe subir de un paso al siguiente, y el último paso tiene que ser claramente mejor que el primero.
+
+## Avoid
+
+Decir que la deep supervision «añade pérdidas a las capas ocultas». Ese es el sentido de las Deeply-Supervised Nets, de 2015; en los modelos recursivos se puntúa la respuesta final tras cada paso de refinado, con los mismos pesos cada vez.
