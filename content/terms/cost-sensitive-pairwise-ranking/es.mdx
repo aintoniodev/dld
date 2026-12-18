@@ -1,0 +1,24 @@
+---
+short: Elige entre opciones entrenando una comparación ponderada por cada par, para que los errores caros cuenten más que los casi empates.
+replaces: ["aprender el gusto del usuario", "dejar de predecir valores absolutos", "elegir la opción adecuada para cada caso", "cuál de las dos es mejor"]
+---
+
+El cost-sensitive pairwise ranking (elegir comparando opciones de dos en dos, con más peso para los errores caros) escoge entre varias opciones para una instancia entrenando una comparación por cada par de opciones. Para cada par, un clasificador aprende a partir de las variables de la instancia cuál de las dos funciona mejor. Cada ejemplo de entrenamiento se pondera por el tamaño de la diferencia de rendimiento, de modo que un error que sale caro pesa más que uno en un casi empate. Al predecir, cada modelo por pares vota a su ganadora y se elige la opción con más votos.
+
+El método se conoce sobre todo por SATzilla2012, de Xu y sus coautores, un selector de solvers (programas que resuelven el problema) para problemas de satisfacibilidad booleana (SAT). Las versiones anteriores de SATzilla predecían el tiempo de ejecución de cada solver y elegían el más rápido. La de 2012 sustituyó esas regresiones por un random forest (conjunto de árboles de decisión) sensible al coste para cada par de solvers, que castiga cada error de clasificación en proporción al tiempo que haría perder. La misma preferencia por el orden relativo frente a las puntuaciones absolutas recorre el learning to rank (aprender a ordenar resultados) de los buscadores y la mejora de imágenes entrenada con pares de ediciones ordenados.
+
+Es una forma habitual de cerrar parte de la distancia entre la mejor opción fija y el [[virtual-best-solver|virtual best solver]]. Decidir cuál de dos opciones es mejor suele ser más fácil que predecir la puntuación exacta de cada una, y los pesos por coste evitan que el selector gaste su capacidad en pares donde elegir apenas importa. El precio es un modelo por par, y el número de pares crece con el cuadrado del número de opciones.
+
+## Intuition
+
+Un jurado de cata que nunca puntúa los vinos del uno al diez, solo dice cuál de dos copas es mejor. Confundir un gran reserva con un vino peleón le cuesta mucho más que liar dos vinos casi iguales.
+
+## Heard in the wild
+
+— A: El regresor predice el error de cada opción, pero acaba eligiendo peor que el default.
+— B: Entrénalo por pares: cuál de las dos gana, ponderado por lo grande que sea la diferencia.
+— A: Así los casi empates apenas cuentan. Bien, equivocarse ahí sale barato.
+
+## Check
+
+Pondera cada par de entrenamiento por la diferencia absoluta de rendimiento entre sus dos opciones. En instancias reservadas, la opción votada debe superar a la mejor opción fija y al mismo selector entrenado con pesos iguales.

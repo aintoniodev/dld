@@ -1,0 +1,24 @@
+---
+short: Recovers the scene properties behind an image, such as lighting, materials and shape, by inverting the process that produced it.
+replaces: ["what change explains the result", "independent of the sliders used", "why does it look like that", "separate the light from the colour"]
+---
+
+Inverse rendering works backward from images to the scene that produced them. Rendering takes a description of a scene, meaning its geometry, the way its materials reflect light and its lighting, and computes the image a camera would record. Inverse rendering takes the image, usually along with some known parts of the scene, and solves for the unknown parts: the lighting, the reflectance, the shape, or several at once.
+
+Marschner's 1998 thesis framed three such problems: recovering the lighting, measuring surface textures from photographs and measuring reflectance from images. Ramamoorthi and Hanrahan showed in 2001 that, for curved objects under distant light, the reflected light is a convolution of lighting and reflectance, so inverting it is a deconvolution, and some combinations cannot be told apart at all. Modern methods often fit scene parameters with a differentiable renderer, or predict them with a [[neural-network|neural network]], by reducing the difference between rendered and observed images.
+
+It matters because an image mixes its causes. The same pixel colour can come from a red surface under white light or a white surface under red light, a case of [[non-identifiability|non-identifiability]]. Methods that edit, relight or explain images in terms of physical causes need those factors pulled apart, and priors, extra views or known objects settle what the pixels alone cannot.
+
+## Intuition
+
+Tasting a stew and working out which spices went in, and how much of each. Some flavours could come from more than one spice, so a single spoonful cannot always settle it.
+
+## Heard in the wild
+
+— A: The relighting looks right on the training object but wrong on new ones.
+— B: Classic inverse rendering trap: the fit baked the lighting into the surface colour.
+— A: So we need a second view or a lighting prior to split them.
+
+## Check
+
+Re-render the recovered scene and compare it with the input image; the residual must be small. Then change one recovered factor, such as the lighting, and compare the new render with a real photo taken under that change.

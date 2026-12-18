@@ -1,0 +1,28 @@
+---
+short: Elige el modelo dentro de cada parte de entrenamiento y lo evalúa en otra parte que no vio, para que la nota final sea honesta.
+replaces: ["¿generaliza?", "en datos no vistos", "¿nos estamos engañando?", "la mejora es real"]
+---
+
+La nested cross-validation (validación cruzada con la puesta a punto metida dentro de cada partición) estima lo bien que funciona un procedimiento de modelado completo, ajuste incluido. La cross-validation corriente (evaluar entrenando y probando por turnos con partes de los datos) divide los datos en folds (partes de igual tamaño), entrena con todos menos uno y prueba con el que queda fuera, por turnos. La versión anidada tiene dos bucles. El bucle externo aparta un fold de prueba. Con el resto de los datos, una cross-validation interna elige los hiperparámetros, las variables o el propio modelo. El ganador se vuelve a entrenar con los datos de entrenamiento externos y se puntúa una sola vez en el fold de prueba externo, que no ha intervenido en la elección.
+
+La clave es separar elegir de comprobar. Si ajustas con las puntuaciones de la cross-validation y luego publicas la mejor de ellas, la cifra es optimista: has elegido el ajuste que mejor les fue a esos folds por casualidad. Varma y Simon mostraron en 2006 lo grande que puede ser ese sesgo con conjuntos de datos biológicos pequeños. Cawley y Talbot mostraron en 2010 que sobreajustar el paso de selección puede pesar tanto como elegir un algoritmo de aprendizaje u otro. Todo paso que mire las etiquetas, como seleccionar variables, construir una biblioteca de candidatos o fijar umbrales, va dentro del bucle interno.
+
+La nota externa describe el procedimiento, no un modelo final concreto: cada fold externo puede elegir ajustes distintos. Cuando los datos vienen en grupos, el bucle externo suele usar [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]], así que la nota honesta es también una nota sobre grupos no vistos.
+
+## Intuition
+
+Ensayar una charla delante de unos amigos para decidir qué versión dar y juzgarla después ante un público que no ha visto ningún ensayo. Solo la reacción de ese segundo público dice cómo funciona la charla.
+
+## Heard in the wild
+
+— A: Eligieron el umbral con todos los datos y luego dan el accuracy de la cross-validation.
+— B: O sea, los folds de test vieron la selección. Sin nested CV esa cifra está inflada.
+— A: Igual que si montas la biblioteca de candidatos una vez, con todo, antes de partir.
+
+## Check
+
+Todo paso que use etiquetas, incluidos el ajuste, la selección de variables y la construcción de candidatos, se hace solo con los datos de entrenamiento externos. Informa de la media y la dispersión de las notas de los folds externos, y fija el presupuesto de búsqueda y la regla de parada antes de puntuar el primero.
+
+## Avoid
+
+Presentar «la mejor nota del bucle interno» como el rendimiento del modelo. Solo las notas de los folds externos estiman cómo le va al procedimiento con datos nuevos.

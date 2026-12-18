@@ -1,0 +1,4 @@
+name: Virtual best solver
+section: decision-search
+papers: [the-algorithm-selection-competitions-2015-and-2017]
+formula: 'm_{\mathrm{VBS}} = \sum_{i \in I} \min_{a \in \mathcal{A}} m(a, i)'

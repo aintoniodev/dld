@@ -1,0 +1,6 @@
+name: Leave-one-group-out cross-validation
+section: evaluation
+papers: [cross-validation-strategies-for-structured-data]
+sources:
+  - title: "scikit-learn User Guide: Cross-validation, Leave One Group Out"
+    url: https://scikit-learn.org/stable/modules/cross_validation.html

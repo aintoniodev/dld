@@ -1,0 +1,28 @@
+---
+short: Subtracts each group's own mean from a variable, so what remains measures differences inside the group, not between groups.
+replaces: ["recurring habits versus one-off choices", "relative to their usual", "is it the person or the situation", "separate style from context"]
+---
+
+Within-group centering subtracts, from each value of a predictor, the mean of that predictor in the value's own group. The centered value says how far an observation sits above or below its group's usual level. The group means are kept as a separate predictor. In a regression, the centered variable then estimates the within-group effect and the group means estimate the between-group effect, instead of one coefficient that blends the two.
+
+In multilevel models, which fit data with groups inside groups, it is also called group-mean centering or centering within cluster, the name Enders and Tofighi use in their 2007 article on choosing between it and grand-mean centering. When the groups are people measured repeatedly, it is called person-mean centering; Curran and Bauer's 2011 review shows how it separates a person's moment-to-moment variation from stable differences between people. It pairs naturally with [[partial-pooling|partial pooling]], which estimates each group's level while borrowing strength from the others.
+
+The two effects can differ in size and even in sign. Across people, those who exercise more tend to have lower resting heart rates; within one person, heart rate rises during exercise. A model that mixes the two answers neither question. Centering within groups also removes constant group offsets, so a predictor cannot score well only by revealing which group an observation came from.
+
+## Intuition
+
+Judging a runner's day against her own usual pace, not against the whole club's. A slow day for a champion can still beat everyone else's best, and only her own average shows it was slow.
+
+## Heard in the wild
+
+— A: Brightness predicts the correction strongly, but some sessions are just darker overall.
+— B: Center it within each session and keep the session mean as its own predictor.
+— A: The within-session effect is half the size. That's the part that transfers to new shots.
+
+## Check
+
+After centering, each group's mean of the centered predictor must be zero. Fit the within-group and between-group parts as separate coefficients and report both; if they differ in size or sign, state which one the question needs.
+
+## Avoid
+
+Centering on the overall mean and calling it "controlling for the group". Grand-mean centering only shifts the scale; it is within-group centering that removes the differences between groups.

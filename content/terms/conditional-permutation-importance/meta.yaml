@@ -1,0 +1,3 @@
+name: Conditional permutation importance
+section: evaluation
+papers: [conditional-variable-importance-for-random-forests]

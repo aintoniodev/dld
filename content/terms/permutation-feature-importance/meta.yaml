@@ -1,0 +1,4 @@
+name: Permutation feature importance
+section: evaluation
+papers: [random-forests, all-models-are-wrong-but-many-are-useful]
+formula: '\mathrm{PFI}_j = \mathbb{E}\big[\ell(f_\theta(\tilde{x}^{(j)}), y)\big] - \mathbb{E}\big[\ell(f_\theta(x), y)\big]'
