@@ -1,0 +1,32 @@
+---
+short: Predicts labels for a fixed set of unlabelled test inputs that it sees during training, instead of learning a rule for any future input.
+replaces:
+  - we have no labels for the new batch
+  - nobody can label these
+  - use the new data without labels
+  - which examples should we ask for
+---
+
+Transductive learning predicts labels for a specific, known set of unlabelled inputs, and it sees those inputs while it learns. It takes a labelled training set plus the unlabelled test inputs, and it returns a label for each of those test inputs rather than a general function. Inductive learning, the usual setting, learns a rule from the training set and applies it to whatever arrives later.
+
+Vapnik argued for it with a principle: when you need answers only at certain points, do not solve the harder general problem first. The layout of the test inputs, such as clusters or gaps between them, can guide where the decision boundary goes. Joachims's transductive support vector machine places the boundary through regions where test inputs are sparse. Gammerman, Vovk and Vapnik's "Learning by Transduction" added a measure of confidence to each such prediction. Graph methods are often transductive: every node is in the graph during training, and only some of them carry labels.
+
+Papers say "transductive setting" when the test inputs are available at training time, and its results are not directly comparable with inductive ones. The idea also covers adapting to a new batch whose labels nobody can provide: the unlabelled batch is the only context there is. [[test-time-adaptation|Test-time adaptation]] is a close relative that adjusts a trained model as unlabelled test inputs arrive.
+
+## Intuition
+
+Planning the seating at a wedding when you already have the guest list. You arrange these particular people, using who arrived together, instead of writing rules for any guest who might ever turn up.
+
+## Heard in the wild
+
+— A: The new batch has no labels and nobody can provide any. Are we stuck with the old model?
+— B: Go transductive. Fit on the old labels plus the new batch's inputs; its clusters still tell you something.
+— A: Then the paper has to say so, or reviewers will compare us with inductive numbers.
+
+## Check
+
+Confirm the method reads the unlabelled test inputs during fitting and uses no test labels. Report it against an inductive baseline trained on the same labelled data.
+
+## Avoid
+
+Calling it "active learning, turned around". Active learning chooses which inputs someone should label; transductive learning asks for no labels at all and uses the unlabelled test inputs themselves as context.

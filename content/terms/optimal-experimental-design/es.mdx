@@ -1,0 +1,27 @@
+---
+short: Decide qué mediciones tomar antes de tomarlas, para que los datos recogidos digan lo máximo sobre las incógnitas que interesan.
+replaces:
+  - qué muestras medimos
+  - sacar el máximo a pocas pruebas
+  - dónde poner las mediciones
+---
+
+El optimal experimental design (diseño de experimentos que maximiza lo que se aprende) elige las condiciones de un experimento antes de realizarlo, para que los datos que produzca sean lo más informativos posible sobre las cantidades que se quieren conocer. Recibe un modelo que relaciona condiciones y resultados, una descripción de lo que se desconoce y un presupuesto: cuántas mediciones y qué condiciones están permitidas. Devuelve un diseño, ya sea una lista de condiciones o una regla para elegir la siguiente, que puntúa lo mejor posible según un criterio elegido.
+
+El diseño clásico supone un modelo lineal y usa criterios calculados a partir de la matriz de información de Fisher, que resume con qué precisión fijan los datos cada parámetro: la D-optimalidad maximiza su determinante y la A-optimalidad minimiza la varianza media de las estimaciones. El diseño experimental bayesiano, que Rainforth y sus coautores revisaron en 2023, usa en su lugar la ganancia de información esperada: cuánto se espera que se reduzca la incertidumbre sobre las incógnitas una vez visto el resultado. Elegir diseños de uno en uno con esa puntuación es la base del active learning (aprendizaje que elige qué ejemplos etiquetar) y de la optimización bayesiana. Su pariente en teoría de la decisión, el [[value-of-information|value of information]], puntúa una medición por cuánto mejora una decisión, no el conocimiento.
+
+Importa siempre que medir sale caro: ensayos de laboratorio, ensayos clínicos, estudios con usuarios o presupuestos de etiquetado para un modelo. Un buen diseño puede igualar la precisión de otro ingenuo mucho mayor, y uno malo puede provocar [[non-identifiability|non-identifiability]] en un parámetro por muchos datos que se recojan.
+
+## Intuition
+
+Elegir las preguntas en el juego de adivinar un personaje con preguntas de sí o no. Una pregunta que parte en dos las posibilidades que quedan enseña más que otra cuya respuesta casi puedes adivinar.
+
+## Heard in the wild
+
+— A: Nos da para 200 etiquetas más. ¿Muestreo aleatorio?
+— B: Al azar, la mitad se te va en casos fáciles. Coge los 200 con más ganancia de información esperada.
+— A: Vale, pero recalculamos después de cada lote, que la ganancia cambia según aprende el modelo.
+
+## Check
+
+Compara el diseño elegido con uno aleatorio o equiespaciado del mismo tamaño. La incertidumbre a posteriori, o el error en la cantidad que interesa, debe ser claramente menor con el diseño elegido.

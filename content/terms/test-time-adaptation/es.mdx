@@ -1,0 +1,31 @@
+---
+short: Actualiza un modelo entrenado con las entradas de test sin etiquetar, al predecir, para afrontar datos distintos de los de entrenamiento.
+replaces:
+  - el modelo falla con datos nuevos
+  - ajustarse a cada lote nuevo
+  - se entrenó con otro tipo de fotos
+---
+
+La test-time adaptation (ajuste del modelo durante la predicción, sin etiquetas) modifica un modelo ya entrenado mientras predice, usando solo las entradas sin etiquetar sobre las que se le pregunta. El entrenamiento ha terminado y no hay etiquetas; lo que ha cambiado es que los datos de test vienen de otra distribución, como una cámara nueva, otro clima u otro dominio. El modelo toma un lote de entradas de test, calcula un objetivo que no necesita etiquetas, actualiza una parte pequeña de sí mismo y después predice. Tent, de Wang y sus coautores en 2020, lo concretó: minimiza la entropía de las predicciones del modelo, lo que premia las salidas seguras, y solo actualiza las estadísticas de normalización y sus parámetros de escala y desplazamiento.
+
+Se sitúa entre el entrenamiento y la inferencia. Se diferencia de la domain adaptation (adaptación de dominio), que usa los datos de entrenamiento originales junto con los nuevos, y del fine-tuning (reentrenamiento con datos nuevos etiquetados), que necesita etiquetas. Se parece al [[transductive-learning|transductive learning]], que también aprovecha las entradas de test concretas, pero la test-time adaptation mantiene un único modelo entrenado y lo cambia sobre la marcha. Las versiones más sencillas solo vuelven a estimar estadísticas, como las medias de las variables, en el lote nuevo; otras encogen una corrección por dominio hacia una común, igual que hace el [[partial-pooling|partial pooling]].
+
+Importa porque los modelos suelen fallar cuando cambia la distribución, y puede que las etiquetas del nuevo dominio no lleguen nunca. El riesgo es la deriva: sin etiquetas que lo corrijan, un modelo puede volverse seguro y equivocado, así que los artículos limitan lo que se actualiza, reinician el modelo cada cierto tiempo o filtran las entradas poco fiables.
+
+## Intuition
+
+Llegar a una zona con un acento muy marcado e ir afinando el oído en las primeras conversaciones. Nadie te dice qué se ha dicho; te ajustas con la propia charla, y fiarte demasiado de lo que crees oír puede dejarte un malentendido fijo.
+
+## Heard in the wild
+
+— A: En cada sesión de fotos nueva las predicciones salen con el color desplazado, y no tenemos ni una foto editada de esa sesión.
+— B: Test-time adaptation. Saca primero el desplazamiento de las fotos sin editar de esa misma sesión.
+— A: Vale, pero encógelo hacia cero, que un lote raro te lo descoloca todo.
+
+## Check
+
+En un conjunto de test con la distribución cambiada, compara el error antes y después de adaptar a lo largo de una serie de lotes. La adaptación debe bajar ahí el error y no subirlo en datos de la distribución original.
+
+## Avoid
+
+Llamar «test-time adaptation» a cualquier fine-tuning con datos nuevos. La test-time adaptation no usa etiquetas y ocurre sobre las entradas de test, en el momento de predecir.

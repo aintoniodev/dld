@@ -1,0 +1,3 @@
+name: Test-time adaptation
+section: training-optimization
+papers: [tent-fully-test-time-adaptation-by-entropy-minimization]

@@ -1,0 +1,4 @@
+name: Non-identifiability
+section: statistics-inference
+papers: [structural-and-practical-identifiability-analysis]
+formula: 'p(y \mid \theta_1) = p(y \mid \theta_2) \ \text{for some} \ \theta_1 \neq \theta_2'

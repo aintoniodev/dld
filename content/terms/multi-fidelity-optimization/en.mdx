@@ -1,0 +1,27 @@
+---
+short: Optimizes an expensive function by mixing many cheap, approximate evaluations with a few costly exact ones.
+replaces:
+  - each test takes too long
+  - try ideas faster
+  - use a cheap approximation first
+---
+
+Multi-fidelity optimization searches for the best input to an expensive function by also using cheaper, less accurate versions of it. The versions, called fidelities, form a ladder: a coarse simulation, a short training run or a small subset of the data at the bottom, and the full, costly evaluation at the top. The optimizer uses the cheap levels to discard poor regions quickly and saves the expensive level for a few promising candidates. Some methods also learn how a cheap result predicts the expensive one.
+
+There are two main families. Bandit methods such as [[successive-halving|successive halving]] and Hyperband, which reruns it with different starting budgets, start many candidates at low fidelity, for example a few training epochs, and promote only the best fraction to the next level. Model-based methods fit a surrogate, usually a Gaussian process (a model that gives a prediction with its uncertainty), across inputs and fidelities, and choose both the next input and how much to spend on it; the MF-GP-UCB method of Kandasamy and colleagues, from 2016, is one example. A common use is tuning the hyperparameters of [[neural-network|neural networks]] on short runs.
+
+It matters when each full evaluation takes hours. It can cut the cost of a search by orders of magnitude, but only if the cheap fidelities rank candidates roughly as the expensive one does. When they disagree, for example when a setting looks bad early but wins late, the search throws away good candidates.
+
+## Intuition
+
+Casting a play by first watching short video auditions, then calling a few people for a live reading, and giving a full rehearsal only to the finalists. Most actors are ruled out cheaply, but a nervous star can be lost at the first step.
+
+## Heard in the wild
+
+— A: Each full render takes fifteen minutes. We can't score every idea that way.
+— B: Go multi-fidelity: a fast proxy for every idea, full renders for the top five.
+— A: Only after checking the proxy ranks ideas the way the full render does.
+
+## Check
+
+On a sample of candidates, measure the rank correlation between each cheap fidelity and the full evaluation. Then confirm the multi-fidelity search reaches the same best score as full evaluations at a fraction of the cost.

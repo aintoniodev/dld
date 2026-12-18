@@ -1,0 +1,33 @@
+---
+short: Reports a new holdout score only when a submission beats the best so far by a set margin, so repeated checks don't overfit the holdout.
+replaces:
+  - don't fool ourselves with the results
+  - we keep testing on the same data
+  - the leaderboard looks too good
+  - is this gain real
+---
+
+The ladder mechanism protects a holdout set that is checked again and again. Each time a new model is scored, it compares the score with the best one reported so far. If the new score is better by more than a fixed margin, it reports the new score, rounded to that margin, and makes it the new best. Otherwise it repeats the previous best. Blum and Hardt introduced it in 2015 for the leaderboards of machine learning competitions.
+
+The danger it addresses is adaptive overfitting. Every score you see leaks a little information about the holdout set, and choosing the next model by those scores slowly fits the holdout itself, so the reported number drifts above true performance. Because the ladder reveals only meaningful improvements, it leaks far less: its error grows only with the logarithm of the number of submissions. A parameter-free version sets the margin from a significance test on the difference between the two models' losses. The reusable holdout of Dwork and colleagues is a related tool with the same aim.
+
+It suits any loop that keeps checking one fixed test set, from public leaderboards to an automated search that tries hundreds of ideas. The price is that small real gains go unreported until they add up past the margin, and the final choice still deserves one check on data that played no part in selection.
+
+## Intuition
+
+A high-jump contest where the bar only goes up in fixed steps. Clearing it by a hair counts for nothing, so a run of lucky near-misses cannot creep the record upwards.
+
+## Heard in the wild
+
+— A: The search tried four hundred variants on the same validation set and gained 0.3.
+— B: Through a ladder with a 0.1 margin, or raw scores?
+— A: Raw.
+— B: Then part of that 0.3 is the validation set being fitted. Rerun the winner on fresh data.
+
+## Check
+
+Fix the margin before the first submission. Count a gain only when the reported best score moves, and confirm the final winner once on data never used for selection.
+
+## Avoid
+
+Confusing it with "ladder networks", a semi-supervised architecture from the same year. The ladder mechanism is a rule for reporting scores and trains nothing.

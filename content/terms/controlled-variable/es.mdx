@@ -1,0 +1,33 @@
+---
+short: La magnitud que un sistema de control mantiene cerca de un valor de referencia variando sus acciones, que contrarrestan las perturbaciones.
+replaces:
+  - los ajustes van cada uno por su lado
+  - no hay ninguna regla en lo que hace
+  - qué busca en realidad
+  - encontrar lo que no cambia
+---
+
+Una controlled variable (magnitud que un sistema mantiene estable con sus acciones) es la cantidad que un sistema de control mantiene cerca de un valor de referencia ajustando lo que hace. En un termostato, la controlled variable es la temperatura de la habitación; la potencia de la calefacción que regula es la manipulated variable (lo que el sistema mueve para conseguirlo). Cuando una perturbación aleja a la controlled variable, las acciones cambian en sentido contrario, así que la controlled variable se queda quieta mientras las acciones varían mucho.
+
+La perceptual control theory (teoría que explica la conducta como control de lo que se percibe), desarrollada por William Powers, aplica la idea a personas y animales: la conducta varía para que alguna magnitud percibida no se mueva. El artículo de Powers de 1978 describe el test for the controlled variable, que él llamó test for the controlled quantity. Se propone una magnitud candidata, se la empuja con perturbaciones y se compara cuánto debería variar si nada se resistiera con cuánto varía de verdad. Una candidata que varía mucho menos de lo esperado, y que pierde esa estabilidad cuando el sistema deja de percibirla, está controlada.
+
+Al modelar, esto cambia qué conviene predecir. Cuando las acciones de un agente parecen ruidosas, o varios ajustes dan el mismo efecto, puede que las acciones sufran [[non-identifiability|non-identifiability]], mientras que la magnitud que mantienen fija es estable y predecible. Se predice la controlled variable y se deducen de ella las acciones. El test también evita el error contrario: dar por controlada una magnitud que solo parece estable porque nunca nada la perturbó.
+
+## Intuition
+
+Conducir a velocidad constante por una carretera de puertos. El pie en el acelerador no para de moverse y la aguja del velocímetro apenas se mueve; lo que de verdad estás sujetando es la aguja.
+
+## Heard in the wild
+
+— A: Los ajustes de exposición cambian un montón de una sesión a otra. Ahí no hay regla que aprender.
+— B: A lo mejor la regla está en la salida. Mira si el brillo del sujeto se mantiene mientras los ajustes bailan.
+— A: ¿Y si el brillo también se mueve?
+— B: Entonces no es la controlled variable. Prueba con la siguiente candidata.
+
+## Check
+
+Perturba una magnitud candidata y compara la varianza que tendría sin resistencia con la que observas. Dala por controlada solo si varía mucho menos de lo esperado y pierde esa estabilidad cuando el sistema no puede percibirla.
+
+## Avoid
+
+Confundirla con una «variable de control» de un experimento. La variable de control la fija quien experimenta; la controlled variable la mantiene estable el propio sistema estudiado, con sus acciones.

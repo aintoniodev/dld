@@ -1,0 +1,32 @@
+---
+short: The information an input gives about a target that a given family of models can actually extract, not just what is there.
+replaces:
+  - there's a lot of information we're not picking up
+  - the model ignores the data
+  - add more features
+  - the signal is in there somewhere
+---
+
+Usable information measures how much an input helps predict a target when the predictor must come from a fixed family of models, such as linear models or [[neural-network|neural networks]] of a given size. Xu and colleagues formalised it in 2020 as predictive V-information. Take the best model in the family that sees nothing but the target's overall distribution and record its expected log loss. Then take the best model in the family that also sees the input. The drop in loss is the usable information the input carries about the target, for that family.
+
+Shannon's mutual information counts everything an input says about a target, whether or not any practical model could decode it. An encrypted message holds complete mutual information about its plaintext, yet almost no usable information for a model that cannot break the cipher. Usable information can also grow through computation: a good feature extractor makes a signal easier to use, which mutual information rules out. Because the family is restricted, it can be estimated from finite data with guarantees, even in high dimensions.
+
+Papers use it to rate features, datasets and representations by what a model can exploit rather than by what is there in principle. Ethayarajh and colleagues turned it into a per-example score of dataset difficulty. In practice it justifies a plain ablation: add a block of input signals and keep it only if held-out loss falls.
+
+## Intuition
+
+A letter written in a language you cannot read. Every word of the answer is on the page, but for you it holds nothing until you learn the language or find a translator.
+
+## Heard in the wild
+
+— A: The texture features carry loads of information about the target. Why didn't validation loss move?
+— B: Information isn't usable information. A linear head can't decode them.
+— A: So we try a bigger head, and drop the block if loss still doesn't fall.
+
+## Check
+
+Add candidate signals one block at a time and measure held-out loss with the same model family. Keep a block only if the loss falls on most held-out groups.
+
+## Avoid
+
+Saying "the input contains the information, so the model will learn it". Information that no model in the family can extract adds nothing; what counts is the information that family can use.

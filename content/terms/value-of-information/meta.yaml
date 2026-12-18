@@ -1,0 +1,4 @@
+name: Value of information
+section: decision-search
+papers: [information-value-theory]
+formula: '\mathrm{EVPI} = \mathbb{E}_{s}\left[ \max_{a} U(a, s) \right] - \max_{a} \mathbb{E}_{s}\left[ U(a, s) \right]'

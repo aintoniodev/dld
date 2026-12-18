@@ -1,0 +1,33 @@
+---
+short: La mejor puntuación que cabe esperar de cualquier modelo en un conjunto de datos, dado lo poco coherentes que son los objetivos medidos.
+replaces:
+  - no conseguimos bajar más el error
+  - hasta dónde puede llegar esto
+  - el problema es el modelo o los datos
+  - las etiquetas tienen ruido
+---
+
+El noise ceiling (techo que impone el ruido de los datos) es la puntuación más alta que cabe esperar de un modelo, dado el ruido de los datos con los que se le evalúa. Si la misma medida, repetida, sale distinta, ningún modelo puede predecirla mejor de lo que las repeticiones se predicen entre sí. El techo se estima con medidas repetidas: el mismo estímulo registrado dos veces, el mismo elemento etiquetado por varios anotadores o la misma persona haciendo otra vez la misma tarea.
+
+El término viene de la neurociencia, donde los modelos de respuestas cerebrales se comparan con lo coherentes que son esas respuestas entre ensayos o entre sujetos. Nili y sus coautores dieron en 2014 el par de cotas habitual. Comparar a cada sujeto con una media del grupo que lo incluye da una cota superior; dejarlo fuera de la media da una cota inferior. En machine learning la misma cantidad aparece como acuerdo entre anotadores o como consistencia test-retest, y está muy emparentada con el [[bayes-error|Bayes error]], el error que comete incluso el predictor perfecto.
+
+Sirve para saber cuánto margen queda. Un modelo cerca del techo tiene poco que ganar con más capacidad, mientras que una distancia grande indica que aún hay señal sin explicar. Sin techo, una métrica estancada puede deberse a un modelo flojo o a objetivos ruidosos, y no hay forma de saber cuál de las dos. Un techo estimado con pocas repeticiones también es ruidoso, así que debe darse con su incertidumbre, y describe los datos; no es un motivo para dejar de intentarlo.
+
+## Intuition
+
+Corregir previsiones del tiempo con un termómetro que baila dos grados. Ningún meteorólogo puede ganarle a ese baile, y medirlo te dice lo cerca que ya están de la perfección.
+
+## Heard in the wild
+
+— A: Llevamos semanas atascados en el mismo error. ¿Es cosa del modelo?
+— B: Pídele al experto que rehaga veinte casos a ciegas. Si discrepa tanto consigo mismo, estamos en el noise ceiling.
+— A: ¿Y si coincide consigo mismo mucho más que nuestro modelo?
+— B: Entonces el hueco es nuestro, y merece la pena ir a por él.
+
+## Check
+
+Reúne medidas o anotaciones repetidas de una muestra de elementos y calcula cuánto se predicen las repeticiones entre sí. Da la puntuación del modelo junto a ese techo, con su intervalo.
+
+## Avoid
+
+Llamar al noise ceiling «la referencia humana». La referencia humana puntúa a una persona frente a las etiquetas; el noise ceiling mide lo coherentes que son las etiquetas consigo mismas, y las dos cifras pueden ser muy distintas.

@@ -1,0 +1,12 @@
+name: Predict an expert's edits with no examples
+problem:
+  en: A model must reproduce an expert's choices for a new batch of work before the expert has touched any of it, judged by the error of the finished result, not of the settings that produce it.
+  es: Un modelo debe reproducir las decisiones de un experto en un lote de trabajo nuevo antes de que el experto haya tocado nada, y se juzga por el error del resultado final, no por el de los ajustes que lo producen.
+vague:
+  - "hay mucha información en la foto que no estamos recogiendo bien"
+  - "mejora las métricas"
+  - "no engañarnos con los resultados"
+  - "la regla cambia en cada evento"
+terms: [usable-information, decision-focused-learning, partial-pooling, transductive-learning, selective-prediction, noise-ceiling, successive-halving, ladder-mechanism]
+alsoConsidered: [controlled-variable, non-identifiability, bayes-error, sloppy-model, minimum-bayes-risk-decoding, optimal-experimental-design, value-of-information, test-time-adaptation, learning-curve, multi-fidelity-optimization]
+cast: 2026-12-17

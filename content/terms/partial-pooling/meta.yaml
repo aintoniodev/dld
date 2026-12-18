@@ -1,0 +1,4 @@
+name: Partial pooling
+section: statistics-inference
+papers: [multilevel-hierarchical-modeling-what-it-can-and-cannot-do]
+formula: '\hat{\mu}_j = \lambda_j \, \bar{y}_j + (1 - \lambda_j) \, \bar{y}'

@@ -1,0 +1,31 @@
+---
+short: The lowest error any predictor can reach on a task, set by noise and overlap in the data rather than by the model.
+replaces:
+  - we can't get the error any lower
+  - is this as good as it gets
+  - the data is too noisy
+---
+
+The Bayes error is the smallest error that any predictor could reach on a task, even one that knew the true distribution of the data. It exists because the inputs do not fully determine the targets: two examples can look identical and still carry different labels. The ideal predictor, the Bayes classifier, picks for each input its most probable label, and its average rate of mistakes is the Bayes error. In regression the same floor is the variance of the target that remains once the input is known, often called irreducible noise.
+
+The Bayes error belongs to the data and the choice of inputs, not to any model. A better model can never push below it; a more informative input can lower it, because it shrinks the overlap between classes. It cannot be computed without the true distribution, so papers estimate it: from disagreement between human annotators, from soft labels, or with dedicated estimators such as the one Ishida and colleagues proposed in 2022. A [[noise-ceiling|noise ceiling]] estimates a similar limit from repeated measurements of the targets.
+
+It matters when deciding whether to keep working. If test error is already near the estimated Bayes error, more capacity or training will not help, and the [[learning-curve|learning curve]] flattens at that level. If the gap is large, the error is reducible and better models or features can close it. A model that scores below the estimate is a warning sign of label leakage or of overfitting to the test set.
+
+## Intuition
+
+Forecasting tomorrow's rain from today's sky. The same sky sometimes brings rain and sometimes not, so even the best forecaster misses some days, and a better forecaster only gets closer to that floor.
+
+## Heard in the wild
+
+— A: We're stuck at four percent error. More layers?
+— B: Estimate the Bayes error first. Annotators disagree on three and a half percent of the test set.
+— A: So there's half a point left to win, not four.
+
+## Check
+
+Estimate the floor, for example from disagreement between independent annotators or from repeated measurements, and report the gap between test error and that floor. Keep working on the model only while the gap is clearly larger than the estimate's uncertainty.
+
+## Avoid
+
+Reading "Bayes error" as "the error of a Bayesian model". It is the error of the best possible predictor, whatever method builds it.
