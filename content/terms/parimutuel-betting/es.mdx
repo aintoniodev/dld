@@ -1,0 +1,24 @@
+---
+short: Apuestas en las que todo lo apostado a un evento va a un único bote, que se reparte entre las apuestas ganadoras tras una comisión fija.
+replaces: ["tendría que ser algo más sencillo tipo apuestas", "que las cuotas salgan de lo que apuesta la gente", "unas apuestas que entienda cualquiera", "el mercado es un lío"]
+---
+
+El parimutuel betting (apuestas a bote común) junta todo lo apostado a un evento y reparte el bote entre las apuestas ganadoras en proporción a lo que puso cada una. El operador se queda antes con un porcentaje fijo, la comisión. Lo que queda se divide entre el total apostado al resultado ganador, y eso da el premio por cada unidad apostada. Nadie fija las cuotas de antemano: salen del propio bote y van cambiando hasta que se cierran las apuestas. Un resultado al que apuesta poca gente paga bien; un favorito al que apuesta casi todo el mundo paga poco.
+
+Es el sistema de la mayoría de las apuestas hípicas, que nació en la Francia del siglo XIX, y el diseño habitual de las porras de oficina y de los juegos de predicción dentro de una app, que se juegan con puntos en lugar de dinero. Se diferencia de las apuestas a cuota fija, en las que una casa de apuestas pone el precio de antemano y asume el riesgo. En un bote común el operador no puede perder: pase lo que pase, los premios más la comisión suman lo apostado. El repaso de Richard Thaler y William Ziemba a los mercados de hipódromos y loterías usa estos botes para estudiar cómo los apostantes valoran mal a favoritos y a tapados.
+
+Para un producto, lo atractivo es que las reglas caben en una frase y las cuotas se explican solas, porque reflejan lo que han hecho los demás jugadores. El detalle que hay que cuidar es el redondeo: si los premios se recortan a puntos enteros, lo que sobra debe ir a un sitio declarado, por ejemplo de vuelta al operador, y un bote sin ninguna apuesta ganadora también necesita una regla escrita.
+
+## Intuition
+
+Unos amigos echando monedas en botes con el nombre del equipo al que va cada uno. Al acabar el partido se vacían todos los botes juntos y las monedas se reparten entre quienes acertaron, más para quien puso más.
+
+## Heard in the wild
+
+— A: ¿Las cuotas están fijas a dos contra uno en todas las opciones?
+— B: Hazlo parimutuel. Las cuotas salen del bote y no hay nada que ajustar.
+— A: Pues testea el redondeo. Los puntos que sobran no pueden desaparecer sin más.
+
+## Check
+
+Escribe un test unitario que liquide un bote con varias apuestas a varios resultados: los premios más la comisión deben sumar el total apostado, salvo un resto de redondeo documentado. Las cuotas que se muestran antes del cierre deben coincidir con el bote del momento.

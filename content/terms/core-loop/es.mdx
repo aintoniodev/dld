@@ -1,0 +1,24 @@
+---
+short: Ciclo corto de acciones que la gente repite más a menudo en un juego o una app, y alrededor del cual se construye todo lo demás.
+replaces: ["limpiar un poco la app", "se pierde el objetivo principal", "hay demasiadas cosas alrededor", "ya no se sabe para qué es la app"]
+---
+
+El core loop (el ciclo de acciones que más se repite) es la secuencia corta de acciones que un jugador o un usuario repite una y otra vez, y en la que cada vuelta prepara la siguiente. En un juego de puzles puede ser: mirar el tablero, mover una pieza, ver el resultado y volver a mirar. En una app para un evento social puede ser: fichar en un sitio, ver quién más está allí y subir una foto. Cada vuelta dura segundos o minutos, y el resto del producto o alimenta ese ciclo o cuelga de él.
+
+Los diseñadores dibujan el core loop antes que nada y tratan las demás funciones como ciclos exteriores: la progresión, las recompensas y los juegos secundarios que devuelven a la gente al centro. El [[juice|juice]] hace que cada vuelta responda con viveza, y la [[progressive-disclosure|progressive disclosure]] aparta las funciones exteriores hasta que alguien las pide. El manual de diseño de sistemas de Michael Sellers describe juegos enteros como ciclos de este tipo metidos unos dentro de otros.
+
+La idea importa cuando un producto crece. Cada función nueva le disputa al ciclo espacio en pantalla y atención, y tras suficientes añadidos la gente abre la app y ya no ve para qué sirve. Ponerle nombre al core loop da una prueba para cada añadido: ¿refuerza el ciclo o lo aleja de la primera pantalla? Lo que hace lo segundo pasa detrás de un toque o desaparece.
+
+## Intuition
+
+La rutina de un camarero con la cafetera: moler, prensar, sacar el café y servirlo. Todo lo demás que hay en la barra, de los bollos a la tarjeta de puntos, solo se gana su sitio si no frena esa rutina.
+
+## Heard in the wild
+
+— A: La pantalla de inicio ahora abre con la clasificación, el quiz y las apuestas.
+— B: Y fichar está a tres toques. El core loop se ha quedado sin puerta de entrada.
+— A: Pues los juegos van todos a una pestaña y fichar vuelve a la primera pantalla.
+
+## Check
+
+Desde un arranque en frío, cuenta los toques hasta la acción principal: deben ser dos o menos. La primera pantalla solo puede mostrar lo que necesita el core loop; cualquier función secundaria visible en ella hace fallar la prueba.
