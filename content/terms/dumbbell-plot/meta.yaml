@@ -1,2 +1,5 @@
 name: Dumbbell plot
 section: visualization-interaction
+sources:
+  - title: "Visa Design System: Dumbbell plot"
+    url: https://design.visa.com/data-visualization/charts/dumbbell-plot
