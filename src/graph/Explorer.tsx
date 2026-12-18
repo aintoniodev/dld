@@ -9,6 +9,7 @@ import { closeTerm, getExplorerState, openTerm, subscribeToExplorer } from "./st
 import { Toolbar } from "./Toolbar.tsx";
 import { PanelCarousel } from "./PanelCarousel.tsx";
 import { TermPanel } from "./TermPanel.tsx";
+import { whenIdle } from "./adaptive.ts";
 import { useNarrowScreen } from "./useNarrowScreen.ts";
 import type { GraphData } from "./types.ts";
 
@@ -25,6 +26,27 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
   const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
   // False when the browser can't make a WebGL context: the graph goes away and the text list is the way in.
   const [graphAvailable, setGraphAvailable] = useState(true);
+  // Three.js (the graph's chunk) loads only after the page itself has loaded and the browser is idle,
+  // so its download and parse never delay the first paint or the panel.
+  const [graphWarm, setGraphWarm] = useState(false);
+  useEffect(() => {
+    let cancelIdle = () => {};
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const start = () => {
+      // A breath after `load`, then idle: the chunk's download and parse must not sit on top of the
+      // first paint (the loading title is the LCP element) or of the panel becoming usable.
+      timer = setTimeout(() => {
+        cancelIdle = whenIdle(() => setGraphWarm(true));
+      }, 1500);
+    };
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start, { once: true });
+    return () => {
+      window.removeEventListener("load", start);
+      clearTimeout(timer);
+      cancelIdle();
+    };
+  }, []);
   const root = useRef<HTMLDivElement>(null);
   const lastOpened = useRef<string | null>(null);
   const narrow = useNarrowScreen();
@@ -94,7 +116,7 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
       ref={root}
     >
       <Toolbar data={data} preferences={preferences} />
-      {graphAvailable && (
+      {graphAvailable && graphWarm && (
         <Suspense fallback={null}>
           <GraphView
             data={data}

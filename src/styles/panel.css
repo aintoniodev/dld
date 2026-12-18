@@ -505,3 +505,21 @@ button:not(:disabled):focus-visible > .roll::after {
 .panel-blocks > :nth-child(3) {
   --i: 4;
 }
+
+/* Touch targets: at least 44×44px on a coarse pointer (see site.css). */
+@media (pointer: coarse) {
+  :root {
+    /* Header: the 44px settings button with 0.625rem above and below, and its 1px rule. */
+    --site-header-height: calc(44px + 1.25rem + 1px);
+  }
+
+  .panel-chips a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  .panel-pager button {
+    min-height: 44px;
+  }
+}

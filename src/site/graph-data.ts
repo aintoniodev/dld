@@ -55,55 +55,60 @@ export function buildTermMarkdown(
   );
 }
 
-/** Everything the graph and the panel need for one language, ready to serialise. */
-export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
-  const { sections, terms, papers, spells, connections } = dictionary;
-  const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
+/** One Term's panel content in `lang`, fetched by the panel when the Term is opened. */
+export function buildPanelTerm(dictionary: Dictionary, lang: Lang, term: Term): PanelTerm {
+  const { sections, terms, papers, spells } = dictionary;
+  const termsBySlug = new Map(terms.map((candidate) => [candidate.slug, candidate]));
   const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
   const spellsBySlug = new Map(spells.map((spell) => [spell.slug, spell]));
-  const sectionNames = new Map(sections.map((section) => [section.slug, section.name]));
+  const sectionName = sections.find((section) => section.slug === term.section)?.name ?? term.section;
   const href = (slug: string) => termHrefInLang(lang, slug);
+  const content = term.content[lang];
+  return {
+    slug: term.slug,
+    name: term.name,
+    section: term.section,
+    sectionName,
+    pageHref: termPageHref(lang, term.slug),
+    short: content.short,
+    definitionHtml: renderProse(content.definition, termsBySlug, href),
+    intuitionHtml: renderProse(content.intuition, termsBySlug, href),
+    formulaHtml: term.formula ? renderFormula(term.formula) : undefined,
+    heardHtml: renderDialogue(content.heardInTheWild, termsBySlug, href),
+    avoidHtml: content.avoid ? renderProse(content.avoid, termsBySlug, href) : undefined,
+    blocks: buildTermBlocks(term, lang, {
+      termsBySlug,
+      papersBySlug,
+      spellsBySlug,
+      termHref: href,
+      paperHref: (slug) => paperPageHref(lang, slug),
+    }),
+    connectsTo: term.connectsTo.map((slug) => ({ slug, name: termsBySlug.get(slug)?.name ?? slug, href: href(slug) })),
+    papers: term.papers.flatMap((slug) => {
+      const paper = papersBySlug.get(slug);
+      return paper ? [{ slug, title: paper.title, year: paper.year, href: paperPageHref(lang, slug) }] : [];
+    }),
+    markdown: buildTermMarkdown(term, lang, termsBySlug, papersBySlug, sectionName),
+  };
+}
 
-  const ui = UI[lang];
-  const panelTerms: Record<string, PanelTerm> = {};
-  for (const term of terms) {
-    const content = term.content[lang];
-    const sectionName = sectionNames.get(term.section) ?? term.section;
-    panelTerms[term.slug] = {
+/** The index the graph needs to draw, without any Term's content: names, Sections and Connections only. */
+export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
+  const { sections, terms, connections } = dictionary;
+  return {
+    lang,
+    ui: UI[lang],
+    sections: sections.map((section) => section.slug),
+    sectionNames: Object.fromEntries(sections.map((section) => [section.slug, section.name])),
+    order: terms.map((term) => term.slug),
+    nodes: terms.map((term) => ({
       slug: term.slug,
       name: term.name,
       section: term.section,
-      sectionName,
+      degree: term.connectsTo.length,
       pageHref: termPageHref(lang, term.slug),
-      short: content.short,
-      definitionHtml: renderProse(content.definition, termsBySlug, href),
-      intuitionHtml: renderProse(content.intuition, termsBySlug, href),
-      formulaHtml: term.formula ? renderFormula(term.formula) : undefined,
-      heardHtml: renderDialogue(content.heardInTheWild, termsBySlug, href),
-      avoidHtml: content.avoid ? renderProse(content.avoid, termsBySlug, href) : undefined,
-      blocks: buildTermBlocks(term, lang, {
-        termsBySlug,
-        papersBySlug,
-        spellsBySlug,
-        termHref: href,
-        paperHref: (slug) => paperPageHref(lang, slug),
-      }),
-      connectsTo: term.connectsTo.map((slug) => ({ slug, name: termsBySlug.get(slug)?.name ?? slug, href: href(slug) })),
-      papers: term.papers.flatMap((slug) => {
-        const paper = papersBySlug.get(slug);
-        return paper ? [{ slug, title: paper.title, year: paper.year, href: paperPageHref(lang, slug) }] : [];
-      }),
-      markdown: buildTermMarkdown(term, lang, termsBySlug, papersBySlug, sectionName),
-    };
-  }
-
-  return {
-    lang,
-    ui,
-    sections: sections.map((section) => section.slug),
-    order: terms.map((term) => term.slug),
-    nodes: terms.map((term) => ({ slug: term.slug, name: term.name, section: term.section, degree: term.connectsTo.length })),
+    })),
     connections: connections.map(({ source, target }) => ({ source, target })),
-    terms: panelTerms,
+    termBase: `${import.meta.env.BASE_URL}data/${lang}/terms/`,
   };
 }

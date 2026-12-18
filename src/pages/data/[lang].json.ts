@@ -5,7 +5,7 @@ import { loadSiteDictionary } from "../../site/dictionary.ts";
 
 export const getStaticPaths = (() => LANGS.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
 
-/** `/data/es.json`, `/data/en.json`: the graph and every Term's panel content in one language. */
+/** `/data/es.json`, `/data/en.json`: the graph index in one language (names, Sections, Connections). */
 export const GET: APIRoute = async ({ params }) => {
   const dictionary = await loadSiteDictionary();
   return Response.json(buildGraphData(dictionary, params["lang"] as Lang));

@@ -14,7 +14,8 @@ export async function mountExplorer(container: HTMLElement, screen: HTMLElement)
   try {
     const mounted = await mountGraphIsland(container, src, async (data) => {
       loading.advance("data");
-      await import("./GraphView.tsx"); // Three.js's chunk; the explorer's lazy import then finds it already loaded
+      // Three.js's chunk is not fetched here: the explorer mounts the panel-ready page at once and
+      // brings the graph in when the browser goes idle (see Explorer), so it never blocks first paint.
       loading.advance("graph-code");
       startExplorer(data.order);
       return <Explorer data={data} onGraphSettled={loading.finish} />;

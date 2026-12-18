@@ -24,7 +24,7 @@ describe("Section colours", () => {
   });
 
   it("lists in the legend only the Sections that have Terms, in order, with their title and colour", () => {
-    const items = legendItems(sections, { a: { section: "architectures", sectionName: "Architectures" }, b: { section: "fundamentals", sectionName: "Fundamentals" } });
+    const items = legendItems(sections, { architectures: "Architectures", fundamentals: "Fundamentals" });
     expect(items.map((i) => i.slug)).toEqual(["fundamentals", "architectures"]);
     expect(items.map((i) => i.name)).toEqual(["Fundamentals", "Architectures"]);
     expect(items[1]!.colour).toBe(sectionColours(sections)["architectures"]);

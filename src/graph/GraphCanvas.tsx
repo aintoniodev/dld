@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import type { GraphLayout } from "./layout3d.ts";
+import { browserAdaptiveSettings } from "./adaptive.ts";
 import { createScene, type GraphScene, type SceneState } from "./scene.ts";
 
 interface Props extends SceneState {
@@ -40,6 +41,7 @@ export function GraphCanvas({ layout, names, colours, label, hint, autoRotate, o
         names,
         colours,
         autoRotate,
+        adaptive: browserAdaptiveSettings(),
         onSelect: (slug) => latest.current.onSelect(slug),
       });
     } catch {

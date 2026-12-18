@@ -16,7 +16,23 @@ import {
   WebGLRenderer,
   DoubleSide,
 } from "three";
-import { cameraPosition, clampPolar, FOV, framedDistance, homePose, pickNode, project, type Pose, type Viewport } from "./camera3d.ts";
+import {
+  cameraPosition,
+  clampPolar,
+  doubleTapDistance,
+  FOV,
+  framedDistance,
+  homePose,
+  LABEL_MIN_DIAMETER_PX,
+  pickNearestNode,
+  pickNode,
+  pinchDistance,
+  project,
+  projectedDiameter,
+  type Pose,
+  type Viewport,
+} from "./camera3d.ts";
+import { browserAdaptiveSettings, type AdaptiveSettings } from "./adaptive.ts";
 import type { GraphLayout, Vec3 } from "./layout3d.ts";
 import { emphasis, connectionId } from "./model.ts";
 import {
@@ -47,6 +63,8 @@ export interface SceneOptions {
   onSelect(slug: string): void;
   /** Turn the whole scene slowly while nothing is going on. Default true; never under reduced motion. */
   autoRotate?: boolean;
+  /** Rendering limits for a constrained device/connection; read from the browser when absent. */
+  adaptive?: AdaptiveSettings;
 }
 
 export interface GraphScene {
@@ -153,8 +171,9 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   const canvas = document.createElement("canvas");
   canvas.className = "graph-canvas";
   // Throws when WebGL is unavailable: the caller falls back to the text list.
-  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const adaptive = options.adaptive ?? browserAdaptiveSettings();
+  const renderer = new WebGLRenderer({ canvas, antialias: adaptive.antialias, alpha: true });
+  renderer.setPixelRatio(adaptive.pixelRatio);
   renderer.setClearColor(0x000000, 0);
   container.append(canvas);
 
@@ -520,10 +539,15 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
         bottom <= viewport.height &&
         !placed.some((box) => left < box.right + 5 && right + 5 > box.left && top < box.bottom + 3 && bottom + 3 > box.top);
       const isFocus = label.classList.contains("is-focus");
+      // Semantic zoom: zooming reveals labels, so a label appears only once its node spans at least
+      // LABEL_MIN_DIAMETER_PX on screen. The focused Term (selected, hovered or a search match) is exempt,
+      // so the open Term keeps its name at the framed view. Overlap culling above still applies.
+      const tooSmall = projectedDiameter(mesh.scale.x, screen.scale) < LABEL_MIN_DIAMETER_PX && !isFocus;
+      const shown = clear && !tooSmall;
       // Focus+context keeps dimmed labels visible (but quieter); semantic depth of field never blurs text.
-      const opacity = clear ? (isFocus ? 1 : 1 - 0.34 * entry.dim - 0.06 * (1 - entry.near)) : 0;
+      const opacity = shown ? (isFocus ? 1 : 1 - 0.34 * entry.dim - 0.06 * (1 - entry.near)) : 0;
       label.style.opacity = opacity.toFixed(3);
-      if (clear) placed.push({ left, right, top, bottom });
+      if (shown) placed.push({ left, right, top, bottom });
       const scale = 1 + 0.13 * entry.glow + 0.05 * entry.selectedMix;
       label.style.transform = `translate(${screen.x.toFixed(1)}px, ${top.toFixed(1)}px) translateX(-50%) scale(${scale.toFixed(3)})`;
     }
@@ -531,11 +555,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
 
   function frame(now: number) {
     frameId = 0;
-    if (disposed) return;
+    if (disposed || pageHidden) return;
     const dt = Math.min(0.05, Math.max(0, (now - lastStep) / 1000));
     lastStep = now;
     const animating = animate(dt);
-    const spinnable = (options.autoRotate ?? true) && animates() && !pressed && !state.selected && !state.highlight;
+    const spinnable = (options.autoRotate ?? true) && adaptive.autoRotate && animates() && !pressed && !state.selected && !state.highlight;
     const rotating = spinnable && now - lastTouch > IDLE_BEFORE_ROTATING;
     if (rotating) pose = { ...pose, azimuth: pose.azimuth + AUTO_ROTATE_SPEED * dt };
 
@@ -562,10 +586,24 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
 
   function invalidate() {
     clearTimeout(idleTimer);
-    if (disposed || frameId) return;
+    if (disposed || pageHidden || frameId) return;
     lastStep = performance.now();
     frameId = requestAnimationFrame(frame);
   }
+
+  // Pause the render loop while the page is hidden (tab switched, phone locked); resume on return.
+  let pageHidden = document.hidden;
+  const onVisibilityChange = () => {
+    pageHidden = document.hidden;
+    if (pageHidden) {
+      cancelAnimationFrame(frameId);
+      frameId = 0;
+      clearTimeout(idleTimer);
+    } else {
+      invalidate();
+    }
+  };
+  document.addEventListener("visibilitychange", onVisibilityChange);
 
   // --- size ----------------------------------------------------------------------------------
   const resize = () => {
@@ -588,23 +626,94 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   visibility.observe(container);
 
   // --- pointer: drag rotates, a click without a drag selects ---------------------------------
-  let pressed: { id: number; x: number; y: number; dragged: boolean } | null = null;
+  // Cooperative gestures (the Google Maps `gestureHandling: "cooperative"` pattern): the canvas keeps
+  // `touch-action: pan-y`, so the browser owns a one-finger vertical scroll — with native momentum —
+  // and pointer events still reach us for horizontal drags and for the second finger. We never call
+  // preventDefault for one finger. A one-finger drag locks to its dominant axis: mostly horizontal
+  // rotates the graph here, mostly vertical is left to the page scroll (the browser then takes over
+  // the pointer and we simply stop). Two fingers pinch-zoom (1x–4x of the framed distance) and orbit
+  // by their centroid's movement; a touchmove/gesturestart guard keeps iOS Safari's own page pinch
+  // from stealing that two-finger gesture, the one case where we'd otherwise lose the second pointer.
+  let pressed: { id: number; x: number; y: number; startX: number; startY: number; dragged: boolean } | null = null;
+  const activePointers = new Map<number, { x: number; y: number; type: string }>();
+  let pinch: { separation: number; distance: number; centroidX: number; centroidY: number } | null = null;
+  let touchAxis: "undecided" | "rotate" | "scroll" = "undecided";
+  let suppressTap = false; // a pinch just ended: the remaining finger lifting must not tap-select
+  let lastTap: { time: number; x: number; y: number } | null = null;
   const local = (event: PointerEvent) => {
     const box = canvas.getBoundingClientRect();
     return { x: event.clientX - box.left, y: event.clientY - box.top };
   };
+  const touchPoints = () => [...activePointers.values()].filter((point) => point.type === "touch");
 
   canvas.addEventListener("pointerdown", (event) => {
     if (event.button !== 0) return;
-    pressed = { id: event.pointerId, x: event.clientX, y: event.clientY, dragged: false };
-    canvas.setPointerCapture(event.pointerId);
+    activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY, type: event.pointerType });
     lastTouch = performance.now();
+    const touches = touchPoints();
+    if (event.pointerType === "touch" && touches.length === 2) {
+      const a = touches[0]!;
+      const b = touches[1]!;
+      pinch = {
+        separation: Math.hypot(a.x - b.x, a.y - b.y),
+        distance: pose.distance,
+        centroidX: (a.x + b.x) / 2,
+        centroidY: (a.y + b.y) / 2,
+      };
+      pressed = null; // the first finger's drag/tap is cancelled by the second finger arriving
+      suppressTap = true;
+      userHasZoomed = true;
+      invalidate();
+      return;
+    }
+    if (activePointers.size > 1) return;
+    pressed = { id: event.pointerId, x: event.clientX, y: event.clientY, startX: event.clientX, startY: event.clientY, dragged: false };
+    touchAxis = "undecided";
+    // Touch pointers keep their implicit capture, so the browser's own pan (pan-y) can still take over;
+    // a mouse/pen drag that leaves the canvas still needs the explicit capture.
+    if (event.pointerType !== "touch") canvas.setPointerCapture(event.pointerId);
     invalidate();
   });
   canvas.addEventListener("pointermove", (event) => {
+    const active = activePointers.get(event.pointerId);
+    if (active) {
+      active.x = event.clientX;
+      active.y = event.clientY;
+    }
+    if (pinch && event.pointerType === "touch") {
+      const touches = touchPoints();
+      if (touches.length < 2) return;
+      const a = touches[0]!;
+      const b = touches[1]!;
+      const separation = Math.hypot(a.x - b.x, a.y - b.y);
+      const centroidX = (a.x + b.x) / 2;
+      const centroidY = (a.y + b.y) / 2;
+      const home = framedDistance(layout.extent, viewport);
+      pose = {
+        ...pose,
+        distance: pinchDistance(pinch.distance, separation / pinch.separation, home),
+        azimuth: pose.azimuth - (centroidX - pinch.centroidX) * 0.006,
+        polar: clampPolar(pose.polar - (centroidY - pinch.centroidY) * 0.006),
+      };
+      pinch = { ...pinch, centroidX, centroidY };
+      lastTouch = performance.now();
+      invalidate();
+      return;
+    }
     if (pressed && event.pointerId === pressed.id) {
       const dx = event.clientX - pressed.x;
       const dy = event.clientY - pressed.y;
+      if (event.pointerType === "touch" && touchAxis === "undecided") {
+        const totalX = event.clientX - pressed.startX;
+        const totalY = event.clientY - pressed.startY;
+        if (Math.hypot(totalX, totalY) < DRAG_THRESHOLD * 2) return;
+        touchAxis = Math.abs(totalY) > Math.abs(totalX) ? "scroll" : "rotate";
+      }
+      if (event.pointerType === "touch" && touchAxis === "scroll") {
+        pressed.x = event.clientX;
+        pressed.y = event.clientY;
+        return; // the page is scrolling; the graph stays put
+      }
       if (!pressed.dragged && Math.hypot(dx, dy) < DRAG_THRESHOLD) return;
       pressed.dragged = true;
       pressed.x = event.clientX;
@@ -615,6 +724,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       invalidate();
       return;
     }
+    if (event.pointerType === "touch") return; // fingers don't hover
     const at = local(event);
     const over = pickNode(layout.nodes, pose, viewport, at.x, at.y);
     if (over !== hovered) {
@@ -629,20 +739,52 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     }
   });
   const release = (event: PointerEvent) => {
+    activePointers.delete(event.pointerId);
+    if (pinch && touchPoints().length < 2) pinch = null;
+    if (activePointers.size === 0) {
+      touchAxis = "undecided";
+      suppressTap = false;
+    }
     if (!pressed || event.pointerId !== pressed.id) return;
     const wasDrag = pressed.dragged;
+    const wasScroll = event.pointerType === "touch" && touchAxis === "scroll";
+    const wasSuppressed = suppressTap;
     pressed = null;
     canvas.style.cursor = hovered ? "pointer" : "grab";
-    if (event.type === "pointerup" && !wasDrag) {
+    if (event.type === "pointerup" && !wasDrag && !wasScroll && !wasSuppressed) {
       const at = local(event);
-      const slug = pickNode(layout.nodes, pose, viewport, at.x, at.y);
-      if (slug) onSelect(slug);
+      if (event.pointerType === "touch") {
+        // Double-tap toggles the semantic zoom; a single tap bubble-selects the nearest node.
+        const now = performance.now();
+        if (lastTap && now - lastTap.time < 300 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 40) {
+          userHasZoomed = true;
+          pose = { ...pose, distance: doubleTapDistance(pose.distance, framedDistance(layout.extent, viewport)) };
+          lastTap = null;
+        } else {
+          lastTap = { time: now, x: event.clientX, y: event.clientY };
+        }
+        const slug = pickNearestNode(layout.nodes, pose, viewport, at.x, at.y);
+        if (slug) onSelect(slug);
+      } else {
+        const slug = pickNode(layout.nodes, pose, viewport, at.x, at.y);
+        if (slug) onSelect(slug);
+      }
     }
     lastTouch = performance.now();
     invalidate();
   };
   canvas.addEventListener("pointerup", release);
   canvas.addEventListener("pointercancel", release);
+  // Two fingers belong to the graph's pinch/orbit, never to the page: stop iOS Safari (and any browser
+  // whose pan-y still claims a two-finger move) from page-zooming or scrolling the gesture away.
+  canvas.addEventListener(
+    "touchmove",
+    (event) => {
+      if (event.touches.length >= 2) event.preventDefault();
+    },
+    { passive: false },
+  );
+  canvas.addEventListener("gesturestart" as never, (event: Event) => event.preventDefault());
   canvas.addEventListener("pointerleave", () => {
     if (!hovered) return;
     hovered = null;
@@ -707,6 +849,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       visibility.disconnect();
       themeObserver.disconnect();
       reducedMotion.removeEventListener("change", invalidate);
+      document.removeEventListener("visibilitychange", onVisibilityChange);
       sphere.dispose();
       ringPlane.dispose();
       edgeGeometry.dispose();
