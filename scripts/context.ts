@@ -1,6 +1,6 @@
-// What `pnpm neighbors`, `pnpm rank` and `pnpm concentration` read: the Dictionary, and the embeddings when they are fresh.
+// What `pnpm neighbors`, `pnpm rank`, `pnpm vague` and `pnpm concentration` read: the Dictionary, and the embeddings when they are fresh.
 import { readFile } from "node:fs/promises";
-import { checkEmbeddings, readEmbeddings, type Embeddings } from "../src/content/embeddings.ts";
+import { checkEmbeddings, checkVague, readEmbeddings, type Embeddings, type VagueIndex } from "../src/content/embeddings.ts";
 import { loadDictionary, type Dictionary } from "../src/content/index.ts";
 import { InputError } from "../src/content/spell-tools.ts";
 
@@ -22,6 +22,17 @@ export async function loadFreshEmbeddings(dir: string, dictionary: Dictionary): 
     throw new InputError(`The embeddings are not up to date:\n${lines}`);
   }
   return embeddings;
+}
+
+/** The phrase index, or an error naming every stale or missing phrase vector. */
+export async function loadFreshVague(dir: string, dictionary: Dictionary): Promise<VagueIndex> {
+  const embeddings = await readEmbeddings(dir);
+  const problems = embeddings ? checkVague(dictionary, embeddings) : [{ file: "embeddings.json", message: "Missing embeddings.json: run pnpm embed" }];
+  if (!embeddings?.vague || problems.length > 0) {
+    const lines = problems.map(({ file, message }) => `${file}: ${message}`).join("\n");
+    throw new InputError(`The vague-phrase index is not up to date:\n${lines}`);
+  }
+  return embeddings.vague;
 }
 
 export async function readJsonFile(path: string): Promise<unknown> {

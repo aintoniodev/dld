@@ -6,10 +6,13 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { replaceTermLinks } from "./links.ts";
-import type { Dictionary, Term, ValidationError } from "./index.ts";
+import type { Dictionary, Spell, Term, ValidationError } from "./index.ts";
+import type { Lang } from "./langs.ts";
 
 /** The sentence-embedding model `pnpm embed` runs: 33M parameters, 384 dimensions, 34 MB quantized. */
 export const EMBEDDING_MODEL = "Xenova/bge-small-en-v1.5";
+/** The multilingual paraphrase model of the vague-word index: 384 dimensions, mean pooling, about 113 MB quantized. */
+export const VAGUE_EMBEDDING_MODEL = "Xenova/paraphrase-multilingual-MiniLM-L12-v2";
 export const EMBEDDINGS_FILE = "embeddings.json";
 const DECIMALS = 4;
 
@@ -19,10 +22,31 @@ export interface TermEmbedding {
   vector: number[];
 }
 
+/** One vague phrase embedded alone: a Term's `replaces` entry (with its language) or a Spell's `vague` entry. */
+export interface VaguePhrase {
+  text: string;
+  source: "term" | "spell";
+  /** The Term's or the Spell's slug. */
+  slug: string;
+  /** Only for source `term`: the language of the `replaces` list the phrase came from. */
+  lang?: Lang;
+  /** sha256 of `text`; a different hash means the phrase changed since. */
+  hash: string;
+  vector: number[];
+}
+
+export interface VagueIndex {
+  model: string;
+  dims: number;
+  phrases: VaguePhrase[];
+}
+
 export interface Embeddings {
   model: string;
   dims: number;
   terms: Record<string, TermEmbedding>;
+  /** The phrase index for `pnpm vague`; absent until `pnpm embed` has computed it. */
+  vague?: VagueIndex;
 }
 
 export interface Neighbour {
@@ -88,7 +112,14 @@ export async function readEmbeddings(dir: string): Promise<Embeddings | undefine
 export function serializeEmbeddings(embeddings: Embeddings): string {
   const slugs = Object.keys(embeddings.terms).sort();
   const lines = slugs.map((slug) => `    ${JSON.stringify(slug)}: ${JSON.stringify(embeddings.terms[slug])}`);
-  return `{\n  "model": ${JSON.stringify(embeddings.model)},\n  "dims": ${embeddings.dims},\n  "terms": {\n${lines.join(",\n")}\n  }\n}\n`;
+  const terms = `{\n  "model": ${JSON.stringify(embeddings.model)},\n  "dims": ${embeddings.dims},\n  "terms": {\n${lines.join(",\n")}\n  }`;
+  return `${terms}${embeddings.vague ? `,\n  "vague": ${serializeVague(embeddings.vague)}` : ""}\n}\n`;
+}
+
+/** The phrase index with one phrase per line, in the order given (`vagueInputs` order, so diffs stay small). */
+function serializeVague(vague: VagueIndex): string {
+  const lines = vague.phrases.map((phrase) => `      ${JSON.stringify(phrase)}`);
+  return `{\n    "model": ${JSON.stringify(vague.model)},\n    "dims": ${vague.dims},\n    "phrases": [\n${lines.join(",\n")}\n    ]\n  }`;
 }
 
 const RUN_EMBED = "run pnpm embed";
@@ -119,6 +150,77 @@ export function checkEmbeddings(dictionary: Pick<Dictionary, "terms">, embedding
   }
   for (const slug of Object.keys(embeddings.terms)) {
     if (!inputs.has(slug)) errors.push({ file, message: `Embedding for unknown Term "${slug}": ${RUN_EMBED}` });
+  }
+  return errors;
+}
+
+// --- Vague phrases ----------------------------------------------------------------------------------------
+
+export interface VagueInput {
+  text: string;
+  source: "term" | "spell";
+  slug: string;
+  lang?: Lang;
+  hash: string;
+}
+
+/** Identifies a phrase across runs: where it came from and what it says. */
+export function vagueKey(phrase: Pick<VaguePhrase, "source" | "slug" | "lang" | "text">): string {
+  return JSON.stringify([phrase.source, phrase.slug, phrase.lang ?? null, phrase.text]);
+}
+
+/**
+ * Every vague phrase of the Dictionary, in a stable order: each Term's `replaces` in en then es (Terms in dictionary
+ * order), then each Spell's `vague`. Blank phrases are skipped and a phrase repeated in one list is kept once.
+ */
+export function vagueInputs(dictionary: Pick<Dictionary, "terms"> & { spells?: readonly Pick<Spell, "slug" | "vague">[] }): VagueInput[] {
+  const seen = new Set<string>();
+  const inputs: VagueInput[] = [];
+  const add = (source: "term" | "spell", slug: string, lang: Lang | undefined, raw: string) => {
+    const text = raw.trim();
+    if (text === "") return;
+    const input: VagueInput = { text, source, slug, ...(lang ? { lang } : {}), hash: embeddingHash(text) };
+    const key = vagueKey(input);
+    if (seen.has(key)) return;
+    seen.add(key);
+    inputs.push(input);
+  };
+  for (const term of dictionary.terms) {
+    for (const lang of ["en", "es"] as const) for (const phrase of term.content[lang].replaces) add("term", term.slug, lang, phrase);
+  }
+  for (const spell of dictionary.spells ?? []) for (const phrase of spell.vague) add("spell", spell.slug, undefined, phrase);
+  return inputs;
+}
+
+/**
+ * The problems with the phrase index: missing, a phrase with no vector, a vector whose phrase changed or is gone,
+ * a different model, wrong dimensions. Compares hashes only, so no model is loaded.
+ */
+export function checkVague(
+  dictionary: Pick<Dictionary, "terms"> & { spells?: readonly Pick<Spell, "slug" | "vague">[] },
+  embeddings: Embeddings | undefined,
+): ValidationError[] {
+  const file = EMBEDDINGS_FILE;
+  const vague = embeddings?.vague;
+  if (!vague) return embeddings === undefined ? [] : [{ file, message: `Missing the "vague" phrase index in ${EMBEDDINGS_FILE}: ${RUN_EMBED}` }];
+  const errors: ValidationError[] = [];
+  if (vague.model !== VAGUE_EMBEDDING_MODEL) {
+    errors.push({ file, message: `Vague phrases were embedded with "${vague.model}", not "${VAGUE_EMBEDDING_MODEL}": ${RUN_EMBED} --all` });
+  }
+  const label = (p: Pick<VaguePhrase, "text" | "source" | "slug" | "lang">) =>
+    `phrase "${p.text}" of ${p.source === "term" ? `Term "${p.slug}" (${p.lang})` : `Spell "${p.slug}"`}`;
+  const expected = new Map(vagueInputs(dictionary).map((input) => [vagueKey(input), input]));
+  const stored = new Map(vague.phrases.map((phrase) => [vagueKey(phrase), phrase]));
+  for (const [key, input] of expected) {
+    const entry = stored.get(key);
+    if (!entry) errors.push({ file, message: `The ${label(input)} has no vector: ${RUN_EMBED}` });
+    else if (entry.hash !== input.hash) errors.push({ file, message: `Vector of the ${label(input)} is stale (its text changed): ${RUN_EMBED}` });
+    else if (entry.vector.length !== vague.dims) {
+      errors.push({ file, message: `Vector of the ${label(input)} has ${entry.vector.length} numbers, not ${vague.dims}: ${RUN_EMBED} --all` });
+    }
+  }
+  for (const [key, entry] of stored) {
+    if (!expected.has(key)) errors.push({ file, message: `Vector of the ${label(entry)} is stale (the phrase was removed or changed): ${RUN_EMBED}` });
   }
   return errors;
 }
