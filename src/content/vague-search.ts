@@ -8,6 +8,10 @@ import { InputError, round4, type Embedder, type TermInfo } from "./spell-tools.
 export const RRF_K = 60;
 export const SPELLS_PER_QUERY = 3;
 export const CONTAINMENT_SCORE = 0.8;
+/** A Spell phrase points at every Term of its Spell, so its match counts less than a Term's own phrase. */
+export const SPELL_PHRASE_WEIGHT = 0.6;
+/** Below this Jaccard overlap a lexical match is one stray shared word ("falta"), not evidence: it scores 0. */
+export const MIN_JACCARD = 0.25;
 
 /** A small stopword list for es and en, already normalised. Negations ("no", "sin", "not") stay: they change the meaning. */
 const STOPWORDS = new Set(
@@ -15,9 +19,12 @@ const STOPWORDS = new Set(
     // es
     "el", "la", "los", "las", "un", "una", "unos", "unas", "de", "del", "al", "y", "o", "en", "a", "que", "se", "es", "con", "por", "para",
     "lo", "le", "su", "sus", "mi", "me", "te", "como", "muy", "mas",
+    // es: copulas and "looks like" verbs, which carry no meaning of their own in a vague phrase
+    "ve", "ven", "veo", "ves", "verse", "parece", "parecen", "queda", "quedan", "esta", "estan", "son", "hay",
     // en
     "the", "an", "of", "to", "and", "or", "in", "on", "is", "are", "it", "its", "this", "that", "for", "with", "be", "do", "does", "doesnt",
     "dont", "my", "i",
+    "looks", "look", "seems", "seem", "feels", "feel", "there",
   ],
 );
 
@@ -32,18 +39,35 @@ export function normalize(text: string): string {
     .trim();
 }
 
-/** The distinct content words of a text: normalised, without stopwords. */
+/**
+ * A light stem: drops a plural "s"/"es" and then a final gender vowel, so "cruda", "crudo" and "crudos" all become "crud".
+ * Words of 4 letters or fewer stay whole, so "no", "sin" and "raw" are untouched.
+ */
+export function stem(token: string): string {
+  let t = token;
+  if (t.length > 4 && t.endsWith("es")) t = t.slice(0, -2);
+  else if (t.length > 4 && t.endsWith("s")) t = t.slice(0, -1);
+  if (t.length > 4 && /[aoe]$/.test(t)) t = t.slice(0, -1);
+  return t;
+}
+
+/** Every word of a text, normalised and stemmed, stopwords kept: the form used to test containment. */
+function stemmedText(text: string): string {
+  return normalize(text).split(" ").filter((token) => token !== "").map(stem).join(" ");
+}
+
+/** The distinct content words of a text: normalised, without stopwords, stemmed. */
 export function contentTokens(text: string): Set<string> {
-  return new Set(normalize(text).split(" ").filter((token) => token !== "" && !STOPWORDS.has(token)));
+  return new Set(normalize(text).split(" ").filter((token) => token !== "" && !STOPWORDS.has(token)).map(stem));
 }
 
 /**
  * How lexically close a stored phrase is to a query: 1 when equal after normalising, 0.8 when one contains the other
- * (whole words, and the contained phrase has a content word), otherwise the Jaccard overlap of their content words.
+ * (whole stemmed words, and the contained phrase has a content word), otherwise the Jaccard overlap of their content words.
  */
 export function lexicalScore(query: string, phrase: string): number {
-  const a = normalize(query);
-  const b = normalize(phrase);
+  const a = stemmedText(query);
+  const b = stemmedText(phrase);
   if (a === "" || b === "") return 0;
   if (a === b) return 1;
   const [shorter, longer] = a.length <= b.length ? [a, b] : [b, a];
@@ -53,7 +77,8 @@ export function lexicalScore(query: string, phrase: string): number {
   let common = 0;
   for (const token of x) if (y.has(token)) common++;
   const union = x.size + y.size - common;
-  return union === 0 ? 0 : common / union;
+  const jaccard = union === 0 ? 0 : common / union;
+  return jaccard < MIN_JACCARD ? 0 : jaccard;
 }
 
 /** Reciprocal rank fusion: each ranking lists slugs best first; a slug scores Σ 1/(k + rank) over the rankings it appears in. */
@@ -157,13 +182,15 @@ export async function searchVague(
     const nearest = new Map<string, Best>();
     const nearestSpell = new Map<string, Best>();
     for (const phrase of index.phrases) {
-      const lex = lexicalScore(query, phrase.text);
-      const cos = cosine(vector, phrase.vector);
+      const weight = phrase.source === "spell" ? SPELL_PHRASE_WEIGHT : 1;
+      const lex = lexicalScore(query, phrase.text) * weight;
+      const rawCos = cosine(vector, phrase.vector);
+      const cos = rawCos * weight;
       for (const slug of targets(phrase)) {
         if (lex > 0) keepBest(lexical, slug, lex, phrase.text);
         keepBest(nearest, slug, cos, phrase.text);
       }
-      if (phrase.source === "spell" && spellsBySlug.has(phrase.slug)) keepBest(nearestSpell, phrase.slug, cos, phrase.text);
+      if (phrase.source === "spell" && spellsBySlug.has(phrase.slug)) keepBest(nearestSpell, phrase.slug, rawCos, phrase.text);
     }
 
     const lexicalRanking = byScore([...lexical].map(([slug, best]) => ({ slug, ...best })), (x) => x.score).map((x) => x.slug);
