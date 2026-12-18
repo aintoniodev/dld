@@ -1,0 +1,3 @@
+name: Residual hybrid model
+section: architectures
+papers: [time-series-forecasting-using-a-hybrid-arima-and-neural-network-model]

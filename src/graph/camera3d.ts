@@ -60,6 +60,44 @@ export function project(point: Vec3, pose: Pose, viewport: Viewport): { x: numbe
   };
 }
 
+/** Semantic zoom: the closest pinch/double-tap/wheel zoom, as a multiple of the framed distance (4x closer). */
+export const MAX_ZOOM = 4;
+
+/** The farthest zoom-out, as a multiple of the framed distance (the pre-existing wheel range, kept). */
+export const MAX_ZOOM_OUT = 1.6;
+
+/** The camera near plane, in scene units: nearer nodes are not drawn (and must not swallow taps). */
+export const CAMERA_NEAR = 1;
+
+/**
+ * The single zoom clamp for every gesture (pinch, double-tap, Ctrl+wheel): the framed distance
+ * scaled between a quarter of it (4x in) and 1.6x it (zoomed out). One range for all inputs, so
+ * switching gestures mid-zoom never snaps.
+ */
+export function clampZoomDistance(distance: number, home: number): number {
+  if (!Number.isFinite(distance) || !Number.isFinite(home) || home <= 0) return home;
+  return Math.min(home * MAX_ZOOM_OUT, Math.max(home / MAX_ZOOM, distance));
+}
+
+/** The distance after a pinch that stretched the fingers by `factor` (1 = no change) from `start`. */
+export function pinchDistance(start: number, factor: number, home: number): number {
+  if (!Number.isFinite(factor) || factor <= 0) return clampZoomDistance(start, home);
+  return clampZoomDistance(start / factor, home);
+}
+
+/** Double-tap toggles between the framed view and the closest zoom. */
+export function doubleTapDistance(current: number, home: number): number {
+  return current > home / 2 ? home / MAX_ZOOM : home;
+}
+
+/** A node's on-screen diameter in CSS pixels: twice its projected radius. */
+export function projectedDiameter(radius: number, scale: number): number {
+  return 2 * radius * scale;
+}
+
+/** Semantic zoom: a node's label is shown only once the node spans at least this many pixels. */
+export const LABEL_MIN_DIAMETER_PX = 28;
+
 /** How far back to put the camera so a sphere of `extent` around the target fits the viewport, with a margin. */
 export function framedDistance(extent: number, viewport: Viewport): number {
   const tanHalfWidth = tanHalfFov * (viewport.width / viewport.height);
@@ -88,6 +126,50 @@ export function pickNode(
     if (!screen) continue;
     const reach = Math.max(node.radius * screen.scale, MIN_HIT_PX);
     if (Math.hypot(screen.x - x, screen.y - y) <= reach && (!best || screen.depth < best.depth)) best = { slug: node.slug, depth: screen.depth };
+  }
+  return best?.slug ?? null;
+}
+
+/** The bubble cursor's capture radius: half of a 44 px finger, in CSS pixels. */
+export const BUBBLE_RADIUS_PX = 22;
+
+/**
+ * The slug of the node the bubble cursor at (`x`, `y`) captures, or null when none is close enough.
+ *
+ * Unlike `pickNode`, this is the Grossman–Balakrishnan bubble cursor: the target is the node whose
+ * projected *edge* is nearest to the finger (centre distance minus the node's projected radius), so
+ * the node nearest the finger wins even when another overlapping node is nearer the camera. Depth is
+ * only the last tie-break (after edge gap, then centre distance). Measuring to the edge means a
+ * large node still counts when its centre is outside the 22 px capture radius but its sphere
+ * reaches under the finger.
+ */
+export function pickNearestNode(
+  nodes: readonly { slug: string; position: Vec3; radius: number }[],
+  pose: Pose,
+  viewport: Viewport,
+  x: number,
+  y: number,
+  captureRadius = BUBBLE_RADIUS_PX,
+): string | null {
+  let best: { slug: string; gap: number; centre: number; depth: number } | null = null;
+  for (const node of nodes) {
+    const screen = project(node.position, pose, viewport);
+    // A node inside the near plane or projected off-screen is not tappable: its inflated radius
+    // would otherwise swallow every tap nearby.
+    if (!screen || screen.depth < CAMERA_NEAR) continue;
+    if (screen.x < 0 || screen.x > viewport.width || screen.y < 0 || screen.y > viewport.height) continue;
+    const centre = Math.hypot(screen.x - x, screen.y - y);
+    const gap = Math.max(0, centre - node.radius * screen.scale);
+    if (gap > captureRadius) continue;
+    // Nearest edge wins; ties (the finger inside several overlapping discs) go to the nearest
+    // centre, then to the node nearest the camera — never to list order.
+    if (
+      !best ||
+      gap < best.gap ||
+      (gap === best.gap && (centre < best.centre || (centre === best.centre && screen.depth < best.depth)))
+    ) {
+      best = { slug: node.slug, gap, centre, depth: screen.depth };
+    }
   }
   return best?.slug ?? null;
 }

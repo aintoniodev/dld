@@ -77,7 +77,7 @@
   --font-accent: "Fraunces Variable", Georgia, serif;
   --font-mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, monospace;
   --text-title: clamp(2.4rem, 4.4vw, 3.9rem);
-  --text-label: 0.62rem;
+  --text-label: 0.75rem; /* 12px: the smallest size any UI text may be */
   --tracking-label: 0.18em;
 
   /* Motion: all of it is switched off under prefers-reduced-motion (see site.css). */
