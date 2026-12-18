@@ -1,0 +1,28 @@
+---
+short: A right over a shared resource that lasts a fixed time and lapses on its own unless the holder renews it.
+replaces:
+  - hold the item for a few minutes while they pay
+  - a reservation that expires by itself
+  - abandoned carts block the stock
+---
+
+A lease is a grant of a resource that expires after a fixed term unless the holder renews it. Gray and Cheriton introduced it in 1989 for file caches in distributed systems: a server lets a client cache a file for a few seconds, and if the client crashes or goes silent, the lease runs out and the server is free to act without hearing from it. The key property is that expiry needs no action from anyone.
+
+The same idea runs inventory holds. When a buyer starts to check out a scarce item, the system records a hold with an expiry time, and the item counts as taken until the buyer pays or the hold lapses. Availability is computed from unexpired holds plus completed sales, so a lapsed hold frees its unit the moment the clock passes, with no cleanup job. Holds must be granted atomically against the cap, so that two buyers racing for the last unit cannot both get it. In a [[build-to-order|build-to-order]] sale with a fixed number of units, leases keep the count honest while orders are still being paid.
+
+It matters wherever an abandoned claim would otherwise block everyone else: a seat, a ticket, the last item in a limited run. Without expiry, a cart left open locks stock forever; without atomic granting, a rush oversells.
+
+## Intuition
+
+Leaving a towel on a sun lounger at a pool where towels are cleared after twenty minutes. Come back in time and the lounger is still yours; wander off and someone else gets it, without anyone having to argue.
+
+## Heard in the wild
+
+— A: The sale says sold out, but only fourteen people paid.
+— B: Abandoned carts. Give each hold a ten-minute lease and count only live ones.
+— A: Do we need a cron job to clear them?
+— B: No. If availability filters on expiry, old holds just stop counting.
+
+## Check
+
+Fire more simultaneous reserve requests than there are units; exactly as many must succeed as there are units. Let one hold pass its expiry without paying; its unit must become available again with no scheduled job running.

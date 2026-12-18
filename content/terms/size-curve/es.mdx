@@ -1,0 +1,27 @@
+---
+short: La parte de las unidades totales de una prenda que corresponde a cada talla, usada para decidir cuántas comprar o fabricar de cada una.
+replaces:
+  - cuántas pido de cada talla
+  - el reparto de tallas
+  - se agotan unas tallas y sobran otras
+---
+
+Una size curve (reparto de las unidades entre tallas) es la distribución de las unidades de un producto entre sus tallas: qué parte del total va a la S, a la M, a la L y así sucesivamente. Los compradores de moda la usan para repartir una cantidad total en una cantidad por talla. Se estima con las ventas pasadas de productos parecidos o, cuando el comprador ya tiene los pedidos, se lee directamente de ellos. Si se dibuja frente a la talla, suele subir hasta un pico en las tallas centrales y caer en los extremos, y de ahí viene el nombre.
+
+Está entre la previsión de demanda y el reparto del stock. La previsión dice cuántas unidades comprar en total; la size curve dice cómo dividirlas, por producto, por tienda o por grupo de clientes. Las guías de planificación de SAS y Anaplan describen el mismo fallo: una curva genérica aplicada a todos los productos, de modo que unas tallas se agotan y otras acaban rebajadas. Las curvas cambian según el producto y el público, así que una curva prestada de otra línea es una suposición. Con [[build-to-order|build-to-order]] no hay nada que estimar, porque la curva es el recuento de pedidos pagados de cada talla.
+
+Importa porque un pedido puede acertar en el total y fallar en todas las tallas. Registrar la talla en cada pedido, y comprobar que los recuentos por talla suman el total, mantiene el reparto útil para la compra.
+
+## Intuition
+
+Comprar botas de fútbol para el equipo del colegio. No basta con saber que hacen falta treinta pares; hay que saber cuántos son del 38, cuántos del 40 y cuántos del 42.
+
+## Heard in the wild
+
+— A: Llevamos veinte sudaderas vendidas. ¿Pido cuatro de cada talla?
+— B: Mira antes la size curve. Doce son L o XL.
+— A: O sea, que a partes iguales nos faltarían justo las que la gente ha pagado.
+
+## Check
+
+La talla debe ser un campo obligatorio en cada pedido. Al cierre, los recuentos de cada talla deben sumar el total de pedidos pagados, y la compra debe usar esos recuentos por talla y no un reparto a ojo.
