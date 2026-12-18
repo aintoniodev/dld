@@ -1,0 +1,4 @@
+name: Image-adaptive 3D LUT
+section: vision-imaging
+papers: [learning-image-adaptive-3d-lookup-tables]
+formula: '\Phi_x = \sum_{n=1}^{M} w_n(x)\, \Phi_n'

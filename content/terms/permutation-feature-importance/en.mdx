@@ -1,0 +1,28 @@
+---
+short: Scores a feature by how much a trained model's loss rises when that feature's values are shuffled across held-out examples.
+replaces: ["which signal matters", "what is the model looking at", "which inputs actually count", "feature ranking"]
+---
+
+Permutation feature importance scores each input feature of a trained model by breaking that feature's link to the target. Take held-out data and record the model's loss. Then shuffle one feature's column, so its values land on random rows, and record the loss again. The rise in loss, or the ratio of the two losses, is that feature's importance. Repeating the shuffle several times gives a spread as well as a mean.
+
+Breiman introduced the idea in 2001 for random forests, ensembles of decision trees, shuffling each variable in the examples a tree had not been trained on. The method needs no access to the model's internals, so it works for any model, a [[neural-network|neural network]] included. Fisher, Rudin and Dominici call the ratio version model reliance, and ask how far reliance on a feature can vary across all the models that fit the data about equally well.
+
+Papers use it to say which signals a model actually uses. Two caveats come with it. It measures the reliance of this one model, not how much the feature matters in the world, and a model fit on the training set can rely on features that only help it memorize. And when features are correlated, the shuffle creates unrealistic rows; [[conditional-permutation-importance|conditional permutation importance]] fixes that by shuffling only among similar examples.
+
+## Intuition
+
+Unplugging one microphone at a concert and listening to how much the sound suffers. A microphone nobody misses was not carrying the show, though a neighbouring one may have been picking up the same voice.
+
+## Heard in the wild
+
+— A: Importance says the user ID column dominates everything.
+— B: You computed it on training rows. Permutation importance there rewards memorization.
+— A: On the validation fold it drops to almost nothing.
+
+## Check
+
+On held-out data, shuffle each feature at least five times and report the mean loss increase with its spread. A feature the model never reads must score zero within that spread. Rank only features whose increase clearly exceeds it.
+
+## Avoid
+
+Reading permutation importance as "how much this feature causes the outcome". It measures how much this particular model relies on the feature; another model that fits equally well may rely on it far less.

@@ -1,0 +1,24 @@
+---
+short: Runs a permutation test with shuffles restricted to nested blocks, so each reshuffled dataset keeps the data's dependence structure.
+replaces: ["shuffle only within the session", "is the p-value real", "repeated measures break the test", "fair random baseline"]
+---
+
+Multi-level block permutation is a way to run permutation tests when observations are not freely exchangeable. A permutation test builds the distribution of a statistic under the null hypothesis by shuffling the data many times and recomputing the statistic after each shuffle. That only works if every shuffle produces a dataset that could have occurred under the null. Repeated measures from one person, or siblings from one family, break this, because swapping arbitrary observations mixes dependent and independent units.
+
+Winkler and colleagues proposed the scheme in 2015 for brain imaging. Observations are grouped into exchangeability blocks, and blocks can nest inside larger blocks, forming a tree. At each level, a block allows one of two moves: within-block shuffles, where its members trade places among themselves, or whole-block shuffles, where entire blocks of the same shape swap positions. Every permutation the test draws respects the whole tree, and the method can also flip signs instead of, or as well as, shuffling.
+
+The scheme matters wherever data have nested structure: sessions inside subjects, subjects inside families, examples inside events. It keeps the false-positive rate at its nominal level without modelling the dependence explicitly. The same restriction of shuffles to comparable units underlies [[conditional-permutation-importance|conditional permutation importance]], which shuffles a feature only among similar examples to measure how much a model relies on it.
+
+## Intuition
+
+Reshuffling seats at a wedding where each family keeps its own table. Guests can swap seats within their table, and tables of the same size can swap places, but nobody is moved to a stranger's table.
+
+## Heard in the wild
+
+— A: My permutation p-value is tiny, but each subject gave twenty trials.
+— B: Then free shuffling mixes trials across subjects. Permute within subject blocks.
+— A: With the blocks the p-value is 0.08. Not significant after all.
+
+## Check
+
+Write down the block tree before testing and verify in code that every drawn permutation keeps each observation inside its allowed block. On data simulated under the null, the rejection rate at 5 percent must stay close to 5 percent.

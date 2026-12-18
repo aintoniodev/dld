@@ -1,0 +1,24 @@
+---
+short: Recupera las propiedades de la escena tras una imagen, como la luz, los materiales y la forma, invirtiendo el proceso que la generó.
+replaces: ["qué cambio explica el resultado", "sin depender de los ajustes concretos", "¿por qué se ve así?", "separar la luz del color"]
+---
+
+El inverse rendering (deducir la escena a partir de la imagen) recorre el camino al revés: de las imágenes a la escena que las produjo. El rendering (cálculo de la imagen a partir de la escena) toma una descripción de una escena, es decir, su geometría, la forma en que sus materiales reflejan la luz y su iluminación, y calcula la imagen que registraría una cámara. El inverse rendering toma la imagen, normalmente junto con algunas partes conocidas de la escena, y despeja las desconocidas: la iluminación, la reflectancia, la forma o varias a la vez.
+
+La tesis de Marschner de 1998 planteó tres problemas de este tipo: recuperar la iluminación, medir texturas de superficie a partir de fotografías y medir la reflectancia a partir de imágenes. Ramamoorthi y Hanrahan mostraron en 2001 que, para objetos curvos con luz lejana, la luz reflejada es una convolución de la iluminación y la reflectancia, así que invertirla es una deconvolución, y algunas combinaciones no se pueden distinguir en absoluto. Los métodos actuales suelen ajustar los parámetros de la escena con un renderizador diferenciable, o predecirlos con una [[neural-network|neural network]], reduciendo la diferencia entre la imagen renderizada y la observada.
+
+Importa porque una imagen mezcla sus causas. El mismo color de píxel puede salir de una superficie roja con luz blanca o de una blanca con luz roja, un caso de [[non-identifiability|non-identifiability]]. Los métodos que editan, reiluminan o explican imágenes por sus causas físicas necesitan separar esos factores, y los priors (supuestos previos sobre la escena), las vistas adicionales o los objetos conocidos resuelven lo que los píxeles solos no pueden.
+
+## Intuition
+
+Probar un guiso y averiguar qué especias lleva y cuánto de cada una. Algunos sabores pueden venir de más de una especia, así que una sola cucharada no siempre basta para saberlo.
+
+## Heard in the wild
+
+— A: El relighting queda bien con el objeto de entrenamiento y mal con los nuevos.
+— B: La trampa clásica del inverse rendering: el ajuste ha metido la luz en el color de la superficie.
+— A: Pues hace falta una segunda vista o un prior de iluminación para separarlas.
+
+## Check
+
+Vuelve a renderizar la escena recuperada y compárala con la imagen de entrada; el residuo debe ser pequeño. Después cambia un factor recuperado, como la iluminación, y compara el nuevo render con una foto real tomada con ese cambio.

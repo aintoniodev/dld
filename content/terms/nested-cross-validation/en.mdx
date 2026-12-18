@@ -1,0 +1,28 @@
+---
+short: Runs model selection inside each training split of an outer cross-validation, so the outer test folds give an honest score.
+replaces: ["does it generalize", "on unseen data", "are we fooling ourselves", "the gain is real"]
+---
+
+Nested cross-validation estimates how well a whole modelling procedure performs, tuning included. Ordinary cross-validation splits the data into folds, trains on all but one fold and tests on the one left out, in turn. The nested version runs two loops. The outer loop holds out a test fold. On the remaining data, an inner cross-validation chooses the hyperparameters, the features or the model itself. The winner is refit on the outer training data and scored once on the outer test fold, which played no part in the choice.
+
+The point is to keep choosing and checking apart. If you tune on cross-validation scores and then report the best of those scores, the number is optimistic: you picked the setting that happened to suit those folds. Varma and Simon showed in 2006 how large that bias can be on small biological datasets. Cawley and Talbot showed in 2010 that over-fitting the selection step can matter as much as the choice between learning algorithms. Every step that looks at the labels, such as selecting features, building a library of candidates or setting thresholds, belongs inside the inner loop.
+
+The outer score describes the procedure, not one final model: different outer folds may pick different settings. When the data come in groups, the outer loop often uses [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]], so the honest score is also a score on unseen groups.
+
+## Intuition
+
+Rehearsing a talk in front of friends to decide which version to give, then judging it by an audience that heard none of the rehearsals. Only the second audience's reaction tells you how the talk lands.
+
+## Heard in the wild
+
+— A: They picked the threshold on all the data, then reported cross-validated accuracy.
+— B: So the test folds saw the selection. Without nested CV that number is optimistic.
+— A: Same if you build the candidate library once, on everything, before splitting.
+
+## Check
+
+Every step that uses labels, including tuning, feature selection and building candidates, runs only on outer training data. Report the mean and spread of the outer-fold scores, and fix the search budget and stopping rule before the first outer fold is scored.
+
+## Avoid
+
+Reporting "the best inner-loop score" as the model's performance. Only the outer-fold scores estimate how the procedure does on new data.

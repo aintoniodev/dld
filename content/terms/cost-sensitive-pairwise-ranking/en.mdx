@@ -1,0 +1,24 @@
+---
+short: Picks among options by training one weighted comparison per pair, so that costly wrong choices count more than near ties.
+replaces: ["learn the user's taste", "stop predicting absolute values", "pick the right option for each case", "which one is better"]
+---
+
+Cost-sensitive pairwise ranking chooses among several options for an instance by training one comparison for each pair of options. For every pair, a classifier learns from the instance's features which of the two does better. Each training example is weighted by the size of the performance difference, so a mistake that costs a lot weighs more than one on a near tie. At prediction time every pairwise model votes for its winner, and the option with the most votes is chosen.
+
+The method is best known from SATzilla2012 by Xu and colleagues, a selector for solvers of Boolean satisfiability (SAT) problems. Earlier versions of SATzilla predicted each solver's runtime and picked the fastest. The 2012 version replaced those regressions with a cost-sensitive random forest, an ensemble of decision trees, for every pair of solvers, punishing each misclassification in proportion to the time it would waste. The same preference for relative order over absolute scores runs through learning to rank in search engines and in image enhancement trained on ranked pairs of edits.
+
+It is a standard way to close part of the gap between the single best option and the [[virtual-best-solver|virtual best solver]]. Deciding which of two options is better is often easier than predicting each option's exact score, and the cost weights keep the selector from spending its capacity on pairs where the choice hardly matters. The price is one model per pair, which grows with the square of the number of options.
+
+## Intuition
+
+A tasting panel that never scores wines out of ten, only says which of two glasses is better. Confusing a great wine with a poor one costs the taster far more than mixing up two near equals.
+
+## Heard in the wild
+
+— A: The regressor predicts every option's error, but its picks are worse than the default.
+— B: Train pairwise instead: which of two wins, weighted by the size of the gap.
+— A: Near ties barely count then. Fine, getting those wrong is cheap anyway.
+
+## Check
+
+Weight each training pair by the absolute performance difference between its two options. On held-out instances, the voted choice must beat the single best fixed option and the same selector trained with equal weights.

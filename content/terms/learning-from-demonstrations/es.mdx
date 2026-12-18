@@ -1,0 +1,28 @@
+---
+short: Aprende una policy (regla que asigna una acción a cada situación) a partir de ejemplos de alguien haciendo la tarea, no solo de premios.
+replaces: ["aprender cómo lo hace", "copiar las decisiones del experto", "no solo el resultado final", "aprender de su historial"]
+---
+
+El learning from demonstrations (aprender una tarea viendo a alguien hacerla) obtiene una policy que asigna una acción a cada situación a partir de ejemplos de un maestro haciendo la tarea. La entrada es un conjunto de demostraciones: secuencias de los estados que vio el maestro y de las acciones que tomó. La salida es una policy que debería actuar como él, también en situaciones que las demostraciones no cubrían.
+
+La revisión de Argall y sus coautores de 2009 sobre robots que aprenden de demostraciones ordena el campo según quién demuestra, cómo se registran los ejemplos, desde manejar un robot a distancia hasta observar a una persona, y cómo se obtiene la policy. Distingue tres caminos. El primero aprende directamente la correspondencia entre estados y acciones, lo que hoy se suele llamar behaviour cloning (copiar acción por acción). El segundo aprende un modelo de cómo responde el mundo a las acciones y planifica con él. El tercero deduce el objetivo que parece perseguir el maestro y luego optimiza para alcanzarlo, un enfoque llamado inverse reinforcement learning (deducir la recompensa a partir de la conducta). El campo también se conoce como imitation learning (aprendizaje por imitación) o programming by demonstration (programar enseñando con ejemplos).
+
+La distinción clave es entre copiar resultados y copiar decisiones. Un modelo entrenado solo con resultados finales aprende lo que produjo el maestro; una policy aprendida de demostraciones aprende además qué acción se tomó en cada estado. El fallo clásico es la acumulación de errores: una policy clonada que se aparta un poco de los estados demostrados se topa con situaciones que nunca vio, y sus errores crecen. Métodos interactivos como DAgger (algoritmo que va sumando correcciones del maestro) lo reducen haciendo que el maestro etiquete los estados a los que llega el aprendiz.
+
+## Intuition
+
+Aprender a cocinar viendo a una cocinera hacer cada paso, no probando los platos ya terminados. Copias sus movimientos, pero si se te quema la cebolla, ella nunca te enseñó a salvarla.
+
+## Heard in the wild
+
+— A: Solo ajustamos con los resultados finales. ¿Y si usamos también el historial paso a paso?
+— B: Eso es learning from demonstrations: tienes las decisiones, no solo lo que salió.
+— A: Con la pega de siempre: en cuanto la policy se sale del camino demostrado, los errores se acumulan.
+
+## Check
+
+Ejecuta la policy aprendida desde estados que el maestro nunca visitó y compara sus acciones con las que él etiqueta ahí. Informa del éxito en tareas completas, no solo del acierto por paso sobre las demostraciones.
+
+## Avoid
+
+Usar «learning from demonstrations» y «behaviour cloning» como sinónimos. Copiar acción por acción es un camino; otros aprenden un modelo del mundo o deducen el objetivo del maestro.

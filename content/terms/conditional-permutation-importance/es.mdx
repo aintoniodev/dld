@@ -1,0 +1,28 @@
+---
+short: Puntúa una variable barajándola solo entre ejemplos que coinciden en sus variables correlacionadas y midiendo cuánto sube la pérdida.
+replaces: ["qué señal importa de verdad", "¿el modelo usa esto de verdad?", "¿es de verdad caso a caso?", "¿es solo un sustituto?"]
+---
+
+La conditional permutation importance (importancia de una variable medida al barajarla entre casos parecidos) mide cuánto depende la precisión de un modelo de una variable, más allá de lo que ya cuentan las variables correlacionadas con ella. Como la [[permutation-feature-importance|permutation feature importance]], baraja los valores de la variable en datos reservados y anota cuánto sube la pérdida. La diferencia está en dónde se baraja: los valores solo se intercambian entre ejemplos que coinciden en las variables correlacionadas, así que cada fila barajada sigue pareciéndose a una fila que el modelo podría encontrarse.
+
+Strobl y sus coautores la propusieron en 2008 para los random forests (conjuntos de árboles de decisión). Agrupaban los ejemplos en celdas según los propios puntos de corte del bosque sobre las variables correlacionadas y barajaban dentro de cada celda. Trabajos posteriores sustituyen las celdas por parejas emparejadas, subgrupos o un modelo de la distribución condicional de la variable. Es un barajado restringido, la misma idea que la [[multi-level-block-permutation|multi-level block permutation]] formaliza para los contrastes de hipótesis.
+
+El barajado sin restricciones tiene un fallo conocido. Cuando dos variables se mueven juntas, cambiar solo una crea combinaciones que nunca se dan, y lo que hace el modelo con esas filas imposibles infla la puntuación de las variables correlacionadas. Condicionar responde a una pregunta más estrecha: ¿aporta esta variable información que sus vecinas no aportan? Una variable que puntúa alto con el barajado normal y casi cero con el condicional está, sobre todo, haciendo de sustituta de otra.
+
+## Intuition
+
+Comprobar si una cantante importa cambiándola solo por cantantes de su misma cuerda. Si el coro sigue sonando peor, era su voz, no que faltaran agudos.
+
+## Heard in the wild
+
+— A: La predicción por caso gana, pero ¿es específica de cada caso?
+— B: Intercambia predicciones solo entre casos comparables de la misma sesión. Si la métrica no baja, no es por caso.
+— A: Y con una predicción constante el intercambio tiene que dar exactamente lo mismo.
+
+## Check
+
+Baraja la variable solo dentro de estratos de sus variables correlacionadas e informa del aumento de pérdida junto a la puntuación por permutación normal. Una predicción constante debe puntuar cero. La variable solo cuenta como útil si el aumento condicional queda claramente por encima de cero en todos los folds (partes en que se dividen los datos para evaluar).
+
+## Avoid
+
+Decir que una variable «no importa» porque su importancia condicional ronda el cero. Puede importar mucho; solo aporta poco más allá de las variables con las que está correlacionada.
