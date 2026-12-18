@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
-import { canvas, clickNode, panel } from "./graph-helpers.ts";
+import { homePose, project } from "../../src/graph/camera3d.ts";
+import { layoutGraph } from "../../src/graph/layout3d.ts";
+import { canvas, clickNode, graphData, listedSlugs, nodePosition, panel } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
 
 // The phone experience: cooperative touch on the graph (pan-y page scroll vs rotate vs pinch),
@@ -36,6 +38,18 @@ async function visibleLabels(page: Page): Promise<number> {
   return page.evaluate(() => document.querySelectorAll(".graph-label").length && [...document.querySelectorAll<HTMLElement>(".graph-label")].filter((label) => Number.parseFloat(label.style.opacity || "0") > 0.1).length);
 }
 
+/** Waits until the label pass has run at least once (every label has an opacity), so a count is meaningful. */
+async function waitForLabelPass(page: Page) {
+  await expect.poll(
+    () =>
+      page.evaluate(() => {
+        const labels = [...document.querySelectorAll<HTMLElement>(".graph-label")];
+        return labels.length > 0 && labels.every((label) => label.style.opacity !== "");
+      }),
+    { message: "the first label pass should have run" },
+  ).toBe(true);
+}
+
 async function canvasCentre(page: Page) {
   const box = (await canvas(page).boundingBox())!;
   return { x: box.x + box.width / 2, y: box.y + box.height / 2 };
@@ -69,6 +83,7 @@ test.describe("graph touch gestures", () => {
   test("a two-finger pinch zooms (more labels appear) and leaves the page scroll alone", async ({ page }) => {
     await page.goto(`${BASE}/`);
     await expect(canvas(page)).toBeVisible();
+    await waitForLabelPass(page);
     const centre = await canvasCentre(page);
     const labelsBefore = await visibleLabels(page);
     const pictureBefore = await canvas(page).screenshot();
@@ -92,6 +107,95 @@ test.describe("graph touch gestures", () => {
     await expect.poll(async () => visibleLabels(page), { message: "zooming should reveal more node labels" }).toBeGreaterThan(labelsBefore);
     expect(await page.evaluate(() => window.scrollY)).toBeLessThan(5);
     await expect.poll(async () => (await canvas(page).screenshot()).equals(pictureBefore)).toBe(false);
+  });
+
+  test("a double-tap zooms without selecting a second Term or pushing a second history entry", async ({ page }) => {
+    await page.addInitScript(() => {
+      const w = window as unknown as { __pushes: number };
+      w.__pushes = 0;
+      const original = history.pushState.bind(history);
+      history.pushState = (...args: Parameters<typeof history.pushState>) => {
+        w.__pushes++;
+        return original(...args);
+      };
+    });
+    await page.goto(`${BASE}/`);
+    await expect(canvas(page)).toBeVisible();
+    await waitForLabelPass(page);
+
+    // A node sitting in the upper strip of the graph, where the phone sheet (which opens on the
+    // first tap) does not cover the canvas for the second.
+    const box = (await canvas(page).boundingBox())!;
+    let target: { slug: string; x: number; y: number } | undefined;
+    for (const slug of await listedSlugs(page)) {
+      try {
+        const at = await nodePosition(page, slug);
+        if (at.y < box.y + box.height * 0.35) {
+          target = { slug, ...at };
+          break;
+        }
+      } catch {
+        // covered by another node in the opening view; try the next
+      }
+    }
+    expect(target, "a tappable node in the upper graph").toBeDefined();
+
+    const tap = async (x: number, y: number) => touchGesture(page, [[{ x, y }]]);
+    const labelsBefore = await visibleLabels(page);
+
+    // Both taps back to back (no assertions between: the double-tap window is 300ms and polling
+    // would outlast it). The first selects; the second must only zoom.
+    await tap(target!.x, target!.y);
+    await tap(target!.x, target!.y);
+
+    await expect(page).toHaveURL(`${BASE}/?term=${target!.slug}`);
+    await expect.poll(async () => visibleLabels(page), { message: "the double-tap should zoom in" }).toBeGreaterThan(labelsBefore);
+    await page.waitForTimeout(400);
+    expect(await page.evaluate(() => (window as unknown as { __pushes: number }).__pushes)).toBe(1);
+    await expect(page).toHaveURL(`${BASE}/?term=${target!.slug}`);
+  });
+});
+
+test.describe("desktop labels (no semantic-zoom regression)", () => {
+  test.use({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false, reducedMotion: "reduce" });
+
+  test("the home view shows exactly the labels overlap culling alone allows", async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await expect(canvas(page)).toBeVisible();
+    await waitForLabelPass(page);
+
+    // Replay drawLabels' placement with no selection/hover/highlight: order by radius, reject
+    // off-screen and overlapping boxes. On a desktop pointer the 28px semantic rule must not apply.
+    const data = await graphData(page, "es");
+    const layout = layoutGraph(data.nodes, data.connections, data.sections);
+    const box = (await canvas(page).boundingBox())!;
+    const viewport = { width: box.width, height: box.height };
+    const pose = homePose(layout.extent, viewport);
+    const sizes = await page.locator(".graph-label").evaluateAll((els) => els.map((el) => ({ w: (el as HTMLElement).offsetWidth, h: (el as HTMLElement).offsetHeight })));
+    expect(sizes).toHaveLength(layout.nodes.length);
+
+    const placed: { left: number; right: number; top: number; bottom: number }[] = [];
+    const ordered = layout.nodes
+      .map((node, index) => ({ node, size: sizes[index]! }))
+      .sort((a, b) => b.node.radius - a.node.radius);
+    for (const { node, size } of ordered) {
+      const screen = project(node.position, pose, viewport);
+      if (!screen) continue;
+      const top = screen.y + node.radius * screen.scale + 5;
+      const left = screen.x - size.w / 2;
+      const right = left + size.w;
+      const bottom = top + size.h;
+      const clear =
+        left >= 0 &&
+        right <= viewport.width &&
+        top >= 0 &&
+        bottom <= viewport.height &&
+        !placed.some((b) => left < b.right + 5 && right + 5 > b.left && top < b.bottom + 3 && bottom + 3 > b.top);
+      if (clear) placed.push({ left, right, top, bottom });
+    }
+
+    expect(await visibleLabels(page)).toBe(placed.length);
+    expect(placed.length).toBeGreaterThan(5);
   });
 });
 
@@ -159,21 +263,39 @@ test.describe("touch targets and text size", () => {
     expect(await undersizedControls(page)).toEqual([]);
   });
 
-  test("no header or label text renders below 12px", async ({ page }) => {
+  test("no UI text renders below 12px", async ({ page }) => {
     await page.goto(`${BASE}/?term=attention`);
     await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
-    const sizes = await page.evaluate(() => {
-      const pick = (selector: string) => {
-        const el = document.querySelector(selector);
-        return el ? Number.parseFloat(getComputedStyle(el).fontSize) : Number.POSITIVE_INFINITY;
-      };
-      return {
-        headerLink: pick(".main-nav a"),
-        panelMeta: pick(".panel-meta"),
-        graphLabel: pick(".graph-label"),
-      };
+    // Every piece of UI chrome text on the two screens (maths excluded: KaTeX subscripts are not UI text).
+    const undersized = await page.evaluate(() => {
+      const selectors = [
+        ".main-nav a",
+        ".language-toggle a",
+        ".site-header .settings-button",
+        ".panel-meta",
+        ".panel-hint",
+        ".pager-direction",
+        ".panel-status",
+        ".search-hint",
+        ".settings-theme legend",
+        ".settings-theme span",
+        ".corner-mark",
+        ".graph-label",
+        ".legend",
+        ".text-list-label",
+        ".skip-link",
+      ];
+      const bad: string[] = [];
+      for (const selector of selectors) {
+        for (const el of document.querySelectorAll(selector)) {
+          if (el.getBoundingClientRect().width === 0) continue;
+          const size = Number.parseFloat(getComputedStyle(el).fontSize);
+          if (size < 12) bad.push(`${selector}: ${size}px`);
+        }
+      }
+      return bad;
     });
-    for (const [name, size] of Object.entries(sizes)) expect(size, `${name} font-size`).toBeGreaterThanOrEqual(12);
+    expect(undersized).toEqual([]);
   });
 
   test("the header fits a 320px-wide phone without horizontal overflow", async ({ page }) => {

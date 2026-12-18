@@ -31,6 +31,15 @@ test.describe("motion", () => {
   test.describe("by default", () => {
     test.use({ reducedMotion: "no-preference" });
 
+    // These tests assert the graph turns by itself, so they must not depend on the host's memory:
+    // headless Chromium reports the runner's real deviceMemory, and ≤4 GiB there would (correctly,
+    // for a real reader) switch auto-rotate off. Pin it to a capable device.
+    test.beforeEach(async ({ page }) => {
+      await page.addInitScript(() => {
+        Object.defineProperty(navigator, "deviceMemory", { get: () => 8, configurable: true });
+      });
+    });
+
     test("the graph turns slowly by itself", { tag: "@webgl" }, async ({ page }) => {
       // Real time, not the held clock: all that is asked is that the picture changes on its own, and a held clock
       // would make the browser queue hundreds of software-rendered frames to get there.

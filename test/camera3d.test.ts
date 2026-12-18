@@ -118,6 +118,31 @@ describe("bubble cursor (tap picking)", () => {
     expect(pickNearestNode(big, front, viewport, 570, 300)).toBe("big");
   });
 
+  it("breaks an edge tie (finger inside two discs) by centre distance, then by depth", () => {
+    // Both discs contain the finger at (500, 300) (gap 0). "front" is nearer the camera but its
+    // centre is 6px away; "back"'s centre is under the finger. List order puts "front" first.
+    const tied = [
+      { slug: "front", position: [0.56, 0, 40] as const, radius: 3 }, // centre ≈ (506, 300), depth 60
+      { slug: "back", position: [0, 0, -40] as const, radius: 8 }, // centre (500, 300), depth 140
+    ];
+    expect(pickNearestNode(tied, front, viewport, 500, 300)).toBe("back");
+    // Same centre distance for both: the nearer to the camera wins.
+    const sameCentre = [
+      { slug: "back", position: [0, 0, -40] as const, radius: 8 },
+      { slug: "front", position: [0, 0, 40] as const, radius: 3 },
+    ];
+    expect(pickNearestNode(sameCentre, front, viewport, 500, 300)).toBe("front");
+  });
+
+  it("ignores nodes inside the near plane or projected off-screen", () => {
+    // Depth 0.5 < near plane 1: an inflated radius that would otherwise swallow the tap.
+    const tooClose = [{ slug: "clipped", position: [0, 0, 99.5] as const, radius: 8 }];
+    expect(pickNearestNode(tooClose, front, viewport, 500, 300)).toBeNull();
+    // Centre far off-screen to the right, disc reaching back into the viewport.
+    const offscreen = [{ slug: "away", position: [300, 0, 0] as const, radius: 230 }];
+    expect(pickNearestNode(offscreen, front, viewport, 990, 300)).toBeNull();
+  });
+
   it("captures nothing beyond the 22px capture radius from every edge", () => {
     expect(BUBBLE_RADIUS_PX).toBe(22);
     expect(pickNearestNode(nodes, front, viewport, 650, 300)).toBeNull();
@@ -130,16 +155,26 @@ describe("bubble cursor (tap picking)", () => {
 describe("semantic zoom", () => {
   const home = 400;
 
-  it("clamps the camera distance to between the framed distance and a quarter of it (4x)", () => {
-    expect(clampZoomDistance(500, home)).toBe(400);
+  it("clamps every gesture to one range: a quarter of the framed distance (4x in) to 1.6x it (out)", () => {
+    expect(clampZoomDistance(500, home)).toBe(500); // inside the range: untouched
+    expect(clampZoomDistance(5000, home)).toBe(640);
     expect(clampZoomDistance(50, home)).toBe(100);
     expect(clampZoomDistance(200, home)).toBe(200);
+    expect(clampZoomDistance(Number.NaN, home)).toBe(home);
   });
 
   it("a pinch that doubles the finger separation halves the distance, clamped at 4x", () => {
     expect(pinchDistance(home, 2, home)).toBe(200);
     expect(pinchDistance(home, 8, home)).toBe(100);
     expect(pinchDistance(200, 0.5, home)).toBe(400);
+    expect(pinchDistance(200, 0.1, home)).toBe(640); // pinching far out stops at the same 1.6x limit as the wheel
+  });
+
+  it("guards the pinch against degenerate factors (zero separation, NaN, Infinity)", () => {
+    for (const factor of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      expect(pinchDistance(200, factor, home)).toBe(200);
+    }
+    expect(pinchDistance(200, 1, home)).toBe(200);
   });
 
   it("double-tap toggles between the framed view and the closest zoom", () => {

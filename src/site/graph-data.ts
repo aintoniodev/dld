@@ -99,7 +99,10 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
     lang,
     ui: UI[lang],
     sections: sections.map((section) => section.slug),
-    sectionNames: Object.fromEntries(sections.map((section) => [section.slug, section.name])),
+    // Only Sections that have Terms get a name here (the legend lists nothing else).
+    sectionNames: Object.fromEntries(
+      sections.filter((section) => terms.some((term) => term.section === section.slug)).map((section) => [section.slug, section.name]),
+    ),
     order: terms.map((term) => term.slug),
     nodes: terms.map((term) => ({
       slug: term.slug,

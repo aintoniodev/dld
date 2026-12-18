@@ -20,7 +20,7 @@ const isTyping = (target: EventTarget | null) =>
   target instanceof HTMLElement && (target.isContentEditable || ["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName));
 
 /** The main view: the full-screen graph, and the open Term's panel sliding in over it. `onGraphSettled` fires once the graph is drawn, or known to be unavailable. */
-export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSettled?(): void }) {
+export function Explorer({ data, onGraphSettled, onGraphLoading }: { data: GraphData; onGraphSettled?(): void; onGraphLoading?(): void }) {
   const { selected, highlight } = useSyncExternalStore(subscribeToExplorer, getExplorerState);
   const preferences = useSyncExternalStore(pagePreferences().subscribe, pagePreferences().get);
   const colours = useMemo(() => sectionColours(data.sections), [data.sections]);
@@ -34,9 +34,13 @@ export function Explorer({ data, onGraphSettled }: { data: GraphData; onGraphSet
     let timer: ReturnType<typeof setTimeout> | undefined;
     const start = () => {
       // A breath after `load`, then idle: the chunk's download and parse must not sit on top of the
-      // first paint (the loading title is the LCP element) or of the panel becoming usable.
+      // first paint (the loading title is the LCP element) or of the panel becoming usable. The
+      // loading screen is all the reader sees meanwhile, so the breath stays short.
       timer = setTimeout(() => {
-        cancelIdle = whenIdle(() => setGraphWarm(true));
+        cancelIdle = whenIdle(() => {
+          onGraphLoading?.();
+          setGraphWarm(true);
+        });
       }, 1500);
     };
     if (document.readyState === "complete") start();

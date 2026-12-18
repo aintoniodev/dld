@@ -16,9 +16,9 @@ export async function mountExplorer(container: HTMLElement, screen: HTMLElement)
       loading.advance("data");
       // Three.js's chunk is not fetched here: the explorer mounts the panel-ready page at once and
       // brings the graph in when the browser goes idle (see Explorer), so it never blocks first paint.
-      loading.advance("graph-code");
+      // The bar only claims "graph-code" once that fetch actually starts (onGraphLoading).
       startExplorer(data.order);
-      return <Explorer data={data} onGraphSettled={loading.finish} />;
+      return <Explorer data={data} onGraphSettled={loading.finish} onGraphLoading={() => loading.advance("graph-code")} />;
     });
     if (!mounted) loading.finish(); // the accessible text list still works without the graph
   } catch {

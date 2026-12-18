@@ -5,7 +5,8 @@ import type { GraphData } from "./types.ts";
 /** Over the graph's corner: the Section legend, while Section colours are on. (The settings menu is in the page header.) */
 export function Toolbar({ data, preferences }: { data: GraphData; preferences: Preferences }) {
   const { ui } = data;
-  const legend = preferences.colourBySection ? legendItems(data.sections, data.sectionNames) : [];
+  const usedSections = new Set(data.nodes.map((node) => node.section));
+  const legend = preferences.colourBySection ? legendItems(data.sections, data.sectionNames, usedSections) : [];
   if (legend.length === 0) return null;
 
   return (

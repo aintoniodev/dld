@@ -26,7 +26,11 @@ export function adaptiveSettings(input: AdaptiveInput): AdaptiveSettings {
   return { lowPower: false, pixelRatio: Math.min(input.devicePixelRatio || 1, 2), antialias: true, autoRotate: true };
 }
 
-/** Reads the current browser's signals. */
+/**
+ * Reads the current browser's signals. This is a snapshot taken when a scene is built: a later
+ * change (e.g. toggling reduced motion in OS settings) does not re-tune the pixel ratio or MSAA
+ * mid-session — only the idle auto-rotate follows it, via the scene's own media query.
+ */
 export function browserAdaptiveSettings(): AdaptiveSettings {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
   return adaptiveSettings({

@@ -25,12 +25,16 @@ export interface LegendItem {
   colour: string;
 }
 
-/** The legend: every Section that has at least one Term, in dictionary order, with its name and colour. */
-export function legendItems(sections: readonly string[], sectionNames: Readonly<Record<string, string>>): LegendItem[] {
+/** The legend: every Section that has at least one Term (`usedSections`), in dictionary order, with its name and colour. */
+export function legendItems(
+  sections: readonly string[],
+  sectionNames: Readonly<Record<string, string>>,
+  usedSections: ReadonlySet<string>,
+): LegendItem[] {
   const colours = sectionColours(sections);
   return sections.flatMap((slug) => {
     const name = sectionNames[slug];
     const colour = colours[slug];
-    return name !== undefined && colour !== undefined ? [{ slug, name, colour }] : [];
+    return usedSections.has(slug) && name !== undefined && colour !== undefined ? [{ slug, name, colour }] : [];
   });
 }
