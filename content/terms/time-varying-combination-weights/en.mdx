@@ -1,0 +1,27 @@
+---
+short: Forecast combination weights that shift with the regime or with recent performance instead of staying fixed.
+replaces:
+  - trust each model more on the days it does well
+  - one fixed blend for every kind of day
+---
+
+Time-varying combination weights let the weights of a [[forecast-combination|forecast combination]] change over time instead of being set once. In a regime version, a rule assigns each period to a regime, such as weekdays, holidays or the days after a large error, and each regime has its own weights. In a smooth version, the weights slide gradually with an observed variable, such as each forecast's recent error. Either way, the combination leans on whichever member does well in the current conditions.
+
+Deutsch, Granger and Teräsvirta set out both versions in 1994, deriving changing weights from switching regression models, which jump between regimes, and from smooth transition regression models, which move between them gradually. Later work let the weights drift as a random walk and tracked them with a Kalman filter, and reviews of the field present changing weights as a way to cope with structural change in the forecasts.
+
+It matters when members are strong in different conditions. A neural member may beat a linear one on unusual days and lose on ordinary ones, and a single fixed weight averages that difference away. The cost is more weights, each estimated from fewer periods, so the common finding that estimated weights often lose to a plain average applies with more force. Declare the regimes before seeing any test score and fit the weights only on earlier data, or the regimes become a way to fit the test period.
+
+## Intuition
+
+A coach who starts one striker on dry pitches and another in the rain, choosing from the weather forecast before kick-off rather than from the result afterwards.
+
+## Heard in the wild
+
+— A: Per-regime weights cut test error by three percent.
+— B: Were the regimes fixed before you looked at the test months?
+— A: I chose the split after a first look.
+— B: Then that three percent is partly the split. Redo it on a fresh year.
+
+## Check
+
+Declare the regimes or the weight rule before any scoring. On a later period the weights never saw, report the error of the changing-weight combination minus that of the fixed-weight one, with a confidence interval. Adopt the changing weights only if the whole interval lies below zero.
