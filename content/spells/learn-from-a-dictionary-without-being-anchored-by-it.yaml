@@ -1,0 +1,9 @@
+name: Learn from a dictionary without being anchored by it
+problem:
+  en: An agent that records the terms it finds should also draw on the terms already recorded, without that store anchoring its search or narrowing what it finds.
+  es: Un agente que registra los términos que encuentra debería nutrirse también de los ya registrados, sin que ese almacén ancle su búsqueda ni limite lo que encuentra.
+vague:
+  - "Que el agente no solo añadiese, sino también se nutriese, pero no se limitase a la hora de usar la skill"
+  - "Para ver de qué manera podríamos hacer"
+terms: [anchoring, hypothetical-document-embeddings, delphi-method, exploration-exploitation-trade-off, maximal-marginal-relevance, popularity-bias]
+cast: 2026-12-18

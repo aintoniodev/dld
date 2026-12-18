@@ -1,0 +1,33 @@
+---
+short: The tendency of a recommender to over-recommend items that are already popular and neglect the long tail of rarely chosen ones.
+replaces:
+  - it always suggests the same few
+  - the rich get richer
+  - the niche stuff never shows up
+  - don't let it limit itself to the usual picks
+  - everyone gets the same recommendations
+---
+
+Popularity bias is the tendency of a recommender system to give popular items far more exposure than users' interest in them justifies. Interaction data are skewed: a few items collect most of the ratings or clicks, and a long tail of items gets few. A model trained on those interactions has more signal for popular items, so they score higher and get recommended more. People then click on what they are shown, the next batch of data is even more skewed, and the effect feeds itself.
+
+Abdollahpouri, Mansoury, Burke and Mobasher studied it in 2019 from the user's side. On a movie-ratings dataset they grouped users by how much of their own history was popular films, and compared the popularity of what each group rated with the popularity of what several common algorithms recommended to it. The algorithms pushed every group towards popular items, and users with niche tastes saw the largest gap, so the bias is also a fairness problem. It is measured with long-tail coverage, the share of recommendations drawn from the tail, or by the share of exposure taken by the most frequent items. Remedies include reranking to lift tail items, penalties on popularity during training and more exploration, the other side of the [[exploration-exploitation-trade-off|exploration–exploitation trade-off]].
+
+It matters to anyone reading recommender papers because accuracy metrics computed on skewed logs reward the bias. A paper that reports accuracy without coverage or concentration may be showing the same short list to everyone.
+
+## Intuition
+
+A bookshop whose front table holds the week's bestsellers. Most people buy from the table, the sales chart then says those are the books people want, and next week the same books are back on the table.
+
+## Heard in the wild
+
+— A: Five terms show up in most of the spells. Taste, or a rut?
+— B: Could be popularity bias: the ranker sees them cast a lot and casts them again.
+— A: Then report the share the top ten percent take, and flag anything over half.
+
+## Check
+
+Compute the share of all recommendations or uses taken by the top 10% most frequent items, track it over time and flag it when it passes a set threshold, such as half. For each user group, the popularity of what it receives should stay close to the popularity of what it chose itself, with niche users not left furthest off.
+
+## Avoid
+
+Saying popularity bias means "popular items get recommended". Recommending popular items can be right; the bias is recommending them beyond what users' own choices support.

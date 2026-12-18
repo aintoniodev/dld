@@ -1,0 +1,34 @@
+---
+short: Recupera documentos convirtiendo en vector una respuesta inventada por un modelo de lenguaje, en vez de la consulta breve.
+replaces:
+  - se nutriese
+  - no solo añadiese, sino también se nutriese
+  - buscar con un borrador en vez de con la pregunta
+  - la pregunta no se parece en nada a los documentos
+  - que use su propia idea para encontrar lo que ya hay
+---
+
+Las hypothetical document embeddings, o HyDE, son un método de recuperación que busca con una respuesta inventada en lugar de con la pregunta. Ante una consulta, un modelo de lenguaje que sigue instrucciones redacta un pasaje breve que la respondería. Puede contener datos falsos. Un encoder (red que convierte un texto en un vector) transforma el pasaje en un embedding (vector de números en el que textos parecidos quedan cerca), y el sistema devuelve los documentos reales más próximos a ese vector. Gao y sus coautores lo propusieron en 2022: generan varios pasajes y promedian sus vectores con el de la propia consulta.
+
+HyDE pertenece a la dense retrieval (búsqueda que compara vectores en vez de palabras compartidas). El modelo de lenguaje aporta la forma de una buena respuesta, y un encoder entrenado sin etiquetas, solo para acercar textos relacionados, aporta la noción de cercanía. El vector comprimido tiende a perder los detalles inventados y a conservar el tema y la forma. La lista recuperada suele reordenarse después, por ejemplo con [[maximal-marginal-relevance|maximal marginal relevance]] para quitar los casi duplicados.
+
+Importa porque una pregunta y su respuesta no se parecen: una consulta corta comparte pocas palabras y poca estructura con el documento que la responde. Escribir primero la respuesta lleva la búsqueda al espacio donde viven los documentos. Sin ningún dato etiquetado, el artículo obtiene mejoras claras frente al mismo encoder con las consultas tal cual, y resultados cercanos a los de buscadores ajustados con etiquetas. Falla cuando el modelo de lenguaje no sabe nada del tema y escribe un pasaje que apunta en la dirección equivocada.
+
+## Intuition
+
+Buscar un libro en una biblioteca dibujando antes la portada y la contraportada que esperas encontrar, y luego ir a la estantería cuyos libros más se parecen al dibujo. El dibujo puede fallar en los detalles; basta con que se parezca a los libros buenos.
+
+## Heard in the wild
+
+— A: Si consulto el glosario con el prompt del usuario, sale basura. Un prompt no se parece a una entrada.
+— B: Haz HyDE: que el agente escriba primero sus propias entradas y embebe esos borradores.
+— A: ¿Y si el borrador está mal?
+— B: Da igual mientras tenga la forma correcta. Solo tiene que caer cerca de la entrada de verdad.
+
+## Check
+
+Coge un conjunto de consultas con documentos relevantes conocidos y compara el recall (proporción de relevantes recuperados) entre los diez primeros al buscar con la consulta tal cual y con el pasaje generado; la búsqueda con el pasaje debe puntuar al menos igual. Registra el texto que se convierte en vector y comprueba que es el pasaje, no la consulta.
+
+## Avoid
+
+Tomar el pasaje hipotético por «la respuesta». Es solo una llave de búsqueda y se descarta; lo que recibe el usuario son los documentos reales que recupera.

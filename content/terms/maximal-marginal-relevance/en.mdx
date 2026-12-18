@@ -1,0 +1,30 @@
+---
+short: Reranks results by picking, one at a time, the item most relevant to the query and least similar to the items already picked.
+replaces:
+  - the top results all say the same thing
+  - too many near-duplicates
+  - more variety in the results
+  - relevant but not repetitive
+  - cover different angles
+---
+
+Maximal marginal relevance, or MMR, builds a ranked list one item at a time, trading relevance against redundancy. At each step it scores every remaining candidate by its similarity to the query minus its highest similarity to anything already selected, with a weight lambda between zero and one setting the mix. The best candidate joins the list and the scores are recomputed. With lambda at one it is plain relevance ranking; with lambda at zero it seeks only variety. Carbonell and Goldstein proposed it in 1998 for ordering search results and for choosing sentences in summaries of several documents.
+
+MMR runs after retrieval, as a reranker over a candidate list from a search engine or from a nearest-neighbour index over vectors, such as one queried with [[hypothetical-document-embeddings|hypothetical document embeddings]]. It needs two similarity functions, often the same cosine similarity for both, and it is greedy: it does not find the most varied set overall, but it is cheap and predictable. Related ideas include determinantal point processes and picking representative points, as [[k-medoids|k-medoids]] does for clusters.
+
+It matters wherever the top results tend to say the same thing: retrieval for language models, where five near-copies waste the context window, recommendation lists and summaries. Results depend on lambda, so papers and libraries state it, and good reports measure diversity next to relevance. Without it, a list can look relevant item by item and still cover one idea.
+
+## Intuition
+
+Packing a suitcase by choosing each item for how useful it is, but skipping a third jumper because two are already in. Each choice depends on what is already packed.
+
+## Heard in the wild
+
+— A: The top eight chunks are the same paragraph from three copies of the doc.
+— B: Rerank with MMR, lambda point seven. Once one copy is in, the others drop.
+— A: Why not lower lambda?
+— B: You'd get variety, and lose the chunks that actually answer the question.
+
+## Check
+
+Print lambda and, for the final list, the largest similarity between any two selected items; it must stay below a set threshold, such as 0.9. Compared with the plain relevance ranking, the list should cover more distinct topics and keep the same first item.
