@@ -1,0 +1,30 @@
+---
+short: Trains ensemble members together, adding to each member's loss a penalty that pushes its errors away from those of the others.
+replaces:
+  - make the new model fail where the others don't
+  - the models all make the same mistakes even after retraining
+---
+
+Negative correlation learning trains all the members of an ensemble, an averaged set of models, at the same time, and adds a correlation penalty to each member's loss. The penalty is large when a member's deviation from the ensemble's average prediction points the same way as the other members' deviations. Lowering it drives the member to err where the others do not, so the errors become negatively correlated instead of merely independent. One parameter, usually called lambda, sets the penalty's weight: at zero the members train independently, and larger values trade each member's own accuracy for disagreement.
+
+Liu and Yao introduced it in 1999 for ensembles of [[neural-network|neural networks]], arguing that members trained together learn to specialise and cooperate. It turns the [[ambiguity-decomposition|ambiguity decomposition]] into a training signal: the ensemble's error is the members' average error minus their spread, and the penalty raises the spread directly. Later analyses treat lambda as the method's central hyperparameter and relate the penalty to regularization.
+
+It matters when an ensemble's members are accurate but redundant. Trained separately, each has the same incentive to fit the target, so they tend to share mistakes. With the penalty, a member can accept a slightly worse score of its own in exchange for covering the others' misses. When only one member can be retrained, the penalty can be computed against the fixed predictions of the rest. Too large a lambda makes members wrong on purpose and the ensemble's error rises again, so lambda is chosen on held-out data.
+
+## Intuition
+
+Two friends preparing for a pub quiz, each studying the subjects the other is weak in. Each would score less alone, but together they leave fewer questions unanswered.
+
+## Heard in the wild
+
+— A: I set lambda to one and the member got worse on its own.
+— B: Expected. Did the ensemble get better?
+— A: Up to about 0.4, yes. Past that the blend gets worse too.
+
+## Check
+
+Train the member at several lambda values, including zero, with the rest of the ensemble unchanged. Plot the ensemble's error on held-out data against lambda, and report the correlation between the member's errors and the ensemble's at each value. The correlation must fall as lambda grows, and the chosen lambda must beat zero.
+
+## Avoid
+
+Aiming for "uncorrelated errors". The penalty seeks negatively correlated errors, which cancel when averaged; independence is only the halfway point.

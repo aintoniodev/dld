@@ -1,0 +1,32 @@
+---
+short: Ajusta primero un modelo lineal, entrena después una red neuronal con sus residuos y suma las dos previsiones.
+replaces:
+  - "decías que habíamos mejorado MLP?"
+  - "tiene aún más margen de mejora?"
+  - la red aprende otra vez lo que ya sabe el modelo base
+  - que la red prediga lo que se le escapa al lineal
+---
+
+Un residual hybrid model (red que corrige los errores de un modelo lineal) prevé una serie temporal en dos etapas. Primero se ajusta un modelo lineal, clásicamente un ARIMA (modelo que predice cada valor a partir de valores y errores pasados). Sus residuos, las diferencias entre la serie y la previsión lineal, recogen lo que este no supo explicar. Después una [[neural-network|neural network]] aprende a prever esos residuos a partir de sus valores recientes, y la previsión final es la lineal más el residuo previsto.
+
+Zhang propuso el diseño en 2003 con el argumento de que las series reales mezclan estructura lineal y no lineal que ningún modelo capta por sí solo, y mostró con datos reales que el híbrido prevé mejor que cada modelo por separado. Cada etapa recibe un trabajo más sencillo: el modelo lineal se lleva la tendencia y la red dedica su capacidad a lo que queda. Estudios posteriores avisan de que los residuos pueden tener poca estructura aprovechable y de que la suma da por hecho que las dos partes se suman sin más.
+
+Importa cuando una red convive con un modelo lineal en una [[forecast-combination|forecast combination]]. Si se entrena con el objetivo en bruto, la red vuelve a aprender lo que el modelo lineal ya predice, sus errores siguen a los del lineal y el ensemble (conjunto de modelos promediados) apenas gana, como anticipa la [[ambiguity-decomposition|ambiguity decomposition]]. Si se entrena con los residuos, solo puede aportar lo que al lineal se le escapa. Para una prueba honrada, entrena la red con residuos que el modelo lineal produjo sobre datos con los que no se ajustó, porque los residuos dentro de la muestra salen más limpios que los reales.
+
+## Intuition
+
+Revisar un texto después de pasarle el corrector ortográfico. El corrector pilla las erratas, y quien revisa dedica su atención solo a lo que se le escapó, en vez de releerlo todo buscando las mismas erratas.
+
+## Heard in the wild
+
+— A: Nuestra red y el baseline lineal fallan justo los mismos días.
+— B: Está reaprendiendo el baseline. Entrénala con los residuos del baseline.
+— A: Residuos out-of-fold, eso sí. Los in-sample salen demasiado limpios.
+
+## Check
+
+Entrena la red una vez con el objetivo en bruto y otra con los residuos fuera de muestra del modelo lineal. Para cada una, da la correlación entre sus errores y los del modelo lineal y el cambio en el error del ensemble, con un intervalo de confianza. La versión con residuos debe mostrar menos correlación y más mejora del ensemble.
+
+## Avoid
+
+Llamar «híbrido» a cualquier media entre un modelo lineal y una red. En un residual hybrid model la red predice los errores del modelo lineal y las dos salidas se suman, no se promedian.

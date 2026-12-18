@@ -1,0 +1,32 @@
+---
+short: Entrena a la vez a los miembros de un ensemble y suma a la pérdida de cada uno una penalización que aleja sus errores de los demás.
+replaces:
+  - "decías que habíamos mejorado MLP?"
+  - "tiene aún más margen de mejora?"
+  - que el modelo nuevo falle donde no fallan los otros
+  - todos los modelos se equivocan en lo mismo
+---
+
+El negative correlation learning (entrenar miembros para que sus errores se compensen) entrena a la vez a todos los miembros de un ensemble (conjunto de modelos promediados) y añade una penalización por correlación a la pérdida de cada uno. La penalización es grande cuando la desviación de un miembro respecto a la predicción media del ensemble va en el mismo sentido que las desviaciones de los demás. Al reducirla, el miembro aprende a equivocarse donde los otros no lo hacen, de modo que los errores quedan correlacionados en negativo y no solo independientes. Un parámetro, que suele llamarse lambda, fija el peso de la penalización: con cero los miembros se entrenan por separado, y con valores mayores cada miembro cede precisión propia a cambio de discrepar.
+
+Liu y Yao lo presentaron en 1999 para ensembles de [[neural-network|neural networks]], con el argumento de que los miembros entrenados juntos aprenden a especializarse y a cooperar. Convierte la [[ambiguity-decomposition|ambiguity decomposition]] en una señal de entrenamiento: el error del ensemble es el error medio de los miembros menos su dispersión, y la penalización aumenta la dispersión directamente. Análisis posteriores tratan lambda como el hiperparámetro central del método y relacionan la penalización con la regularización.
+
+Importa cuando los miembros de un ensemble aciertan mucho pero se repiten. Entrenados por separado, todos persiguen lo mismo y tienden a compartir fallos. Con la penalización, un miembro puede aceptar una puntuación propia algo peor a cambio de cubrir lo que fallan los demás. Si solo se puede reentrenar un miembro, la penalización se calcula frente a las predicciones fijas del resto. Una lambda demasiado alta hace que los miembros se equivoquen adrede y el error del ensemble vuelve a subir, así que lambda se elige con datos reservados.
+
+## Intuition
+
+Dos amigos que preparan un concurso de preguntas en el bar, cada uno estudiando los temas en los que flojea el otro. Por separado sacarían menos, pero juntos dejan menos preguntas en blanco.
+
+## Heard in the wild
+
+— A: He puesto lambda a uno y el miembro ha empeorado por su cuenta.
+— B: Normal. ¿Y el ensemble ha mejorado?
+— A: Hasta 0,4, sí. A partir de ahí empeora también el blend.
+
+## Check
+
+Entrena el miembro con varios valores de lambda, incluido el cero, sin tocar el resto del ensemble. Dibuja el error del ensemble en datos reservados frente a lambda y da, para cada valor, la correlación entre los errores del miembro y los del ensemble. La correlación debe bajar al subir lambda, y la lambda elegida debe superar al cero.
+
+## Avoid
+
+Buscar «errores incorrelados». La penalización persigue errores correlacionados en negativo, que se anulan al promediar; la independencia es solo la mitad del camino.

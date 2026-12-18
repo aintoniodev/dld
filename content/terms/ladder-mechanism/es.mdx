@@ -5,6 +5,8 @@ replaces:
   - siempre evaluamos sobre los mismos datos
   - la clasificación sale demasiado buena
   - esta mejora es de verdad
+  - "decías que habíamos mejorado MLP?"
+  - "tiene aún más margen de mejora?"
 ---
 
 El ladder mechanism (publicar solo mejoras que superen un margen) protege un holdout (conjunto de datos reservado para evaluar) que se consulta una y otra vez. Cada vez que se puntúa un modelo nuevo, compara la puntuación con la mejor publicada hasta entonces. Si la nueva es mejor por más de un margen fijo, la publica redondeada a ese margen y pasa a ser la mejor. Si no, repite la mejor anterior. Blum y Hardt lo presentaron en 2015 para las clasificaciones de las competiciones de machine learning.
