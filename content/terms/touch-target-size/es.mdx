@@ -1,0 +1,25 @@
+---
+short: Área mínima que debe cubrir un control para acertarlo con el dedo, como 24 por 24 píxeles CSS en WCAG 2.2 AA y 44 por 44 en AAA.
+replaces: ["tenemos que mejorar la experiencia móvil", "los botones son diminutos en el móvil", "le doy al botón que no es", "los iconos de la cabecera no hay quien los pulse"]
+---
+
+El touch target size (tamaño de la zona que responde al toque) es el área de un control que reacciona a un toque, y el mínimo que debe tener esa área para que la gente la acierte con el dedo de forma fiable. Las pautas de accesibilidad WCAG fijan dos niveles. El criterio de conformidad 2.5.8, Target Size (Minimum), nuevo en WCAG 2.2 con nivel AA, pide al menos 24 por 24 píxeles CSS, con excepciones como los objetivos pequeños con espacio suficiente alrededor, los enlaces dentro de una frase y los controles cuyo tamaño fija el navegador. El criterio 2.5.5, Target Size (Enhanced), con nivel AAA, pide 44 por 44. Las Human Interface Guidelines de Apple recomiendan el mismo mínimo de 44 puntos.
+
+El área de acierto no tiene por qué coincidir con la forma visible. Un relleno o una caja invisible más grande pueden dar a un icono pequeño una zona del tamaño de un dedo sin cambiar su aspecto. Una media query de CSS para punteros poco precisos permite aplicar zonas más grandes solo en dispositivos que se manejan con el dedo. Cuando los objetivos son objetos dibujados y no controles, como los nodos de un grafo, un [[bubble-cursor|bubble cursor]] agranda en su lugar el área efectiva de cada objetivo.
+
+Los objetivos pequeños fallan primero a las personas con temblores o poca destreza, y poco después a cualquiera que toque la pantalla en un autobús en marcha. Un toque fallido abre la página equivocada o cierra un panel sin querer. Medir los objetivos convierte la queja de que los botones son incómodos en un número que un test puede hacer cumplir.
+
+## Intuition
+
+Pulsar los botones del ascensor con guantes gordos. Los botones grandes funcionan a la primera; los diminutos te mandan a la planta que no es.
+
+## Heard in the wild
+
+— A: Los iconos de la cabecera miden 32 píxeles. Eso pasa WCAG, ¿no?
+— B: Pasa el mínimo AA de 24. En móvil apuntamos a 44, y el texto de dentro está a 10 píxeles.
+— A: ¿Entonces agrando el hit area con un pointer coarse y dejo los iconos como están?
+— B: Eso. El aspecto no cambia y el objetivo crece.
+
+## Check
+
+En una ventana de 375 píxeles de ancho con un puntero poco preciso, recorre cada enlace, botón y elemento con rol de botón que se vea. El test debe fallar si alguna zona de acierto mide menos de 44 por 44 píxeles CSS o si algún texto de la interfaz baja de 12 píxeles.

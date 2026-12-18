@@ -1,0 +1,5 @@
+name: Cooperative gesture handling
+section: visualization-interaction
+sources:
+  - title: "Google Maps JavaScript API: Controlling Zoom and Pan"
+    url: https://developers.google.com/maps/documentation/javascript/interaction

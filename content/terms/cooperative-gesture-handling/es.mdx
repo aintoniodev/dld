@@ -1,0 +1,25 @@
+---
+short: "Reparto de los gestos táctiles sobre un mapa o canvas incrustado: un dedo desplaza la página y dos dedos mueven la vista."
+replaces: ["tenemos que mejorar la experiencia móvil", "el grafo se come el scroll", "en el móvil no hay manera de pasar del canvas", "al arrastrar el grafo se mueve la página"]
+---
+
+El cooperative gesture handling (reparto de gestos entre la página y un mapa incrustado) es una regla para compartir la entrada táctil entre una página y una zona interactiva metida en ella, como un mapa o un canvas 3D. Deslizar con un dedo desplaza la página como siempre, y solo los gestos con dos dedos desplazan, amplían o giran la vista incrustada. El nombre viene de la API de JavaScript de Google Maps, cuya opción gestureHandling acepta «cooperative» junto a «greedy», en la que cualquier gesto mueve el mapa, y «none». En el ordenador, el mismo modo solo amplía el mapa cuando se usa la rueda del ratón con una tecla modificadora pulsada.
+
+El problema que resuelve es el scroll trapping (la página queda atrapada y no se puede desplazar). Un canvas que ocupa casi toda la pantalla del móvil y reclama cada toque deja al lector atascado: cada deslizamiento pensado para llegar al contenido de abajo mueve la escena. También ocurre el fallo contrario, cuando la página se queda con todo arrastre vertical y el canvas solo se puede mover de lado. El reparto cooperativo conserva el desplazamiento propio de la página y da al canvas un gesto deliberado. En un navegador se construye con la propiedad CSS touch-action y los pointer events (eventos unificados de ratón, dedo y lápiz), que deciden qué gestos atiende el navegador y cuáles llegan al código de la página. El pellizco con dos dedos encaja con el [[semantic-zoom|semantic zoom]], porque el mismo gesto que amplía también revela detalle.
+
+Importa en cualquier página que incruste una vista interactiva grande. Sin él, quien usa el móvil o no puede salir del canvas o no puede usarlo, y las dos cosas parecen una página rota.
+
+## Intuition
+
+Pasear por el pasillo de un mercado entre los puestos. Si pasas rozando sigues avanzando por el pasillo; solo tocas el género cuando te paras y usas las dos manos.
+
+## Heard in the wild
+
+— A: La gente desde el móvil dice que no consigue pasar del grafo para llegar a las definiciones.
+— B: El canvas se traga todos los toques, así que cada swipe gira la cámara.
+— A: ¿Lo hacemos cooperative, entonces? ¿Un dedo hace scroll y dos giran y hacen pinch?
+— B: Sí, y enseña un aviso corto la primera vez que alguien lo arrastre con un dedo.
+
+## Check
+
+En una ventana del tamaño de un móvil con emulación táctil, deslizar un dedo en vertical sobre el canvas debe cambiar la posición de desplazamiento de la página. Un pellizco con dos dedos sobre el canvas debe cambiar el zoom de la cámara y dejar intacta la posición de desplazamiento.

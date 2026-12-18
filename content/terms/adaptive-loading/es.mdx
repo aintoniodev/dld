@@ -1,0 +1,25 @@
+---
+short: Servir una versión más ligera de una página a dispositivos con poca memoria, pocos núcleos, una red lenta o el ahorro de datos activado.
+replaces: ["tenemos que mejorar la experiencia móvil", "la web va lentísima en móviles baratos", "en el móvil tarda una eternidad en salir algo", "el grafo me calienta el móvil"]
+---
+
+El adaptive loading (carga adaptada a la capacidad del dispositivo) es un patrón de rendimiento web que decide qué enviar y qué ejecutar según lo que pueden dar el dispositivo y su conexión. La página lee las señales que expone el navegador: la memoria aproximada del dispositivo, el número de núcleos lógicos de CPU, el tipo efectivo de conexión y si el usuario ha pedido ahorrar datos. Los dispositivos modestos y las conexiones lentas reciben una experiencia más ligera, como imágenes más pequeñas, menos animaciones, una vista previa estática en lugar de una escena 3D interactiva, o el código pesado cargado más tarde. Los dispositivos potentes reciben la versión completa.
+
+Addy Osmani presentó el patrón en el Chrome Dev Summit de 2019 y lo describió en web.dev, junto con unos hooks de React que hacen llegar esas señales a los componentes. Convive con técnicas conocidas: el code splitting (trocear el código en paquetes que se cargan por separado) decide cómo se divide el código, y el adaptive loading decide qué trozos debe recibir cada dispositivo. Al dibujar suele suponer una densidad de píxeles más baja o quitar el antialiasing en dispositivos débiles, lo que mantiene cada fotograma dentro de su [[frame-budget|frame budget]].
+
+Importa porque muchos móviles son bastante más lentos que el portátil en el que se construyó el sitio, y una experiencia afinada para un tipo de dispositivo falla en el otro. Un único paquete pesado o castiga a los móviles modestos con cargas lentas y fotogramas perdidos, o obliga a todos a conformarse con lo mínimo. El adaptive loading evita ese dilema dando a cada dispositivo lo que puede manejar, y se mide con métricas de campo como el Largest Contentful Paint (tiempo hasta que se pinta el contenido principal).
+
+## Intuition
+
+Una cocina que mira la mesa antes de emplatar. El niño recibe una ración pequeña, el grupo con hambre recibe la fuente entera y nadie se queda con un plato que no puede terminar.
+
+## Heard in the wild
+
+— A: Lighthouse en un móvil de gama media me da un LCP de seis segundos, casi todo parseando three.js.
+— B: Ese móvil no necesita el grafo 3D antes del primer pintado. Cárgalo en idle, y solo si hay memoria.
+— A: ¿Y en los que van justos de memoria?
+— B: Pixel ratio 1, sin MSAA y sin auto-rotate. Adaptive loading, no un bundle para todos.
+
+## Check
+
+Pasa una auditoría móvil de Lighthouse con su limitación de red lenta por defecto. El Largest Contentful Paint debe quedar en 2,5 segundos o menos, y el JavaScript transferido antes debe quedar por debajo de 150 KB comprimido con gzip. En un dispositivo que declare poca memoria o Save-Data (ahorro de datos), comprueba que se sirve la versión ligera.

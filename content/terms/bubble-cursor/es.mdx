@@ -1,0 +1,29 @@
+---
+short: Puntero que selecciona el objetivo más cercano, de modo que el área de acierto de cada uno crece hasta llenar el hueco que lo rodea.
+replaces: ["tenemos que mejorar la experiencia móvil", "cuesta acertar con el dedo en el nodo", "al tocar se abre el nodo que no es", "siempre gana el nodo de delante"]
+---
+
+El bubble cursor (puntero que crece hasta alcanzar el objetivo más cercano) es una técnica de selección que elige el objetivo más próximo al puntero, no solo el que queda justo debajo. Grossman y Balakrishnan lo presentaron en el CHI de 2005 para apuntar con ratón: un círculo alrededor del cursor crece o encoge para contener siempre exactamente un objetivo, el más cercano. Así, cada objetivo se queda con todos los puntos que están más cerca de él que de cualquier otro, una región llamada su celda de Voronoi (zona más próxima a ese punto que a ningún otro), así que un punto pequeño rodeado de vacío se acierta mucho mejor.
+
+El tiempo que se tarda en apuntar a algo depende de su distancia y de su anchura, una relación conocida como ley de Fitts. El bubble cursor aumenta la anchura efectiva sin mover ni agrandar nada en pantalla. En los experimentos de los autores fue más rápido que un puntero normal y que una técnica anterior llamada object pointing (el cursor salta de un objeto al siguiente), y sus tiempos siguieron la ley de Fitts al tomar la anchura de cada objetivo de su celda. En pantallas táctiles la misma regla elige el nodo más cercano al dedo, normalmente con un radio máximo de captura para que un toque en una zona vacía no seleccione nada. Complementa al [[touch-target-size|touch target size]], que fija un área mínima de acierto para cada control.
+
+Importa en escenas densas como los grafos 3D, donde seleccionar con un rayo lanzado desde la cámara suele devolver el nodo más cercano al espectador en lugar del que el usuario quería tocar. Medir la distancia sobre la pantalla, no en profundidad, elige el nodo que el usuario ve bajo su dedo.
+
+## Intuition
+
+Llamar al camarero en un bar tranquilo. No hace falta señalar a nadie en concreto: viene el que está más cerca y, si no hay nadie a tiro, no viene nadie.
+
+## Heard in the wild
+
+— A: Al tocar el grafo se me abre todo el rato el nodo que está detrás del que he tocado.
+— B: El raycast devuelve el primer impacto en profundidad. Cámbialo por un bubble cursor en espacio de pantalla.
+— A: Pero entonces un toque en el vacío te abre algo de la otra punta.
+— B: Limita el radio a 22 píxeles. Más allá, no selecciones nada.
+
+## Check
+
+Escribe un test unitario con dos nodos superpuestos a distinta profundidad: un toque debe seleccionar el nodo cuyo centro en pantalla quede más cerca del punto de contacto. Un toque más lejos que el radio de captura de todos los nodos no debe seleccionar nada.
+
+## Avoid
+
+«Un bubble cursor es un círculo de acierto grande y fijo» es incorrecto. Un cursor de área fija puede cubrir varios objetivos a la vez, mientras que el bubble cursor cambia de tamaño para contener siempre exactamente uno.

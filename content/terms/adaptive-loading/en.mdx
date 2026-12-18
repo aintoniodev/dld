@@ -1,0 +1,25 @@
+---
+short: Serving a lighter version of a page to devices with little memory, few CPU cores, a slow network or data saving turned on.
+replaces: ["the site is slow on cheap phones", "the page takes ages to show anything on mobile", "the graph makes my phone hot", "too much JavaScript for mobile"]
+---
+
+Adaptive loading is a web performance pattern that decides what to send and run from the capabilities of the device and its connection. The page reads signals the browser exposes: approximate device memory, the number of logical CPU cores, the effective connection type and whether the user has asked to save data. Low-end devices and slow connections get a lighter experience, such as smaller images, fewer animations, a static preview instead of an interactive 3D scene, or heavy code loaded later. Capable devices get the full version.
+
+Addy Osmani presented the pattern at Chrome Dev Summit 2019 and described it on web.dev, together with React hooks that expose these signals to components. It sits next to familiar techniques: code splitting decides how the code is cut into pieces, and adaptive loading decides which pieces a given device should receive at all. For rendering it often means a lower pixel ratio or no antialiasing on weak devices, which keeps each frame inside its [[frame-budget|frame budget]].
+
+It matters because many phones are far slower than the laptop a site was built on, and an experience tuned for one class of device fails the other. A single heavy bundle either punishes low-end phones with slow loading and dropped frames or forces every user onto the lowest common denominator. Adaptive loading avoids that trade by giving each device what it can handle, and it is measured with field metrics such as Largest Contentful Paint, the time until the main content is drawn.
+
+## Intuition
+
+A kitchen that looks at the table before plating. A child gets a small portion, a hungry group gets the full spread, and nobody is served a plate they cannot finish.
+
+## Heard in the wild
+
+— A: Lighthouse on a mid-range phone gives a six-second LCP, mostly from parsing three.js.
+— B: That phone doesn't need the 3D graph before first paint. Load it when idle, and only where memory allows.
+— A: And on low-memory devices?
+— B: Pixel ratio 1, no MSAA, no auto-rotate. Adaptive loading, not one bundle for everyone.
+
+## Check
+
+Run a Lighthouse mobile audit with its default slow-network throttling. Largest Contentful Paint must stay at or under 2.5 seconds, and JavaScript transferred before it must stay under 150 KB gzipped. On a device that reports low memory or Save-Data, confirm the light version is served.
