@@ -1,0 +1,28 @@
+---
+short: Efecto por el que un elemento con un único rasgo visual distinto se encuentra al instante, lo rodeen los elementos que lo rodeen.
+replaces: ["que destaque", "que se vea de un vistazo", "que salte a la vista", "que llame la atención"]
+---
+
+El pop-out (efecto de que algo salte a la vista al instante) se da cuando un elemento que se diferencia de sus vecinos en un solo rasgo visual básico, como el tono de color, el tamaño, la orientación o el movimiento, se encuentra casi de inmediato. Un círculo rojo entre círculos azules salta a la vista, y encontrarlo cuesta lo mismo con diez círculos azules que con cien. En percepción, estos rasgos se llaman preattentive (captados antes de prestar atención): el sistema visual los recoge en toda la escena de un solo vistazo, en unos 200 a 250 milisegundos, antes de que la atención vaya de un elemento a otro.
+
+El pop-out falla cuando el objetivo se define por una combinación de rasgos. Busca un círculo rojo entre cuadrados rojos y círculos azules: cada elemento de distracción comparte un rasgo con el objetivo, así que el ojo tiene que revisarlos uno a uno y la búsqueda se alarga al añadir elementos. Es lo que se llama conjunction search (búsqueda de una combinación de rasgos). En visualización, el pop-out está detrás de casi todas las decisiones de resaltado. Un [[glyph|glyph]] pensado para marcar una excepción debe diferenciarse del resto en un rasgo fuerte, y reforzar ese rasgo con otro, una [[redundant-encoding|redundant encoding]], suele hacer más visible la excepción.
+
+El pop-out importa porque decide qué ve primero quien mira. Un diseño que quiere destacar una fila debe darle a esa fila, y solo a esa, un rasgo preattentive único. Cuando varios rasgos compiten, o todo está resaltado, nada salta a la vista y quien mira vuelve a leer línea a línea.
+
+## Intuition
+
+Ver a la única persona con chubasquero amarillo en una multitud vestida de gris. No vas mirando caras; el chubasquero te encuentra a ti, y una multitud más grande no te hace tardar más.
+
+## Heard in the wild
+
+— A: La tarjeta roja debería saltar a la vista, pero los testers la siguen buscando.
+— B: Es roja y en negrita, como las cabeceras. Si todo grita, no hay pop-out.
+— A: Pues apaga las cabeceras y deja el color solo para la tarjeta.
+
+## Check
+
+Enseña la pantalla medio segundo y pregunta dónde estaba el elemento marcado. Quien mira debe encontrarlo, y su tiempo de búsqueda no debe crecer cuando la lista pasa de diez filas a cincuenta.
+
+## Avoid
+
+«Hacer que destaque» poniendo negrita, color y tamaño a la vez a muchos elementos. El pop-out sale de que un elemento sea distinto del resto, no de un estilo estridente.

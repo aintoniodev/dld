@@ -1,0 +1,24 @@
+---
+short: Showing one data value through two or more visual features at once, such as colour and shape, so each backs up the other.
+replaces: ["not just colour", "colour-blind friendly", "works in grayscale", "accessible colours"]
+---
+
+Redundant encoding maps one data variable to more than one visual feature at the same time. Instead of telling two series apart by colour alone, a chart gives one series blue circles and the other orange triangles; a status column shows both a colour and an icon. Either feature alone would carry the information, and that is the point: if a reader cannot perceive one, the other still works.
+
+It sits where visualization meets accessibility. The Web Content Accessibility Guidelines, in success criterion 1.4.1, require that colour not be the only visual means of conveying information, and redundant encoding is the usual way to meet that rule: pair colour with shape, pattern, position, a text label or a [[glyph|glyph]]. Beyond accessibility, Nothelfer, Gleicher and Franconeri showed in 2017 that marking groups by both colour and shape lets people separate them in a dense display faster than either feature alone. The same doubling helps a single odd item [[pop-out|pop out]].
+
+Redundant encoding matters because colour fails often. Around one man in twelve has some form of colour-vision deficiency, screens wash out in sunlight and documents get printed in grey. The cost is visual load: every extra feature adds ink and something more to decode. Designers therefore use it for the distinctions that matter and avoid stacking features onto everything.
+
+## Intuition
+
+Traffic lights, where red is always at the top and green at the bottom. A driver who cannot tell the two colours apart still reads the light from which lamp is lit.
+
+## Heard in the wild
+
+— A: The accessibility audit flagged the status column. It's coloured dots only.
+— B: Give each status its own shape as well. Redundant encoding fixes it without a redesign.
+— A: Check it in grey-scale before you merge.
+
+## Check
+
+View the screen in grey-scale and through a colour-blindness simulator; every category must remain distinguishable. Then remove colour entirely and confirm a second feature still tells each value apart.

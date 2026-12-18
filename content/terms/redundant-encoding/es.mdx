@@ -1,0 +1,24 @@
+---
+short: Mostrar un mismo valor con dos o más rasgos visuales a la vez, como color y forma, para que cada uno respalde al otro.
+replaces: ["no depender solo del color", "apto para daltónicos", "que se entienda en gris", "colores accesibles"]
+---
+
+La redundant encoding (codificar un dato con varios rasgos visuales a la vez) asigna una misma variable a más de un rasgo visual al mismo tiempo. En vez de distinguir dos series solo por el color, un gráfico da a una serie círculos azules y a la otra triángulos naranjas; una columna de estado muestra a la vez un color y un icono. Cada rasgo bastaría por sí solo para transmitir la información, y de eso se trata: si alguien no percibe uno, el otro sigue funcionando.
+
+Está donde la visualización se encuentra con la accesibilidad. Las pautas de accesibilidad web WCAG, en su criterio de conformidad 1.4.1, exigen que el color no sea el único medio visual para transmitir información, y la redundant encoding es la forma habitual de cumplirlo: combinar el color con forma, trama, posición, una etiqueta de texto o un [[glyph|glyph]]. Más allá de la accesibilidad, Nothelfer, Gleicher y Franconeri mostraron en 2017 que marcar grupos con color y forma a la vez permite separarlos en una imagen densa más deprisa que con cualquiera de los dos rasgos por separado. Esa misma duplicación ayuda a que un elemento distinto haga [[pop-out|pop-out]].
+
+La redundant encoding importa porque el color falla a menudo. Alrededor de uno de cada doce hombres tiene algún tipo de daltonismo, las pantallas se ven lavadas al sol y los documentos se imprimen en gris. El precio es la carga visual: cada rasgo extra añade tinta y algo más que descifrar. Por eso se reserva para las distinciones importantes y se evita amontonar rasgos sobre todo.
+
+## Intuition
+
+Los semáforos, con el rojo siempre arriba y el verde abajo. Un conductor que no distingue esos dos colores sigue leyendo el semáforo por la luz que está encendida.
+
+## Heard in the wild
+
+— A: La auditoría de accesibilidad ha marcado la columna de estado. Solo son puntitos de colores.
+— B: Dale también una forma a cada estado. Con redundant encoding lo arreglas sin rediseñar nada.
+— A: Y míralo en escala de grises antes de mergear.
+
+## Check
+
+Mira la pantalla en escala de grises y con un simulador de daltonismo; todas las categorías deben seguir distinguiéndose. Después quita el color del todo y comprueba que otro rasgo sigue diferenciando cada valor.

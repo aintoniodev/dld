@@ -1,0 +1,24 @@
+---
+short: Gráfico que muestra dos valores por categoría como dos puntos en una misma escala unidos por una línea, cuya longitud es la diferencia.
+replaces: ["que se vea la diferencia", "comparar antes y después", "dos números juntos", "cuánto se separan"]
+---
+
+Un dumbbell plot (gráfico de dos puntos unidos por una línea, como una mancuerna) compara dos valores de cada categoría colocándolos como dos puntos sobre un mismo eje y uniéndolos con una línea. Cada fila es una categoría: un país, un equipo, un producto. La posición de los puntos da los dos valores, por ejemplo el año pasado y este, o la nota que se pone uno mismo y la que pone el entrenador, y la longitud de la línea muestra la distancia entre ellos. Una fila sin cambio se reduce a un solo punto. También se le llama barbell chart o connected dot plot.
+
+Pertenece a la familia de los dot plots (gráficos que marcan cada valor con un punto), que muestran los valores por su posición en una escala común, el rasgo visual que la gente lee con más precisión. Los dos puntos necesitan estilos distintos, como relleno y hueco, y ese estilo funciona mejor como [[redundant-encoding|redundant encoding]], con color y relleno a la vez, para que sobreviva a la impresión en escala de grises. Ordenar las filas por la diferencia, y no por orden alfabético, convierte el gráfico en una clasificación del cambio.
+
+Los dumbbell plots importan porque muchas veces la pregunta es la diferencia, no los dos valores. Un gráfico de barras agrupadas contiene los mismos números, pero obliga a comparar a ojo los extremos de las barras; el dumbbell dibuja la diferencia como una línea. Encaja mal cuando una categoría tiene más de dos valores, y cuando importa el sentido del cambio, porque una línea sin más no tiene flecha y son los estilos de los puntos los que deben indicarlo.
+
+## Intuition
+
+Dos chinchetas clavadas en una regla y unidas por una goma elástica. Lees dónde está cada chincheta, y lo que se estira la goma te dice de un vistazo cuánto se separan.
+
+## Heard in the wild
+
+— A: ¿Para qué un dumbbell plot? Las barras agrupadas ya tenían las dos notas.
+— B: La diferencia en barras no la lee nadie. Aquí la línea es la diferencia, y si las notas coinciden queda un punto.
+— A: Pues ordena por longitud de línea, que si no los desacuerdos gordos se pierden en medio.
+
+## Check
+
+Pinta filas con diferencias de cero, uno y tres pasos. Sin leer ninguna etiqueta, alguien debe ordenarlas correctamente por diferencia, y los dos estilos de punto deben seguir distinguiéndose en escala de grises.
