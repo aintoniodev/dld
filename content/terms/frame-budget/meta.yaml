@@ -1,0 +1,5 @@
+name: Frame budget
+section: visualization-interaction
+sources:
+  - title: "web.dev: Measure performance with the RAIL model"
+    url: https://web.dev/articles/rail

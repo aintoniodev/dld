@@ -1,0 +1,25 @@
+---
+short: The thresholds where feedback feels immediate (0.1 s), keeps flow (1 s) and holds attention (10 s).
+replaces: ["feels slow", "instant feedback", "no response on hover", "laggy"]
+---
+
+Response time limits are the three thresholds Jakob Nielsen borrowed from earlier human-factors work to describe how long an interface can take before a person notices a delay. Up to about 0.1 second, a response feels instantaneous: pressing a key or hovering a node can simply show the result without extra feedback. Up to 1 second, the user notices a pause but their flow of thought stays uninterrupted, so no spinner is needed, though a click should show something soon. Around 10 seconds, attention starts to drift toward other tasks, so longer waits need progress feedback.
+
+The numbers guide perceived responsiveness, not total task time. They explain why a light hover effect should start within a frame or two even when the rest of its motion takes 200 to 300 milliseconds to settle, and why every action deserves an acknowledgement before the work finishes. They also separate feedback from completion: a [[juice|juice]]-style flourish or a progress state answers the action while the result loads.
+
+Response time limits matter because users judge speed by the first sign of reaction. A smooth animation that begins late feels laggy, and an instant state change that finishes too abruptly can feel raw. Keep the first paint inside the tightest limit and the whole update inside the [[frame-budget|frame budget]].
+
+## Intuition
+
+Calling a lift: the button lights before the doors close. The light says the press was heard, and the ride can take a while without feeling broken.
+
+## Heard in the wild
+
+— A: The new filter takes 400 ms to update and people keep clicking again.
+— B: Nothing changes for 400 ms. Light the pressed state under the 0.1 second response limit and they will wait.
+— A: The result still lands at the same time?
+— B: Yes. Feedback and completion are separate; the 1 second limit is about keeping the train of thought.
+
+## Check
+
+Time pointerover to first visible paint and pointerover to settled state. First paint must appear within 100 ms and the state must visibly answer before 1 s, even when the final update arrives later.

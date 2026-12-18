@@ -1,0 +1,5 @@
+name: Frame-rate independent damping
+section: visualization-interaction
+sources:
+  - title: "Frame Rate Independent Damping using Lerp"
+    url: https://www.rorydriscoll.com/2016/03/07/frame-rate-independent-damping-using-lerp/

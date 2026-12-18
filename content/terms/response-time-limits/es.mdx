@@ -1,0 +1,25 @@
+---
+short: Umbrales en los que la respuesta se siente inmediata (0,1 s), mantiene la concentración (1 s) y retiene la atención (10 s).
+replaces: ["se ve más smooth", "animaciones con hover en neuronas", "va a tirones", "tarda en reaccionar"]
+---
+
+Los response time limits (límites de tiempo de respuesta) son los tres umbrales que Jakob Nielsen tomó de trabajos anteriores de factores humanos para describir cuánto puede tardar una interfaz antes de que la persona note la espera. Hasta unos 0,1 segundos, la respuesta parece instantánea: pulsar una tecla o pasar el ratón por un nodo puede mostrar el resultado sin más respuesta. Hasta 1 segundo, quien usa el sistema nota una pausa, pero el hilo de su pensamiento no se corta, así que no hace falta un indicador de carga, aunque un clic debería enseñar algo pronto. Alrededor de 10 segundos, la atención empieza a irse a otras tareas, así que las esperas largas necesitan una señal de progreso.
+
+Los números orientan la rapidez percibida, no el tiempo total de la tarea. Explican por qué un efecto ligero al pasar el ratón debe arrancar en uno o dos fotogramas aunque el resto del movimiento tarde de 200 a 300 milisegundos en asentarse, y por qué toda acción merece un acuse antes de que termine el trabajo. También separan la respuesta de la finalización: un adorno al estilo [[juice|juice]] o un estado de progreso responde a la acción mientras llega el resultado.
+
+Los response time limits importan porque quien mira juzga la velocidad por la primera señal de reacción. Una animación suave que empieza tarde se siente lenta, y un cambio de estado instantáneo que acaba demasiado de golpe puede sentirse crudo. Mantén el primer pintado dentro del límite más estricto y toda la actualización dentro del [[frame-budget|frame budget]].
+
+## Intuition
+
+Pulsar el botón de un ascensor: la luz se enciende antes de que se cierren las puertas. La luz dice que la pulsación se ha oído, y el viaje puede tardar sin que parezca roto.
+
+## Heard in the wild
+
+— A: El filtro nuevo tarda 400 ms en actualizarse y la gente vuelve a pinchar.
+— B: Durante 400 ms no cambia nada. Enciende el estado pulsado dentro del límite de 0,1 segundos y esperarán.
+— A: ¿Y el resultado llega al mismo tiempo?
+— B: Sí. La respuesta y el final son cosas distintas; el límite de 1 segundo va de no cortar el hilo de pensamiento.
+
+## Check
+
+Mide el tiempo desde pointerover hasta el primer pintado visible y hasta el estado asentado. El primer pintado debe aparecer en menos de 100 ms y el estado debe responder visiblemente antes de 1 s, aunque la actualización final llegue después.

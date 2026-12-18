@@ -1,0 +1,25 @@
+---
+short: The perceptual rule that elements moving or changing together are seen as one group.
+replaces: ["things move together", "animations feel disconnected", "edges snap on", "grouping by motion"]
+---
+
+Common fate is a Gestalt principle of grouping: elements that move together, or change in the same direction at the same time, are perceived as belonging together. Max Wertheimer described it in 1923 among the principles that organize perception. A handful of dots drifting in one direction reads as one object, while dots drifting in different directions read as separate groups, even when their spacing and colour are identical.
+
+The grouping works through motion, not appearance. In perception research it is one of the strongest ways to bind parts into a whole, alongside proximity, similarity and good continuation. Motion also carries grouping in interfaces: a label that fades in with its node, a ring that grows with the selected item and edges that light together with a hovered node read as parts of one thing. If each part animates on a different timing or without [[frame-rate-independent-damping|frame-rate independent damping]], the group pulls apart.
+
+Common fate matters because animation can explain structure without words. In a network view, a hovered node and its neighbours can share a short pulse or fade that makes the cluster read as a unit. Used alongside a static cue such as a [[redundant-encoding|redundant encoding]] or [[pop-out|pop-out]], it still works when colour alone is not visible. Keep the grouping brief and respect reduced motion, where the grouping must survive without movement.
+
+## Intuition
+
+A flock of starlings turning in the sky. You see one bird shape, not two hundred birds, because they wheel together.
+
+## Heard in the wild
+
+— A: The hovered node animates, but its edges just snap on and off.
+— B: Then they are not seen as one thing. Give the edges the same timing so common fate groups them.
+— A: And the neighbour nodes too?
+— B: Slightly later, like they are following the lead.
+
+## Check
+
+Watch the hover response in grey-scale with labels hidden: the hovered node, its direct edges and its neighbours must visibly move or fade as one group. Then disable motion and confirm a static cue still identifies the same group.

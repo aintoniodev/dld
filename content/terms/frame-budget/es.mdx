@@ -1,0 +1,25 @@
+---
+short: "Tiempo del que se dispone para producir cada fotograma y que el movimiento siga fluido: unos 16 ms a 60 Hz y 8 ms a 120 Hz."
+replaces: ["se ve más smooth", "animaciones con hover en neuronas", "va a tirones", "se atasca al pasar el ratón"]
+---
+
+Un frame budget (presupuesto por fotograma) es el tiempo que tiene un navegador o una aplicación para producir un fotograma antes de que toque el siguiente. A 60 fotogramas por segundo se muestra uno nuevo cada 16,7 milisegundos, y a 120 hercios cada 8,3 milisegundos. El navegador gasta parte de ese intervalo en pintar y componer, así que una guía habitual deja a la página unos 10 milisegundos a 60 Hz y menos en pantallas de alta frecuencia.
+
+El presupuesto cubre todo lo que ocurre entre fotogramas: atender la entrada, ejecutar scripts, calcular estilos, maquetar, pintar y cualquier trabajo de WebGL o canvas. Un grafo que va rápido en reposo puede saltarse el presupuesto al pasar el ratón por encima si cada evento recorre todos los nodos, reconstruye materiales o reserva objetos. Dibujar muchas neuronas como mallas instanciadas, animar transformaciones y opacidad en vez de la maquetación, y actualizar solo lo que cambia mantienen el fotograma dentro de su presupuesto.
+
+Los frame budgets importan porque la gente nota microtirones cuando los tiempos por fotograma son desiguales, aunque la tasa media parezca aceptable. Son el lado de rendimiento de cualquier interacción fluida, junto a los [[response-time-limits|response time limits]] para la primera respuesta y la [[frame-rate-independent-damping|frame-rate independent damping]] para el ritmo del movimiento. Mide fotogramas reales en hardware real, no en un renderizador por software sin pantalla.
+
+## Intuition
+
+Un malabarista que mantiene tres pelotas en el aire. Cada pelota necesita su lanzamiento antes de que llegue la siguiente; si fallas una ventana, se rompe el ritmo entero.
+
+## Heard in the wild
+
+— A: La transición al pasar el ratón se ve suave en la demo, pero el grafo baja a 25 fps en la página completa.
+— B: Entonces el problema no es la transición. Te estás comiendo el frame budget en el raycast o en subir materiales nuevos cada fotograma.
+— A: ¿Así que instancio los nodos y actualizo solo el que tiene el cursor?
+— B: Sí, y perfila una traza real a 60 fps antes de volver a tocar la curva de suavizado.
+
+## Check
+
+Graba un arrastre y un recorrido continuo del ratón durante 10 segundos a 60 fotogramas por segundo. El tiempo por fotograma p95 debe quedar por debajo de 16,7 ms, sin ninguna tarea larga de más de 50 ms.

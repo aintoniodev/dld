@@ -1,0 +1,25 @@
+---
+short: Using depth-of-field blur as an emphasis cue, so a focused item and its neighbours stay sharp while less relevant ones blur.
+replaces: ["blur to show what matters", "soften background nodes", "more polished visual", "depth and focus"]
+---
+
+Semantic depth of field is the use of depth-of-field blur to encode importance rather than distance. A camera blurs objects outside its focal plane; a semantic depth-of-field display blurs the elements that matter least, keeping the focused item and its neighbourhood crisp. A hovered node, its label and its direct edges may stay sharp while unrelated parts of the graph soften, even though they sit at the same distance from the viewer.
+
+Robert Kosara, Silvia Miksch and Helwig Hauser introduced the idea in 2001 as a way to direct attention in information visualization. They separate optical depth of field from the semantic version: the cue is the same, but the blur follows the viewer's task or focus. It is a kind of [[focus-context|focus+context]] technique, with detail at the focus and attenuated context around it, and it can help a target [[pop-out|pop out]] without giving it another loud colour.
+
+Semantic depth of field matters because blur is a strong contrast cue that people read quickly, so a gentle blur lowers visual noise without removing context. It has limits: text and small [[glyph|glyphs]] must never be blurred when they carry required information, and blur must not be the only way focus is marked. A [[redundant-encoding|redundant encoding]] such as a ring or a scale change keeps the state visible to viewers who cannot make out the blur.
+
+## Intuition
+
+Squinting at a crowded group photo where only two faces are in focus. The others are still there, but the softness tells you where to look first.
+
+## Heard in the wild
+
+— A: The hovered node is sharp, but the 40 other labels are fighting it.
+— B: Blur the unrelated part of the graph. Semantic depth of field dims by relevance, not by distance.
+— A: Just don't blur the neighbour labels.
+— B: Right, keep the text sharp and fade the far edges instead.
+
+## Check
+
+Hover a node in a dense graph: the node and its direct neighbours must stay sharp, unrelated nodes must look visibly softer, and every label must remain readable. Repeat with blur disabled.

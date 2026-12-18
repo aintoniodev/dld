@@ -1,0 +1,25 @@
+---
+short: Muelle y amortiguador ajustados para llegar al objetivo lo antes posible sin pasarse ni rebotar.
+replaces: ["animaciones con hover en neuronas", "se ve más smooth", "rebota al pasar el ratón", "le falta suavidad"]
+---
+
+Un critically damped spring (muelle críticamente amortiguado) es un sistema de masa, muelle y amortiguador cuyo ratio de amortiguación vale uno: vuelve a su objetivo lo antes que permite el muelle sin pasarse ni oscilar. En una interfaz simulada, un valor como la escala de un nodo, la distancia de la cámara o un anillo al pasar el ratón se ve atraído hacia un objetivo con una fuerza y conserva su velocidad de un fotograma a otro. Con menos amortiguación el elemento se pasa y rebota; con más se acerca despacio al objetivo. En el límite en que no hay rebasamiento, el movimiento se asienta con limpieza.
+
+El código de animación y de juegos usa critically damped springs cuando un cambio debe sentirse físico pero tranquilo. El SmoothDamp de Unity, por ejemplo, ofrece un método que mueve un vector hacia su meta con un amortiguador tipo muelle que no se pasa. La rigidez y la amortiguación fijan la frecuencia natural del muelle y cuánto tarda en asentarse, mientras el tiempo transcurrido en cada fotograma guía la integración, lo que lo ata a la [[frame-rate-independent-damping|frame-rate independent damping]].
+
+Los critically damped springs importan porque dan una suavidad ajustable con un solo mando, sin el vaivén de los rebotes juguetones, y eso encaja en herramientas de lectura e interfaces donde la oscilación distrae. Úsalo para suavizar la cámara, para la escala de un nodo que responde al pasar el ratón o para expandir un indicador de foco. Después comprueba que el movimiento se asienta dentro de un presupuesto razonable de [[response-time-limits|response time limits]] y no sigue derivando durante un segundo.
+
+## Intuition
+
+Cerrar una puerta con un brazo hidráulico bien regulado. Se cierra con firmeza y se para en el marco, sin rebotar y sin arrastrarse.
+
+## Heard in the wild
+
+— A: La cámara no para de botar alrededor del nodo seleccionado.
+— B: Tu muelle está poco amortiguado. Sube la amortiguación hasta la crítica y aterriza sin pasarse.
+— A: Con demasiada amortiguación parece que va con melaza.
+— B: Pues ajusta también la rigidez y mide el tiempo que tarda en asentarse.
+
+## Check
+
+Graba un cambio de escala al pasar el ratón movido por el muelle: el pico no puede superar el objetivo en más del 1 %, y durante los últimos 100 ms el valor debe quedar a menos del 2 % del objetivo.

@@ -1,0 +1,25 @@
+---
+short: Smoothing that converges at the same speed whatever the frame rate, by scaling each step with elapsed time.
+replaces: ["smooth motion", "animations speed up on high refresh", "hover eases in", "fixed step per frame"]
+---
+
+Frame-rate independent damping is any smoothing method whose motion reaches its target in the same wall-clock time whether the display runs at 30, 60 or 144 frames per second. A naive update moves a fraction of the remaining distance on every frame, so a faster display takes smaller steps and settles sooner. Damping replaces that fixed fraction with a factor derived from elapsed time: in exponential smoothing, the value moves toward the target by one minus e raised to minus dt divided by a time constant. Doubling the frame rate halves each step but doubles the number of steps, leaving the visible decay unchanged.
+
+The idea belongs to animation and interface work, where it keeps a hover scale, a highlight fade or a camera move consistent across devices. The time constant sets the feel: a small value such as 0.1 to 0.2 seconds answers quickly, while a longer one glides. If the motion should accelerate and settle like a physical system, integrate a spring with a damping ratio using elapsed time instead, as in a [[critically-damped-spring|critically damped spring]].
+
+Frame-rate independent damping matters because frame rates vary in practice: a dense graph can drop below 60 frames per second, and a high-refresh monitor runs faster. Without it, the same interface feels sluggish on one machine and abrupt on another. The first response should still fall inside [[response-time-limits|response time limits]], and the cost belongs in the [[frame-budget|frame budget]].
+
+## Intuition
+
+Riding a bike with gears. Pedalling twice as fast in a lower gear covers the same road in the same time, and the journey arrives when it always did.
+
+## Heard in the wild
+
+— A: The hover glow snaps on my 144 Hz monitor but drags on the office laptop.
+— B: Your fade uses a fixed step per frame. Switch to frame-rate independent damping with elapsed time.
+— A: Same time constant on both?
+— B: Same. Then check 30 and 144 fps side by side.
+
+## Check
+
+Record hover feedback at 30, 60 and 144 fps. The time to reach 90% of the change must agree within one frame, with no jump on the first frame.

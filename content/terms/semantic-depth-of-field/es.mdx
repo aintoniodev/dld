@@ -1,0 +1,25 @@
+---
+short: "Usar el desenfoque como señal de énfasis: el elemento enfocado y sus vecinos se ven nítidos y los menos relevantes se difuminan."
+replaces: ["más trabajada", "a nivel visual", "desenfocar lo que no importa", "que se vea más cuidado"]
+---
+
+La semantic depth of field (profundidad de campo semántica) es el uso del desenfoque de profundidad de campo para codificar importancia en lugar de distancia. Una cámara difumina los objetos que quedan fuera de su plano focal; una pantalla con semantic depth of field difumina los elementos que menos importan y mantiene nítidos el elemento enfocado y su vecindario. Un nodo con el cursor encima, su etiqueta y sus aristas directas pueden seguir nítidos mientras el resto del grafo se ablanda, aunque estén a la misma distancia de quien mira.
+
+Robert Kosara, Silvia Miksch y Helwig Hauser presentaron la idea en 2001 como forma de dirigir la atención en visualización de información. Separan la profundidad de campo óptica de la versión semántica: la señal es la misma, pero el desenfoque sigue la tarea o el foco de quien mira. Es una clase de técnica [[focus-context|focus+context]], con detalle en el foco y contexto atenuado alrededor, y puede ayudar a que un objetivo haga [[pop-out|pop-out]] sin darle otro color estridente.
+
+La semantic depth of field importa porque el desenfoque es una señal de contraste que se lee deprisa, así que un desenfoque suave baja el ruido visual sin quitar contexto. Tiene límites: el texto y los [[glyph|glyphs]] pequeños nunca deben difuminarse cuando llevan información necesaria, y el desenfoque no puede ser la única forma de marcar el foco. Una [[redundant-encoding|redundant encoding]] como un anillo o un cambio de escala mantiene el estado visible para quien no distingue el desenfoque.
+
+## Intuition
+
+Entrecerrar los ojos ante una foto de grupo llena de gente en la que solo dos caras salen enfocadas. Las demás siguen ahí, pero el desenfoque te dice dónde mirar primero.
+
+## Heard in the wild
+
+— A: El nodo con el cursor encima se ve nítido, pero las otras 40 etiquetas le compiten.
+— B: Difumina la parte del grafo que no viene al caso. La semantic depth of field atenúa por relevancia, no por distancia.
+— A: Pero no difumines las etiquetas de los vecinos.
+— B: Exacto, deja el texto nítido y apaga las aristas lejanas.
+
+## Check
+
+Pasa el cursor por un nodo de un grafo denso: el nodo y sus vecinos directos deben verse nítidos, los nodos ajenos claramente más blandos y todas las etiquetas legibles. Repítelo con el desenfoque desactivado.

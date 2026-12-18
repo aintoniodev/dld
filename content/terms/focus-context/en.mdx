@@ -1,0 +1,25 @@
+---
+short: Showing detail for a focused item while the surrounding context stays visible but de-emphasized.
+replaces: ["show detail without losing context", "dim everything else", "neighbours stay visible", "spotlight the hovered node"]
+---
+
+Focus+context is an interface technique that shows one item in detail while keeping the surrounding structure in view, usually with the context de-emphasized rather than hidden or replaced. In a focus+context view of a graph, hovering a node can bring up its label and its direct neighbours while everything unrelated dims or blurs. The viewer reads the detail and its place in the whole without switching screens or losing orientation.
+
+Cockburn, Karlson and Bederson distinguish focus+context from two other strategies for fitting a large information space on a screen: overview+detail, which shows a small map beside a larger detailed view, and zooming, which replaces the view with a closer one. Focus+context trades some legibility for continuity, because the whole stays on screen at once. That trade works when the context helps interpret the focused item and fails when everything is shrunk to fit.
+
+Focus+context matters because looking at detail usually destroys the context. It sits behind lens and fisheye views, semantic zoom and interface highlighting that dims unrelated content and promotes a hovered item. Pair it with a [[redundant-encoding|redundant encoding]] and a [[semantic-depth-of-field|semantic depth of field]] so focus survives colour blindness and blur stays away from text.
+
+## Intuition
+
+Reading a map spread on a table while holding a magnifying lens over one street. The street fills the lens and the whole country stays in view around it.
+
+## Heard in the wild
+
+— A: On hover the detail card covers the whole neighbourhood.
+— B: That's overview+detail, not focus+context. Leave the neighbours on screen and dim the rest.
+— A: Then keep the labels crisp while the edges fade.
+— B: Yes, and check that the layout doesn't reflow on hover.
+
+## Check
+
+Hover one node in a dense graph: its label and its neighbour labels must stay readable, unrelated nodes must remain visible but dimmer, and the layout must not reflow. Confirm by eye and in grey-scale.

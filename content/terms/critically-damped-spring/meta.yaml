@@ -1,0 +1,7 @@
+name: Critically damped spring
+section: visualization-interaction
+sources:
+  - title: "Unity Scripting API: Vector3.SmoothDamp"
+    url: https://docs.unity3d.com/ScriptReference/Vector3.SmoothDamp.html
+  - title: "Wikipedia: Damping"
+    url: https://en.wikipedia.org/wiki/Damping

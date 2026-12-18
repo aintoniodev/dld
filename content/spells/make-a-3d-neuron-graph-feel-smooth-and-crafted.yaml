@@ -1,0 +1,12 @@
+name: Make a 3D neuron graph feel smooth and crafted
+problem:
+  en: A 3D graph of neurons switches state abruptly on hover and looks flat, while it should move smoothly and read as more carefully crafted without losing legibility.
+  es: Un grafo 3D de neuronas cambia de estado de golpe al pasar el ratón y se ve plano, cuando debería moverse con suavidad y leerse como algo más trabajado sin perder legibilidad.
+vague:
+  - se ve más smooth
+  - más trabajada
+  - a nivel visual
+  - animaciones con hover en neuronas
+  - mejoramos la nuestra?
+terms: [frame-rate-independent-damping, focus-context, semantic-depth-of-field, redundant-encoding, response-time-limits, critically-damped-spring, frame-budget, common-fate, aerial-perspective, pop-out, juice]
+cast: 2026-12-18
