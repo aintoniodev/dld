@@ -1,0 +1,4 @@
+name: Minimum Bayes risk decoding
+section: decision-search
+papers: [minimum-bayes-risk-decoding-for-statistical-machine-translation]
+formula: '\hat{y} = \arg\min_{h \in \mathcal{H}} \sum_{y \in \mathcal{H}} \ell(h, y) \, p(y \mid x)'

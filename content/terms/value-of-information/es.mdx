@@ -1,0 +1,31 @@
+---
+short: Cuánto se espera que mejore una decisión si se obtiene cierta información antes de tomarla, medido en las unidades de la propia decisión.
+replaces:
+  - ¿merece la pena medirlo?
+  - qué probamos después
+  - ¿hacen falta más datos antes?
+---
+
+El value of information (valor esperado de saber algo antes de decidir) es la mejora esperada en el resultado de una decisión por conocer algo antes de tomarla. Primero se calcula el mejor resultado esperado si se decide ya, con la incertidumbre actual. Después, para cada resultado posible de la medición, se busca la mejor decisión sabiendo ese resultado, y se promedian esos beneficios según lo probable que sea cada uno. La diferencia entre ambos es el valor de esa información, en las unidades del beneficio: dinero, error, horas. Cuando la medición revelaría exactamente la cantidad incierta, la diferencia es el valor esperado de la información perfecta, una cota superior de lo que puede valer cualquier medición de esa cantidad.
+
+Ronald Howard formuló la teoría en 1966 en un artículo titulado Information Value Theory, que unía en un solo marco la parte probabilística y la parte económica de una decisión. Pertenece al análisis de decisiones y está muy ligado al [[optimal-experimental-design|optimal experimental design]], que puntúa las mediciones por lo que enseñan y no por cuánto cambian una decisión. Entre sus variantes están el valor esperado de la información muestral, para mediciones con ruido, y las acquisition functions (reglas que puntúan la próxima consulta) del active learning (aprendizaje que elige qué etiquetar) y de la optimización bayesiana.
+
+Importa porque solo merece la pena pagar por información que pueda cambiar lo que vas a hacer. Una medición que lleva a la misma acción sea cual sea su resultado vale cero, por mucho que reduzca la incertidumbre. Comparar ese valor con lo que cuesta medir dice si medir, qué medición hacer primero y cuándo dejar de recoger datos.
+
+## Intuition
+
+Decidir si pagas a un mecánico para que revise un coche de segunda mano antes de comprarlo. La revisión compensa solo si lo que pueda encontrar te haría echarte atrás o regatear el precio.
+
+## Heard in the wild
+
+— A: ¿Hacemos el estudio grande con usuarios antes de elegir el diseño de la pantalla?
+— B: Solo si el resultado puede cambiar la elección. Si gana el mismo pase lo que pase, el value of information es cero.
+— A: Pues estudiamos solo la pantalla en la que las dos opciones están reñidas.
+
+## Check
+
+Para cada medición candidata, simula sus resultados posibles, recalcula la mejor decisión para cada uno y estima la mejora esperada. Mide solo cuando ese valor supere el coste.
+
+## Avoid
+
+Dar por hecho que «más información» siempre vale la pena. La información que no puede cambiar la decisión no vale nada, aunque reduzca mucho la incertidumbre.

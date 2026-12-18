@@ -1,0 +1,31 @@
+---
+short: El error más bajo que cualquier predictor puede alcanzar en una tarea, fijado por el ruido y el solapamiento de los datos, no por el modelo.
+replaces:
+  - no bajamos más el error
+  - ¿esto es lo máximo que da?
+  - los datos tienen mucho ruido
+---
+
+El Bayes error (error mínimo alcanzable por cualquier predictor) es el error más pequeño que podría conseguir un predictor en una tarea, incluso uno que conociera la distribución real de los datos. Existe porque las entradas no determinan del todo los objetivos: dos ejemplos pueden parecer idénticos y aun así tener etiquetas distintas. El predictor ideal, llamado clasificador de Bayes, elige para cada entrada la etiqueta más probable dada esa entrada, y su tasa media de fallos es el Bayes error. En regresión, el mismo suelo es la varianza del objetivo que queda una vez conocida la entrada, lo que suele llamarse ruido irreducible.
+
+El Bayes error pertenece a los datos y a la elección de entradas, no a ningún modelo. Un modelo mejor nunca baja de él; una entrada más informativa sí puede reducirlo, porque disminuye el solapamiento entre clases. No se puede calcular sin la distribución real, así que los artículos lo estiman: a partir del desacuerdo entre anotadores humanos, de etiquetas blandas o con estimadores específicos como el que propusieron Ishida y sus coautores en 2022. Un [[noise-ceiling|noise ceiling]] estima un límite parecido a partir de mediciones repetidas de los objetivos.
+
+Importa a la hora de decidir si seguir trabajando en un modelo. Si el error de test ya está cerca del Bayes error estimado, más capacidad o más entrenamiento no ayudarán, y la [[learning-curve|learning curve]] se aplana en ese nivel. Si la distancia es grande, el error es reducible y mejores modelos o mejores variables pueden cerrarla. Un modelo que puntúa por debajo de la estimación es una señal de alarma: fuga de etiquetas o sobreajuste al conjunto de test.
+
+## Intuition
+
+Predecir si lloverá mañana mirando el cielo de hoy. El mismo cielo unas veces trae lluvia y otras no, así que hasta el mejor del tiempo falla algunos días, y uno mejor solo se acerca más a ese suelo.
+
+## Heard in the wild
+
+— A: Nos hemos quedado en un cuatro por ciento de error. ¿Metemos más capas?
+— B: Antes estima el Bayes error. Los anotadores no se ponen de acuerdo en un tres y medio por ciento del test.
+— A: O sea, que queda medio punto por ganar, no cuatro.
+
+## Check
+
+Estima el suelo, por ejemplo con el desacuerdo entre anotadores independientes o con mediciones repetidas, y da la distancia entre el error de test y ese suelo. Sigue trabajando en el modelo solo mientras esa distancia supere claramente la incertidumbre de la estimación.
+
+## Avoid
+
+Entender «Bayes error» como «el error de un modelo bayesiano». Es el error del mejor predictor posible, lo construya el método que lo construya.

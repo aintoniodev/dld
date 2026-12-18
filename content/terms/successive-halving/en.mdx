@@ -1,0 +1,33 @@
+---
+short: Gives many candidate configurations a small budget, keeps the better half, doubles their budget and repeats until one is left.
+replaces:
+  - how do we split the compute budget
+  - too many ideas to try them all
+  - try everything quickly
+  - drop the bad ideas early
+---
+
+Successive halving shares a fixed compute budget among many candidates, usually hyperparameter configurations. It starts all of them with a small budget, such as a few training epochs, ranks them by a validation score, discards the worse half and gives the survivors twice the budget. It repeats until one candidate is left. Each round costs about the same, so the total spend grows only with the logarithm of the number of candidates.
+
+Karnin and colleagues proposed it in 2013 for best-arm identification, the bandit problem of finding the best of several options with as few trials as possible. Jamieson and Talwalkar applied it to hyperparameter optimization in 2015, treating each partly trained model as an arm whose score keeps changing as training goes on. Hyperband runs several copies with different starting sizes, to hedge against a bad choice of how many candidates to start with, and asynchronous versions let runs finish out of order. It is the simplest member of [[multi-fidelity-optimization|multi-fidelity optimization]]: cheap, rough evaluations filter candidates before the expensive ones run.
+
+Everything rests on early scores predicting final ones. When they do, it finds a good configuration about an order of magnitude faster than giving every candidate the full budget. When they do not, as with low learning rates that start slowly, it cuts the eventual winner in the first round.
+
+## Intuition
+
+Running a cooking contest where every cook first makes one small dish. The weaker half go home, and the rest get more time and ingredients for the next round, until one cook is left.
+
+## Heard in the wild
+
+— A: Three hundred configs and budget for maybe fifteen full runs.
+— B: Successive halving. Two epochs each, keep the top half, double, repeat.
+— A: The heavy-warmup ones look terrible at two epochs.
+— B: Then give them a bigger minimum budget, or they're gone in round one.
+
+## Check
+
+Run a few candidates to completion and check that their ranking at the cheap budget agrees with their ranking at the full budget. Only then trust the funnel, and report the winner's full-budget score.
+
+## Avoid
+
+Saying successive halving "finds the best configuration". It keeps whatever looks best at each cut, so a candidate that starts slowly can be dropped before it shows its worth.

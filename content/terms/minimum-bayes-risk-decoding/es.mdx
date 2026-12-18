@@ -1,0 +1,28 @@
+---
+short: Elige la salida con menor pérdida esperada frente al abanico de salidas plausibles del propio modelo, en vez de la más probable.
+replaces:
+  - elige la respuesta más segura
+  - la salida más probable puntúa mal
+  - un término medio entre las opciones
+---
+
+El minimum Bayes risk decoding (decodificación que minimiza la pérdida esperada), o MBR decoding, elige una salida preguntándose qué candidata puntuaría mejor de media si la respuesta correcta saliera de la distribución del propio modelo. Parte de un conjunto de salidas candidatas, normalmente muestras o una N-best list (las pocas salidas mejor puntuadas) del modelo, y de una pérdida que mide lo mala que es una salida cuando la correcta es otra. Para cada candidata suma la pérdida frente a todas las demás, ponderada por la probabilidad de cada una, y devuelve la que tiene el total más bajo. El resultado es una salida de consenso: la más cercana, de media, a todas las plausibles.
+
+Se sitúa en el paso de decodificación, cuando el modelo ya ha aprendido una distribución sobre las salidas. La alternativa habitual, la decodificación MAP (la de máxima probabilidad a posteriori) o la beam search (búsqueda que mantiene las mejores hipótesis parciales), devuelve la salida más probable e ignora cómo se va a puntuar. Kumar y Byrne llevaron el MBR del reconocimiento de voz a la traducción automática en 2004, con BLEU (métrica de solapamiento con traducciones de referencia) y otras métricas de traducción como pérdida. La generación de texto actual lo usa con métricas aprendidas, y la misma regla sirve para salidas continuas, donde elige un punto cerca del centro de las plausibles.
+
+Importa porque la salida más probable y la mejor según la métrica a menudo no coinciden. Cuando la probabilidad se reparte entre muchas salidas parecidas, la más probable puede ser un caso aislado, mientras que el MBR premia aquello en lo que coinciden las plausibles. El precio es el cómputo: comparar todas las parejas de candidatas crece con el cuadrado de su número.
+
+## Intuition
+
+Elegir dónde quedar con unos amigos repartidos por toda la ciudad. En lugar del barrio donde viven más, escoges el sitio que deja el trayecto medio más corto para todos.
+
+## Heard in the wild
+
+— A: La beam search da la traducción más probable, pero saca peor BLEU que muestrear. ¿Cómo puede ser?
+— B: La métrica no premia la moda. Prueba MBR con 32 muestras.
+— A: Eso son mil llamadas a la métrica por frase.
+— B: Ya, es lo que cuesta. Poda antes con una métrica barata.
+
+## Check
+
+Saca un conjunto de candidatas, puntúa cada una por su pérdida media frente a las demás y comprueba en datos reservados que la elección del MBR supera a la salida más probable en la métrica objetivo.
