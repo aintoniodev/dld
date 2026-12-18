@@ -17,6 +17,7 @@
     "embed": "node scripts/embed.ts",
     "suggest": "node scripts/suggest.ts",
     "neighbors": "node scripts/neighbors.ts",
+    "vague": "node scripts/vague.ts",
     "rank": "node scripts/rank.ts",
     "concentration": "node scripts/concentration.ts"
   },
