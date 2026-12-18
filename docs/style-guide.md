@@ -163,8 +163,8 @@ If none of the 12 fits honestly, propose a new Section as its own Candidate. Add
 
 A Term can list the vague words it replaces. They are what someone says before they know the name, and coding agents search by them.
 
-- Put them in the front matter of each language file, as `replaces:`, a YAML list of 2–5 items. The validator allows at most 5, each at most 40 characters, and no empty items. The list is optional, but write it whenever people reach for the Term without knowing its name.
-- Write each item in that file's language, in lowercase, as a user would actually say it: "más visual", "robust", "the model doesn't learn". The Spanish list is not a translation of the English one. Write what a Spanish speaker would say.
+- Put them in the front matter of each language file, as `replaces:`, a YAML list of at least 2 items. The validator only rejects empty items: there is no length or count limit, because the words are kept literal. The list is optional, but write it whenever people reach for the Term without knowing its name.
+- Keep each item literal. When it comes from a user (an `/op-spells` run, a Spell), copy it verbatim: never shorten, tidy or merge it. Otherwise write it in that file's language as a user would actually say it: "más visual", "robust", "the model doesn't learn". The Spanish list is not a translation of the English one. Write what a Spanish speaker would say.
 - Choose phrases that point at this Term and no other. "Better" replaces nothing; "the chart is hard to read at a glance" does.
 - Write plain words: no Term names, no links, no quotes.
 
@@ -252,7 +252,7 @@ Before running `pnpm validate`, check every Term you wrote or changed:
 - [ ] Every existing Term mentioned in the definition is linked as `[[slug|text]]` at its first mention, and both languages link the same set.
 - [ ] The Intuition is one analogy, without jargon, symbols or links.
 - [ ] Heard in the wild has 2–4 `— A:` / `— B:` lines that show a consequence.
-- [ ] If the Term has `replaces:`, it lists 2–5 vague words of at most 40 characters, lowercase, in each file's own language, as a user would say them.
+- [ ] If the Term has `replaces:`, it lists at least 2 vague words in each file's own language, literal, with the user's own phrases copied verbatim and never shortened.
 - [ ] If the Term has a Check, it follows Heard in the wild, runs 1–3 sentences and at most 60 English words, names something to run or look at, and has no links or formula. A Term in a Spell has one in both languages.
 - [ ] Avoid is present only for a real confusion.
 - [ ] The Spanish reads as written in Spain. Every Term and would-be Term is in English, with a Gloss at its first use unless it is linked, and ordinary words are Spanish.
