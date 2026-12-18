@@ -84,7 +84,10 @@ describe("lexical score", () => {
   it("is 0.8 when one contains the other, in either direction, on whole words", () => {
     expect(lexicalScore("esto esta muy sobrio hoy", "muy sobrio")).toBe(0.8);
     expect(lexicalScore("sin gracia", "queda sin gracia alguna")).toBe(0.8);
-    expect(lexicalScore("sin gracias", "sin gracia")).toBeLessThan(0.8);
+    // Stemming folds plural and gender: "sin gracias" is "sin gracia", "cruda" is "crudo".
+    expect(lexicalScore("sin gracias", "sin gracia")).toBe(1);
+    expect(lexicalScore("la pantalla se ve cruda", "crudo")).toBe(0.8);
+    expect(lexicalScore("le falta vida", "hacen falta mas datos antes")).toBe(0);
   });
 
   it("is the Jaccard overlap of content words otherwise, ignoring stopwords", () => {
@@ -201,8 +204,9 @@ describe("searching vague words", () => {
   it("counts a Spell's vague phrase for each of that Spell's Terms, and lists the nearest Spells", async () => {
     const { results } = await run(["la pantalla esta apagada"]);
     const [juice, polish] = results[0]!.terms;
-    expect(juice).toMatchObject({ slug: "juice", lexical: { score: 1, phrase: "la pantalla esta apagada" } });
-    expect(polish).toMatchObject({ slug: "polish", lexical: { score: 1, phrase: "la pantalla esta apagada" } });
+    // A Spell phrase counts for each of its Terms, discounted by SPELL_PHRASE_WEIGHT.
+    expect(juice).toMatchObject({ slug: "juice", lexical: { score: 0.6, phrase: "la pantalla esta apagada" } });
+    expect(polish).toMatchObject({ slug: "polish", lexical: { score: 0.6, phrase: "la pantalla esta apagada" } });
     expect(results[0]!.terms.find((t) => t.slug === "softmax")!.lexical).toBeNull();
     expect(results[0]!.spells).toEqual([{ slug: "make-it-alive", name: "Make it alive", cosine: 1, phrase: "la pantalla esta apagada" }]);
   });
