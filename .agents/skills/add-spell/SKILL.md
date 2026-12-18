@@ -27,7 +27,7 @@ The dictionary is public. Before anything is written, strip every project name, 
 
 Read every `content/terms/*/meta.yaml`, every English definition, every `content/spells/*.yaml` and `content/sections.yaml`. Sort the cast Terms and the skipped Terms:
 
-- **Already a Term:** the name or slug matches an existing Term (case-insensitive), or an existing Term covers the same concept under another name. Use its slug. If the Term lacks a Check in either language, add one as a `change to Term` Candidate (the Spell needs it). If the run gave a Check or vague words the Term lacks, add them in the same Candidate; edit nothing else.
+- **Already a Term:** the name or slug matches an existing Term (case-insensitive), or an existing Term covers the same concept under another name. Use its slug. If the Term lacks a Check in either language, add one as a `change to Term` Candidate (the Spell needs it). If the run gave a Check or vague words the Term lacks, add them in the same Candidate, appending the vague words verbatim to `replaces:` (never shortened, no duplicates); edit nothing else.
 - **New:** a `new Term` Candidate. Pick its Section from the style guide's table, which now has Sections for statistics, search, vision and visualization.
 - **Spell exists:** a Spell with the same problem already exists (same name, or the same cast Terms). Tell the user which file and stop.
 
@@ -43,7 +43,7 @@ Create the run's branch as `docs/agents/candidate-pr.md` describes (`add-spell/<
 
 For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, following the style guide section by section. Every Term written for a Spell needs:
 
-- `replaces:` in each language file: 2–5 vague words, in that file's language, lowercase, as a user would say them. Take them from the user's vague words when they point at this Term; otherwise write the phrases someone would use before knowing the name.
+- `replaces:` in each language file: at least 2 vague words, in that file's language. Copy the user's vague words verbatim when they point at this Term, never shortened or tidied; otherwise write the phrases someone would use before knowing the name.
 - a `## Check` in each language file: the test or observable that turns the Term into an acceptance criterion, 1–3 sentences, at most 60 English words, no links. The run's own check is raw material, not wording to copy; write it yourself and generalise it.
 
 Write the Spanish from the concept, after the English, as the guide's Spanish section describes. Write every sentence yourself from the run's notes and primary sources; the run's definitions are not wording to copy. When several Terms are written at once, keep them consistent: the same Glosses for shared jargon, and links between them wherever one mentions another.

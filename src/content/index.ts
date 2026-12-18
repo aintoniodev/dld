@@ -128,11 +128,9 @@ function parseTermFile(text: string, file: string, errors: Errors): TermContent 
   };
 }
 
-export const REPLACES_MAX_ITEMS = 5;
-export const REPLACES_MAX_LENGTH = 40;
 export const CHECK_WORD_LIMIT = 60;
 
-/** The `replaces:` list of a language file: optional, at most 5 non-empty strings of at most 40 characters. */
+/** The `replaces:` list of a language file: optional non-empty strings, kept literal (no length or count cap). */
 function parseReplaces(value: unknown, file: string, errors: Errors): string[] {
   if (value === undefined || value === null) return [];
   if (!Array.isArray(value) || !value.every((item) => typeof item === "string" && item.trim() !== "")) {
@@ -140,15 +138,6 @@ function parseReplaces(value: unknown, file: string, errors: Errors): string[] {
     return [];
   }
   const words = (value as string[]).map((item) => item.trim());
-  if (words.length > REPLACES_MAX_ITEMS) {
-    errors.add(file, `replaces has ${words.length} items; the limit is ${REPLACES_MAX_ITEMS}`);
-  }
-  for (const word of words) {
-    const length = [...word].length;
-    if (length > REPLACES_MAX_LENGTH) {
-      errors.add(file, `replaces item "${word}" is ${length} characters; the limit is ${REPLACES_MAX_LENGTH}`);
-    }
-  }
   return words;
 }
 

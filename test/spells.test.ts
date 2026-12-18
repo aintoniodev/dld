@@ -79,24 +79,13 @@ describe("invalid replaces, Check and Spells", () => {
   const editSpell = (change: (text: string) => string) => edit("spells/weigh-the-inputs.yaml", change);
   const SPELL = "spells/weigh-the-inputs.yaml";
 
-  it("reports a replaces list with more than 5 items or an item over 40 characters", async () => {
-    const errors = await errorsAfter(async () => {
-      await edit("terms/softmax/en.mdx", (t) =>
-        t.replace(/replaces:\n(  - .*\n)+/, `replaces: [a, b, c, d, e, f]\n`),
-      );
-      await edit("terms/softmax/es.mdx", (t) => t.replace(/  - .*\n/, `  - ${"x".repeat(41)}\n`));
-    });
-    expect(errors).toEqual([
-      { file: "terms/softmax/es.mdx", message: `replaces item "${"x".repeat(41)}" is 41 characters; the limit is 40` },
-      { file: "terms/softmax/en.mdx", message: "replaces has 6 items; the limit is 5" },
-    ]);
-  });
-
-  it("accepts 5 items and an item of exactly 40 characters", async () => {
+  it("accepts long, literal vague words and any number of them", async () => {
     dir = await mkdtemp(join(tmpdir(), "dld-spells-"));
     await cp(VALID, dir, { recursive: true });
-    await edit("terms/softmax/en.mdx", (t) => t.replace(/replaces:\n(  - .*\n)+/, `replaces: [a, b, c, d, "${"x".repeat(40)}"]\n`));
-    expect((await loadDictionary(dir)).ok).toBe(true);
+    const long = "hay mucha información en la foto que no estamos recogiendo bien";
+    await edit("terms/softmax/en.mdx", (t) => t.replace(/replaces:\n(  - .*\n)+/, `replaces: [a, b, c, d, e, f, "${long}"]\n`));
+    const dictionary = await loadDictionary(dir);
+    expect(dictionary.ok).toBe(true);
   });
 
   it.each([
