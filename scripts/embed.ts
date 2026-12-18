@@ -3,17 +3,16 @@
 // The first run downloads the model (about 34 MB) into node_modules/@huggingface/transformers/.cache.
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { pipeline } from "@huggingface/transformers";
 import {
   EMBEDDING_MODEL,
   EMBEDDINGS_FILE,
   embeddingInputs,
   readEmbeddings,
-  roundVector,
   serializeEmbeddings,
   type Embeddings,
 } from "../src/content/embeddings.ts";
 import { loadDictionary } from "../src/content/index.ts";
+import { createEmbedder } from "./embedder.ts";
 
 const args = process.argv.slice(2);
 const all = args.includes("--all");
@@ -41,14 +40,13 @@ for (const [slug, { hash }] of inputs) {
 let dims = reusable?.dims ?? 0;
 if (todo.length > 0) {
   console.log(`Embedding ${todo.length} of ${inputs.size} Terms with ${EMBEDDING_MODEL}...`);
-  const extractor = await pipeline("feature-extraction", EMBEDDING_MODEL, { dtype: "q8" });
-  for (const slug of todo) {
-    const { text, hash } = inputs.get(slug)!;
-    const output = await extractor(text, { pooling: "cls", normalize: true });
-    const vector = roundVector(output.tolist()[0] as number[]);
+  const embed = await createEmbedder();
+  const vectors = await embed(todo.map((slug) => inputs.get(slug)!.text));
+  todo.forEach((slug, i) => {
+    const vector = vectors[i]!;
     dims = vector.length;
-    terms[slug] = { hash, vector };
-  }
+    terms[slug] = { hash: inputs.get(slug)!.hash, vector };
+  });
 }
 
 await writeFile(join(dir, EMBEDDINGS_FILE), serializeEmbeddings({ model: EMBEDDING_MODEL, dims, terms }));
