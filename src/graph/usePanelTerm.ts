@@ -72,7 +72,9 @@ export function usePanelTerm(termBase: string | undefined, slug: string | undefi
     };
   }, [key, slug]);
 
-  const own = state.key === key ? state : undefined;
+  // A cached Term is shown in the very render the slug changes, not one effect later.
+  const cached = state.key === key ? undefined : cache.get(key);
+  const own = state.key === key ? state : cached ? { key, term: cached, error: false } : undefined;
   return {
     term: own?.term,
     loading: key !== "" && (own === undefined || (own.term === undefined && !own.error)),
