@@ -1,0 +1,34 @@
+---
+short: Convierte una variable numérica en un vector con una entrada por tramo de su rango, llena por debajo del valor y vacía por encima.
+replaces:
+  - mejora esas métricas con trm
+  - creo que sí que nos podría servir
+  - igual hay que ser más fieles a los papers
+  - usa la a100 que tenemos en [servicio de cómputo en la nube]
+  - partir las columnas numéricas en tramos antes de la red
+  - la red no capta que el efecto de una variable se curve
+---
+
+La piecewise linear encoding (codificación lineal por tramos) convierte una variable numérica en un vector corto, con una entrada por cada tramo del rango de la variable. Los límites de los tramos se fijan antes de entrenar, casi siempre en cuantiles equiespaciados de los datos de entrenamiento, de modo que cada tramo recoge más o menos el mismo número de ejemplos. Para un valor dado, todo tramo que quede por completo por debajo vale 1, todo tramo que quede por completo por encima vale 0, y el tramo que lo contiene vale cuánto ha avanzado el valor dentro de él, entre 0 y 1. Después, una pequeña capa aprendida lleva el vector al embedding (vector con el que trabaja la red) de la variable.
+
+Gorishniy, Rubachev y Babenko la propusieron en 2022, en un estudio sobre cómo representar variables numéricas en deep learning con datos en tabla. También colocaron los límites con un pequeño árbol de decisión ajustado al objetivo, y compararon ambas opciones con un embedding lineal simple, en el que el valor de la variable solo escala un vector aprendido. Encaja con la [[feature-tokenization|feature tokenization]], en la que cada variable se convierte en su propio token, y [[tab-trm|Tab-TRM]] la usa con diez tramos en los deciles.
+
+Importa porque un embedding lineal simple solo puede estirar una dirección, así que cualquier curva en el efecto de una variable la tienen que construir capas posteriores. La codificación le da a la red un codo ya hecho en cada límite de tramo. Los artículos suelen indicar el número de tramos y cómo se colocaron los límites, porque las dos cosas cambian los resultados.
+
+## Intuition
+
+Llenar una fila de jarras medidoras con una misma botella: las jarras anteriores a la última que usas están llenas, las siguientes vacías, y esa última, a medias. Lo que has echado se lee de un vistazo en la fila.
+
+## Heard in the wild
+
+— A: ¿Los cortes de los bins salen de los cuantiles de qué datos?
+— B: De todos, meses de test incluidos.
+— A: Pues el encoding ha visto el futuro. Recalcula los cortes solo con la ventana de entrenamiento.
+
+## Check
+
+Entrena el modelo con la codificación y con un embedding lineal simple, sin cambiar nada más, con varias semillas. Da la diferencia en el error de validación con un intervalo de confianza, y quédate con la codificación solo si el intervalo la favorece y no incluye el cero.
+
+## Avoid
+
+Llamarla «discretizar en tramos». La discretización simple solo guarda en qué tramo cae un valor y pierde dónde está dentro de él; esta codificación guarda las dos cosas.

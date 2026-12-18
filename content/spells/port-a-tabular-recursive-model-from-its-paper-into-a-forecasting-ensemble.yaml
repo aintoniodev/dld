@@ -1,0 +1,12 @@
+name: Port a tabular recursive model from its paper into a forecasting ensemble
+problem:
+  en: Rebuild a tiny recursive model for tabular data exactly as its paper specifies, so it can replace a feed-forward member of a forecasting ensemble, and tune it with the same budget as that member on rented GPU compute.
+  es: Reconstruir un modelo recursivo diminuto para datos en tabla tal como lo especifica su artículo, para que pueda sustituir a una red de capas simples dentro de un ensemble de previsión, y ajustarlo con el mismo presupuesto que esa red en GPU alquiladas.
+vague:
+  - mejora esas métricas con trm
+  - creo que sí que nos podría servir
+  - igual hay que ser más fieles a los papers
+  - usa la a100 que tenemos en [servicio de cómputo en la nube]
+terms: [faithful-reproduction, hyperparameter-tuning-budget-parity, piecewise-linear-encoding, feature-tokenization, deep-ensembles, truncated-backpropagation-through-recursion, go-no-go-gate, ladder-mechanism]
+alsoConsidered: [tab-trm, forecast-combination]
+cast: 2026-12-18

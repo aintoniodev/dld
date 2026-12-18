@@ -1,0 +1,30 @@
+---
+short: Trains the same network several times from different random starts and averages the predictions of all the copies.
+replaces:
+  - average a few seeds of the same model
+  - train it several times and take the mean
+---
+
+Deep ensembles are sets of [[neural-network|neural networks]] that share one architecture and one training set but start from different random weights, each trained on its own, with their predictions averaged. The random seed fixes each member's starting weights and the order in which it sees the examples, so the members settle in different solutions. At prediction time the ensemble returns the mean of the members' outputs: averaged probabilities for a classifier, an averaged value for regression, and the spread between members as a measure of uncertainty.
+
+Lakshminarayanan, Pritzel and Blundell proposed them in 2017 as a plain alternative to Bayesian neural networks for estimating how unsure a model is. They found that random initialization alone gave enough diversity, and that training each member on a resampled copy of the data, as bagging does, made results worse. Accuracy and uncertainty both improved as members were added, with five as their default. The gain comes from the members' disagreement, which the [[ambiguity-decomposition|ambiguity decomposition]] measures, and the spread of single-member scores is the [[seed-variance|seed variance]]. Averaging models of different families is [[forecast-combination|forecast combination]] instead.
+
+They matter because a paper's headline number is often an ensemble's while its baseline is a single run, or the other way round. [[tab-trm|Tab-TRM]]'s best insurance score, for example, averages ten independently initialized runs. A fair comparison gives both sides the same number of seeds.
+
+## Intuition
+
+Tasting a stew cooked separately by five cooks who learned from the same recipe book. Each one slips in a different place, and a spoonful from every pot evens the slips out.
+
+## Heard in the wild
+
+— A: Their best row is an average of ten runs. Ours is one seed.
+— B: Then average ten seeds of ours too, or compare single runs on both sides.
+— A: I'll report both. The single-run gap is the honest one.
+
+## Check
+
+Report the error of the averaged prediction at 1, 3, 5 and 10 seeds, with the standard deviation of the single-seed errors. The error should fall and level off as seeds are added, and two models must be compared at the same number of seeds.
+
+## Avoid
+
+Calling any average of models "a deep ensemble". The name means one architecture trained from different random starts; averaging different kinds of model is a forecast combination.

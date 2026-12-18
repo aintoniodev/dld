@@ -1,0 +1,30 @@
+---
+short: Turns one numeric feature into a vector with one entry per bin of its range, full below the value, empty above and partial in its bin.
+replaces:
+  - bin the numeric columns before the network
+  - the net can't bend a feature's effect
+---
+
+Piecewise linear encoding turns one numeric feature into a short vector, with one entry per bin of the feature's range. The bin edges are fixed before training, most often at evenly spaced quantiles of the training data, so each bin holds about the same number of examples. For a given value, every bin wholly below it reads 1, every bin wholly above it reads 0, and the bin that contains it reads how far through that bin the value lies, between 0 and 1. A small learned layer then maps the vector to the feature's embedding, the vector the network actually works with.
+
+Gorishniy, Rubachev and Babenko proposed it in 2022 in a study of how to embed numeric features for deep learning on tables. They also placed edges with a small decision tree fitted to the target, and compared both against a plain linear embedding, where a feature's value only scales one learned vector. It pairs with [[feature-tokenization|feature tokenization]], where each feature becomes its own token, and [[tab-trm|Tab-TRM]] uses it with ten bins at the deciles.
+
+It matters because a plain linear embedding can only stretch one direction, so any bend in a feature's effect has to be built by later layers. The encoding gives the network a ready-made bend at every bin edge. Papers usually report the number of bins and how the edges were placed, because both change results.
+
+## Intuition
+
+Filling a row of measuring jugs from one bottle: the jugs before the last one in use are full, the ones after it are empty, and that last jug is part-full. How much you poured reads straight off the row.
+
+## Heard in the wild
+
+— A: The bin edges come from quantiles of which data?
+— B: All of it, test months included.
+— A: Then the encoding has seen the future. Refit the edges on the training window only.
+
+## Check
+
+Train the model with the encoding and with a plain linear embedding, everything else fixed, over several seeds. Report the difference in validation error with a confidence interval, and keep the encoding only if the interval favours it and excludes zero.
+
+## Avoid
+
+Calling it "binning". Plain binning keeps only which bin a value falls in and loses where it sits inside that bin; this encoding keeps both.

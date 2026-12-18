@@ -1,0 +1,3 @@
+name: Feature tokenization
+section: representations-embeddings
+papers: [revisiting-deep-learning-models-for-tabular-data, tab-trm-tiny-recursive-model-for-insurance-pricing-on-tabular-data]

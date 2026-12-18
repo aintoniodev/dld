@@ -1,0 +1,29 @@
+---
+short: Runs all but the last round of a recursive model without gradients and backpropagates only through that final round.
+replaces:
+  - only backprop through the last loop
+  - the unrolled recursion runs out of memory
+---
+
+Truncated backpropagation through recursion trains a recursive model, one that applies the same small network many times to refine its state, by computing gradients through the last round of updates only. The model first runs the earlier rounds with gradient tracking switched off and treats their output as a fixed starting point. It then runs one more round with tracking on, and backpropagation, the algorithm that works out how each weight changed the loss, flows back through that round alone. Memory grows with the cost of one round, not with the full depth.
+
+The Tiny Recursive Model, which Jolicoeur-Martineau proposed in 2025, uses it: of its rounds of recursion, all but the last run without gradients, and the last is backpropagated in full, replacing the one-step gradient approximation of the earlier HRM. It works together with [[deep-supervision|deep supervision]], which hands each step's detached state to the next, so the network learns to improve whatever state it receives. [[tab-trm|Tab-TRM]] makes the opposite choice. Its recursion is short and its networks tiny, so it backpropagates through every latent and answer update, the full unroll.
+
+It matters when a recursive model is ported to a new problem, because the gradient scheme is part of the method. The two schemes can reach different solutions with the same weights and depth, so a port should say which one it uses and compare them under equal tuning before switching.
+
+## Intuition
+
+Rehearsing a speech by reading it aloud five times but taking notes only during the last reading. The earlier readings warm you up; the corrections all come from the final one.
+
+## Heard in the wild
+
+— A: The port keeps TRM's no-grad warm-up loops, but the paper we follow unrolls everything.
+— B: Then it's not the paper's model. Tune both schemes and compare them before picking one.
+
+## Check
+
+Train the model once with the truncated scheme and once with the full unroll, each at its own tuned settings, on the same data and seeds. Report the paired difference in validation error per seed with a confidence interval, and the memory and time per training step of each.
+
+## Avoid
+
+Confusing it with "truncated backpropagation through time", which cuts a long sequence into windows for a recurrent network. Here the cut falls between refinement rounds on one input, and only the last round is kept.
