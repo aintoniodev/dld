@@ -1,0 +1,9 @@
+name: Make a 3D graph website usable on phones
+problem:
+  en: A website built around an interactive 3D graph is hard to use on phones, because the graph cannot be zoomed or tapped reliably, it loads too much before it paints and its controls are too small for fingers.
+  es: Un sitio web construido alrededor de un grafo 3D interactivo cuesta de usar en el móvil, porque el grafo no se puede ampliar ni tocar con precisión, carga demasiado antes de pintarse y sus controles son demasiado pequeños para los dedos.
+vague:
+  - tenemos que mejorar la experiencia móvil
+terms: [semantic-zoom, bubble-cursor, cooperative-gesture-handling, adaptive-loading, touch-target-size]
+alsoConsidered: [frame-budget, focus-context]
+cast: 2026-12-18

@@ -1,0 +1,25 @@
+---
+short: The minimum area a control must cover so a finger can hit it, such as 24 by 24 CSS pixels in WCAG 2.2 AA and 44 by 44 at AAA.
+replaces: ["the buttons are too small on mobile", "I keep tapping the wrong button", "fat-finger mistakes", "the header icons are tiny on my phone"]
+---
+
+Touch target size is the area of a control that responds to a tap, and the minimum that area must have for people to hit it reliably with a finger. The Web Content Accessibility Guidelines set two levels. Success criterion 2.5.8, Target Size (Minimum), new in WCAG 2.2 at level AA, asks for at least 24 by 24 CSS pixels, with exceptions such as small targets with enough space around them, links inside a sentence and controls whose size the browser sets. Success criterion 2.5.5, Target Size (Enhanced), at level AAA, asks for 44 by 44. Apple's Human Interface Guidelines recommend the same 44-point minimum.
+
+The hit area does not have to match the visible shape. Padding or a larger invisible box can give a small icon a finger-sized target without changing how it looks. A CSS media query for a coarse pointer lets a page apply larger targets only on devices driven by fingers. When the targets are drawn objects rather than controls, such as the nodes of a graph, a [[bubble-cursor|bubble cursor]] grows each target's effective area instead.
+
+Small targets fail people with tremors or limited dexterity first, and everyone tapping on a moving bus soon after. A missed tap opens the wrong page or closes a panel by accident. Measuring the targets turns a complaint that the buttons feel fiddly into a number that a test can enforce.
+
+## Intuition
+
+Pressing lift buttons while wearing thick gloves. Big buttons work on the first try; tiny ones send you to the wrong floor.
+
+## Heard in the wild
+
+— A: The header icons are 32 pixels. That passes WCAG, doesn't it?
+— B: It passes the 24-pixel AA minimum. On phones we aim for 44, and the label inside is 10 pixels.
+— A: So pad the hit area under a coarse pointer and leave the icons as they are?
+— B: Yes. The look stays the same and the target grows.
+
+## Check
+
+At a 375-pixel-wide viewport with a coarse pointer, walk every visible link, button and element with a button role. The test must fail if any hit area is smaller than 44 by 44 CSS pixels or any interface text is under 12 pixels.
