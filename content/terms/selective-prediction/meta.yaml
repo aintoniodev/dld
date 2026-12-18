@@ -1,0 +1,4 @@
+name: Selective prediction
+section: evaluation
+papers: [selective-classification-for-deep-neural-networks]
+formula: 'R(f, g) = \frac{\mathbb{E}[\ell(f(x), y) \, g(x)]}{\mathbb{E}[g(x)]}'

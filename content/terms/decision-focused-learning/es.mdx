@@ -1,0 +1,33 @@
+---
+short: Entrena un modelo según la calidad de las decisiones que se toman con sus predicciones, no según lo cerca que estén de la realidad.
+replaces:
+  - aprendemos los deslizadores, no el resultado
+  - la métrica con la que entrenamos no es la que importa
+  - predicciones precisas, resultados malos
+  - optimizar lo que sale al final
+---
+
+El decision-focused learning (entrenar mirando la decisión final, no la predicción) ajusta un modelo predictivo según la calidad de la decisión a la que llevan sus predicciones. Un esquema habitual predice cantidades desconocidas, como costes o demanda, y se las pasa a un optimizador que elige una acción. El enfoque clásico en dos etapas ajusta primero el modelo para que acierte, por ejemplo con el error cuadrático, y solo después optimiza. El decision-focused learning, en cambio, mide la pérdida cuando el optimizador ya ha actuado, a menudo como regret (cuánto peor es la acción elegida que la mejor posible con los valores reales).
+
+Lo difícil es el gradiente. Muchos optimizadores devuelven elecciones discretas, así que un cambio pequeño en las predicciones o no cambia nada o da la vuelta a la respuesta. Los métodos lo resuelven relajando el problema a uno continuo y derivando a través de su solución, suavizando el optimizador o usando pérdidas sustitutas. Wilder y sus coautores le pusieron nombre en 2019 para problemas combinatorios. El artículo «Smart Predict, then Optimize», de Elmachtoub y Grigas, propuso la pérdida sustituta SPO+ para problemas con objetivo lineal.
+
+Importa porque no todos los errores de predicción cuestan lo mismo. Un modelo puede acertar de media y aun así engañar a la decisión justo donde importa, o fallar en cosas que a la decisión le dan igual. Las revisiones del tema ven la mayor ganancia cuando el modelo está mal especificado o hay pocos datos; con un modelo bien especificado y muchos datos, entrenar en dos etapas suele dar lo mismo. La idea vale siempre que un proceso fijo convierta predicciones en un resultado: se entrena con el error del resultado, no con el de los parámetros intermedios.
+
+## Intuition
+
+Entrenar a un jugador de dardos puntuando dónde cae cada dardo, no lo académico que parece su brazo. Un lanzamiento raro que da en el triple veinte vale más que uno de manual que falla.
+
+## Heard in the wild
+
+— A: El error en los parámetros ha bajado un veinte por ciento y la salida final ha empeorado. ¿Cómo puede ser?
+— B: Estamos ajustando los mandos, no el resultado. Unos apenas cuentan y otros la salida los amplifica.
+— A: ¿Entonces una loss decision-focused sobre la imagen renderizada?
+— B: Sí, si conseguimos sacar gradientes del renderizador.
+
+## Check
+
+Calcula la pérdida de entrenamiento sobre el resultado, después de que se ejecute la decisión o el proceso posterior. Compárala con una línea base en dos etapas entrenada para acertar en la predicción, con la misma partición reservada.
+
+## Avoid
+
+Suponer que el decision-focused learning «siempre gana al predict-then-optimize». Con un modelo bien especificado y muchos datos, el enfoque en dos etapas suele rendir igual y entrenarse mucho más barato.

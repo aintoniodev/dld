@@ -1,0 +1,31 @@
+---
+short: A plot of a model's held-out error against the amount of training data, used to judge and extrapolate how much more data would help.
+replaces:
+  - how much more data do we need
+  - will more examples help
+  - is it worth labelling more
+---
+
+A learning curve plots a model's error on held-out data against the number of training examples. To draw one, train the same model on growing subsets of the data, for example a tenth, a fifth, half and all of it, and measure test error at each size. The curve usually falls fast at first and then flattens. Practitioners also say learning curve for loss against training steps, but that is a training curve; this entry is about data size.
+
+Hestness and colleagues showed in 2017 that, for [[deep-learning|deep learning]] models in translation, language modelling, image classification and speech recognition, the middle of the curve follows a power law: on a log-log plot, error against data size is close to a straight line, and better models shift the line down without changing its slope. Before that region sits a small-data stretch where the model barely beats guessing; after it, error levels off toward an irreducible floor, often near the [[bayes-error|Bayes error]]. Scaling laws extend the same idea to model size and compute and fit them together to plan large training runs.
+
+It matters because it answers a practical question: will more data help, and how much? Fitting a power law plus a floor to the measured points and extending it predicts the data needed to reach a target error. The extrapolation is fragile. Small-data points are noisy, the floor is hard to pin down, and curves can bend, so a forecast far beyond the measured range needs wide error bars.
+
+## Intuition
+
+Learning a language and noting your test score after each month of lessons. The first months bring big jumps and later ones small gains, and the shrinking gains tell you roughly how long until you reach a given level.
+
+## Heard in the wild
+
+— A: Error is at 5 with twelve datasets. How many more to reach 3?
+— B: Fit the learning curve. It's flattening near 4.5; no amount of data gets us to 3.
+— A: Then more data isn't the lever. We need better inputs.
+
+## Check
+
+Train on nested subsets of at least five sizes spread on a log scale, with repeats. Fit a power law with a floor, and check that it predicts a held-out larger size before trusting any extrapolation.
+
+## Avoid
+
+Using "learning curve" for the loss-versus-steps plot in an argument about data. That plot shows training progress; a learning curve varies the amount of data.

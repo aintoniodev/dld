@@ -1,0 +1,32 @@
+---
+short: Lets a model abstain on inputs where it is unsure and reports its error only on the share of inputs it agrees to answer.
+replaces:
+  - the model isn't good enough yet
+  - only answer when it's sure
+  - improve the metrics
+  - hand the hard cases to a person
+---
+
+Selective prediction pairs a model with a rule that decides, for each input, whether to answer or abstain. The rule usually thresholds a confidence score, such as the highest softmax probability or the disagreement within an ensemble. Two numbers describe the result: coverage, the share of inputs the model answers, and selective risk, its error on that share. Lowering the threshold raises coverage and usually raises risk too.
+
+The idea goes back to Chow's reject option in the 1950s, and it also goes by classification with a reject option or prediction with abstention. Geifman and El-Yaniv showed in 2017 how to set the threshold for a trained deep [[neural-network|neural network]] so that the risk stays below a chosen target with high probability; later work trains the rule together with the model. The standard summary is the risk-coverage curve, which plots risk against coverage, and the area under it.
+
+It matters wherever a wrong answer costs more than no answer, from medical triage to automated tools that hand hard cases to a person. It turns "the model is not good enough" into a measurable trade-off: the model may already meet the target on a large share of inputs. Everything depends on the confidence score. A score that does not track the actual error gives a flat curve, and abstaining then buys nothing.
+
+## Intuition
+
+A quiz contestant allowed to pass on any question. Only the answered questions are scored, so the useful skill is knowing which ones you really know.
+
+## Heard in the wild
+
+— A: Overall error is twice the target. Do we ship anyway?
+— B: Look at the risk-coverage curve first. If sixty percent of cases meet the target, automate those and route the rest.
+— A: Only if confidence tracks error. Otherwise the curve is flat.
+
+## Check
+
+Plot the risk-coverage curve on held-out data. Risk must fall as coverage drops; report the coverage at which risk meets the target.
+
+## Avoid
+
+Reporting "98% accuracy" for a selective model without its coverage. Any model reaches high accuracy by refusing almost everything, so accuracy means nothing without the share of inputs answered.

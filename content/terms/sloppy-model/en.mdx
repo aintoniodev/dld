@@ -1,0 +1,31 @@
+---
+short: A model with many parameters whose predictions depend on only a few combinations of them, the rest barely mattering.
+replaces:
+  - the parameters don't matter
+  - the coefficients jump around
+  - too many knobs
+---
+
+A sloppy model is a model with many parameters whose predictions depend strongly on a few combinations of them and barely on all the rest. Its sensitivities, measured by the eigenvalues of the Fisher information matrix (how sharply the fit worsens as the parameters move), are spread roughly evenly on a log scale across many orders of magnitude. The few stiff directions are pinned down by the data; along the many sloppy directions the parameters can drift by large factors while the predictions hardly change.
+
+The idea comes from systems biology and physics. Sethna, Transtrum and colleagues found the pattern across many models, from cell signalling networks to curve fits in physics, and described it geometrically: the set of all predictions a model can make looks like a long thin ribbon, wide in a few directions and very narrow in the rest. Sloppiness is the graded version of [[non-identifiability|non-identifiability]]: no direction is exactly flat, but many are flat enough that realistic data cannot measure them.
+
+It matters for two reasons. First, the individual parameters of a sloppy model are usually poorly determined even when its predictions are reliable, so reading meaning into one fitted value is risky. Second, it explains why simpler models often work as well: dropping or merging the sloppy directions loses little. A similar picture appears in [[deep-learning|deep learning]], where the loss of a trained [[neural-network|neural network]] is flat along most directions in parameter space and sharp along a few.
+
+## Intuition
+
+Working a mixing desk with forty sliders where only three really change the sound. You can push most of the others a long way and nobody in the room hears a difference.
+
+## Heard in the wild
+
+— A: The fitted coefficients jump around every retrain, but predictions barely move.
+— B: Classic sloppy model. A few stiff combinations matter and the rest are free.
+— A: Then we report the stiff combinations and stop arguing about single coefficients.
+
+## Check
+
+Compute the eigenvalues of the Fisher information, or of the loss's Hessian, at the fitted parameters. The model is sloppy if they spread roughly evenly over several orders of magnitude, with a few large and many tiny.
+
+## Avoid
+
+Reading "sloppy" as "badly built". Sloppiness describes how predictions depend on parameters, and many accurate, well-tested models have it.

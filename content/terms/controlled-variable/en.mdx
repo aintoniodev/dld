@@ -1,0 +1,33 @@
+---
+short: The quantity a control system keeps near a target value by varying its actions, cancelling out disturbances along the way.
+replaces:
+  - the settings are all over the place
+  - there's no rule in what they do
+  - what are they actually aiming for
+  - find what stays the same
+---
+
+A controlled variable is the quantity a control system holds near a reference value by adjusting what it does. A thermostat's controlled variable is the room temperature; the heater output it adjusts is the manipulated variable. When a disturbance pushes the controlled variable away, the actions change in the opposite direction, so the controlled variable stays steady while the actions vary widely.
+
+Perceptual control theory, developed by William Powers, applies the idea to people and animals: behaviour varies so that some perceived quantity stays put. Powers's 1978 paper describes the test for the controlled variable, which he called the test for the controlled quantity. You propose a candidate quantity, push it with disturbances, and compare how much it should vary if nothing resisted with how much it actually varies. A candidate that varies far less than expected, and loses that stability when the system can no longer sense it, is controlled.
+
+For modelling, this changes what you predict. When an agent's actions look noisy, or several settings give the same effect, the actions may suffer from [[non-identifiability|non-identifiability]], while the quantity they hold steady is stable and predictable. Predict the controlled variable and derive the actions from it. The test also guards against the opposite mistake: a quantity that only looks steady because nothing ever disturbed it.
+
+## Intuition
+
+Driving at a steady speed over hills. Your foot on the pedal moves all the time while the speedometer needle barely moves, and the needle is what you are really holding.
+
+## Heard in the wild
+
+— A: The exposure settings are all over the place between shoots. There's no rule to learn.
+— B: Maybe the rule lives in the output. Check whether subject brightness stays fixed while the settings move.
+— A: And if brightness drifts too?
+— B: Then it isn't the controlled variable. Try the next candidate.
+
+## Check
+
+Disturb a candidate quantity and compare the variance it would have with no resistance against its observed variance. Call it controlled only if it varies far less than expected and loses that stability when the system cannot sense it.
+
+## Avoid
+
+Confusing it with a "control variable" in an experiment. A control variable is something the experimenter holds fixed; a controlled variable is held steady by the system under study, through its own actions.

@@ -1,0 +1,33 @@
+---
+short: The best score any model can be expected to reach on a dataset, given how inconsistent the measured targets are themselves.
+replaces:
+  - we can't get the error any lower
+  - how good can this get
+  - is the model the problem or the data
+  - the labels are noisy
+---
+
+A noise ceiling is the highest score a model can be expected to reach, given the noise in the data it is scored against. If the same measurement, repeated, comes out different, no model can predict it better than the repeats predict each other. The ceiling is estimated from repeated measurements: the same stimulus recorded twice, the same item labelled by several annotators, or the same person doing the same task again.
+
+The term comes from neuroscience, where models of brain responses are compared with how consistent those responses are across trials or subjects. Nili and colleagues gave the usual pair of bounds in 2014. Comparing each subject with a group average that includes that subject gives an upper bound; leaving the subject out of the average gives a lower bound. In machine learning the same quantity appears as inter-annotator agreement or test-retest consistency, and it is close kin to [[bayes-error|Bayes error]], the error that even the perfect predictor makes.
+
+It tells you how much room is left. A model near the ceiling has little to gain from more capacity, while a large gap means some signal is still unexplained. Without a ceiling, a stuck metric could mean a weak model or noisy targets, and there is no way to tell which. A ceiling estimated from few repeats is itself noisy, so it should come with its uncertainty, and it describes the data rather than setting a reason to stop trying.
+
+## Intuition
+
+Grading weather forecasts against a thermometer that wobbles by two degrees. No forecaster can beat the wobble, and measuring the wobble tells you how close to perfect they already are.
+
+## Heard in the wild
+
+— A: We've been stuck at the same error for weeks. Is it the model?
+— B: Have the expert redo twenty items blind. If they disagree with themselves that much, we're at the noise ceiling.
+— A: And if they agree far better than our model does?
+— B: Then the gap is ours, and it's worth chasing.
+
+## Check
+
+Collect repeated measurements or annotations for a sample of items and compute how well the repeats predict each other. Report the model's score next to that ceiling, with its interval.
+
+## Avoid
+
+Calling the noise ceiling "the human baseline". A human baseline scores one person against the labels; the noise ceiling measures how consistent the labels are with themselves, and the two can differ widely.

@@ -1,0 +1,31 @@
+---
+short: Propiedad de un modelo en la que valores distintos de los parámetros dan la misma distribución de datos, y los datos no los distinguen.
+replaces:
+  - los parámetros salen distintos cada vez
+  - mismo resultado con ajustes distintos
+  - el modelo no aprende el objetivo
+---
+
+La non-identifiability (imposibilidad de recuperar los parámetros a partir de los datos) es la propiedad de un modelo en la que dos o más valores distintos de sus parámetros generan exactamente la misma distribución de datos observables. Al ajustar ese modelo, los datos no pueden elegir entre esos valores: la verosimilitud, que mide lo bien que unos parámetros explican los datos, es plana en alguna dirección, y la estimación cae en cualquier punto de ese tramo plano. El caso de manual es un modelo que solo usa el producto de dos parámetros: si duplicas uno y divides el otro entre dos, nada observable cambia.
+
+En estadística se distinguen dos tipos. La estructural nace de las propias ecuaciones del modelo y se mantiene aunque haya datos infinitos y sin ruido. La práctica aparece cuando el modelo es identificable en teoría, pero los datos disponibles son pocos o demasiado ruidosos para fijar un parámetro. Raue y sus coautores mostraron en 2009 que la verosimilitud perfil los separa: un perfil plano delata la estructural, y uno que sube por un lado y luego se estanca, la práctica. La idea está muy cerca del [[sloppy-model|sloppy model]], cuyas direcciones no son planas del todo, pero casi.
+
+Importa siempre que alguien interpreta los parámetros ajustados o los usa como objetivos de entrenamiento. Una [[neural-network|neural network]] entrenada para predecir parámetros no identificables persigue un objetivo que los datos no definen, aunque la salida que producen esos parámetros sí se pueda aprender. Las soluciones son predecir lo observable, restringir los parámetros o recoger datos que deshagan el empate.
+
+## Intuition
+
+Que te digan solo que dos números multiplicados dan doce y te pidan cuáles son. Valen tres y cuatro, y también dos y seis, y por mucho que repases la multiplicación no sale una pareja concreta.
+
+## Heard in the wild
+
+— A: El modelo falla un montón con los sliders de edición, pero las fotos editadas quedan bien. ¿Qué pasa?
+— B: Non-identifiability. Exposición y sombras se compensan, así que varios ajustes dan la misma imagen.
+— A: Pues puntuamos la imagen renderizada, no los sliders.
+
+## Check
+
+Ajusta el modelo desde varios puntos de partida. Si los ajustes alcanzan la misma verosimilitud con valores distintos de los parámetros, o el perfil de verosimilitud de un parámetro se queda plano, ese parámetro no es identificable.
+
+## Avoid
+
+Decir que un modelo «está mal» porque no se pueden recuperar sus parámetros. Un modelo no identificable puede predecir a la perfección; lo único indeterminado son los valores de algunos de sus parámetros.

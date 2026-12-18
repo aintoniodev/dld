@@ -1,0 +1,4 @@
+name: Usable information
+section: representations-embeddings
+papers: [a-theory-of-usable-information-under-computational-constraints]
+formula: 'I_{\mathcal{V}}(X \to Y) = H_{\mathcal{V}}(Y \mid \varnothing) - H_{\mathcal{V}}(Y \mid X)'

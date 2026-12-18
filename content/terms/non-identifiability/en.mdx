@@ -1,0 +1,31 @@
+---
+short: A property of a model where different parameter values produce the same distribution of data, so the data cannot tell them apart.
+replaces:
+  - the parameters change every run
+  - same output, different settings
+  - the model can't learn the target
+---
+
+Non-identifiability is the property of a model in which two or more different parameter values give exactly the same distribution of observable data. Fit such a model and the data cannot choose between those values: the likelihood, which scores how well parameters explain the data, is flat along some direction, and the estimate lands anywhere on that flat stretch. A textbook case is a model that only ever uses the product of two parameters; doubling one and halving the other changes nothing you can observe.
+
+Statisticians separate two kinds. Structural non-identifiability comes from the model's equations themselves and survives infinite, noise-free data. Practical non-identifiability appears when the model is identifiable in principle but the data at hand are too few or too noisy to pin a parameter down. Raue and colleagues showed in 2009 that the profile likelihood tells them apart: a flat profile signals the structural kind, a profile that rises on one side and then levels off signals the practical kind. The idea is close to a [[sloppy-model|sloppy model]], whose directions are not perfectly flat but nearly so.
+
+It matters whenever someone reads meaning into fitted parameters or uses them as training targets. A [[neural-network|neural network]] trained to predict non-identifiable parameters chases a target the data do not define, even when the output those parameters produce is perfectly learnable. The fixes are to predict the observable instead, constrain the parameters, or collect data that break the tie.
+
+## Intuition
+
+Being told only that two numbers multiply to twelve and being asked to name them. Three and four fit, so do two and six, and rechecking the product never singles out one pair.
+
+## Heard in the wild
+
+— A: The model predicts the editing sliders badly, yet the edited photos look right. What gives?
+— B: Non-identifiability. Exposure and shadows trade off, so several slider settings give the same image.
+— A: So we score the rendered image, not the sliders.
+
+## Check
+
+Fit the model from several starting points. If fits reach the same likelihood with different parameter values, or a parameter's profile likelihood stays flat, that parameter is not identifiable.
+
+## Avoid
+
+Calling a model "wrong" because its parameters cannot be recovered. A non-identifiable model can predict perfectly; only the values of some of its parameters are undetermined.

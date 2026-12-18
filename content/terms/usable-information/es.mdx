@@ -1,0 +1,32 @@
+---
+short: La información sobre un objetivo que una familia concreta de modelos logra sacar de una entrada, no la que simplemente está ahí.
+replaces:
+  - hay mucha información que no estamos recogiendo
+  - el modelo no aprovecha los datos
+  - añadir más señales
+  - la señal está ahí en algún sitio
+---
+
+La usable information (información que una familia de modelos puede aprovechar) mide cuánto ayuda una entrada a predecir un objetivo cuando el predictor tiene que salir de una familia fija de modelos, como los modelos lineales o las [[neural-network|neural networks]] de cierto tamaño. Xu y sus coautores la formalizaron en 2020 con el nombre de predictive V-information. Primero se toma el mejor modelo de la familia que solo conoce la distribución general del objetivo y se anota su log loss (pérdida logarítmica) esperada. Después se toma el mejor modelo de la familia que además ve la entrada. Lo que baja la pérdida es la usable information que la entrada aporta sobre el objetivo, para esa familia.
+
+La mutual information (cuánto reduce una variable la incertidumbre sobre otra) de Shannon cuenta todo lo que una entrada dice del objetivo, pueda o no descifrarlo un modelo real. Un mensaje cifrado contiene toda la mutual information sobre el texto original y, sin embargo, casi nada de usable information para un modelo que no sabe romper el cifrado. La usable information, además, puede crecer con cómputo: un buen extractor de características hace que una señal sea más fácil de usar, algo que la mutual information no permite. Como la familia está acotada, se puede estimar con datos finitos y con garantías, incluso en muchas dimensiones.
+
+Los artículos la usan para valorar características, conjuntos de datos y representaciones por lo que un modelo puede explotar, no por lo que hay en teoría. Ethayarajh y sus coautores la convirtieron en una medida, ejemplo a ejemplo, de la dificultad de un conjunto de datos. En la práctica justifica una ablación sencilla: se añade un bloque de señales de entrada y solo se queda si baja la pérdida con datos reservados.
+
+## Intuition
+
+Una carta escrita en un idioma que no sabes leer. Todas las palabras de la respuesta están en el papel, pero para ti no valen nada hasta que aprendas el idioma o encuentres a alguien que te la traduzca.
+
+## Heard in the wild
+
+— A: Las features de textura llevan un montón de información sobre el target. ¿Por qué no se mueve la loss de validación?
+— B: Que haya información no significa que sea usable information. Una cabeza lineal no la saca.
+— A: Pues probamos una cabeza más grande, y si la loss sigue igual, quitamos el bloque.
+
+## Check
+
+Añade las señales candidatas bloque a bloque y mide la pérdida con datos reservados usando la misma familia de modelos. Un bloque solo se queda si la pérdida baja en la mayoría de los grupos reservados.
+
+## Avoid
+
+Decir que «la entrada contiene la información, así que el modelo la aprenderá». La información que ningún modelo de la familia puede extraer no aporta nada; lo que cuenta es la que esa familia puede usar.

@@ -1,0 +1,33 @@
+---
+short: Solo publica una nueva puntuación del holdout si un envío supera al mejor por un margen fijo, para que mirarlo tanto no lo sobreajuste.
+replaces:
+  - no engañarnos con los resultados
+  - siempre evaluamos sobre los mismos datos
+  - la clasificación sale demasiado buena
+  - esta mejora es de verdad
+---
+
+El ladder mechanism (publicar solo mejoras que superen un margen) protege un holdout (conjunto de datos reservado para evaluar) que se consulta una y otra vez. Cada vez que se puntúa un modelo nuevo, compara la puntuación con la mejor publicada hasta entonces. Si la nueva es mejor por más de un margen fijo, la publica redondeada a ese margen y pasa a ser la mejor. Si no, repite la mejor anterior. Blum y Hardt lo presentaron en 2015 para las clasificaciones de las competiciones de machine learning.
+
+El peligro que combate es el adaptive overfitting (sobreajuste por elegir modelos mirando el mismo conjunto de prueba). Cada puntuación que ves filtra un poco de información sobre el holdout, y elegir el siguiente modelo según esas puntuaciones acaba ajustando el propio holdout, de modo que la cifra publicada sube por encima del rendimiento real. Como la ladder solo enseña mejoras con sentido, filtra mucho menos: su error solo crece con el logaritmo del número de envíos. Una versión sin parámetros fija el margen con una prueba de significación sobre la diferencia entre las pérdidas de los dos modelos. El reusable holdout de Dwork y sus coautores es una herramienta parecida con el mismo fin.
+
+Encaja en cualquier bucle que consulte una y otra vez el mismo conjunto de prueba, desde las clasificaciones públicas hasta una búsqueda automática que prueba cientos de ideas. El precio es que las mejoras reales pequeñas no se publican hasta que, sumadas, pasan el margen, y la elección final sigue mereciendo una comprobación con datos que no intervinieron en la selección.
+
+## Intuition
+
+Un concurso de salto de altura en el que el listón solo sube a escalones fijos. Superarlo por un pelo no cuenta, así que una racha de saltos con suerte no puede ir subiendo el récord poco a poco.
+
+## Heard in the wild
+
+— A: La búsqueda ha probado cuatrocientas variantes sobre el mismo set de validación y ha ganado 0,3.
+— B: ¿Pasando por una ladder con margen de 0,1 o con los scores a pelo?
+— A: A pelo.
+— B: Entonces parte de ese 0,3 es que te has ajustado al set de validación. Prueba la ganadora con datos nuevos.
+
+## Check
+
+Fija el margen antes del primer envío. Cuenta una mejora solo cuando se mueve la mejor puntuación publicada, y confirma una sola vez a la ganadora con datos que nunca se usaron para elegir.
+
+## Avoid
+
+Confundirlo con las «ladder networks», una arquitectura semisupervisada del mismo año. El ladder mechanism es una regla para publicar puntuaciones y no entrena nada.

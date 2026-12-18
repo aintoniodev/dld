@@ -1,0 +1,33 @@
+---
+short: Trains a model on the quality of the decisions made from its predictions, not on how close the predictions are to the truth.
+replaces:
+  - we're learning the knobs, not the result
+  - the metric we train on isn't the one we care about
+  - accurate predictions, bad outcomes
+  - optimise what actually comes out
+---
+
+Decision-focused learning trains a predictive model by the quality of the decision its predictions lead to. A common pipeline predicts unknown quantities, such as costs or demand, and passes them to an optimizer that picks an action. The usual two-stage approach fits the model for accuracy, for example squared error, and only then optimizes. Decision-focused learning measures the loss after the optimizer has acted instead, often as regret: how much worse the chosen action is than the best action under the true values.
+
+The hard part is the gradient. Many optimizers output discrete choices, so a small change in the predictions either changes nothing or flips the answer. Methods work around this by relaxing the problem to a continuous one and differentiating through its solution, by smoothing the optimizer, or by surrogate losses. Wilder and colleagues named the approach in 2019 for combinatorial problems. Elmachtoub and Grigas's "Smart Predict, then Optimize" gave the SPO+ surrogate loss for problems with linear objectives.
+
+It matters because prediction errors are not equally costly. A model can be accurate on average and still mislead the decision where it counts, or be wrong in ways the decision ignores. Surveys find the gain largest when the model is misspecified or data are scarce; with a well-specified model and plenty of data, two-stage training often does as well. The same idea applies whenever a fixed process turns predictions into an output: train on the error of the output, not on the error of the intermediate parameters.
+
+## Intuition
+
+Training a darts player by scoring where each dart lands, not by how textbook the throwing arm looks. A strange throw that hits the treble twenty beats a perfect-looking one that misses.
+
+## Heard in the wild
+
+— A: Parameter error dropped twenty percent and the final output got worse. How?
+— B: We fit the knobs, not the result. Some knobs barely matter; others the output amplifies.
+— A: So a decision-focused loss on the rendered output?
+— B: Yes, if we can get gradients through the renderer.
+
+## Check
+
+Compute the training loss on the outcome after the decision or downstream process runs. Compare it with a two-stage baseline trained for prediction accuracy, on the same held-out split.
+
+## Avoid
+
+Assuming decision-focused learning "always beats predict-then-optimize". When the model is well specified and data are plentiful, the two-stage approach is often as good and much cheaper to train.

@@ -1,0 +1,32 @@
+---
+short: Deja que un modelo se abstenga cuando duda e informa de su error solo sobre la parte de las entradas que acepta responder.
+replaces:
+  - el modelo todavía no es bastante bueno
+  - que solo conteste cuando esté seguro
+  - mejorar las métricas
+  - pasarle los casos difíciles a una persona
+---
+
+La selective prediction (predecir solo cuando hay confianza suficiente) acompaña a un modelo con una regla que decide, para cada entrada, si responde o se abstiene. La regla suele poner un umbral a una puntuación de confianza, como la probabilidad más alta del softmax (función que convierte puntuaciones en probabilidades) o el desacuerdo dentro de un ensemble (conjunto de modelos que votan). Dos números describen el resultado: la coverage (proporción de entradas que el modelo responde) y el selective risk (error sobre esa proporción). Bajar el umbral sube la coverage y, normalmente, también el riesgo.
+
+La idea viene de la reject option (opción de rechazo) de Chow, en los años cincuenta, y también se conoce como clasificación con rechazo o predicción con abstención. En 2017, Geifman y El-Yaniv mostraron cómo fijar el umbral de una [[neural-network|neural network]] profunda ya entrenada para que el riesgo quede por debajo de un objetivo con alta probabilidad; trabajos posteriores entrenan la regla junto con el modelo. El resumen habitual es la risk-coverage curve (curva de riesgo frente a cobertura) y el área bajo ella.
+
+Importa siempre que una respuesta equivocada cueste más que ninguna, desde el triaje médico hasta las herramientas automáticas que pasan los casos difíciles a una persona. Convierte «el modelo no es bastante bueno» en un compromiso que se puede medir: quizá el modelo ya cumple el objetivo en buena parte de las entradas. Todo depende de la puntuación de confianza. Si no sigue al error real, la curva sale plana y abstenerse no sirve de nada.
+
+## Intuition
+
+Un concursante que puede pasar en cualquier pregunta. Solo puntúan las que contesta, así que lo que vale es saber cuáles sabe de verdad.
+
+## Heard in the wild
+
+— A: El error global duplica el objetivo. ¿Lo sacamos igualmente?
+— B: Mira antes la curva risk-coverage. Si el sesenta por ciento cumple, automatiza eso y el resto que lo revise alguien.
+— A: Solo si la confianza sigue al error. Si no, la curva te sale plana.
+
+## Check
+
+Dibuja la curva de riesgo frente a cobertura con datos reservados. El riesgo debe bajar al reducir la cobertura; indica con qué cobertura se cumple el objetivo.
+
+## Avoid
+
+Presumir de «un 98 % de aciertos» en un modelo selectivo sin dar su coverage. Cualquier modelo acierta casi siempre si se niega a responder casi todo, así que la cifra no dice nada sin la proporción de entradas respondidas.
