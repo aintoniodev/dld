@@ -1,0 +1,25 @@
+---
+short: A depth cue where distant objects lose contrast and drift toward the background colour, so they read as farther away.
+replaces: ["looks flat", "everything is the same depth", "background blends in", "more depth in the scene"]
+---
+
+Aerial perspective is a depth cue in which objects far away look paler, bluer and lower in contrast than objects close by. Light travelling through air is scattered on the way, so distant hills and mountains fade toward the colour of the sky and lose detail. Painters have used the effect for centuries to give a flat scene depth, and interfaces can copy it by blending far elements toward the background.
+
+In a 3D view the cue works alongside stereo and motion cues. The renderer applies fog or depth-based fading to materials, or lowers contrast for elements farther from the camera. In a graph, nodes and edges behind the front layer can lose contrast or take on a tint of the page colour, so the front layer reads as the one being worked on. Unlike linear perspective alone, this cue still gives depth in a still image or to a viewer who cannot use stereo vision.
+
+Aerial perspective matters because a flat colour palette leaves depth ambiguous: nodes overlap on screen and the drawing reads as a tangle. Fading distant elements separates the layers without adding another colour or label. Keep contrast on labels and important nodes, pair the cue with [[semantic-depth-of-field|semantic depth of field]] if focus should follow importance rather than distance, and treat it as a supporting cue next to [[pop-out|pop-out]].
+
+## Intuition
+
+Driving through the hills. The ridge beside the road is sharp and dark, while the ridge across the valley is pale blue and almost part of the sky.
+
+## Heard in the wild
+
+— A: The graph looks like a wall of dots. I can't tell which nodes are near the camera.
+— B: Use aerial perspective: fade the back layers toward the page colour and keep the front layer dark.
+— A: Won't the labels wash out?
+— B: Only fade the nodes and edges, never the labels, and check it in grey-scale.
+
+## Check
+
+In grey-scale, compare nodes at the front, middle and back of the graph. Contrast must fall with distance and back-layer nodes must stay distinguishable from the background, without dimming any label below readable contrast.

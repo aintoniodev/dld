@@ -1,0 +1,25 @@
+---
+short: Mostrar detalle de un elemento enfocado mientras el contexto que lo rodea sigue visible pero atenuado.
+replaces: ["animaciones con hover en neuronas", "resaltar sin perder el contexto", "lo demás se apaga", "que se vea el detalle y el conjunto"]
+---
+
+Focus+context (foco más contexto) es una técnica de interfaz que muestra un elemento con detalle mientras mantiene visible la estructura que lo rodea, normalmente con el contexto atenuado en vez de oculto o sustituido. En una vista focus+context de un grafo, pasar el ratón por un nodo puede mostrar su etiqueta y sus vecinos directos mientras todo lo que no está relacionado se apaga o se difumina. Quien mira lee el detalle y su lugar en el conjunto sin cambiar de pantalla ni perder la orientación.
+
+Cockburn, Karlson y Bederson distinguen focus+context de otras dos estrategias para meter un espacio de información grande en una pantalla: overview+detail, que enseña un mapa pequeño junto a una vista detallada más grande, y el zoom, que sustituye la vista por otra más cercana. Focus+context cambia algo de legibilidad por continuidad, porque todo el conjunto permanece en pantalla a la vez. Ese intercambio funciona cuando el contexto ayuda a interpretar el elemento enfocado y falla cuando todo se encoge para caber.
+
+Focus+context importa porque mirar el detalle suele destruir el contexto. Está detrás de las vistas con lente y de ojo de pez, de la ampliación semántica y del resaltado de interfaz que apaga lo que no viene al caso y promueve el elemento bajo el cursor. Combínalo con una [[redundant-encoding|redundant encoding]] y con una [[semantic-depth-of-field|semantic depth of field]] para que el foco sobreviva al daltonismo y el desenfoque no alcance al texto.
+
+## Intuition
+
+Leer un mapa extendido en la mesa con una lupa sobre una calle. La calle llena la lupa y el resto del país sigue a la vista alrededor.
+
+## Heard in the wild
+
+— A: Al pasar el ratón, la tarjeta de detalle tapa todo el vecindario.
+— B: Eso es overview+detail, no focus+context. Deja los vecinos en pantalla y apaga el resto.
+— A: Vale, y que las etiquetas sigan nítidas mientras se apagan las aristas.
+— B: Sí, y comprueba que el diseño no se recoloca al pasar el ratón.
+
+## Check
+
+Pasa el cursor por un nodo de un grafo denso: su etiqueta y las de sus vecinos deben seguir legibles, los nodos ajenos se ven pero más apagados y el diseño no puede recomponerse. Compruébalo a ojo y en escala de grises.

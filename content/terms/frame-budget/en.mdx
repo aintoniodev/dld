@@ -1,0 +1,25 @@
+---
+short: The time available to produce each frame so motion stays smooth, about 16 ms at 60 Hz and 8 ms at 120 Hz.
+replaces: ["runs at 20 fps", "laggy hover", "jank", "frame skips"]
+---
+
+A frame budget is the amount of time a browser or application has to produce one frame before the next one is due. At 60 frames per second a new frame is shown every 16.7 milliseconds, and at 120 hertz every 8.3 milliseconds. Browsers spend part of that interval painting and compositing, so a common guideline leaves the page around 10 milliseconds at 60 Hz and less on high-refresh displays.
+
+The budget covers everything that happens between frames: input handling, scripting, style, layout, paint and any WebGL or canvas work. A graph that runs fast when static can blow the budget on hover if each pointer event scans every node, rebuilds materials or allocates objects. Rendering many neurons as instanced meshes, animating transforms and opacity instead of layout, and updating only what changed keep the frame inside its budget.
+
+Frame budgets matter because people perceive uneven frame times as stutter even when the average frame rate looks acceptable. They are the performance side of any smooth interaction, alongside [[response-time-limits|response time limits]] for the first response and [[frame-rate-independent-damping|frame-rate independent damping]] for the timing of the motion. Measure real frames on real hardware, not in a headless software renderer.
+
+## Intuition
+
+A juggler keeping three balls in the air. Each ball needs its own throw before the next arrives; miss the window once and the whole rhythm breaks.
+
+## Heard in the wild
+
+— A: The hover tween looks smooth in the demo, but the graph drops to 25 fps in the full page.
+— B: Then the tween is not the issue. You are blowing the frame budget in the raycast or in uploading new materials every frame.
+— A: So instance the nodes and update only the hovered one?
+— B: Yes, and profile a real 60 fps trace before you touch the easing again.
+
+## Check
+
+Record a drag and a continuous hover over 10 seconds at 60 frames per second. The p95 frame time must stay under 16.7 ms, with no long task above 50 ms.

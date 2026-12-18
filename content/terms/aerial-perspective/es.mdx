@@ -1,0 +1,25 @@
+---
+short: Señal de profundidad por la que los objetos lejanos pierden contraste y tienden al color del fondo, así que se ven más lejos.
+replaces: ["más trabajada", "a nivel visual", "se ve plano", "todo está a la misma profundidad"]
+---
+
+La aerial perspective (perspectiva aérea) es una señal de profundidad por la que los objetos lejanos se ven más pálidos, más azulados y con menos contraste que los cercanos. La luz que viaja por el aire se dispersa por el camino, así que las colinas y montañas lejanas se funden con el color del cielo y pierden detalle. Los pintores llevan siglos usando el efecto para dar profundidad a una escena plana, y las interfaces pueden imitarlo mezclando los elementos lejanos con el fondo.
+
+En una vista 3D la señal actúa junto a las pistas de estereoscopía y movimiento. El renderizador aplica niebla o un desvanecido según la profundidad de los materiales, o baja el contraste de los elementos más alejados de la cámara. En un grafo, los nodos y las aristas que quedan detrás del primer plano pueden perder contraste o teñirse del color de la página, de modo que el primer plano se lee como la capa en la que se trabaja. A diferencia de la perspectiva lineal a secas, esta señal da profundidad incluso en una imagen fija o a quien no puede usar la visión estereoscópica.
+
+La aerial perspective importa porque una paleta plana deja la profundidad ambigua: los nodos se solapan en pantalla y el dibujo se lee como un enredo. Apagar los elementos lejanos separa las capas sin añadir otro color ni otra etiqueta. Mantén el contraste en las etiquetas y en los nodos importantes, combina la señal con una [[semantic-depth-of-field|semantic depth of field]] si el foco debe seguir la importancia y no la distancia, y trátala como señal de apoyo junto al [[pop-out|pop-out]].
+
+## Intuition
+
+Conducir entre colinas. La ladera junto a la carretera se ve nítida y oscura, mientras que la ladera al otro lado del valle es de un azul pálido y casi forma parte del cielo.
+
+## Heard in the wild
+
+— A: El grafo parece una pared de puntos. No sé qué nodos están cerca de la cámara.
+— B: Usa aerial perspective: apaga las capas del fondo hacia el color de la página y deja oscura la capa delantera.
+— A: ¿No se van a lavar las etiquetas?
+— B: Apaga solo nodos y aristas, nunca las etiquetas, y míralo en escala de grises.
+
+## Check
+
+En escala de grises, compara nodos del frente, del medio y del fondo del grafo. El contraste debe bajar con la distancia y los nodos del fondo deben seguir distinguiéndose del fondo de la página, sin bajar ninguna etiqueta por debajo de un contraste legible.

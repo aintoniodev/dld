@@ -1,0 +1,25 @@
+---
+short: A spring and damper tuned to reach its target as fast as possible without overshooting or bouncing.
+replaces: ["hover feels bouncy", "overshoots", "springy hover", "smooth hover motion"]
+---
+
+A critically damped spring is a mass-spring-damper system whose damping ratio equals one: it returns to its target as quickly as the spring allows without overshooting or oscillating. In a simulated interface, a value such as node scale, camera distance or a hover ring is pulled toward a target with a force and carries velocity from frame to frame. With less damping the element overshoots and bounces; with more it creeps toward the target slowly. At the boundary of no overshoot, the motion settles cleanly.
+
+Animation and game code use critically damped springs when a change should feel physical but calm. Unity's SmoothDamp, for example, provides a method that moves a vector toward a goal with a spring-like damper that does not overshoot. The stiffness and damping set the spring's natural frequency and how long it takes to settle, while the elapsed time of each frame drives the integration, linking it to [[frame-rate-independent-damping|frame-rate independent damping]].
+
+Critically damped springs matter because they give a single tunable smoothness without the wobble of playful bounces, which suits reading tools and interfaces where oscillation distracts. Use one for camera easing, a node's scale as it responds to hover, or the expansion of a focus indicator. Then check that the motion settles inside a sensible [[response-time-limits|response time limits]] budget rather than drifting for a second.
+
+## Intuition
+
+Closing a door with a hydraulic closer adjusted just right. It swings shut firmly and stops at the frame, with no bounce and no slow crawl.
+
+## Heard in the wild
+
+— A: The camera keeps bouncing around the selected node.
+— B: Your spring is under-damped. Raise the damping to critical so it lands without overshoot.
+— A: Too much damping makes it feel like syrup.
+— B: Then tune stiffness too, and time the settle.
+
+## Check
+
+Record a hover scale change driven by the spring: the peak must not pass the target by more than 1%, and values must stay within 2% of the target for the last 100 ms.

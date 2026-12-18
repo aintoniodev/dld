@@ -1,0 +1,25 @@
+---
+short: Regla perceptiva por la que los elementos que se mueven o cambian juntos se ven como un solo grupo.
+replaces: ["animaciones con hover en neuronas", "todo se mueve a la vez", "las aristas no acompañan", "se ve inconexo"]
+---
+
+La common fate (destino común) es un principio gestáltico de agrupación: los elementos que se mueven juntos, o cambian en la misma dirección al mismo tiempo, se perciben como pertenecientes a un mismo grupo. Max Wertheimer lo describió en 1923 entre los principios que organizan la percepción. Un puñado de puntos que derivan en una dirección se lee como un solo objeto, mientras que puntos que derivan en direcciones distintas se leen como grupos separados, aunque su separación y su color sean idénticos.
+
+La agrupación funciona por el movimiento, no por el aspecto. En la investigación sobre percepción es una de las formas más fuertes de unir partes en un todo, junto a la proximidad, la semejanza y la buena continuación. El movimiento también lleva la agrupación a las interfaces: una etiqueta que aparece con su nodo, un anillo que crece con el elemento seleccionado y unas aristas que se encienden a la vez que el nodo bajo el cursor se leen como partes de una sola cosa. Si cada parte se anima con un ritmo distinto o sin [[frame-rate-independent-damping|frame-rate independent damping]], el grupo se descompone.
+
+La common fate importa porque la animación puede explicar estructura sin palabras. En una vista de red, un nodo con el cursor encima y sus vecinos pueden compartir un pulso breve o un fundido que hace que el conjunto se lea como una unidad. Si se usa junto a una señal estática como una [[redundant-encoding|redundant encoding]] o un [[pop-out|pop-out]], sigue funcionando cuando el color solo no se distingue. Mantén la agrupación breve y respeta el movimiento reducido, donde la agrupación debe sobrevivir sin movimiento.
+
+## Intuition
+
+Una bandada de estorninos girando en el cielo. Ves la forma de una bandada, no doscientos pájaros, porque giran a la vez.
+
+## Heard in the wild
+
+— A: El nodo con el cursor encima se anima, pero sus aristas aparecen y desaparecen de golpe.
+— B: Entonces no se ven como una sola cosa. Dales el mismo ritmo para que la common fate los agrupe.
+— A: ¿Y los nodos vecinos también?
+— B: Un poco más tarde, como si siguieran al que manda.
+
+## Check
+
+Mira la respuesta al pasar el ratón en escala de grises y con las etiquetas ocultas: el nodo con el cursor, sus aristas directas y sus vecinos deben moverse o fundirse visiblemente como un solo grupo. Después desactiva el movimiento y comprueba que una señal estática sigue identificando el mismo grupo.

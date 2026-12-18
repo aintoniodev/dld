@@ -1,0 +1,25 @@
+---
+short: Suavizado que converge a la misma velocidad sea cual sea la tasa de fotogramas, escalando cada paso con el tiempo transcurrido.
+replaces: ["se ve más smooth", "animaciones con hover en neuronas", "el hover va a saltos", "más fluido"]
+---
+
+La frame-rate independent damping (amortiguación independiente de la tasa de fotogramas) es cualquier método de suavizado cuyo movimiento llega al objetivo en el mismo tiempo real tanto si la pantalla va a 30, 60 o 144 fotogramas por segundo. Una actualización ingenua mueve una fracción de la distancia que queda en cada fotograma, así que una pantalla más rápida da pasos más pequeños y termina antes. La amortiguación sustituye esa fracción fija por un factor derivado del tiempo transcurrido: en el suavizado exponencial, el valor nuevo se acerca al objetivo en uno menos e elevado a menos dt partido por una constante de tiempo. Duplicar la tasa de fotogramas divide por dos cada paso, pero duplica el número de pasos, y la decadencia visible queda igual.
+
+La idea pertenece a la animación y al trabajo de interfaces, donde mantiene coherentes la escala al pasar el ratón, el fundido de un resaltado o el movimiento de cámara entre dispositivos. La constante de tiempo marca el tacto: un valor pequeño, como 0,1 a 0,2 segundos, responde deprisa, mientras que uno mayor se desliza. Si el movimiento debe acelerar y asentarse como un sistema físico, se integra con el tiempo transcurrido un muelle con ratio de amortiguación, como un [[critically-damped-spring|critically damped spring]].
+
+La frame-rate independent damping importa porque la tasa de fotogramas varía en la práctica: un grafo denso puede bajar de 60 fotogramas por segundo y un monitor de alta frecuencia va más rápido. Sin ella, la misma interfaz se siente lenta en una máquina y brusca en otra. La primera respuesta debe caber igualmente en los [[response-time-limits|response time limits]], y el coste entra en el [[frame-budget|frame budget]].
+
+## Intuition
+
+Ir en bici con marchas. Pedalear el doble de rápido en un desarrollo más corto recorre el mismo camino en el mismo tiempo, y llegas cuando llegabas.
+
+## Heard in the wild
+
+— A: El brillo al pasar el ratón salta en el monitor de 144 Hz, pero en el portátil de la oficina va lento.
+— B: Estás aplicando un paso fijo por fotograma. Pásalo a frame-rate independent damping con el tiempo transcurrido.
+— A: ¿Con la misma constante de tiempo en los dos?
+— B: La misma. Y compáralo a 30 y a 144 fps.
+
+## Check
+
+Graba la respuesta al pasar el ratón a 30, 60 y 144 fps. El tiempo hasta el 90 % del cambio debe coincidir dentro de un fotograma y no puede haber un salto en el primer fotograma.
