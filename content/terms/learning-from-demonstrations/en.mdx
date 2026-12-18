@@ -1,0 +1,28 @@
+---
+short: Learns a policy, a rule from situations to actions, from examples of a teacher doing the task rather than from rewards alone.
+replaces: ["learn how they do it", "copy the expert's decisions", "not just the final result", "learn from their history"]
+---
+
+Learning from demonstrations derives a policy, a rule that maps each situation to an action, from examples of a teacher doing the task. The input is a set of demonstrations: sequences of the states the teacher saw and the actions the teacher took. The output is a policy that should act as the teacher would, including in situations the demonstrations did not cover.
+
+Argall and colleagues' 2009 survey of robot learning from demonstration organizes the field by who demonstrates, how the examples are recorded, from remote-controlling a robot to watching a person, and how the policy is derived. It names three routes. The first learns a direct mapping from states to actions, now usually called behaviour cloning. The second learns a model of how the world responds to actions and plans with it. The third infers the goal the teacher seems to pursue and then optimizes for it, an approach known as inverse reinforcement learning. The field also goes by imitation learning and programming by demonstration.
+
+The key distinction is between copying outcomes and copying decisions. A model trained only on final results learns what the teacher produced; a policy learned from demonstrations also learns which action was taken in which state. The classic failure is compounding error: a cloned policy that drifts slightly away from the demonstrated states meets situations it never saw, and its mistakes grow. Interactive methods such as DAgger reduce this by asking the teacher to label the states the learner actually reaches.
+
+## Intuition
+
+Learning to cook by watching a chef work through each step, not by tasting the finished plates. You copy the moves, but if you burn the onions, the chef never showed you how to rescue them.
+
+## Heard in the wild
+
+— A: We only fit the final results. Could we use the step-by-step history too?
+— B: That's learning from demonstrations: you get the decisions, not just the outcomes.
+— A: With the usual catch. Once the policy drifts off the demonstrated path, errors pile up.
+
+## Check
+
+Run the learned policy from states the teacher never visited and compare its actions with the teacher's labels there. Report success over complete tasks, not only per-step action accuracy on the demonstrations.
+
+## Avoid
+
+Using "learning from demonstrations" and "behaviour cloning" as synonyms. Cloning is one route; others learn a model of the world or infer the teacher's goal.

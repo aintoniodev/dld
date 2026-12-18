@@ -1,0 +1,24 @@
+---
+short: Hace un contraste por permutaciones barajando solo dentro de bloques anidados, para que cada barajado respete las dependencias.
+replaces: ["barajar solo dentro de la sesión", "¿el p-valor es de verdad?", "las medidas repetidas rompen el test", "una línea base aleatoria justa"]
+---
+
+La multi-level block permutation (barajado restringido a bloques anidados) permite hacer contrastes por permutaciones cuando las observaciones no se pueden intercambiar libremente. Un contraste por permutaciones construye la distribución de un estadístico bajo la hipótesis nula barajando los datos muchas veces y recalculando el estadístico tras cada barajado. Eso solo funciona si cada barajado produce un conjunto de datos que podría haberse dado bajo la hipótesis nula. Las medidas repetidas de una persona, o los hermanos de una misma familia, lo impiden, porque intercambiar observaciones cualesquiera mezcla unidades dependientes e independientes.
+
+Winkler y sus coautores propusieron el esquema en 2015 para la neuroimagen. Las observaciones se agrupan en exchangeability blocks (bloques dentro de los que se puede barajar), y los bloques pueden anidarse dentro de otros mayores y formar un árbol. En cada nivel, un bloque permite uno de dos movimientos: barajar dentro del bloque, de modo que sus miembros se intercambian entre sí, o barajar bloques enteros, de modo que bloques con la misma forma cambian de posición. Cada permutación que extrae el contraste respeta el árbol completo, y el método también puede cambiar signos en lugar de barajar, o además de hacerlo.
+
+El esquema importa siempre que los datos tengan estructura anidada: sesiones dentro de sujetos, sujetos dentro de familias, ejemplos dentro de eventos. Mantiene la tasa de falsos positivos en su nivel nominal sin modelar explícitamente la dependencia. La misma restricción del barajado a unidades comparables está detrás de la [[conditional-permutation-importance|conditional permutation importance]], que baraja una variable solo entre ejemplos parecidos para medir cuánto depende de ella un modelo.
+
+## Intuition
+
+Recolocar a los invitados de una boda en la que cada familia conserva su mesa. Los invitados pueden cambiarse de silla dentro de su mesa, y las mesas del mismo tamaño pueden cambiarse de sitio, pero nadie acaba en la mesa de unos desconocidos.
+
+## Heard in the wild
+
+— A: Me sale un p-valor minúsculo, pero cada sujeto hizo veinte ensayos.
+— B: Entonces al barajar libremente mezclas ensayos de sujetos distintos. Permuta dentro de cada sujeto.
+— A: Con los bloques el p-valor sube a 0,08. Al final no es significativo.
+
+## Check
+
+Escribe el árbol de bloques antes del contraste y comprueba en el código que cada permutación extraída mantiene cada observación dentro de su bloque permitido. Con datos simulados bajo la hipótesis nula, la tasa de rechazo al 5 % debe quedarse cerca del 5 %.

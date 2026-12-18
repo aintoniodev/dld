@@ -1,0 +1,28 @@
+---
+short: A colour lookup table blended for each image from a few learned tables, with weights a small network predicts from that image.
+replaces: ["a different look for each photo", "learn the colour grade", "content-aware colour", "fast per-image correction"]
+---
+
+An image-adaptive 3D LUT is a colour transform built separately for each image. A 3D lookup table, or LUT, is a cube of colours: for each input red, green and blue triple it stores an output colour, and colours between the stored points are interpolated. An ordinary LUT is fixed, so every image gets the same grade. In the image-adaptive version, a small convolutional [[neural-network|neural network]] looks at a downsampled copy of the photo and predicts one weight for each of a handful of learned basis LUTs. Their weighted sum is that image's LUT, which is then applied to the full-resolution photo.
+
+Zeng and colleagues introduced it in 2020 for photo enhancement. The network and the basis tables are trained together, end to end, on pairs of original and expert-retouched images. Because the network sees only a thumbnail and applying a LUT is a cheap lookup per pixel, the method stays fast at any resolution. Later work adds spatial awareness or finer cubes.
+
+The limit is built in. A LUT maps a given colour the same way everywhere in the image, so it cannot brighten one face while leaving the same colour elsewhere unchanged. Unlike [[inverse-rendering|inverse rendering]], it models the colour change directly and says nothing about the lighting or materials behind it. A learned cube also does not translate by itself into the sliders of an editing program; turning it into editable settings is a separate fitting step.
+
+## Intuition
+
+A barista who glances at each customer and blends a few house syrups in different amounts for each cup. The syrups never change, only the mix, and it flavours the whole cup evenly.
+
+## Heard in the wild
+
+— A: The adaptive LUT matches the retoucher's colours well. Can we export it as editor settings?
+— B: Not directly. A 3D LUT is a cube of colours, not slider values.
+— A: Then we ship the cube, or fit sliders to it afterwards.
+
+## Check
+
+Apply each predicted LUT to held-out images and measure colour error against the reference edits; it must beat the best single fixed LUT. Also confirm that two pixels with the same input colour always get the same output colour.
+
+## Avoid
+
+Calling it "a per-pixel enhancement network". It predicts one global colour mapping per image, so the same input colour gets the same output everywhere in that image.

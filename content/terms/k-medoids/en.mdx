@@ -1,0 +1,28 @@
+---
+short: Splits data into k clusters, each represented by one of its real members, chosen to minimize the total distance to the others.
+replaces: ["with what we already have", "generate better alternatives", "a few representative options", "real examples, not averages"]
+---
+
+k-medoids groups a dataset into k clusters and represents each cluster by a medoid: the member whose total distance to the others in its cluster is smallest. It takes the data, a number k and any measure of dissimilarity between pairs of points. It returns k real data points as representatives and assigns every other point to its nearest one. The objective is the sum, over all points, of the distance to the closest representative.
+
+The standard algorithm is Partitioning Around Medoids, or PAM, from Kaufman and Rousseeuw's 1990 book. A build phase picks k starting medoids greedily; a swap phase then tries exchanging each medoid with a non-medoid and keeps any swap that lowers the total distance. Its better-known cousin, k-means, puts each centre at the average of its points, which needs a space where averages make sense and lets outliers drag the centre around. k-medoids needs only pairwise distances and resists outliers better. PAM costs more compute, so large datasets use sampling variants such as CLARA.
+
+Papers reach for it when an average would be meaningless or invalid: the mean of several sequences, recipes or configurations may not be a valid object at all. Because every representative is an observed example, the result can be inspected, reused and run as it is. The distance decides what "similar" means, so measuring it on what each object does, rather than on its raw settings, often changes the clusters.
+
+## Intuition
+
+Choosing a few houses in a village as meeting points so that everyone walks as little as possible. The meeting points are real front doors, never a spot in the middle of a field.
+
+## Heard in the wild
+
+— A: Averaging the configs in each cluster gives settings nobody ever used.
+— B: Switch to k-medoids. Each representative is a real past config.
+— A: And cluster on the output each one produces, not on the raw parameter values.
+
+## Check
+
+Every representative must be an actual member of the dataset, verifiable by lookup. Report the total distance from points to their medoids, and confirm that no single swap between a medoid and a non-medoid lowers it.
+
+## Avoid
+
+Calling k-medoids "k-means with a different distance". Its centres must be data points, and it minimizes plain distances rather than squared distances to a mean.

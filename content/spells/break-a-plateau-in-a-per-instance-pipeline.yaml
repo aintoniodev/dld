@@ -1,0 +1,8 @@
+name: Break a plateau in a per-instance pipeline
+problem:
+  en: A pipeline picks a correction for each instance to imitate an expert's past choices, and its error has stopped falling. Find which signal actually matters, choose a recipe per instance, and prove the gain on groups it never saw, without leaking across them.
+  es: Un pipeline elige una corrección para cada instancia imitando las decisiones pasadas de un experto, y su error ha dejado de bajar. Hay que averiguar qué señal importa de verdad, elegir una receta por instancia y demostrar la mejora en grupos que nunca vio, sin filtrar información entre ellos.
+vague: ["no sabe qué más optimizar", "con lo que tenemos", "eventos no vistos"]
+terms: [conditional-permutation-importance, k-medoids, virtual-best-solver, cost-sensitive-pairwise-ranking, nested-cross-validation, leave-one-group-out-cross-validation]
+alsoConsidered: [inverse-rendering, image-adaptive-3d-lut, partial-pooling, learning-from-demonstrations]
+cast: 2026-12-18

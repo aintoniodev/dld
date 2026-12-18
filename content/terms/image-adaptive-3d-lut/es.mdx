@@ -1,0 +1,28 @@
+---
+short: Una LUT (tabla de colores) que se mezcla para cada imagen a partir de unas pocas tablas aprendidas, con pesos que predice una red pequeña.
+replaces: ["un look distinto para cada foto", "aprender el etalonaje", "color que depende del contenido", "corrección rápida foto a foto"]
+---
+
+Una image-adaptive 3D LUT (tabla de color que se adapta a cada imagen) es una transformación de color construida aparte para cada imagen. Una 3D LUT es un cubo de colores: para cada terna de rojo, verde y azul de entrada guarda un color de salida, y los colores que caen entre los puntos guardados se interpolan. Una LUT corriente es fija, así que todas las imágenes reciben el mismo etalonaje. En la versión adaptativa, una pequeña [[neural-network|neural network]] convolucional mira una copia reducida de la foto y predice un peso para cada una de unas pocas LUT base aprendidas. Su suma ponderada es la LUT de esa imagen, que después se aplica a la foto a resolución completa.
+
+Zeng y sus coautores la presentaron en 2020 para mejorar fotos. La red y las tablas base se entrenan juntas, de principio a fin, con pares de imágenes originales y retocadas por expertos. Como la red solo ve una miniatura y aplicar una LUT es una consulta barata por píxel, el método sigue siendo rápido a cualquier resolución. Trabajos posteriores añaden información espacial o cubos más finos.
+
+El límite viene de serie. Una LUT transforma un color dado igual en toda la imagen, así que no puede aclarar una cara y dejar intacto el mismo color en otro sitio. A diferencia del [[inverse-rendering|inverse rendering]], modela el cambio de color directamente y no dice nada de la luz ni de los materiales que hay detrás. Un cubo aprendido tampoco se traduce solo en los controles de un programa de edición; convertirlo en ajustes editables es un paso de ajuste aparte.
+
+## Intuition
+
+Un camarero que echa un vistazo a cada cliente y mezcla unos cuantos siropes de la casa en proporciones distintas para cada café. Los siropes no cambian, solo la mezcla, y endulza todo el vaso por igual.
+
+## Heard in the wild
+
+— A: La LUT adaptativa clava los colores del retocador. ¿La exportamos como ajustes del editor?
+— B: Tal cual no. Una 3D LUT es un cubo de colores, no valores de sliders.
+— A: Pues o entregamos el cubo o le ajustamos sliders después.
+
+## Check
+
+Aplica cada LUT predicha a imágenes reservadas y mide el error de color frente a las ediciones de referencia; debe superar a la mejor LUT fija. Comprueba también que dos píxeles con el mismo color de entrada reciben siempre el mismo color de salida.
+
+## Avoid
+
+Llamarla «una red de mejora píxel a píxel». Predice una única transformación de color global por imagen, así que el mismo color de entrada sale igual en toda esa imagen.
