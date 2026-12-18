@@ -1,0 +1,16 @@
+name: Declutter an app whose side games bury its core loop
+problem:
+  en: A mobile companion app for a yearly bar-crawl race has grown many side games that bury its core loop of checking in at each stop, seeing the map and the other participants and posting photos, and each side game is wordy or hard to follow.
+  es: Una app de acompañamiento para una carrera anual de bares ha ido sumando juegos secundarios que entierran su core loop (fichar en cada parada, ver el mapa y a los demás participantes y subir fotos), y cada uno de esos juegos tiene demasiado texto o cuesta entenderlo.
+vague:
+  - "limpiar un poco la app"
+  - "se pierde el objetivo principal"
+  - "no se entiende bien"
+  - "lo pondría más claro tipo estadística y no tanto texto"
+  - "tiene muchísimo texto, imáginate 60 [tarjetas de retirada]"
+  - "no tendría que ser algo seleccionable"
+  - "lo refrasearía a logros o algo así, y los pondría más claro"
+  - "es confusa"
+  - "tendría que ser algo más sencillo tipo apuestas"
+terms: [core-loop, kano-model, visual-information-seeking-mantra, glanceability, parimutuel-betting, achievement-design, derived-state, plain-language, progressive-disclosure, five-second-test]
+cast: 2026-12-18
