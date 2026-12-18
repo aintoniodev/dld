@@ -1,5 +1,9 @@
 ---
 short: Repeatedly nudges a model's parameters a small step against the gradient of the loss, so the loss goes down.
+replaces:
+  - the model doesn't learn
+  - the loss won't go down
+  - make it train better
 ---
 
 Gradient descent trains a model by adjusting its parameters again and again so that the [[loss-function|loss]] gets smaller. At each step it computes the gradient: for every parameter, how much the loss would change if that parameter moved a little. It then moves each parameter a small step in the opposite direction, which is the direction in which the loss falls fastest. The [[learning-rate|learning rate]] sets the size of that step.
@@ -16,6 +20,10 @@ Walking down a foggy hill by feeling which way the ground slopes under your feet
 
 — A: Why is the loss bouncing around so much?
 — B: Learning rate's too high. Gradient descent keeps overshooting the valley.
+
+## Check
+
+Plot the loss at every step; it should fall, and if it bounces or climbs, halve the learning rate and run it again.
 
 ## Avoid
 

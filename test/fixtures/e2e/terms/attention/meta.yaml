@@ -1,4 +1,7 @@
 name: Attention
 section: attention-transformers
 papers: [attention-is-all-you-need]
+sources:
+  - title: The Illustrated Transformer
+    url: https://jalammar.github.io/illustrated-transformer/
 formula: '\mathrm{Attention}(Q, K, V) = \mathrm{softmax}\!\left(\frac{Q K^\top}{\sqrt{d}}\right) V'

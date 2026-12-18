@@ -38,7 +38,9 @@ describe("a valid content directory", () => {
       definition: "Attention scores inputs and mixes them using [[softmax]] weights.",
       intuition: "Like skimming a page for the words that matter.",
       heardInTheWild: "— A: Is attention the bottleneck here?\n— B: Sure.",
+      check: "Shuffle the inputs; the output must change.",
       avoid: undefined,
+      replaces: [],
     });
     expect(attention.content.es.short).toBe(
       "Pondera cada entrada según su relevancia para la actual.",
@@ -47,6 +49,11 @@ describe("a valid content directory", () => {
     const dropout = d.terms[1]!;
     expect(dropout.formula).toBeUndefined();
     expect(dropout.papers).toEqual([]);
+    expect(dropout.sources).toEqual([]);
+    expect(d.terms[0]!.sources).toEqual([
+      { title: "Softmax function", url: "https://en.wikipedia.org/wiki/Softmax_function" },
+      { title: "PyTorch documentation, torch.nn.Softmax", url: "https://docs.pytorch.org/docs/stable/generated/torch.nn.Softmax.html" },
+    ]);
     expect(dropout.content.en.avoid).toBe('Calling it "dropout regularisation layer".');
   });
 
@@ -221,6 +228,39 @@ describe("an invalid content directory", () => {
       edit("terms/softmax/meta.yaml", (t) => t.replace("attention-is-all-you-need", "bert")),
     );
     expect(errors).toEqual([{ file: "terms/softmax/meta.yaml", message: 'Unknown Paper "bert"' }]);
+  });
+
+  it("reports sources that are not a list of entries", async () => {
+    const meta = "terms/dropout/meta.yaml";
+    expect(await errorsAfter(() => edit(meta, (t) => `${t}sources: https://example.org\n`))).toEqual([
+      { file: meta, message: "sources must be a list of entries with a title and a url" },
+    ]);
+  });
+
+  it("reports a source with no title, no url or a url that is not http(s)", async () => {
+    const meta = "terms/dropout/meta.yaml";
+    const errors = await errorsAfter(() =>
+      edit(
+        meta,
+        (t) =>
+          `${t}sources:\n  - title: ""\n    url: https://example.org/a\n  - title: No url\n  - title: Local file\n    url: ftp://example.org/b\n  - title: Not a url\n    url: example.org\n  - just a string\n`,
+      ),
+    );
+    expect(errors).toEqual([
+      { file: meta, message: "Source 1 needs a non-empty title" },
+      { file: meta, message: "Source 2 needs a url" },
+      { file: meta, message: 'Source url "ftp://example.org/b" must be an http or https URL' },
+      { file: meta, message: 'Source url "example.org" must be an http or https URL' },
+      { file: meta, message: "Source 5 must have a title and a url" },
+    ]);
+  });
+
+  it("reports a source url used twice in one Term", async () => {
+    const meta = "terms/dropout/meta.yaml";
+    const errors = await errorsAfter(() =>
+      edit(meta, (t) => `${t}sources:\n  - title: One\n    url: https://example.org/a\n  - title: Two\n    url: https://example.org/a\n`),
+    );
+    expect(errors).toEqual([{ file: meta, message: 'Duplicate source url "https://example.org/a"' }]);
   });
 
   it("reports two Terms with the same name, ignoring case", async () => {

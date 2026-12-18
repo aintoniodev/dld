@@ -4,7 +4,7 @@
 import { escapeHtml } from "./escape.ts";
 
 /** Every block, in the order an entry shows them. A view that shows fewer filters this list, keeping the order. */
-export const TERM_BLOCK_IDS = ["short", "formula", "definition", "intuition", "heard", "avoid", "connects", "papers"] as const;
+export const TERM_BLOCK_IDS = ["short", "formula", "definition", "intuition", "heard", "check", "avoid", "connects", "spells", "papers", "sources"] as const;
 
 export type TermBlockId = (typeof TERM_BLOCK_IDS)[number];
 
@@ -44,6 +44,8 @@ function renderBlock(block: TermBlock, view: TermBlockView): string {
       return `<div class="${p}-formula" role="group" aria-label="${escapeHtml(block.label ?? "")}">${block.html}</div>`;
     case "heard":
       return `<section>${heading}<div class="${p}-dialogue">${block.html}</div></section>`;
+    case "check":
+      return `<section class="${p}-check">${heading}<div>${block.html}</div></section>`;
     case "avoid":
       return `<section class="${p}-avoid">${heading}<div>${block.html}</div></section>`;
     case "connects": {
@@ -52,7 +54,10 @@ function renderBlock(block: TermBlock, view: TermBlockView): string {
     }
     case "intuition":
       return `<section>${heading}<div>${block.html}</div></section>`;
+    case "spells":
+      return `<section class="${p}-spells">${heading}${block.html}</section>`;
     case "papers":
+    case "sources":
       return `<section>${heading}${block.html}</section>`;
   }
 }
