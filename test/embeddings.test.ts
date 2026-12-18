@@ -27,6 +27,7 @@ const term = (slug: string, name: string, definition: string, check?: string): T
   name,
   section: "s",
   papers: [],
+  sources: [],
   formula: undefined,
   connectsTo: [],
   spells: [],

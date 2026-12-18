@@ -44,6 +44,7 @@ Create the run's branch as `docs/agents/candidate-pr.md` describes (`add-spell/<
 For each new Term, write `meta.yaml`, then `en.mdx`, then `es.mdx` in `content/terms/<slug>/`, following the style guide section by section. Every Term written for a Spell needs:
 
 - `replaces:` in each language file: at least 2 vague words, in that file's language. Copy the user's vague words verbatim when they point at this Term, never shortened or tidied; otherwise write the phrases someone would use before knowing the name.
+- `papers:` for research publications and `sources:` (`title`, `url`) in `meta.yaml` for every other source you used (standards, documentation, design systems, encyclopedia pages, books), as the style guide describes: at least one of the two, each using the Term in exactly this sense.
 - a `## Check` in each language file: the test or observable that turns the Term into an acceptance criterion, 1–3 sentences, at most 60 English words, no links. The run's own check is raw material, not wording to copy; write it yourself and generalise it.
 
 Write the Spanish from the concept, after the English, as the guide's Spanish section describes. Write every sentence yourself from the run's notes and primary sources; the run's definitions are not wording to copy. When several Terms are written at once, keep them consistent: the same Glosses for shared jargon, and links between them wherever one mentions another.

@@ -27,8 +27,13 @@ content/terms/<slug>/
 name: Gradient descent
 section: training-optimization
 papers: [attention-is-all-you-need] # optional: slugs of files in content/papers/
+sources: # optional: sources that are not research publications
+  - title: Softmax function
+    url: https://en.wikipedia.org/wiki/Softmax_function
 formula: '\theta \leftarrow \theta - \eta \, \nabla_\theta \mathcal{L}(\theta)' # optional
 ```
+
+- **Papers and sources:** `papers:` is for research publications, each a file in `content/papers/`. `sources:` is for everything else: standards, documentation, design systems, encyclopedia pages, books. Each source is a `title` (non-empty) and a `url` (http or https, not repeated in the Term), and the site lists them under "Sources" after the Papers. Every Term should have at least one of the two. A source must use the Term in exactly this sense: if it defines a neighbouring or broader idea under the same word, leave it out.
 
 `en.mdx` and `es.mdx` have the same shape:
 
@@ -106,7 +111,7 @@ If none of the 12 fits honestly, propose a new Section as its own Candidate. Add
   2. Say where it sits: which part of the model or of training, which neighbouring Terms it works with, and which setting or variant matters.
   3. Say why it matters to someone reading papers: the problem it solves, what goes wrong without it, or how papers usually use or vary it.
 - **Formula:** the formula lives only in `meta.yaml`. The definition may say in words what the formula computes ("each parameter moves by its gradient times the learning rate"), but it contains no symbols, LaTeX or code.
-- **Papers:** a Paper may be named in passing, without a URL or citation. The link between a Term and a Paper is the `papers` list in `meta.yaml`.
+- **Papers and sources:** a Paper or source may be named in passing, without a URL or citation. The link between a Term and a Paper is the `papers` list in `meta.yaml`; for anything that is not a research publication it is the `sources` list.
 
 ## Links
 
@@ -257,6 +262,7 @@ Before running `pnpm validate`, check every Term you wrote or changed:
 - [ ] Avoid is present only for a real confusion.
 - [ ] The Spanish reads as written in Spain. Every Term and would-be Term is in English, with a Gloss at its first use unless it is linked, and ordinary words are Spanish.
 - [ ] Every Spanish link's text contains the linked Term's English name.
+- [ ] The Term has at least one Paper in `papers:` or entry in `sources:`; research publications are Papers, everything else is a source with a `title` and an http(s) `url`, and each uses the Term in exactly this sense.
 - [ ] Nothing is copied.
 - [ ] For a Spell: the name is English in sentence case, `vague` is the user's words verbatim, `terms` has at least 2 Terms that exist, no Term is in both lists, `cast` is a real date, and no file names a project, client or person.
 - [ ] After changing a Term, run `pnpm embed`, so `content/embeddings.json` matches the text (`pnpm validate` fails otherwise).

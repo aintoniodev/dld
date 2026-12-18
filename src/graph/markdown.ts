@@ -19,6 +19,8 @@ export interface MarkdownTerm {
   avoid: string | undefined;
   connectsTo: { slug: string; name: string }[];
   papers: { title: string; year: number; url: string }[];
+  /** Sources that are not Papers. */
+  sources: { title: string; url: string }[];
 }
 
 export interface MarkdownLabels {
@@ -29,6 +31,7 @@ export interface MarkdownLabels {
   avoid: string;
   connectsTo: string;
   papers: string;
+  sources: string;
   siteTitle: string;
 }
 
@@ -55,6 +58,9 @@ export function termToMarkdown(term: MarkdownTerm, labels: MarkdownLabels): stri
   }
   if (term.papers.length > 0) {
     blocks.push(`## ${labels.papers}\n\n${term.papers.map((paper) => `- [${paper.title}](${paper.url}) (${paper.year})`).join("\n")}`);
+  }
+  if (term.sources.length > 0) {
+    blocks.push(`## ${labels.sources}\n\n${term.sources.map((source) => `- [${source.title}](${source.url})`).join("\n")}`);
   }
   return `${blocks.join("\n\n")}\n`;
 }

@@ -32,6 +32,9 @@ export function buildTermBlocks(term: Term, lang: Lang, context: TermBlockContex
     const paper = papersBySlug.get(slug);
     return paper ? [`<li><a href="${escapeHtml(paperHref(slug))}">${escapeHtml(paper.title)} (${paper.year})</a></li>`] : [];
   });
+  const sources = term.sources.map(
+    (source) => `<li><a href="${escapeHtml(source.url)}" rel="noopener">${escapeHtml(source.title)}</a></li>`,
+  );
 
   // Each Spell the Term is cast in, with a link to every other Term listed in it.
   const spells = term.spells.flatMap((slug) => {
@@ -54,6 +57,7 @@ export function buildTermBlocks(term: Term, lang: Lang, context: TermBlockContex
     connects: connects.length > 0 ? { id: "connects", heading: ui.connectsTo, html: `<ul class="panel-chips">${connects.join("")}</ul>` } : undefined,
     spells: spells.length > 0 ? { id: "spells", heading: ui.spells, html: `<ul class="panel-spells">${spells.join("")}</ul>` } : undefined,
     papers: papers.length > 0 ? { id: "papers", heading: ui.papers, html: `<ul class="panel-papers">${papers.join("")}</ul>` } : undefined,
+    sources: sources.length > 0 ? { id: "sources", heading: ui.sources, html: `<ul class="panel-papers">${sources.join("")}</ul>` } : undefined,
   };
   return TERM_BLOCK_IDS.flatMap((id) => blocks[id] ?? []);
 }
