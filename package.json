@@ -15,7 +15,10 @@
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
     "embed": "node scripts/embed.ts",
-    "suggest": "node scripts/suggest.ts"
+    "suggest": "node scripts/suggest.ts",
+    "neighbors": "node scripts/neighbors.ts",
+    "rank": "node scripts/rank.ts",
+    "concentration": "node scripts/concentration.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",
