@@ -1,0 +1,33 @@
+---
+short: La tendencia de un recomendador a recomendar de más lo que ya es popular y olvidar la larga cola de elementos poco elegidos.
+replaces:
+  - no se limitase a la hora de usar la skill
+  - siempre recomienda los mismos
+  - lo de nicho nunca aparece
+  - a todo el mundo le salen las mismas recomendaciones
+  - el que más tiene, más recibe
+---
+
+El popularity bias (sesgo hacia lo popular) es la tendencia de un sistema de recomendación a dar a los elementos populares mucha más visibilidad de la que justifica el interés real de los usuarios. Los datos de interacción están sesgados: unos pocos elementos reúnen la mayoría de valoraciones o clics, y una larga cola apenas recibe alguno. Un modelo entrenado con esas interacciones tiene más señal para los elementos populares, así que estos puntúan más alto y se recomiendan más. La gente pulsa lo que se le enseña, los siguientes datos salen aún más sesgados y el efecto se alimenta a sí mismo.
+
+Abdollahpouri, Mansoury, Burke y Mobasher lo estudiaron en 2019 desde el lado del usuario. Sobre un conjunto de valoraciones de películas, agruparon a los usuarios según cuánto de su propio historial eran películas populares y compararon la popularidad de lo que cada grupo había valorado con la de lo que le recomendaban varios algoritmos habituales. Los algoritmos empujaban a todos los grupos hacia lo popular, y los usuarios de gustos minoritarios sufrían la mayor diferencia, de modo que el sesgo es también un problema de equidad. Se mide con la cobertura de la larga cola, la parte de las recomendaciones que sale de ella, o con la parte de la visibilidad que se llevan los elementos más frecuentes. Entre los remedios están reordenar para subir elementos de la cola, penalizar la popularidad durante el entrenamiento y explorar más, la otra cara del [[exploration-exploitation-trade-off|exploration–exploitation trade-off]].
+
+Importa a quien lee artículos de recomendación porque las métricas de acierto calculadas sobre registros sesgados premian el sesgo. Un artículo que da el acierto sin cobertura ni concentración puede estar enseñando la misma lista corta a todo el mundo.
+
+## Intuition
+
+Una librería cuya mesa de entrada tiene los más vendidos de la semana. Casi todo el mundo compra de esa mesa, la lista de ventas dice entonces que esos son los libros que la gente quiere, y a la semana siguiente vuelven a estar en la mesa.
+
+## Heard in the wild
+
+— A: Hay cinco términos que salen en casi todos los spells. ¿Buen gusto o costumbre?
+— B: Huele a popularity bias: el ranker ve que se usan mucho y los vuelve a sacar.
+— A: Pues saca qué parte se lleva el diez por ciento de arriba y avisa si pasa de la mitad.
+
+## Check
+
+Calcula qué parte de todas las recomendaciones o usos se lleva el 10 % de elementos más frecuentes, sigue esa cifra en el tiempo y avisa cuando supere un umbral fijado, como la mitad. Para cada grupo de usuarios, la popularidad de lo que recibe debe parecerse a la de lo que eligió por su cuenta, sin que los usuarios de nicho queden más lejos que nadie.
+
+## Avoid
+
+Decir que el popularity bias significa que «se recomiendan los elementos populares». Recomendarlos puede ser correcto; el sesgo está en recomendarlos más de lo que respaldan las elecciones de los propios usuarios.

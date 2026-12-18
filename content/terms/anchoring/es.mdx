@@ -1,0 +1,33 @@
+---
+short: Estimar una cantidad partiendo de un valor visto antes, aunque no tenga relación, y alejarse de él menos de lo debido.
+replaces:
+  - no se limitase a la hora de usar la skill
+  - se queda con lo primero que ve
+  - solo copia lo que le enseñas
+  - que piense por su cuenta antes de mirar
+  - el primer número se le queda pegado
+---
+
+El anchoring (sesgo de anclaje) es el sesgo por el que un valor visto antes de un juicio arrastra el juicio hacia él. La persona parte de ese valor, el ancla, y lo ajusta hacia arriba o hacia abajo, pero se detiene demasiado pronto, así que la estimación final queda cerca de donde empezó. Tversky y Kahneman lo describieron en 1974 como una de las tres heurísticas en las que la gente se apoya ante la incertidumbre. En uno de sus experimentos, una ruleta que se paraba en 10 o en 65 cambiaba lo que la gente estimaba como porcentaje de países africanos en las Naciones Unidas: las medianas fueron 25 y 45.
+
+Pertenece al estudio del juicio y la toma de decisiones, junto a las heurísticas de disponibilidad y de representatividad. El ancla puede venir dada, como con la ruleta, o salir de la propia persona, como con un cálculo a medias. A quienes debían estimar en pocos segundos el producto de los números del uno al ocho les salían respuestas mucho mayores si el producto aparecía escrito empezando por el ocho, y los dos grupos se quedaban muy por debajo del valor real. Trabajos posteriores encontraron el efecto en precios, condenas judiciales y previsiones de expertos.
+
+Para quien hace experimentos o los lee, el anchoring explica por qué importa el primer número que se dice: una línea base que se enseña primero, un ajuste por defecto, una estimación anterior. Los métodos para recoger juicios se protegen de él reuniendo opiniones independientes antes de que nadie vea las demás, como hace el [[delphi-method|Delphi method]]. Los modelos de lenguaje muestran una atracción parecida y copian la forma y los valores de los ejemplos que reciben en el prompt.
+
+## Intuition
+
+Regatear en el Rastro después de que el vendedor diga un precio. Aunque sepas que es un disparate, tu contraoferta acaba más cerca de él que si nunca lo hubieras oído.
+
+## Heard in the wild
+
+— A: Le enseñé primero el diccionario al agente y solo me propuso términos que ya estaban.
+— B: Anchoring de libro. Que haga su lista a ciegas y la guarde, y luego le enseñas el diccionario.
+— A: Y a partir de ahí el diccionario solo puede añadir o quitar, cada cosa con su motivo.
+
+## Check
+
+Registra la respuesta independiente antes de mostrar el ancla y la respuesta revisada después. En la traza, la respuesta independiente debe quedar escrita antes de la primera lectura del ancla, y cambiar el ancla entre ejecuciones no debe cambiar las respuestas independientes.
+
+## Avoid
+
+Confundirlo con los «anchors» o «anchor boxes» de la detección de objetos, que son cajas de referencia fijadas de antemano que el detector corrige. Aquí un ancla es un valor de partida que sesga un juicio.
