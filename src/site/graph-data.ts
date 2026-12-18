@@ -42,6 +42,7 @@ export function buildTermMarkdown(
       intuition: labelTermLinks(content.intuition, nameOf),
       formula: term.formula,
       heardInTheWild: labelTermLinks(content.heardInTheWild, nameOf),
+      check: content.check ? labelTermLinks(content.check, nameOf) : undefined,
       avoid: content.avoid ? labelTermLinks(content.avoid, nameOf) : undefined,
       connectsTo: term.connectsTo.map((slug) => ({ slug, name: nameOf(slug) })),
       papers: term.papers.flatMap((slug) => {
@@ -55,9 +56,10 @@ export function buildTermMarkdown(
 
 /** Everything the graph and the panel need for one language, ready to serialise. */
 export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
-  const { sections, terms, papers, connections } = dictionary;
+  const { sections, terms, papers, spells, connections } = dictionary;
   const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
   const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
+  const spellsBySlug = new Map(spells.map((spell) => [spell.slug, spell]));
   const sectionNames = new Map(sections.map((section) => [section.slug, section.name]));
   const href = (slug: string) => termHrefInLang(lang, slug);
 
@@ -81,6 +83,7 @@ export function buildGraphData(dictionary: Dictionary, lang: Lang): GraphData {
       blocks: buildTermBlocks(term, lang, {
         termsBySlug,
         papersBySlug,
+        spellsBySlug,
         termHref: href,
         paperHref: (slug) => paperPageHref(lang, slug),
       }),

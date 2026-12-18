@@ -17,9 +17,10 @@ interface Props {
 const { lang, slug } = Astro.props;
 const ui = UI[lang];
 
-const { sections, terms, papers } = await loadSiteDictionary();
+const { sections, terms, papers, spells } = await loadSiteDictionary();
 const termsBySlug = new Map(terms.map((candidate) => [candidate.slug, candidate]));
 const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
+const spellsBySlug = new Map(spells.map((spell) => [spell.slug, spell]));
 const term = termsBySlug.get(slug)!;
 const sectionName = sections.find((section) => section.slug === term.section)?.name ?? term.section;
 
@@ -27,6 +28,7 @@ const sectionName = sections.find((section) => section.slug === term.section)?.n
 const blocks = buildTermBlocks(term, lang, {
   termsBySlug,
   papersBySlug,
+  spellsBySlug,
   termHref: (other) => termPageHref(lang, other),
   paperHref: (paper) => paperPageHref(lang, paper),
 });

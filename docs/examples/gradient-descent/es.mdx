@@ -1,5 +1,9 @@
 ---
 short: Mueve los parámetros de un modelo, paso a paso, en contra del gradiente de la pérdida para que esta baje.
+replaces:
+  - el modelo no aprende
+  - la loss no baja
+  - que entrene mejor
 ---
 
 El gradient descent (bajar paso a paso por la pendiente del error) entrena un modelo ajustando sus parámetros una y otra vez para que baje el valor de la [[loss-function|loss function]], la pérdida. En cada paso calcula el gradiente: para cada parámetro, cuánto cambiaría la pérdida si ese parámetro se moviera un poco. Después mueve cada parámetro un pequeño paso en la dirección contraria, que es hacia donde la pérdida cae más deprisa. El [[learning-rate|learning rate]] fija el tamaño de ese paso.
@@ -16,6 +20,10 @@ Bajar una colina con niebla tanteando hacia dónde se inclina el suelo y dando u
 
 — A: ¿Por qué la pérdida da tantos saltos?
 — B: El learning rate es demasiado alto. El gradient descent se pasa del valle una y otra vez.
+
+## Check
+
+Representa la pérdida en cada paso; tiene que bajar, y si rebota o sube, divide el learning rate a la mitad y vuelve a lanzarlo.
 
 ## Avoid
 

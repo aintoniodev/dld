@@ -1,5 +1,8 @@
 ---
 short: Turns scores into probabilities that sum to one.
+replaces:
+  - make the scores add up
+  - pick the most likely one
 ---
 Softmax exponentiates and normalises scores; [[attention|attention layers]] use it.
 
@@ -11,3 +14,7 @@ Like splitting a pie by votes.
 
 — A: Did you apply softmax before the loss?
 — B: Sure.
+
+## Check
+
+The outputs are all positive and sum to 1.

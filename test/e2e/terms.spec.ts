@@ -14,6 +14,8 @@ const LANGUAGES = [
     otherName: "English",
     intuition: "Intuición",
     heard: "Se oye por ahí",
+    check: "Check",
+    spells: "Spells",
     avoid: "Ojo con",
     connects: "Conecta con",
     papers: "Artículos",
@@ -36,6 +38,8 @@ const LANGUAGES = [
     otherName: "Español",
     intuition: "Intuition",
     heard: "Heard in the wild",
+    check: "Check",
+    spells: "Spells",
     avoid: "Avoid",
     connects: "Connects to",
     papers: "Papers",
@@ -89,6 +93,30 @@ for (const lang of LANGUAGES) {
         await expect(page.getByRole("navigation", { name: lang.connects }).getByRole("link", { name: "Softmax" })).toHaveAttribute("href", url("softmax"));
         await expect(page.getByRole("heading", { level: 2, name: lang.papers })).toBeVisible();
         await expect(page.getByRole("link", { name: /Attention Is All You Need/ })).toBeVisible();
+      });
+
+      test("shows the Check after Heard in the wild, and the Spells the Term is cast in with links to its sibling Terms", async ({ page }) => {
+        await page.goto(url("perplexity"));
+
+        const check = page.getByRole("heading", { level: 2, name: lang.check, exact: true });
+        await expect(check).toBeVisible();
+        await expect(check.locator("xpath=following-sibling::div[1]")).toContainText(lang.code === "es" ? "mismo texto de validación" : "same held-out text");
+        const heard = await page.getByRole("heading", { level: 2, name: lang.heard }).boundingBox();
+        expect(heard!.y).toBeLessThan((await check.boundingBox())!.y);
+
+        await expect(page.getByRole("heading", { level: 2, name: lang.spells, exact: true })).toBeVisible();
+        const spells = page.locator(".term-page-spells");
+        await expect(spells.getByText("Compare two language models")).toBeVisible();
+        await expect(spells.getByRole("link", { name: "Benchmark" })).toHaveAttribute("href", url("benchmark"));
+        await expect(spells.getByRole("link", { name: "Perplexity" })).toHaveCount(0);
+      });
+
+      test("shows neither Check nor Spells on a Term that has none", async ({ page }) => {
+        await page.goto(url("latent-space"));
+
+        await expect(page.getByRole("heading", { level: 1, name: "Latent space" })).toBeVisible();
+        await expect(page.getByRole("heading", { level: 2, name: lang.check, exact: true })).toHaveCount(0);
+        await expect(page.getByRole("heading", { level: 2, name: lang.spells, exact: true })).toHaveCount(0);
       });
 
       test("omits the blocks a Term doesn't have", async ({ page }) => {
@@ -195,6 +223,17 @@ for (const lang of LANGUAGES) {
       expect(markdown).toContain(`](${origin}${url("attention")})`);
       expect(markdown).not.toContain("?term=");
       expect(markdown).not.toContain("[[");
+    });
+
+    test("copy as Markdown includes the Check", async ({ page }) => {
+      await page.goto(url("perplexity"));
+
+      await page.getByRole("button", { name: lang.copy }).click();
+
+      await expect(page.getByRole("status")).toHaveText(lang.markdownCopied);
+      const markdown = await clipboard(page);
+      expect(markdown).toContain("\n## Check\n\n");
+      expect(markdown.indexOf("## Check")).toBeGreaterThan(markdown.indexOf(`## ${lang.heard}`));
     });
 
     test("has no inline scripts and nothing blocked by the CSP", async ({ page }) => {
