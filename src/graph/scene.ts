@@ -3,21 +3,32 @@
 // The same scene powers the home graph and the small graph on a Term page.
 import {
   BufferGeometry,
-  Color,
   Float32BufferAttribute,
   LineBasicMaterial,
   LineSegments,
   Mesh,
-  MeshBasicMaterial,
   PerspectiveCamera,
+  PlaneGeometry,
   Scene,
+  ShaderMaterial,
   SphereGeometry,
-  SRGBColorSpace,
+  Vector3,
   WebGLRenderer,
+  DoubleSide,
 } from "three";
 import { cameraPosition, clampPolar, FOV, framedDistance, homePose, pickNode, project, type Pose, type Viewport } from "./camera3d.ts";
 import type { GraphLayout, Vec3 } from "./layout3d.ts";
-import { emphasis } from "./model.ts";
+import { emphasis, connectionId } from "./model.ts";
+import {
+  CAMERA_OMEGA,
+  damp,
+  HOVER_TAU,
+  isSpringSettled,
+  PULSE_TAU,
+  SCALE_OMEGA,
+  stepCriticallyDampedSpring,
+  type Spring,
+} from "./motion.ts";
 
 export interface SceneState {
   /** The Term to centre on and mark as open, if any. */
@@ -47,11 +58,11 @@ type RGB = [number, number, number];
 
 const AUTO_ROTATE_SPEED = 0.07; // radians per second
 const IDLE_BEFORE_ROTATING = 2500; // ms after the last touch or selection
-const TRAVEL_MS = 800;
 const DRAG_THRESHOLD = 4; // px before a press becomes a rotation instead of a click
+const RING_SCALE = 3.35; // ring plane size relative to the node's radius
 
-const easeOutExpo = (t: number) => (t >= 1 ? 1 : 1 - Math.pow(2, -10 * t));
 const mix = (a: RGB, b: RGB, amount: number): RGB => [a[0] + (b[0] - a[0]) * amount, a[1] + (b[1] - a[1]) * amount, a[2] + (b[2] - a[2]) * amount];
+const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
 
 /** Parses a computed CSS colour (`rgb()`, `rgba()` or `color(srgb …)`) into 0–1 channels and an alpha. */
 function parseColour(css: string): { rgb: RGB; alpha: number } {
@@ -60,6 +71,82 @@ function parseColour(css: string): { rgb: RGB; alpha: number } {
   const [r = 0, g = 0, b = 0, alpha = 1] = numbers;
   return { rgb: [r / scale, g / scale, b / scale], alpha };
 }
+
+const NODE_VERTEX = `
+varying vec3 vNormal;
+varying vec3 vView;
+void main() {
+  vec4 mv = modelViewMatrix * vec4(position, 1.0);
+  vNormal = normalize(normalMatrix * normal);
+  vView = normalize(-mv.xyz);
+  gl_Position = projectionMatrix * mv;
+}
+`;
+
+const NODE_FRAGMENT = `
+uniform vec3 uColor;
+uniform vec3 uBg;
+uniform vec3 uAccent;
+uniform float uGlow;
+uniform float uNear;
+uniform float uDim;
+uniform float uFar;
+uniform float uSoft;
+uniform float uPulse;
+varying vec3 vNormal;
+varying vec3 vView;
+
+void main() {
+  vec3 N = normalize(vNormal);
+  vec3 V = normalize(vView);
+  float ndv = clamp(dot(N, V), 0.0, 1.0);
+  vec3 L = normalize(vec3(-0.42, 0.72, 0.55));
+  float diff = clamp(dot(N, L), 0.0, 1.0);
+  float rim = pow(1.0 - ndv, 2.8);
+  float spec = pow(max(dot(reflect(-L, N), V), 0.0), mix(26.0, 52.0, clamp(uGlow, 0.0, 1.0)));
+
+  // A soft (depth-of-field) node keeps less specular and flatter shading, never a hard highlight.
+  float soft = clamp(uSoft, 0.0, 1.0);
+  float shade = mix(0.56 + 0.58 * diff, 0.88, soft * 0.7);
+  vec3 col = uColor * shade;
+
+  // Aerial perspective: far layers lose contrast and drift to the background colour.
+  float bgMix = clamp(uDim * 0.72 + uFar * 0.36 * (1.0 - 0.55 * uGlow), 0.0, 0.82);
+  col = mix(col, uBg, bgMix);
+  col = mix(col, uAccent, clamp(uGlow * 0.5 + uNear * 0.16, 0.0, 0.72));
+
+  col += uColor * rim * (0.48 + 0.42 * uGlow);
+  col += vec3(1.0) * spec * (0.42 + 0.42 * uGlow) * (1.0 - 0.88 * soft);
+  col += uAccent * uGlow * 0.16 * (1.0 - rim) + uAccent * uPulse * 0.16;
+  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
+}
+`;
+
+const RING_VERTEX = `
+varying vec2 vUv;
+void main() {
+  vUv = uv;
+  gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+}
+`;
+
+const RING_FRAGMENT = `
+uniform vec3 uColor;
+uniform float uOpacity;
+uniform float uPulse;
+varying vec2 vUv;
+void main() {
+  vec2 p = vUv * 2.0 - 1.0;
+  float d = length(p);
+  // A crisp orbit just outside the sphere plus a thin echo and a soft halo.
+  float ring = smoothstep(0.70, 0.735, d) * smoothstep(0.815, 0.775, d);
+  float echo = smoothstep(0.875, 0.90, d) * smoothstep(0.945, 0.92, d) * 0.42;
+  float halo = pow(smoothstep(1.0, 0.62, d), 2.4) * (0.22 + 0.25 * uPulse);
+  float alpha = clamp((ring + echo + halo) * uOpacity, 0.0, 1.0);
+  if (alpha < 0.002) discard;
+  gl_FragColor = vec4(uColor, alpha);
+}
+`;
 
 export function createScene(container: HTMLElement, options: SceneOptions): GraphScene {
   const { layout, names, colours, onSelect } = options;
@@ -89,17 +176,78 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   // --- scene objects -------------------------------------------------------------------------
   const scene = new Scene();
   const camera = new PerspectiveCamera(FOV, 1, 1, Math.max(layout.extent * 20, 100));
-  const sphere = new SphereGeometry(1, 24, 16);
+  const sphere = new SphereGeometry(1, 32, 22);
+  const ringPlane = new PlaneGeometry(1, 1);
   const nodes = layout.nodes.map((node) => {
-    const material = new MeshBasicMaterial();
+    const material = new ShaderMaterial({
+      uniforms: {
+        uColor: { value: new Vector3() },
+        uBg: { value: new Vector3() },
+        uAccent: { value: new Vector3() },
+        uGlow: { value: 0 },
+        uNear: { value: 0 },
+        uDim: { value: 0 },
+        uFar: { value: 0 },
+        uSoft: { value: 0 },
+        uPulse: { value: 0 },
+      },
+      vertexShader: NODE_VERTEX,
+      fragmentShader: NODE_FRAGMENT,
+    });
     const mesh = new Mesh(sphere, material);
     mesh.position.set(...node.position);
+    mesh.scale.setScalar(node.radius);
     scene.add(mesh);
+
+    const ringMaterial = new ShaderMaterial({
+      uniforms: {
+        uColor: { value: new Vector3() },
+        uOpacity: { value: 0 },
+        uPulse: { value: 0 },
+      },
+      vertexShader: RING_VERTEX,
+      fragmentShader: RING_FRAGMENT,
+      transparent: true,
+      depthWrite: false,
+      depthTest: true,
+      side: DoubleSide,
+    });
+    const ring = new Mesh(ringPlane, ringMaterial);
+    ring.position.copy(mesh.position);
+    ring.renderOrder = 2;
+    ring.visible = false;
+    scene.add(ring);
+
     const label = document.createElement("span");
     label.className = "graph-label";
     label.textContent = names[node.slug] ?? node.slug;
     labelLayer.append(label);
-    return { node, material, mesh, label, width: 0, height: 0 };
+    return {
+      node,
+      material,
+      mesh,
+      ring,
+      ringMaterial,
+      label,
+      width: 0,
+      height: 0,
+      // Current animated values and their targets, updated by `applyColours` and stepped each frame.
+      base: [0.5, 0.5, 0.5] as RGB,
+      glow: 0,
+      near: 0,
+      dim: 0,
+      selectedMix: 0,
+      ringStrength: 0,
+      pulse: 0,
+      scale: { value: node.radius, velocity: 0 } as Spring,
+      targetGlow: 0,
+      targetNear: 0,
+      targetDim: 0,
+      targetSelected: 0,
+      targetRing: 0,
+      targetScale: node.radius,
+      far: 0,
+    };
   });
   const byLabel = new Map(nodes.map((entry) => [entry.label, entry]));
   const labelSize = new ResizeObserver((entries) => {
@@ -114,11 +262,16 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   });
   for (const { label } of nodes) labelSize.observe(label);
   const bySlug = new Map(nodes.map((entry) => [entry.node.slug, entry]));
-  const nodeColours = new Map<string, RGB>(); // each node's colour for its state, before the depth fade
 
   const positions = new Map(layout.nodes.map((node) => [node.slug, node.position]));
   const edgePoints: number[] = [];
-  for (const { source, target } of layout.connections) edgePoints.push(...positions.get(source)!, ...positions.get(target)!);
+  const edgeMids: Vec3[] = [];
+  for (const { source, target } of layout.connections) {
+    const from = positions.get(source)!;
+    const to = positions.get(target)!;
+    edgePoints.push(...from, ...to);
+    edgeMids.push([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2]);
+  }
   const edgeGeometry = new BufferGeometry();
   edgeGeometry.setAttribute("position", new Float32BufferAttribute(edgePoints, 3));
   const edgeColours = new Float32BufferAttribute(new Float32Array(edgePoints.length), 3);
@@ -128,11 +281,17 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   edges.renderOrder = -1; // Draw Connections behind node faces, even where they cross in projection.
   scene.add(edges);
 
+  const edgeLit = new Float32Array(layout.connections.length);
+  const edgeDim = new Float32Array(layout.connections.length);
+  const edgeTargetLit = new Float32Array(layout.connections.length);
+  const edgeTargetDim = new Float32Array(layout.connections.length);
+
   // --- state ---------------------------------------------------------------------------------
   let state: SceneState = { selected: null, highlight: null, colourBySection: false };
   let viewport: Viewport = { width: 1, height: 1 };
   let pose: Pose = homePose(layout.extent, viewport);
-  let travel: { from: Vec3; to: Vec3; start: number } | null = null;
+  let cameraGoal: Vec3 = [0, 0, 0];
+  const cameraVelocity: [number, number, number] = [0, 0, 0];
   let hovered: string | null = null;
   let lastTouch = -Infinity;
   let frameId = 0;
@@ -140,6 +299,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   let disposed = false;
   let userHasZoomed = false;
   let firstUpdate = true;
+  let firstFrame = true;
   let onScreen = true; // the graph scrolled out of view needs no frames
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
   const animates = () => !reducedMotion.matches;
@@ -154,109 +314,256 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       neutral: resolve("var(--muted)").rgb,
       accent: resolve("var(--accent)").rgb,
       background,
-      edge: mix(background, edge.rgb, edge.alpha * 0.65),
+      edge: mix(background, edge.rgb, edge.alpha * 0.8),
     };
     sectionRgb = new Map(Object.entries(colours).map(([section, css]) => [section, resolve(css).rgb]));
     applyColours();
     invalidate();
   };
 
-  const setColour = (target: Color, [r, g, b]: RGB) => target.setRGB(r, g, b, SRGBColorSpace);
-
+  /** Sets up the targets for the current selection, search highlight, colour mode and hovered node. */
   function applyColours() {
     const primary = hovered ?? state.selected;
-    const primarySet = new Set(primary ? [primary] : []);
+    const primarySet = primary ? new Set([primary]) : new Set<string>();
     const focus = state.highlight ?? primarySet;
-    const lit = emphasis(primarySet, layout.connections);
+    const lit = emphasis(focus, layout.connections);
     const filtering = state.highlight !== null || primary !== null;
-    for (const { node, mesh, label } of nodes) {
-      const base = state.colourBySection ? (sectionRgb.get(node.section) ?? palette.neutral) : palette.neutral;
-      const isFocus = focus.has(node.slug) || node.slug === primary;
-      const isNear = state.highlight === null && lit.near.has(node.slug);
-      let colour = base;
-      if (isFocus && !state.colourBySection) colour = palette.accent;
-      else if (isNear && !state.colourBySection) colour = mix(palette.neutral, palette.accent, 0.25);
-      else if (filtering && !isFocus && !isNear) colour = mix(base, palette.background, 0.78);
-      nodeColours.set(node.slug, colour);
-      const selected = node.slug === state.selected;
-      mesh.scale.setScalar(node.radius * (selected ? 1.35 : isFocus ? 1.2 : 1));
-      label.classList.toggle("is-selected", selected);
-      label.classList.toggle("is-hovered", node.slug === hovered);
-      label.classList.toggle("is-focus", isFocus);
-      label.classList.toggle("is-dim", filtering && !isFocus && !isNear);
+    for (const entry of nodes) {
+      const { node } = entry;
+      entry.base = state.colourBySection ? (sectionRgb.get(node.section) ?? palette.neutral) : palette.neutral;
+      const isPrimary = node.slug === primary;
+      const isFocus = focus.has(node.slug) || isPrimary;
+      const isNear = !isFocus && lit.near.has(node.slug);
+      const isSelected = node.slug === state.selected;
+      const dim = filtering && !isFocus && !isNear;
+      entry.targetGlow = isPrimary ? 1 : isFocus ? 0.68 : 0;
+      entry.targetNear = isNear ? 1 : 0;
+      entry.targetDim = dim ? 1 : 0;
+      entry.targetSelected = isSelected ? 1 : 0;
+      entry.targetRing = Math.max(
+        isPrimary ? 1 : 0,
+        isSelected ? 0.8 : 0,
+        state.highlight?.has(node.slug) && !isPrimary ? 0.62 : 0,
+        primary && isNear ? 0.24 : 0,
+      );
+      const factor = isSelected ? 1.34 : isPrimary ? 1.22 : isFocus ? 1.15 : isNear ? 1.06 : 1;
+      entry.targetScale = node.radius * factor;
+      // Classes are toggled immediately (the label styling is synchronous); the visible opacity follows the animation.
+      entry.label.classList.toggle("is-selected", isSelected);
+      entry.label.classList.toggle("is-hovered", node.slug === hovered);
+      entry.label.classList.toggle("is-focus", isFocus);
+      entry.label.classList.toggle("is-near", isNear);
+      entry.label.classList.toggle("is-dim", dim);
     }
     for (let index = 0; index < layout.connections.length; index++) {
       const { source, target } = layout.connections[index]!;
-      const isLit = lit.connections.has(`${source}--${target}`);
-      const colour = isLit ? mix(palette.edge, palette.accent, 0.55) : filtering ? mix(palette.edge, palette.background, 0.55) : palette.edge;
-      for (const vertex of [index * 2, index * 2 + 1]) edgeColours.setXYZ(vertex, ...colour);
+      const isLit = lit.connections.has(connectionId(source, target));
+      edgeTargetLit[index] = isLit ? 1 : 0;
+      edgeTargetDim[index] = filtering && !isLit ? 1 : 0;
+    }
+  }
+
+  // --- animation and drawing -----------------------------------------------------------------
+  function farAmount(depth: number): number {
+    return clamp01((depth - (pose.distance - layout.extent)) / (2 * layout.extent));
+  }
+
+  /** Advances every animated property toward its target by `dt` seconds. Returns true while something still moves. */
+  function animate(dt: number): boolean {
+    const snap = firstFrame || !animates();
+    let active = false;
+
+    for (const entry of nodes) {
+      if (snap) {
+        entry.glow = entry.targetGlow;
+        entry.near = entry.targetNear;
+        entry.dim = entry.targetDim;
+        entry.selectedMix = entry.targetSelected;
+        entry.ringStrength = entry.targetRing;
+        entry.pulse = 0;
+        entry.scale = { value: entry.targetScale, velocity: 0 };
+        continue;
+      }
+      entry.glow = damp(entry.glow, entry.targetGlow, HOVER_TAU, dt);
+      entry.near = damp(entry.near, entry.targetNear, HOVER_TAU, dt);
+      entry.dim = damp(entry.dim, entry.targetDim, HOVER_TAU, dt);
+      entry.selectedMix = damp(entry.selectedMix, entry.targetSelected, HOVER_TAU, dt);
+      entry.ringStrength = damp(entry.ringStrength, entry.targetRing, 0.12, dt);
+      entry.pulse *= Math.exp(-dt / PULSE_TAU);
+      entry.scale = stepCriticallyDampedSpring(entry.scale, entry.targetScale, SCALE_OMEGA, dt);
+      if (
+        Math.abs(entry.glow - entry.targetGlow) > 0.001 ||
+        Math.abs(entry.near - entry.targetNear) > 0.001 ||
+        Math.abs(entry.dim - entry.targetDim) > 0.001 ||
+        Math.abs(entry.selectedMix - entry.targetSelected) > 0.001 ||
+        Math.abs(entry.ringStrength - entry.targetRing) > 0.002 ||
+        entry.pulse > 0.003 ||
+        !isSpringSettled(entry.scale, entry.targetScale)
+      ) {
+        active = true;
+      }
+    }
+
+    for (let index = 0; index < layout.connections.length; index++) {
+      if (snap) {
+        edgeLit[index] = edgeTargetLit[index]!;
+        edgeDim[index] = edgeTargetDim[index]!;
+        continue;
+      }
+      edgeLit[index] = damp(edgeLit[index]!, edgeTargetLit[index]!, HOVER_TAU, dt);
+      edgeDim[index] = damp(edgeDim[index]!, edgeTargetDim[index]!, HOVER_TAU, dt);
+      if (Math.abs(edgeLit[index]! - edgeTargetLit[index]!) > 0.001 || Math.abs(edgeDim[index]! - edgeTargetDim[index]!) > 0.001) {
+        active = true;
+      }
+    }
+
+    // Camera target: an exact critically damped spring, never overshooting the selected Term.
+    if (snap) {
+      pose = { ...pose, target: [...cameraGoal] as Vec3 };
+      cameraVelocity[0] = cameraVelocity[1] = cameraVelocity[2] = 0;
+    } else {
+      const nextTarget: [number, number, number] = [pose.target[0], pose.target[1], pose.target[2]];
+      for (let axis = 0; axis < 3; axis++) {
+        const goal = cameraGoal[axis]!;
+        const next = stepCriticallyDampedSpring(
+          { value: nextTarget[axis]!, velocity: cameraVelocity[axis]! },
+          goal,
+          CAMERA_OMEGA,
+          dt,
+        );
+        nextTarget[axis] = next.value;
+        cameraVelocity[axis] = next.velocity;
+        if (Math.abs(next.value - goal) > 0.0005 || Math.abs(next.velocity) > 0.005) active = true;
+      }
+      pose = { ...pose, target: nextTarget };
+    }
+
+    firstFrame = false;
+    return active;
+  }
+
+  /** Pushes the animated values into the shader uniforms, node scales, rings and edge colours. */
+  function updateVisuals() {
+    const accent = palette.accent;
+    const background = palette.background;
+    for (const entry of nodes) {
+      const { node, material, mesh, ring, ringMaterial } = entry;
+      const far = entry.far;
+      const glowColor = entry.glow * (state.colourBySection ? 0.16 : 1);
+      const nearColor = entry.near * (state.colourBySection ? 0.15 : 1);
+      const uniforms = material.uniforms;
+      uniforms.uColor!.value.set(...entry.base);
+      uniforms.uBg!.value.set(...background);
+      uniforms.uAccent!.value.set(...accent);
+      uniforms.uGlow!.value = glowColor;
+      uniforms.uNear!.value = nearColor;
+      uniforms.uDim!.value = entry.dim;
+      uniforms.uFar!.value = far;
+      uniforms.uSoft!.value = clamp01(entry.dim * 0.9 + far * 0.5 * (1 - entry.glow) + 0.12 * (1 - entry.glow) * (1 - entry.near));
+      uniforms.uPulse!.value = entry.pulse;
+
+      const radius = entry.scale.value + node.radius * 0.05 * entry.pulse;
+      mesh.scale.setScalar(radius);
+
+      const ringOpacity = clamp01(entry.ringStrength + entry.pulse * 0.25);
+      ring.visible = ringOpacity > 0.002;
+      if (ring.visible) {
+        ring.position.copy(mesh.position);
+        ring.quaternion.copy(camera.quaternion);
+        ring.scale.setScalar(radius * RING_SCALE);
+        ringMaterial.uniforms.uColor!.value.set(...accent);
+        ringMaterial.uniforms.uOpacity!.value = ringOpacity;
+        ringMaterial.uniforms.uPulse!.value = entry.pulse;
+      }
+    }
+
+    for (let index = 0; index < layout.connections.length; index++) {
+      const mid = edgeMids[index]!;
+      const screen = project(mid, pose, viewport);
+      const far = screen ? farAmount(screen.depth) : 0;
+      const lit = edgeLit[index]!;
+      let colour = mix(palette.edge, palette.accent, lit * 0.82);
+      colour = mix(colour, background, clamp01(edgeDim[index]! * 0.62 + far * 0.34 * (1 - 0.5 * lit)));
+      for (const vertex of [index * 2, index * 2 + 1]) edgeColours.setXYZ(vertex, colour[0], colour[1], colour[2]);
     }
     edgeColours.needsUpdate = true;
   }
 
-  // --- drawing -------------------------------------------------------------------------------
-  function labelPriority({ node }: (typeof nodes)[number]) {
-    if (node.slug === hovered) return 4;
-    if (node.slug === state.selected) return 3;
-    if (state.highlight?.has(node.slug)) return 2;
+  function labelPriority({ node, label }: (typeof nodes)[number]) {
+    if (node.slug === hovered) return 5;
+    if (node.slug === state.selected) return 4;
+    if (state.highlight?.has(node.slug)) return 3;
+    if (label.classList.contains("is-focus")) return 2;
+    if (label.classList.contains("is-near")) return 1.5;
     return 1;
   }
 
-  /** Keep the strongest label when two would collide; all nodes remain selectable. */
+  /** Keep the strongest label when two would collide; dimmed labels stay readable wherever there is room. */
   function drawLabels() {
     const placed: { left: number; right: number; top: number; bottom: number }[] = [];
     const ordered = [...nodes].sort((a, b) => labelPriority(b) - labelPriority(a) || b.node.radius - a.node.radius);
-    for (const { node, mesh, material, label, width, height } of ordered) {
+    for (const entry of ordered) {
+      const { node, mesh, label, width, height } = entry;
       const screen = project(node.position, pose, viewport);
       if (!screen) {
         label.style.opacity = "0";
         continue;
       }
-      const far = Math.max(0, Math.min(1, (screen.depth - pose.distance + layout.extent) / (2 * layout.extent)));
-      const focus = label.classList.contains("is-focus");
-      setColour(material.color, mix(nodeColours.get(node.slug) ?? palette.neutral, palette.background, far * (focus ? 0.12 : 0.45)));
       const top = screen.y + mesh.scale.x * screen.scale + 5;
       const left = screen.x - width / 2;
       const right = left + width;
       const bottom = top + height;
-      const clear = !label.classList.contains("is-dim") && left >= 0 && right <= viewport.width && top >= 0 && bottom <= viewport.height &&
+      const clear =
+        left >= 0 &&
+        right <= viewport.width &&
+        top >= 0 &&
+        bottom <= viewport.height &&
         !placed.some((box) => left < box.right + 5 && right + 5 > box.left && top < box.bottom + 3 && bottom + 3 > box.top);
-      label.style.opacity = clear ? (focus ? "1" : "0.88") : "0";
+      const isFocus = label.classList.contains("is-focus");
+      // Focus+context keeps dimmed labels visible (but quieter); semantic depth of field never blurs text.
+      const opacity = clear ? (isFocus ? 1 : 1 - 0.34 * entry.dim - 0.06 * (1 - entry.near)) : 0;
+      label.style.opacity = opacity.toFixed(3);
       if (clear) placed.push({ left, right, top, bottom });
-      label.style.transform = `translate(${screen.x.toFixed(1)}px, ${top.toFixed(1)}px) translateX(-50%)`;
+      const scale = 1 + 0.13 * entry.glow + 0.05 * entry.selectedMix;
+      label.style.transform = `translate(${screen.x.toFixed(1)}px, ${top.toFixed(1)}px) translateX(-50%) scale(${scale.toFixed(3)})`;
     }
   }
 
   function frame(now: number) {
     frameId = 0;
     if (disposed) return;
-    if (travel) {
-      const progress = Math.min(1, (now - travel.start) / TRAVEL_MS);
-      const eased = easeOutExpo(progress);
-      pose = { ...pose, target: [0, 1, 2].map((axis) => travel!.from[axis]! + (travel!.to[axis]! - travel!.from[axis]!) * eased) as unknown as Vec3 };
-      if (progress >= 1) travel = null;
-    }
+    const dt = Math.min(0.05, Math.max(0, (now - lastStep) / 1000));
+    lastStep = now;
+    const animating = animate(dt);
     const spinnable = (options.autoRotate ?? true) && animates() && !pressed && !state.selected && !state.highlight;
     const rotating = spinnable && now - lastTouch > IDLE_BEFORE_ROTATING;
-    if (rotating) pose = { ...pose, azimuth: pose.azimuth + AUTO_ROTATE_SPEED * Math.min(0.1, (now - lastFrame) / 1000) };
-    lastFrame = now;
+    if (rotating) pose = { ...pose, azimuth: pose.azimuth + AUTO_ROTATE_SPEED * dt };
 
     const [x, y, z] = cameraPosition(pose);
     camera.position.set(x, y, z);
     camera.lookAt(...pose.target);
+    camera.updateMatrixWorld();
+
+    // Depth cue for nodes: the farther behind the graph's centre line, the more they fade toward the page.
+    for (const entry of nodes) {
+      const screen = project(entry.node.position, pose, viewport);
+      entry.far = screen ? farAmount(screen.depth) : 0;
+    }
+    updateVisuals();
     drawLabels();
     renderer.render(scene, camera);
+
     // Keep drawing while something moves (or is about to start rotating); otherwise rest until the next change.
     if (!onScreen) return;
-    if (travel || rotating) frameId = requestAnimationFrame(frame);
+    if (animating || rotating) frameId = requestAnimationFrame(frame);
     else if (spinnable) idleTimer = setTimeout(invalidate, Math.max(0, IDLE_BEFORE_ROTATING - (now - lastTouch)));
   }
-  let lastFrame = performance.now();
+  let lastStep = performance.now();
 
   function invalidate() {
     clearTimeout(idleTimer);
     if (disposed || frameId) return;
-    lastFrame = performance.now();
+    lastStep = performance.now();
     frameId = requestAnimationFrame(frame);
   }
 
@@ -312,6 +619,10 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const over = pickNode(layout.nodes, pose, viewport, at.x, at.y);
     if (over !== hovered) {
       hovered = over;
+      if (over && animates()) {
+        const entry = bySlug.get(over);
+        if (entry) entry.pulse = 1; // a short, one-shot confirmation of the hover
+      }
       applyColours();
       canvas.style.cursor = over ? "pointer" : "grab";
       invalidate();
@@ -369,12 +680,19 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       if (selectionChanged) {
         lastTouch = performance.now();
         const to: Vec3 = (next.selected && positions.get(next.selected)) || [0, 0, 0];
-        if (!animates()) {
-          // No camera animation under reduced motion: the node is marked, the view stays where the reader left it.
-        } else if (!firstUpdate) {
-          travel = { from: pose.target, to, start: performance.now() };
-        } else {
-          pose = { ...pose, target: to }; // a deep link opens already centred
+        if (animates()) {
+          if (!firstUpdate) cameraGoal = to;
+          else {
+            // A deep link opens already centred.
+            cameraGoal = to;
+            pose = { ...pose, target: to };
+          }
+        } // without motion the marked node changes in place and the view stays where the reader left it
+        if (next.selected && animates()) {
+          const entry = bySlug.get(next.selected);
+          if (entry) entry.pulse = 1; // selecting also gets one brief pulse
+        } else if (!next.selected && animates()) {
+          for (const entry of nodes) entry.pulse = 0;
         }
       }
       firstUpdate = false;
@@ -390,9 +708,13 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       themeObserver.disconnect();
       reducedMotion.removeEventListener("change", invalidate);
       sphere.dispose();
+      ringPlane.dispose();
       edgeGeometry.dispose();
       edgeMaterial.dispose();
-      for (const { material } of bySlug.values()) material.dispose();
+      for (const { material, ringMaterial } of nodes) {
+        material.dispose();
+        ringMaterial.dispose();
+      }
       renderer.dispose();
       renderer.forceContextLoss();
       canvas.remove();
