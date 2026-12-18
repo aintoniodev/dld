@@ -1,0 +1,30 @@
+---
+short: Reordena resultados eligiendo de uno en uno el más relevante para la consulta y menos parecido a los ya elegidos.
+replaces:
+  - todos los primeros resultados dicen lo mismo
+  - demasiados casi duplicados
+  - más variedad en los resultados
+  - relevante pero sin repetirse
+  - que cubra cosas distintas
+---
+
+La maximal marginal relevance, o MMR (relevancia que descuenta lo ya elegido), construye una lista ordenada elemento a elemento, equilibrando relevancia y redundancia. En cada paso puntúa cada candidato que queda por su parecido con la consulta menos su mayor parecido con cualquier elemento ya elegido, y un peso lambda entre cero y uno fija la mezcla. El mejor candidato entra en la lista y se recalculan las puntuaciones. Con lambda igual a uno es el orden por relevancia de siempre; con lambda igual a cero solo busca variedad. Carbonell y Goldstein la propusieron en 1998 para ordenar resultados de búsqueda y para elegir frases al resumir varios documentos.
+
+La MMR actúa después de la recuperación, como reordenador de una lista de candidatos que viene de un buscador o de un índice de vecinos más cercanos sobre vectores, como uno consultado con [[hypothetical-document-embeddings|hypothetical document embeddings]]. Necesita dos funciones de similitud, a menudo la misma similitud del coseno para ambas, y es voraz: no encuentra el conjunto más variado posible, pero es barata y predecible. Ideas cercanas son los determinantal point processes (modelos que favorecen conjuntos de elementos distintos entre sí) y elegir puntos representativos, como hace el [[k-medoids|k-medoids]] con los grupos.
+
+Importa siempre que los primeros resultados tienden a decir lo mismo: en la recuperación para modelos de lenguaje, donde cinco casi copias desperdician la ventana de contexto, en listas de recomendaciones y en resúmenes. Los resultados dependen de lambda, así que artículos y bibliotecas lo indican, y los buenos informes miden la diversidad junto a la relevancia. Sin ella, una lista puede parecer relevante elemento a elemento y aun así cubrir una sola idea.
+
+## Intuition
+
+Hacer la maleta eligiendo cada prenda por lo útil que es, pero dejando el tercer jersey porque ya van dos. Cada elección depende de lo que ya está dentro.
+
+## Heard in the wild
+
+— A: Los ocho primeros chunks son el mismo párrafo sacado de tres copias del documento.
+— B: Reordena con MMR, lambda a 0,7. En cuanto entra una copia, las demás bajan.
+— A: ¿Y si bajo lambda?
+— B: Ganas variedad, pero pierdes los chunks que de verdad responden.
+
+## Check
+
+Imprime lambda y, para la lista final, el mayor parecido entre dos elementos elegidos; debe quedar por debajo de un umbral fijado, como 0,9. Frente al orden por pura relevancia, la lista debe cubrir más temas distintos y conservar el mismo primer elemento.

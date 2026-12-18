@@ -1,0 +1,33 @@
+---
+short: Reúne estimaciones de expertos en rondas anónimas, devolviendo cada vez un resumen de las respuestas del grupo hasta que se estabilizan.
+replaces:
+  - no solo añadiese, sino también se nutriese
+  - preguntar a cada uno por separado primero
+  - que revise después de ver lo que dicen los demás
+  - que no gane el que más grita
+  - una segunda opinión sin que se contagien
+---
+
+El Delphi method (consulta a expertos por rondas anónimas) es una forma de reunir el juicio de varios expertos sin juntarlos en una sala. Cada experto responde a solas un cuestionario. Un coordinador resume las respuestas, normalmente con la mediana y la dispersión, junto con los motivos que dieron quienes se alejaron más, y devuelve ese resumen. Los expertos revisan sus respuestas en una nueva ronda, sabiendo dónde está el grupo pero no quién dijo qué. Tras unas pocas rondas las respuestas suelen acercarse, y la mediana de la última ronda es la estimación del grupo. Dalkey y Helmer, en la RAND Corporation, describieron en un informe de 1962 un experimento temprano, en el que un grupo pequeño estimaba una cantidad militar a lo largo de varias rondas de cuestionarios.
+
+Se encuentra entre los métodos para sacar juicios en condiciones de incertidumbre. Sus tres rasgos son el anonimato, la retroalimentación controlada y la agregación estadística. El anonimato quita el peso de una voz con autoridad o del primer número que se dice, una forma de [[anchoring|anchoring]]. La retroalimentación controlada deja que cada uno aprenda de los argumentos ajenos sin debate abierto. La agregación mantiene visible el desacuerdo en vez de forzar el consenso.
+
+Los artículos de aprendizaje automático lo usan para fijar criterios acordados por expertos, taxonomías de etiquetas y rúbricas de evaluación, y para hacer previsiones. El mismo patrón, una primera ronda independiente seguida de una revisión frente a una retroalimentación común, aparece cuando varios modelos o anotadores responden por separado antes de verse unos a otros. Ponerse de acuerdo no es acertar: un grupo puede converger en una respuesta errónea, y un coordinador que elige qué devolver puede dirigir el resultado.
+
+## Intuition
+
+Una cata de vinos a ciegas con amigos. Cada uno apunta su nota en una tarjeta, el anfitrión lee la media y los motivos de las notas más raras, y todos pueden cambiar su tarjeta antes del recuento final. Nadie sabe qué tarjeta es de quién.
+
+## Heard in the wild
+
+— A: Si el agente lee primero el diccionario, lo copia y ya está.
+— B: Móntalo tipo Delphi: primera ronda a ciegas, el diccionario como feedback y una revisión.
+— A: Y cada cambio entre rondas lleva su motivo en una línea, o no vale.
+
+## Check
+
+Guarda las respuestas de cada ronda. La primera ronda debe estar completa antes de que se vea ninguna retroalimentación, y cada respuesta que cambie entre rondas debe llevar un motivo escrito. Informa de la dispersión de las respuestas en cada ronda.
+
+## Avoid
+
+Llamar «un Delphi» a cualquier encuesta de grupo. Sin anonimato, varias rondas y retroalimentación controlada entre ellas, es una simple encuesta.
