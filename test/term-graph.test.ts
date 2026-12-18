@@ -4,11 +4,11 @@ import type { GraphConnection, GraphNode } from "../src/graph/types.ts";
 
 const sections = ["fundamentals", "regularization", "attention"];
 const nodes: GraphNode[] = [
-  { slug: "softmax", name: "Softmax", section: "fundamentals", degree: 1 },
-  { slug: "dropout", name: "Dropout", section: "regularization", degree: 2 },
-  { slug: "overfitting", name: "Overfitting", section: "regularization", degree: 1 },
-  { slug: "isolated", name: "Isolated", section: "regularization", degree: 0 },
-  { slug: "attention", name: "Attention", section: "attention", degree: 2 },
+  { slug: "softmax", name: "Softmax", section: "fundamentals", degree: 1, pageHref: "/terms/softmax/" },
+  { slug: "dropout", name: "Dropout", section: "regularization", degree: 2, pageHref: "/terms/dropout/" },
+  { slug: "overfitting", name: "Overfitting", section: "regularization", degree: 1, pageHref: "/terms/overfitting/" },
+  { slug: "isolated", name: "Isolated", section: "regularization", degree: 0, pageHref: "/terms/isolated/" },
+  { slug: "attention", name: "Attention", section: "attention", degree: 2, pageHref: "/terms/attention/" },
 ];
 const connections: GraphConnection[] = [
   { source: "attention", target: "softmax" },

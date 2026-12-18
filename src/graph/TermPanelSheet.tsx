@@ -4,33 +4,40 @@ import { adjacentSlug, formatPosition, positionOf } from "./model.ts";
 import { PanelPager } from "./PanelPager.tsx";
 import { sectionPanel } from "./sections.ts";
 import { TermActions } from "./TermActions.tsx";
+import { usePanelTerm } from "./usePanelTerm.ts";
 import type { GraphData } from "./types.ts";
 
 const VIEW: TermBlockView = { classPrefix: "panel", idPrefix: "panel", headingLevel: 3 };
 
+const nodeOf = (data: GraphData, slug: string) => data.nodes.find((node) => node.slug === slug);
+
 /** The Section's colours for the panel; they apply when Section colours are on (`.by-section .panel` in the styles). */
 export function panelTint(data: GraphData, slug: string): CSSProperties | undefined {
-  const term = data.terms[slug];
-  if (!term) return undefined;
-  const { background, ink } = sectionPanel(Math.max(0, data.sections.indexOf(term.section)));
+  const node = nodeOf(data, slug);
+  if (!node) return undefined;
+  const { background, ink } = sectionPanel(Math.max(0, data.sections.indexOf(node.section)));
   return { "--panel-bg": background, "--panel-ink": ink } as CSSProperties;
 }
 
 /** The inside of a Term's panel: its bar (Section, counter, close), the whole Term and its pager. Shared by the slide-over and the phone carousel. */
 export function TermPanelSheet({ data, slug, hint, onOpen, onClose }: { data: GraphData; slug: string; hint?: string; onOpen(slug: string): void; onClose(): void }) {
   const { ui } = data;
-  const term = data.terms[slug];
-  if (!term) return null;
+  const { term, loading, error } = usePanelTerm(data.termBase, slug);
+  const node = nodeOf(data, slug);
+  if (!node) return null;
   const nameOf = (other: string | undefined): [string, string] | undefined => {
-    const name = other === undefined ? undefined : data.terms[other]?.name;
+    const name = other === undefined ? undefined : nodeOf(data, other)?.name;
     return other !== undefined && name !== undefined ? [other, name] : undefined;
   };
+  const pager = (
+    <PanelPager ui={ui} previous={nameOf(adjacentSlug(data.order, slug, -1))} next={nameOf(adjacentSlug(data.order, slug, 1))} onOpen={onOpen} />
+  );
 
   return (
     <>
       <div className="panel-bar">
         <p className="panel-meta">
-          <span className="panel-section">{term.sectionName}</span>
+          <span className="panel-section">{data.sectionNames[node.section] ?? node.section}</span>
           <span className="panel-position">
             <span className="panel-swipe" aria-hidden="true">‹ </span>
             {formatPosition(positionOf(data.order, slug))}
@@ -42,16 +49,29 @@ export function TermPanelSheet({ data, slug, hint, onOpen, onClose }: { data: Gr
         </button>
       </div>
 
-      <div className="panel-body">
-        {hint && <p className="panel-hint">{hint}</p>}
-        <h2 className="panel-name">{term.name}</h2>
-        <div className="panel-blocks" dangerouslySetInnerHTML={{ __html: renderTermBlocks(term.blocks, { ...VIEW, idPrefix: `panel-${slug}` }) }} />
-        <a className="panel-full" href={term.pageHref}>
-          {ui.readFullEntry}
-        </a>
-        <TermActions key={slug} ui={ui} term={term} pageHrefOf={(other) => data.terms[other]?.pageHref ?? term.pageHref} />
-        <PanelPager ui={ui} previous={nameOf(adjacentSlug(data.order, slug, -1))} next={nameOf(adjacentSlug(data.order, slug, 1))} onOpen={onOpen} />
-      </div>
+      {term ? (
+        <div className="panel-body">
+          {hint && <p className="panel-hint">{hint}</p>}
+          <h2 className="panel-name">{term.name}</h2>
+          <div className="panel-blocks" dangerouslySetInnerHTML={{ __html: renderTermBlocks(term.blocks, { ...VIEW, idPrefix: `panel-${slug}` }) }} />
+          <a className="panel-full" href={term.pageHref}>
+            {ui.readFullEntry}
+          </a>
+          <TermActions key={slug} ui={ui} term={term} pageHrefOf={(other) => nodeOf(data, other)?.pageHref ?? term.pageHref} />
+          {pager}
+        </div>
+      ) : (
+        // The Term's own JSON is still on its way (or failed): the bar above already names it, and the
+        // body repeats that name — from the index, never the previous Term — with the way to its page.
+        <div className="panel-body" aria-busy={loading || undefined}>
+          <h2 className="panel-name">{node.name}</h2>
+          <a className="panel-full" href={node.pageHref}>
+            {ui.readFullEntry}
+          </a>
+          {loading && <p className="panel-status">{ui.loading}…</p>}
+          {pager}
+        </div>
+      )}
     </>
   );
 }

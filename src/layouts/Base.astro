@@ -11,6 +11,10 @@ import LanguageToggle from "../components/LanguageToggle.astro";
 import SettingsMenu from "../components/SettingsMenu.astro";
 import { LANGS, type Lang } from "../content/index.ts";
 import { UI } from "../site/i18n.ts";
+// The two fonts the first paint is drawn in (body text and headings, incl. the loading title):
+// preloaded so the LCP element is not waiting on CSS to discover them.
+import bricolageUrl from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
+import instrumentUrl from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 
 interface Props {
   lang: Lang;
@@ -37,6 +41,8 @@ const defaultLang = LANGS[0];
     <!-- The saved theme, applied before first paint. External and blocking: the CSP allows no inline scripts. -->
     <script is:inline src={`${import.meta.env.BASE_URL}theme.js`}></script>
     <link rel="icon" type="image/svg+xml" href={`${import.meta.env.BASE_URL}favicon.svg`} />
+    <link rel="preload" href={bricolageUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={instrumentUrl} as="font" type="font/woff2" crossorigin />
     {
       LANGS.map((target) => (
         <link rel="alternate" hreflang={target} href={new URL(getRelativeLocaleUrl(target, path), Astro.url)} />

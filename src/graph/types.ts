@@ -1,4 +1,5 @@
-// The JSON the page's graph and panel read (`/data/<lang>.json`). Built at deploy time by
+// The JSON the page's graph reads (`/data/<lang>.json`, the index) and each Term's panel content
+// (`/data/<lang>/terms/<slug>.json`, fetched when the Term is opened). Built at deploy time by
 // `src/site/graph-data.ts`; the client only ever sees these shapes, never the content files.
 import type { UiStrings } from "../site/i18n.ts";
 import type { TermBlock } from "../site/term-blocks.ts";
@@ -9,6 +10,8 @@ export interface GraphNode {
   section: string;
   /** Number of Connections; sizes the node. */
   degree: number;
+  /** The Term's own page (`/terms/<slug>/`), as a path under the base. */
+  pageHref: string;
 }
 
 /** Undirected; `source` sorts before `target`. */
@@ -44,9 +47,12 @@ export interface GraphData {
   ui: UiStrings;
   /** Section slugs in dictionary order. */
   sections: string[];
+  /** Section slug → Section name, for the legend and panel bars without fetching every Term. */
+  sectionNames: Record<string, string>;
   /** Term slugs in browsing order: Section order, then Term order. */
   order: string[];
   nodes: GraphNode[];
   connections: GraphConnection[];
-  terms: Record<string, PanelTerm>;
+  /** Where a Term's panel JSON lives: `<termBase><slug>.json`. */
+  termBase: string;
 }
