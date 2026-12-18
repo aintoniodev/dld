@@ -1,0 +1,24 @@
+---
+short: A chart that puts two values per category as two dots on one scale joined by a line, so the line's length shows the gap.
+replaces: ["show the gap", "compare before and after", "two numbers side by side", "show how far apart they are"]
+---
+
+A dumbbell plot compares two values for each category by placing them as two dots on a shared axis and joining the dots with a line. Each row is one category, such as a country, a team or a product. The dots' positions give the two values, for example last year and this year, or a self-rating and a coach's rating, and the length of the line shows the gap between them. A row with no change collapses to a single dot. The chart is also called a barbell chart or a connected dot plot.
+
+It belongs to the family of dot plots, which show values by position along a common scale, the visual feature people read most accurately. The two dots need distinct styles, such as filled and hollow, and that styling works best as a [[redundant-encoding|redundant encoding]], with colour plus fill, so it survives grey-scale printing. Sorting the rows by gap rather than alphabetically turns the chart into a ranking of change.
+
+Dumbbell plots matter because the question is often the difference, not the two values. A grouped bar chart holds the same numbers, but the reader must compare bar ends by eye; the dumbbell draws the difference as a line. It fits poorly when a category has more than two values, and when the direction of change matters, since a plain line has no arrow and the dot styles must carry it.
+
+## Intuition
+
+Two pins on a ruler joined by a rubber band. You read where each pin sits, and the stretch of the band tells you at a glance how far apart they are.
+
+## Heard in the wild
+
+— A: Why a dumbbell plot? The grouped bars already showed both ratings.
+— B: Nobody reads a gap off bars. Here the line is the gap, and matching ratings collapse into one dot.
+— A: Then sort by line length, or the big disagreements hide mid-list.
+
+## Check
+
+Render rows whose gaps are zero, one and three steps. Without reading any label, a viewer must rank the rows by gap correctly, and the two dot styles must stay distinguishable in grey-scale.

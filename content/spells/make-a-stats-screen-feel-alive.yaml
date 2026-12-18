@@ -1,0 +1,8 @@
+name: Make a stats screen feel alive
+problem:
+  en: A list of standings and statistics reads as bare text and feels raw; it should become more visual without turning into decoration.
+  es: Una lista de clasificación y estadísticas se lee como texto pelado y resulta cruda; debe ganar en lo visual sin convertirse en adorno.
+vague: ["muy sobria, como cruda", "más visual pero no slop"]
+terms: [glyph, diegetic-interface, dumbbell-plot, juice, isotype]
+alsoConsidered: [pop-out, redundant-encoding]
+cast: 2026-12-17

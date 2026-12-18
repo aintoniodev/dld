@@ -1,0 +1,28 @@
+---
+short: Respuesta extra de movimiento, sonido y partículas a una acción del jugador, que hace que se sienta viva y satisfactoria.
+replaces: ["crudo", "muy sobrio", "que se sienta vivo", "sin gracia", "que dé gusto usarlo"]
+---
+
+El juice (respuesta exagerada y satisfactoria a cada acción) es el extra de imagen y sonido que un juego añade por encima de lo que una acción necesita. Cuando el jugador pulsa un botón, un juego con juice hace algo más que cambiar un número: el objetivo se aplasta y rebota, saltan partículas, la pantalla tiembla un instante, suena algo. Nada de esto cambia las reglas. Cambia cómo se siente la acción, de modo que un gesto pequeño recibe una respuesta grande y fácil de leer. Hicks y sus coautores, que encuestaron a desarrolladores de juegos en 2018, describen el diseño con juice como mucha respuesta audiovisual que mejora la experiencia del jugador.
+
+El juice forma parte del game feel (la sensación de control y respuesta al jugar), que los diseñadores ajustan junto a las reglas. El término se popularizó con una charla muy difundida de Martin Jonasson y Petri Purho, que cogieron un juego de romper bloques sin ninguna gracia y lo animaron añadiendo solo respuesta visual y sonora. Fuera de los juegos, la misma idea aparece en las microinteracciones de una interfaz: una marca que salta al completar una tarea, un contador que gira hasta su nuevo valor. A menudo va de la mano de una [[diegetic-interface|diegetic interface]], en la que la respuesta sale de objetos del propio mundo, como un sello que cae con un golpe sobre un formulario.
+
+El juice importa porque confirma que la acción se ha registrado y hace que una pantalla parezca viva. En exceso se vuelve ruido: ralentiza las acciones repetidas, distrae de la información y puede marear a quien es sensible al movimiento. Las buenas implementaciones lo mantienen breve, lo atan a sucesos reales y respetan el ajuste de movimiento reducido del sistema.
+
+## Intuition
+
+Una máquina de vending que suena, se ilumina y deja caer la lata con un golpe seco, al lado de otra que la saca en silencio. Las dos te dan el refresco, pero solo una parece haberte hecho caso.
+
+## Heard in the wild
+
+— A: La tabla se actualiza bien, pero la pantalla sigue sabiendo a crudo.
+— B: Métele juice al confirmar un resultado: el sello cae con un botecito y un clic.
+— A: Solo en el momento en directo. Si se repite cada vez que recargas, es ruido.
+
+## Check
+
+Graba la acción en vídeo: la respuesta debe empezar en menos de una décima de segundo y terminar en torno a medio segundo. Recarga la pantalla y comprueba que no se repite; activa el movimiento reducido y comprueba que solo queda un fundido breve.
+
+## Avoid
+
+Tratar el juice como «decoración». El juice responde a una acción; una animación que se reproduce sin ninguna acción detrás no es juice.

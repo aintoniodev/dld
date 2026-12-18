@@ -1,0 +1,28 @@
+---
+short: Pequeña marca visual que representa un registro de datos; su forma, color, tamaño o ángulo codifican cada uno de sus valores.
+replaces: ["más visual", "iconos en vez de texto", "que se lea de un vistazo", "menos texto"]
+---
+
+Un glyph (pequeño signo que codifica datos) es una marca visual que representa un registro, y cada uno de sus rasgos visuales lleva uno de los valores de ese registro. El símbolo del tiempo es un caso conocido: el dibujo dice cómo está el cielo, un número da la temperatura y el ángulo de una flecha indica el viento. En la visualización basada en glyphs, un conjunto de datos se convierte en una colección de estas marcas, una por registro, y quien lo lee compara registros comparando marcas. El trabajo de diseño está en la correspondencia: qué variable va a la forma, cuál al color, cuál al tamaño o a la orientación, y cuántas variables aguanta una marca antes de convertirse en un acertijo.
+
+Los glyphs están a medio camino entre el texto y los gráficos completos. Una fila de una tabla puede llevar un glyph junto a su etiqueta, un mapa puede poner uno por ciudad y un diagrama de dispersión puede cambiar sus puntos por glyphs para mostrar más variables. Los buenos glyphs se apoyan en rasgos que el ojo separa enseguida, de modo que una marca distinta hace [[pop-out|pop-out]] y salta a la vista en una lista larga. Suelen combinar color y forma, una [[redundant-encoding|redundant encoding]] que resiste el daltonismo y las pantallas en escala de grises. Un juego fijo de glyphs, usado siempre del mismo modo, es la idea central de [[isotype|Isotype]].
+
+Los glyphs importan porque permiten ver un patrón en muchos registros sin leerlos uno a uno. Su riesgo es la sobrecarga: si cada rasgo codifica algo, nada se lee con facilidad. Un icono idéntico en todas las filas no codifica nada, así que es decoración y no un glyph.
+
+## Intuition
+
+Los símbolos del mapa del tiempo en el telediario: una nube, un sol, una gota y una flecha, y cada uno te dice una cosa. Lees el tiempo de toda España sin una sola frase.
+
+## Heard in the wild
+
+— A: La columna de tarjetas pone «amarilla» y «roja» y ya. Parece un log.
+— B: Hazlo glyph: una tarjetita del color que toque y una esquina marcada si está recurrida.
+— A: Vale, pero tapa el texto y comprueba que se distinguen todos los estados.
+
+## Check
+
+Haz una captura con todas las etiquetas de texto ocultas y di qué indica cada glyph; cada valor distinto debe reconocerse, en color y en escala de grises. Quita todo glyph cuya ausencia no haga perder información.
+
+## Avoid
+
+Llamar «glyph» a cualquier icono. Un glyph codifica datos que cambian de un registro a otro; un icono que nunca cambia es decoración.
