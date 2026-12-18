@@ -1,0 +1,28 @@
+---
+short: Extra feedback such as motion, sound and particles that answers a player's action and makes it feel responsive and satisfying.
+replaces: ["feels raw", "feels flat", "more alive", "more satisfying", "feels dead"]
+---
+
+Juice is the extra audiovisual feedback a game adds on top of what an action strictly needs. When the player presses a button, a juicy game does more than change a number: the target squashes and springs back, particles burst, the screen shakes for a moment, a sound plays. None of this changes the rules. It changes how the action feels, so a small input gets a large, readable response. Hicks and colleagues, who surveyed game developers in 2018, describe juicy design as large amounts of audiovisual feedback that make the player's experience more positive.
+
+Juice is part of game feel, the moment-to-moment sense of control and response that designers tune alongside the rules. The word spread through a widely shared talk by Martin Jonasson and Petri Purho, who took a dull block-breaking game and made it lively by adding feedback alone. Outside games the same idea shows up as interface micro-interactions: a tick that pops when a task is checked, a counter that rolls to its new value. It often pairs with a [[diegetic-interface|diegetic interface]], where the feedback comes from objects in the world, such as a stamp that thuds onto a form.
+
+Juice matters because it confirms that an action registered and makes a screen feel alive. Overdone, it turns into noise: it slows repeated actions, pulls the eye away from information and can make people with motion sensitivity feel ill. Good implementations keep it short, tie it to real events and respect the system's reduced-motion setting.
+
+## Intuition
+
+A vending machine that clunks, lights up and drops the can with a heavy thud, next to one that slides the can out in silence. Both give you the drink, but only one feels as if it heard you.
+
+## Heard in the wild
+
+— A: The table updates fine, but the screen still feels raw.
+— B: Add juice when a result is confirmed: the stamp lands with a small bounce and a click.
+— A: Only on the live event. If it replays on every reload, it's noise.
+
+## Check
+
+Record the action on video: the feedback must start within a tenth of a second and end within about half a second. Reload the screen and confirm it does not replay; turn on reduced motion and confirm only a short fade remains.
+
+## Avoid
+
+Treating juice as "decoration". Juice answers an action; an animation that plays with no action behind it is not juice.
