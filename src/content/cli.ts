@@ -1,14 +1,15 @@
 // Validates a content directory: `node src/content/cli.ts [dir]` (default `content`).
 // Prints every error as `file: message` and exits 1, or a summary and exits 0.
-// The embeddings are checked by hash only, so no model is loaded here.
-import { checkEmbeddings, readEmbeddings } from "./embeddings.ts";
+// The embeddings (Terms and vague phrases) are checked by hash only, so no model is loaded here.
+import { checkEmbeddings, checkVague, readEmbeddings } from "./embeddings.ts";
 import { loadDictionary, type ValidationError } from "./index.ts";
 
 const dir = process.argv[2] ?? "content";
 const result = await loadDictionary(dir);
 
+const embeddings = result.ok ? await readEmbeddings(dir) : undefined;
 const errors: ValidationError[] = result.ok
-  ? checkEmbeddings(result.dictionary, await readEmbeddings(dir))
+  ? [...checkEmbeddings(result.dictionary, embeddings), ...checkVague(result.dictionary, embeddings)]
   : result.errors;
 
 if (!result.ok || errors.length > 0) {
