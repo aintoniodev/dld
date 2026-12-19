@@ -1,0 +1,31 @@
+---
+short: Inspección que recorre una tarea acción por acción y pregunta si un usuario novato encontraría y entendería cada paso.
+replaces:
+  - que sea claro para él el camino que tiene que seguir y probar
+  - que lo entienda alguien que no lo ha usado nunca
+  - sabrá qué tiene que hacer ahora
+---
+
+Un cognitive walkthrough (recorrido de una tarea con los ojos de un novato) es una inspección de usabilidad en la que un evaluador, no un usuario real, avanza por una tarea como lo haría alguien que la hace por primera vez. Parte de tres cosas: la tarea, la secuencia exacta de acciones correctas que la completa y una descripción de quién es el usuario y qué sabe ya. En cada acción, el evaluador se hace cuatro preguntas. ¿Intentará el usuario conseguir este efecto? ¿Verá que el control está ahí? ¿Relacionará el control con lo que quiere conseguir? Después de actuar, ¿verá que avanza? Cada «no» se anota como una historia de fallo en ese paso.
+
+El método lo describieron Wharton, Rieman, Lewis y Polson en una guía práctica de 1994. Se centra en aprender explorando, que es como la gente se enfrenta a un producto sin manual. Es más lento que un [[five-second-test|five-second test]], que juzga una sola pantalla, y a menudo termina en un cambio de redacción, terreno del [[plain-language|plain language]]. Su cuarta pregunta es el [[gulf-of-evaluation|gulf of evaluation]], comprobado paso a paso.
+
+Importa porque quien construyó un flujo no ve sus huecos: ya sabe dónde está todo. Hacer las mismas preguntas en cada acción convierte «¿se entiende?» en una lista de los pasos donde un novato se atascaría, antes de que ningún novato tenga que atascarse.
+
+## Intuition
+
+Escribir cómo llegar a tu casa para un amigo que nunca ha estado en tu barrio y releerlo imaginando cada esquina con sus ojos: ¿está el cartel?, ¿dice lo que le has escrito?, ¿sabrá que ha cogido la calle buena?
+
+## Heard in the wild
+
+— A: El flujo de alta lo ha probado todo el equipo y va bien.
+— B: El equipo se sabe los menús de memoria. Hazle un cognitive walkthrough como si fueras nuevo.
+— A: Falla el paso cuatro. Nada en pantalla te dice que la subida ha terminado.
+
+## Check
+
+Para cada paso de la tarea, escribe la etiqueta exacta de la pantalla sobre la que tiene que actuar el usuario y la respuesta que ve después. Un paso sin control visible o sin respuesta visible cuenta como fallo y hay que arreglarlo o documentarlo.
+
+## Avoid
+
+Llamar cognitive walkthrough a «darle una vuelta rápida a la app». El método exige escribir antes la secuencia de acciones correctas y hacer las cuatro preguntas en cada paso.

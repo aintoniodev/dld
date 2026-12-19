@@ -1,0 +1,13 @@
+name: Get a private beta ready for one remote tester
+problem:
+  en: Before a single outside tester tries a private beta alone at home, show that it works, that it costs nothing, that it hides no silent failures, and that the path they must follow and check is unambiguous.
+  es: Antes de que un único probador externo use solo en casa una beta privada, demostrar que funciona, que no cuesta nada, que no esconde fallos silenciosos y que el camino que debe seguir y comprobar es inequívoco.
+vague:
+  - "revisar la web y la infraestructura de aws"
+  - "que funciona"
+  - "que es gratis"
+  - "que no hay hidden bugs"
+  - "que sea claro para él el camino que tiene que seguir y probar"
+terms: [cognitive-walkthrough, poka-yoke, gulf-of-evaluation, golden-path, dev-prod-parity, session-based-test-management, budget-action, go-no-go-gate]
+alsoConsidered: [plain-language]
+cast: 2026-12-19
