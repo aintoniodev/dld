@@ -1,0 +1,7 @@
+name: Session-based test management
+section: evaluation
+sources:
+  - title: Session-based testing (Wikipedia)
+    url: https://en.wikipedia.org/wiki/Session-based_testing
+  - title: Session-Based Test Management (Jonathan Bach, Software Testing and Quality Engineering, 2000)
+    url: https://www.ida.liu.se/~TDDD04/labs/2019/exploratory_testing/stqe-sbtm.pdf

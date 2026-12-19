@@ -1,0 +1,7 @@
+name: Budget action
+section: decision-search
+sources:
+  - title: Configuring a budget action (AWS Cost Management User Guide)
+    url: https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-configure.html
+  - title: AWS::Budgets::BudgetsAction (AWS CloudFormation Template Reference)
+    url: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-budgets-budgetsaction.html

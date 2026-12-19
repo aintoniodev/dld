@@ -1,0 +1,27 @@
+---
+short: The distance between what a system shows after an action and the user's ability to tell from it whether their goal was reached.
+replaces:
+  - how will they know it worked
+  - there is no sign that anything happened
+  - they can't tell if it went right
+---
+
+The gulf of evaluation is the effort a person needs to read a system's state and judge whether their last action got them closer to what they wanted. The person acts, the system shows something, and the person compares what they see with their goal. When the display is missing, ambiguous or in terms the person does not use, the gulf is wide: they guess, repeat the action, or stop. When the system shows a clear state in the person's own terms, the gulf is narrow.
+
+The term comes from work by Hutchins, Hollan and Norman in 1986 and was spread by Norman's book The Design of Everyday Things. Its twin is the gulf of execution, the distance between what a person wants to do and the actions the system offers. A [[cognitive-walkthrough|cognitive walkthrough]] asks about it at every step, and [[response-time-limits|response time limits]] say how soon feedback must arrive before the person stops waiting for it.
+
+It matters most where a step can fail silently. A file that imports with default settings looks almost like one that imported correctly, so the person needs a comparison they can make alone, such as the same number shown in two places, to tell success from failure.
+
+## Intuition
+
+Posting a letter into a box with no slot light and no receipt. You did the right thing, maybe, but nothing tells you whether it went in or fell behind the box.
+
+## Heard in the wild
+
+— A: Testers say the import works, but half their photos came in flat.
+— B: Gulf of evaluation. A flat photo and an edited one look alike at first glance.
+— A: So we show one value they can compare in both apps.
+
+## Check
+
+After each step, name the observable that tells the user it succeeded and the one that tells them it failed. Give a newcomer the failure case; they must spot it unaided, within the step, without asking anyone.

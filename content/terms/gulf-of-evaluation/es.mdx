@@ -1,0 +1,27 @@
+---
+short: Distancia entre lo que muestra un sistema tras una acción y la capacidad del usuario para saber por ello si ha logrado lo que quería.
+replaces:
+  - cómo reconocer éxito
+  - cómo sabrá que ha salido bien
+  - no se ve que haya pasado nada
+---
+
+El gulf of evaluation (distancia entre lo que se ve y saber si salió bien) es el esfuerzo que necesita una persona para leer el estado de un sistema y juzgar si su última acción la ha acercado a lo que quería. La persona actúa, el sistema muestra algo y la persona compara lo que ve con su objetivo. Si no hay nada que ver, si lo que se ve es ambiguo o si está en términos que la persona no usa, la distancia es grande: adivina, repite la acción o se rinde. Si el sistema muestra un estado claro y en sus propios términos, la distancia es pequeña.
+
+El término viene de un trabajo de Hutchins, Hollan y Norman de 1986 y se difundió con el libro de Norman The Design of Everyday Things. Su gemelo es el gulf of execution (distancia entre lo que se quiere hacer y las acciones que ofrece el sistema). Un [[cognitive-walkthrough|cognitive walkthrough]] pregunta por él en cada paso, y los [[response-time-limits|response time limits]] dicen cuánto puede tardar la respuesta antes de que la persona deje de esperarla.
+
+Importa sobre todo donde un paso puede fallar sin avisar. Un archivo que se importa con los ajustes por defecto se parece mucho a uno que se importó bien, así que la persona necesita una comparación que pueda hacer sola, como el mismo número mostrado en dos sitios, para distinguir el éxito del fallo.
+
+## Intuition
+
+Echar una carta en un buzón sin ranura visible y sin resguardo. Quizá lo hiciste bien, pero nada te dice si entró o se cayó detrás.
+
+## Heard in the wild
+
+— A: Los testers dicen que la importación va, pero la mitad de sus fotos llegan planas.
+— B: Gulf of evaluation de libro. Una foto plana y una editada se parecen a primera vista.
+— A: Pues les ponemos un valor que puedan comparar en las dos apps.
+
+## Check
+
+Tras cada paso, nombra lo observable que le dice al usuario que ha salido bien y lo que le dice que ha fallado. Dale a un novato el caso de fallo: tiene que detectarlo solo, en ese mismo paso, sin preguntar a nadie.
