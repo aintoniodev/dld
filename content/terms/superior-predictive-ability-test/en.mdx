@@ -1,0 +1,31 @@
+---
+short: Tests whether the best of many candidate models truly beats a fixed benchmark after accounting for searching over all of them.
+replaces:
+  - is the winning branch just luck
+  - we tried too many models on the same data
+---
+
+The Superior Predictive Ability test checks whether any model in a pool of candidates outperforms a fixed benchmark once multiple testing is accounted for. Given the time series of out-of-sample loss differences between each candidate and the benchmark, it forms a studentized test statistic for the best-performing candidate and estimates its null distribution with a stationary block bootstrap. A key refinement from Hansen in 2005 centers the bootstrap only on candidates that are not clearly worse than the benchmark, which keeps poor models from diluting statistical power.
+
+It sits in the evaluation layer alongside the [[ladder-mechanism|ladder mechanism]] and [[nested-cross-validation|nested cross-validation]]. Whereas pairwise tests such as Diebold-Mariano compare two models in isolation, this test evaluates the maximum over the entire search set at once. It is closely tied to the reality check of White, which it sharpens by avoiding conservative distortion from irrelevant weak competitors.
+
+It matters whenever an automated search or parallel team evaluates dozens of branches on one shared validation history. Without a multiple-testing correction, the best branch often wins by data snooping and regresses in production. Reporting the test p-value alongside the raw margin separates genuine improvements from lucky runs.
+
+## Intuition
+
+Checking whether the fastest runner in a crowded tryout actually broke the record, knowing that testing a hundred people makes a lucky tailwind far more likely.
+
+## Heard in the wild
+
+— A: Branch four beat our baseline by three points on the validation set.
+— B: Run the Superior Predictive Ability test across all twelve branches before we ship it.
+— A: Why not just a paired test on branch four?
+— B: Because you picked the winner after seeing all twelve scores.
+
+## Check
+
+Collect the aligned daily loss differences against the fixed benchmark for every branch explored in the run, compute the block-bootstrap test p-value, and promote a winner only when the p-value falls below the chosen threshold.
+
+## Avoid
+
+Running the test only on the winning branch or on a filtered subset of successful runs. Dropping failed branches before computing the test restores the exact selection bias it is meant to remove.

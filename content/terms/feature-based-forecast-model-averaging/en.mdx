@@ -1,0 +1,31 @@
+---
+short: Trains a meta-model on instance features to predict per-case combination weights across a pool of forecasters.
+replaces:
+  - pick the right model for each day
+  - static ensemble weights leave accuracy on the table
+---
+
+Feature-based forecast model averaging learns a meta-model that maps observable features of a forecasting instance—such as seasonality, weather extremeness, calendar proximity, or disagreement among base models—to a simplex of combination weights over a fixed pool of candidate forecasters. Rather than classifying which single model wins, the meta-learner optimizes the actual downstream forecast loss of the weighted average directly, using out-of-fold base predictions as training targets.
+
+It extends [[forecast-combination|forecast combination]] from static weights to conditional weights, and generalizes [[time-varying-combination-weights|time-varying combination weights]] by letting any pre-cut covariate steer the blend. Compared with the [[virtual-best-solver|virtual best solver]] oracle, which shows the ceiling of choosing the best model in hindsight, this framework measures how much of that ceiling is genuinely recoverable from observable inputs before the forecast is issued.
+
+It matters when diverse base models excel in different regimes—for instance, a linear model dominating calm days while a neural network handles nonlinear extremes—yet simple regime buckets overfit. Montero-Manso, Athanasopoulos, Hyndman and Talagala introduced the FFORMA framework in 2020, placing second in the M4 competition by combining gradient-boosted meta-weights over classical forecasters.
+
+## Intuition
+
+Having a dispatch manager assign how much to trust each specialist on every job based on the weather and complexity of the call, instead of always splitting the vote equally.
+
+## Heard in the wild
+
+— A: Our oracle between the linear and neural members has almost thirty points of headroom.
+— B: Try feature-based forecast model averaging with strong regularization on the meta-weights.
+— A: Isn't that just hard regime switching?
+— B: No, it outputs soft weights trained directly on out-of-fold forecast error.
+
+## Check
+
+Train the meta-learner strictly causally on out-of-fold base predictions using only features available before the forecast cutoff. The conditional blend must beat both static ensemble weights and every individual base model out of sample.
+
+## Avoid
+
+Training the meta-model on in-sample base predictions or using target-side statistics computed after the cutoff. In-sample base errors over-weight flexible models and collapse out of sample.

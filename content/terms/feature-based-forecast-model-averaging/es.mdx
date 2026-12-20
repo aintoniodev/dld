@@ -1,0 +1,31 @@
+---
+short: Entrena un metamodelo con variables de cada caso para predecir pesos de combinación distintos sobre un conjunto de predictores.
+replaces:
+  - elegir el mejor modelo para cada día
+  - los pesos fijos del ensemble dejan margen sin aprovechar
+---
+
+La feature-based forecast model averaging (combinación de pronósticos basada en características) entrena un metamodelo que transforma variables observables de cada instancia —como estacionalidad, clima extremo, cercanía de festivos o desacuerdo entre modelos base— en un vector de pesos que suman uno sobre un conjunto fijo de predictores. En vez de clasificar qué modelo gana de forma binaria, el metamodelo minimiza directamente la pérdida real de la media ponderada, entrenándose sobre predicciones fuera de muestra de los modelos base.
+
+Amplía la [[forecast-combination|forecast combination]] de pesos fijos a pesos condicionales y generaliza los [[time-varying-combination-weights|time-varying combination weights]] al permitir que cualquier variable previa al corte guíe la mezcla. Frente al oráculo [[virtual-best-solver|virtual best solver]], que marca el techo eligiendo a posteriori, este enfoque mide cuánto de ese margen puede capturarse de verdad con datos observables antes de emitir la predicción.
+
+Importa cuando modelos diversos brillan en regímenes distintos —por ejemplo, uno lineal en días tranquilos y una red neuronal en extremos no lineales— pero las reglas por bloques simples sobreajustan. Montero-Manso, Athanasopoulos, Hyndman y Talagala presentaron FFORMA (marco de promediado por características) en 2020 y quedaron segundos en la competición M4 combinando pesos con gradient boosting (árboles potenciados por gradiente).
+
+## Intuition
+
+Tener a un coordinador que decide cuánto peso dar a cada especialista en cada encargo según el parte meteorológico y la dificultad del día, en lugar de repartir el voto igual siempre.
+
+## Heard in the wild
+
+— A: El oráculo entre el lineal y la red saca casi treinta puntos de margen.
+— B: Prueba feature-based forecast model averaging con buena regularización en los pesos.
+— A: ¿Eso no es cambiar a machete según el régimen?
+— B: No, saca pesos suaves entrenados sobre el error fuera de muestra.
+
+## Check
+
+Entrena el metamodelo de forma estrictamente causal sobre predicciones fuera de muestra usando solo variables disponibles antes del corte. La mezcla condicional debe superar tanto a los pesos fijos como a cada modelo base.
+
+## Avoid
+
+Entrenar el metamodelo con predicciones dentro de muestra o con estadísticas posteriores al corte. Los errores dentro de muestra sobreponderan los modelos más flexibles y fallan fuera de muestra.

@@ -1,0 +1,31 @@
+---
+short: Trains the same forecasting model on several nested history lengths and averages their predictions to balance break bias and variance.
+replaces:
+  - how much old data should we keep
+  - the old years pollute the forecast after a change
+---
+
+Forecast combination across estimation windows fits the same forecasting model on several nested training windows of different lengths—such as a short recent window, a medium window, and the full history—and combines the resulting forecasts into one prediction. Rather than guessing a single break date and discarding everything before it, the procedure lets the short window react quickly to parameter shifts while the longer windows stabilize estimation variance. Combination weights can be equal, inverse-error, or tuned causally on rolling validation folds.
+
+It is a special case of [[forecast-combination|forecast combination]] where diversity comes from the training horizon instead of different model families. It complements [[state-space-adaptive-regression|state-space adaptive regression]] when a model cannot be written in Kalman form, such as tree ensembles or neural networks, and works alongside [[time-varying-combination-weights|time-varying combination weights]] when break sizes fluctuate over time.
+
+It matters because choosing one optimal window under structural breaks is notoriously fragile: pre-testing for a break date adds estimation error and often performs worse than using pre-break data. Pesaran and Timmermann showed in 2007 that including some pre-break observations usually lowers mean squared error unless the break is huge, and that pooling across windows guards against picking the wrong cutoff.
+
+## Intuition
+
+Asking both a veteran who remembers ten winters and a newcomer who only saw this month how busy tomorrow will be, then blending their estimates instead of trusting only one.
+
+## Heard in the wild
+
+— A: Dropping pre-break data fixed the bias, but December errors exploded.
+— B: Try forecast combination across estimation windows instead of one hard cutoff.
+— A: Like short, two-year, and full history?
+— B: Yes, blend them causally and check if it beats every single window.
+
+## Check
+
+Evaluate the pooled forecast alongside each individual window length on strictly causal out-of-sample folds. The combination must beat the best single window and the baseline on both full history and post-break periods.
+
+## Avoid
+
+Calling a single sliding-window grid search "forecast combination across estimation windows". Picking one winning window length still commits to one cutoff instead of combining predictions across lengths.

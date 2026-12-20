@@ -1,0 +1,17 @@
+name: Break a forecasting plateau under drift with a parallel swarm
+problem:
+  en: Break through an accuracy plateau in a forecasting pipeline experiencing structural drift using parallel automated research branches without overfitting the evaluation set.
+  es: Romper una meseta de precisión en un sistema de predicción con deriva estructural mediante ramas paralelas de investigación automatizada sin sobreajustar el conjunto de evaluación.
+vague:
+  - tenemos que ser los mejores
+  - autoresearch con swarm [un modelo concreto]
+terms:
+  - state-space-adaptive-regression
+  - superior-predictive-ability-test
+  - forecast-combination-across-estimation-windows
+  - median-regression
+  - feature-based-forecast-model-averaging
+alsoConsidered:
+  - partial-pooling
+  - ladder-mechanism
+cast: 2026-12-20

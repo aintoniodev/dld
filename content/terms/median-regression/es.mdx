@@ -1,0 +1,31 @@
+---
+short: Ajusta una regresión minimizando errores absolutos en vez de cuadráticos para estimar directamente la mediana condicional.
+replaces:
+  - los valores extremos arrastran al modelo lineal
+  - entrenar directamente para MAE en vez de error cuadrático
+---
+
+La median regression (regresión de la mediana) estima los parámetros de un modelo minimizando la suma de residuos absolutos en lugar de la suma de residuos al cuadrado. Conocida también como mínimos errores absolutos o quantile regression (regresión por cuantiles) en el cuantil central, recibe la misma matriz de variables y objetivos que los mínimos cuadrados ordinarios, pero resuelve una optimización convexa cuya predicción óptima es la mediana condicional. Como cada error pesa de forma lineal y no cuadrática, los días extremos y las colas pesadas ejercen una influencia acotada sobre los coeficientes.
+
+Se sitúa en la elección de la pérdida para modelos lineales, aditivos y de árboles, muy cerca del [[decision-focused-learning|decision-focused learning]] cuando la evaluación usa error absoluto medio. Añadir una penalización cuadrática produce una versión regularizada, y suavizar el vértice cerca de cero da lugar a la pérdida de Huber como puente entre error absoluto y cuadrático.
+
+Importa cuando un sistema se evalúa por error absoluto medio pero su modelo lineal principal entrena con error cuadrático. Si los residuos son asimétricos o tienen colas pesadas —como en picos invernales o festivos—, la media y la mediana condicionales se separan de forma sistemática. Koenker y Bassett formalizaron este estimador en 1978, demostrando su robustez bajo ruido no gaussiano.
+
+## Intuition
+
+Elegir un punto de encuentro en una carretera para minimizar la distancia total a pie de todos, de modo que una sola persona que viva muy lejos no pueda sacar la reunión del pueblo.
+
+## Heard in the wild
+
+— A: El ridge va fino entre semana, pero en diciembre se desmadra.
+— B: Es que minimiza error cuadrático y evaluamos MAE; prueba median regression.
+— A: ¿Cambio la loss a L1 con regularización L2?
+— B: Justo, y mira si baja el error en meses de cola pesada sin tocar el resto.
+
+## Check
+
+Sustituye o complementa el modelo lineal de error cuadrático por un estimador de error absoluto con las mismas particiones causales y variables. El error absoluto medio fuera de muestra debe bajar en global y en subconjuntos extremos.
+
+## Avoid
+
+Decir «median regression» para referirse a predecir la mediana muestral constante. Esta técnica estima una mediana condicional que cambia con cada variable de entrada.

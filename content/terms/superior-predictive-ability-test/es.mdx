@@ -1,0 +1,32 @@
+---
+short: Comprueba si el mejor de muchos modelos candidatos supera de verdad a una referencia fija tras corregir por probar tantos a la vez.
+replaces:
+  - autoresearch con swarm [un modelo concreto]
+  - tenemos que ser los mejores
+  - saber si la rama ganadora es suerte o mejora real
+---
+
+El Superior Predictive Ability test (test de capacidad predictiva superior) comprueba si algún modelo dentro de un conjunto de candidatos mejora de verdad a una referencia fija tras corregir por pruebas múltiples. A partir de las diferencias diarias de pérdida fuera de muestra entre cada candidato y la referencia, calcula un estadístico normalizado para el mejor candidato y estima su distribución nula mediante block bootstrap (remuestreo por bloques contiguos que preserva la autocorrelación). La mejora clave de Hansen en 2005 centra el remuestreo solo en los candidatos que no son claramente peores que la referencia, evitando que los modelos flojos resten potencia estadística.
+
+Vive en la capa de evaluación junto al [[ladder-mechanism|ladder mechanism]] y la [[nested-cross-validation|nested cross-validation]]. Mientras una prueba por pares compara dos modelos aislados, este test evalúa de golpe el máximo sobre todo el espacio explorado. Refina el reality check (prueba de realidad) de White al eliminar el sesgo conservador que introducen competidores irrelevantes.
+
+Importa siempre que una búsqueda automatizada o un enjambre en paralelo evalúa muchas ramas sobre el mismo histórico de validación. Sin corregir por búsqueda múltiple, la rama ganadora suele beneficiarse del azar y caer en producción. Dar el p-valor del test junto al margen bruto separa mejoras reales de golpes de suerte.
+
+## Intuition
+
+Comprobar si el corredor más rápido de unas pruebas multitudinarias batió el récord de verdad, sabiendo que entre cien intentos es fácil que a alguno le toque viento a favor.
+
+## Heard in the wild
+
+— A: La cuarta rama le saca tres puntos a la referencia en validación.
+— B: Pasa el Superior Predictive Ability test con las doce ramas antes de subirlo.
+— A: ¿No vale un test emparejado solo con la cuarta?
+— B: No, porque la elegiste después de mirar los doce resultados.
+
+## Check
+
+Reúne las diferencias diarias de pérdida frente a la referencia fija para todas las ramas probadas en la tanda, calcula el p-valor por block bootstrap y promueve un ganador solo si queda por debajo del umbral fijado.
+
+## Avoid
+
+Aplicar el test solo a la rama ganadora o a las ramas que salieron bien. Descartar las ramas fallidas antes de calcular el estadístico reintroduce justo el sesgo de selección que busca evitar.
