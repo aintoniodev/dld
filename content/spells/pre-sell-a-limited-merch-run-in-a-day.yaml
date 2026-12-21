@@ -1,0 +1,13 @@
+name: Pre-sell a limited merch run in a day
+problem:
+  en: An event's community has about a day to reserve and prepay a limited run of embroidered sweatshirts, so the organiser buys exactly the paid units per size the next morning and is never left with unpaid stock.
+  es: La comunidad de un evento tiene cerca de un día para reservar y pagar por adelantado una tirada limitada de sudaderas bordadas, de modo que el organizador compre a la mañana siguiente justo las unidades pagadas de cada talla y nunca se quede con stock sin pagar.
+vague:
+  - "que respondan HOY y lo más rápido posible"
+  - "con pago por adelantado para que luego no dejen tirado al [organizador]"
+  - "las pones a la venta ya a ver quién las reservaría y en base a eso, pillas"
+  - "web estilo dropshipping"
+  - "inspirada en drops"
+terms: [build-to-order, deadline-effect, goal-gradient-effect, size-curve, lease, payment-reconciliation]
+alsoConsidered: [go-no-go-gate]
+cast: 2026-12-18

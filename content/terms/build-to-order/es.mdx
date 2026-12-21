@@ -1,0 +1,32 @@
+---
+short: Produce o compra solo las unidades que los clientes ya han pedido y pagado, en lugar de llenar el almacén según una previsión.
+replaces:
+  - las pones a la venta ya a ver quién las reservaría y en base a eso, pillas
+  - web estilo dropshipping
+  - fabricar solo lo que ya está pagado
+  - que no nos sobre nada
+---
+
+El build-to-order (fabricar solo lo ya pedido) es una forma de llevar el suministro en la que la producción o la compra empiezan solo cuando hay un pedido confirmado. Primero se recogen los pedidos, a menudo con el pago. Al cierre, el vendedor los cuenta y fabrica o compra exactamente esa cantidad, desglosada por cada variante que importe. Nada se hace a ojo, así que nada sobra. Los textos de operaciones también lo llaman make-to-order o made-to-order.
+
+Es lo contrario del make-to-stock (fabricar antes de la demanda, según una previsión), en el que el producto se hace por adelantado y se guarda hasta que alguien lo compra. Elegir entre los dos es un intercambio: el build-to-order elimina el stock sin vender y el dinero inmovilizado en él, pero el cliente espera a la entrega. Gunasekaran y Ngai revisaron en 2005 lo publicado sobre él y lo describieron como una cadena de suministro organizada alrededor del pedido y no del almacén. En ropa, el recuento por variante es una [[size-curve|size curve]], y un pedido prepagado solo cuenta cuando la [[payment-reconciliation|payment reconciliation]] ha casado su dinero.
+
+Importa cuando equivocarse en la previsión cuesta dinero de verdad: una tirada corta de algo personalizado, una preventa, una edición impresa pequeña. Con make-to-stock, un error de previsión acaba en cajas que nadie ha pagado. Con build-to-order, el mismo error solo cambia cuántas unidades se fabrican.
+
+## Intuition
+
+Encargar una tarta de cumpleaños en la pastelería del barrio. El pastelero apunta tu nombre y te pide una señal el lunes, la hornea el viernes, y nunca hay una tarta en el escaparate esperando comprador.
+
+## Heard in the wild
+
+— A: ¿Pedimos cincuenta y vendemos las que podamos?
+— B: Si vendes treinta, te comes veinte. Build-to-order: cuentas los pedidos pagados a medianoche y pides justo eso.
+— A: Entonces el cierre tiene que ser firme, o el número no para de moverse.
+
+## Check
+
+Al cierre, la cantidad que se compra al proveedor para cada variante debe ser igual al número de pedidos confirmados y pagados de esa variante. Cualquier unidad comprada de más, o cualquier pedido pagado que se quede sin unidad, no pasa la comprobación.
+
+## Avoid
+
+Llamarlo «dropshipping». En el dropshipping (el proveedor envía al comprador su propio stock) las unidades ya existen; en el build-to-order no existen hasta que se cuentan los pedidos.
