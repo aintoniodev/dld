@@ -1,0 +1,31 @@
+---
+short: Fits regression parameters by minimizing absolute errors instead of squared errors, targeting the conditional median directly.
+replaces:
+  - outliers pull the linear model off
+  - train directly for MAE instead of squared error
+---
+
+Median regression estimates model parameters by minimizing the sum of absolute residuals rather than the sum of squared residuals. Also known as least absolute deviations or quantile regression at the half quantile, it takes the same feature matrix and target vector as ordinary least squares but solves a convex linear or subgradient optimization problem whose Bayes-optimal prediction is the conditional median. Because every error contributes linearly rather than quadratically, extreme days and heavy-tailed shocks exert bounded influence on the fitted weights.
+
+It sits inside the loss-function choice for linear, additive, and boosting models, closely tied to [[decision-focused-learning|decision-focused learning]] when evaluation uses mean absolute error. Adding a ridge or lasso penalty produces regularized median regression, and smoothing the kink near zero yields Huber regression as a continuous bridge between absolute and squared loss.
+
+It matters whenever a pipeline is scored on mean absolute error yet its core linear member is trained with squared error. When residual distributions are skewed or heavy-tailed—such as during winter peaks or holidays—the conditional mean and conditional median diverge systematically. Koenker and Bassett formalized this estimator in 1978, showing its robustness and asymptotic efficiency under non-Gaussian noise.
+
+## Intuition
+
+Picking a meeting spot along a road to minimize total walking distance for everyone, so one person living fifty miles away cannot drag the meeting point out of town.
+
+## Heard in the wild
+
+— A: Our ridge member is great on normal weeks, then gets wrecked in December.
+— B: It minimizes squared error while we score MAE; try median regression.
+— A: Just swap the loss to L1 with L2 regularization?
+— B: Exactly, check if heavy-tail months drop without hurting quiet weeks.
+
+## Check
+
+Replace or augment the squared-error linear member with an absolute-error estimator under the same causal splits and features. Out-of-sample mean absolute error must fall overall and especially on heavy-tailed or holiday subsets.
+
+## Avoid
+
+Saying "median regression" when you mean predicting the unconditional sample median. Median regression predicts a conditional median that varies with every input feature.

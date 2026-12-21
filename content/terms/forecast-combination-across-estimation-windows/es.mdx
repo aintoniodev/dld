@@ -1,0 +1,31 @@
+---
+short: Entrena el mismo modelo predictivo con varias longitudes de histórico anidadas y combina sus predicciones ante rupturas estructurales.
+replaces:
+  - cuánto histórico viejo conviene dejar
+  - los años antiguos estropean la predicción tras un cambio
+---
+
+La forecast combination across estimation windows (combinación de pronósticos entre ventanas de estimación) ajusta el mismo modelo predictivo sobre varias ventanas históricas anidadas de distinta longitud —por ejemplo, una corta reciente, una media y el histórico completo— y combina sus predicciones en una sola salida. En vez de adivinar una única fecha de ruptura y tirar todo lo anterior, la ventana corta reacciona rápido a cambios de régimen mientras las ventanas largas contienen la varianza de estimación. Los pesos pueden ser uniformes, inversos al error o ajustados causalmente en validación móvil.
+
+Es un caso particular de [[forecast-combination|forecast combination]] en el que la diversidad nace del horizonte de entrenamiento y no de familias distintas de modelos. Complementa a la [[state-space-adaptive-regression|state-space adaptive regression]] en modelos sin forma de Kalman, como árboles o redes, y encaja con [[time-varying-combination-weights|time-varying combination weights]] cuando el tamaño de las rupturas varía.
+
+Importa porque elegir una sola ventana óptima bajo cambios estructurales resulta muy frágil: estimar primero la fecha del corte añade error y suele rendir peor que conservar parte de los datos previos. Pesaran y Timmermann demostraron en 2007 que incluir observaciones anteriores a la ruptura suele reducir el error salvo en cambios extremos, y que promediar entre ventanas protege frente a elegir mal el corte.
+
+## Intuition
+
+Preguntar tanto a un veterano que recuerda diez inviernos como a un recién llegado que solo vio este mes cuánta gente vendrá mañana, y mezclar ambas respuestas en vez de fiarse solo de una.
+
+## Heard in the wild
+
+— A: Quitar los años viejos bajó el sesgo, pero en diciembre se disparó el error.
+— B: Prueba forecast combination across estimation windows en vez de un único corte.
+— A: ¿Ventana corta, dos años e histórico completo?
+— B: Sí, combínalos causalmente y mira si gana a cada ventana por separado.
+
+## Check
+
+Evalúa la combinación junto a cada longitud de ventana por separado en bloques estrictamente causales fuera de muestra. Debe mejorar a cada ventana individual y a la referencia tanto en el total como tras el cambio.
+
+## Avoid
+
+Llamar «forecast combination across estimation windows» a buscar la mejor ventana móvil por rejilla. Elegir una sola longitud ganadora sigue apostando por un único corte en lugar de combinar varias longitudes.

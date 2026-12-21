@@ -1,0 +1,31 @@
+---
+short: Actualiza recursivamente los coeficientes de una regresión con un filtro de Kalman para seguir la deriva sin tirar el histórico.
+replaces:
+  - el modelo deriva con el tiempo
+  - los últimos meses se comportan distinto
+---
+
+La state-space adaptive regression (regresión adaptativa en espacio de estados) trata los coeficientes de un modelo lineal o aditivo como un estado oculto que cambia con el tiempo en lugar de permanecer fijo. En cada paso, el modelo predice el objetivo con las variables actuales y los últimos coeficientes estimados, observa el error real en cuanto llega el dato y aplica un Kalman filter (filtro recursivo que pondera predicción y nueva observación) para desplazar los pesos hacia la relación nueva. La covarianza de ruido de proceso controla cuánto pueden moverse los pesos, y la varianza de observación evita que un día anómalo los desajuste.
+
+Se sitúa entre un modelo estático entrenado una sola vez con todo el histórico y una ventana móvil que descarta datos antiguos. A diferencia de la [[test-time-adaptation|test-time adaptation]], que ajusta sin etiquetas sobre las entradas nuevas, esta técnica espera al objetivo real y aplica actualizaciones bayesianas exactas. Encaja muy bien con la [[forecast-combination|forecast combination]], mezclando varios expertos adaptativos con distintas velocidades de olvido.
+
+Importa siempre que una serie sufre cambios graduales o rupturas bruscas, como hábitos nuevos de consumo o cambios de medición. Sin adaptación recursiva, un modelo global arrastra sesgo durante meses y una ventana corta dispara la varianza. Obst, de Vilmarest y Goude mostraron en 2021 que llevar modelos aditivos a espacio de estados redujo mucho el error en disrupciones súbitas de demanda.
+
+## Intuition
+
+Afinar una guitarra entre canción y canción en una noche húmeda. En lugar de cambiar todas las cuerdas o ignorar el clima, retocas un poco cada clavija según sonó el último acorde.
+
+## Heard in the wild
+
+— A: El modelo lineal se queda corto cada tarde desde verano.
+— B: Pasa los coeficientes a state-space adaptive regression con filtro de Kalman.
+— A: ¿Y si un festivo me destroza los pesos?
+— B: Acota el ruido de proceso y calibra el ratio solo con meses pasados.
+
+## Check
+
+Ejecuta el filtro recursivo de forma estrictamente causal fuera de muestra, calibrando los ruidos de proceso y observación con bloques anteriores. El error debe bajar tras el cambio de régimen sin empeorar los periodos estacionarios.
+
+## Avoid
+
+Llamar «state-space adaptive regression» a cualquier reentrenamiento periódico completo. Reentrenar recalcula pesos estáticos desde cero; la adaptación en espacio de estados actualiza recursivamente una covarianza en cada paso.

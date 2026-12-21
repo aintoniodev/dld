@@ -1,0 +1,31 @@
+---
+short: Updates regression coefficients recursively with a Kalman filter so a model tracks structural drift without discarding older data.
+replaces:
+  - the model drifts over time
+  - recent months behave differently
+---
+
+State-space adaptive regression treats the coefficients of a linear or additive regression model as a hidden state that evolves over time rather than staying fixed. At each time step, the model predicts the target from current features using the latest coefficient estimate, observes the realized error once the label arrives, and applies a Kalman filter update to shift the coefficients toward the new relationship. A process-noise covariance controls how fast the weights are allowed to move, while an observation-noise variance prevents a single noisy day from distorting them.
+
+It sits between a static model fit once on all history and a rolling window that throws old observations away. Unlike [[test-time-adaptation|test-time adaptation]], which adjusts without labels on incoming inputs, state-space adaptation waits for realized targets and performs exact recursive Bayesian updates. It pairs naturally with [[forecast-combination|forecast combination]], where several adaptive experts with different forgetting speeds are blended together.
+
+It matters whenever a forecasting series undergoes gradual shifts or abrupt regime breaks, such as new consumption habits, metering changes, or weather-response drift. Without recursive adaptation, a global model lags behind for months while a short sliding window suffers from high estimation variance. Obst, de Vilmarest and Goude showed in 2021 that casting additive load models in state-space form cut errors sharply during sudden demand disruptions.
+
+## Intuition
+
+Tuning a guitar between every song on a humid night. Instead of restringing it from scratch or ignoring the weather, you nudge each peg slightly after hearing how far off the last chord sounded.
+
+## Heard in the wild
+
+— A: Our linear model is off by two hundred units every evening since summer.
+— B: Put its coefficients in a state-space adaptive regression with a Kalman filter.
+— A: Won't one holiday blow up the weights?
+— B: Cap the process noise and tune the ratio on past months.
+
+## Check
+
+Run the recursive filter strictly causally on out-of-sample data with process and observation noise tuned on earlier folds. Forecast error must drop after the regime shift without hurting performance on stationary periods.
+
+## Avoid
+
+Calling any periodic full refit "state-space adaptive regression". Periodic refitting re-estimates static weights from scratch; state-space adaptation updates a state covariance recursively at every step.
