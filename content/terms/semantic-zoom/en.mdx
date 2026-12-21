@@ -1,0 +1,25 @@
+---
+short: Zooming that changes what is drawn at each scale, so labels and detail appear as an item grows on screen.
+replaces: ["labels are unreadable on a phone", "zooming only makes everything bigger", "can't zoom the graph on my phone", "too many labels at once"]
+---
+
+Semantic zoom is a way of zooming in which the content changes with scale, not only its size. At each zoom level the interface decides how to draw every object from how large it appears on screen. A node seen from far away is a dot; closer, it gains a label; closer still, it shows a short description. Geometric zoom, by contrast, magnifies the same picture, so text that was unreadable stays unreadable until it is large, and every label crowds in at once.
+
+Perlin and Fox described semantic zooming in Pad, a 1993 interface built on an infinite surface that the user zooms into, where an object can choose a different representation at each scale. Bederson and Hollan rebuilt the idea in Pad++ in 1994, with a focus on keeping zooming interactive on large scenes. It works alongside [[focus-context|focus+context]]: focus+context keeps the surroundings visible around one item, while semantic zoom changes the level of detail for the whole view. It also carries out the zoom step of the [[visual-information-seeking-mantra|visual information-seeking mantra]]. A common rule ties detail to screen size: a label appears once its node spans enough pixels to carry it.
+
+It matters most on small screens. A phone cannot show every label of a dense graph at once, so semantic zoom keeps the overview clean and puts detail one pinch away. Without it, designers either hide text the reader needs or draw it too small to read.
+
+## Intuition
+
+Looking out of a plane as it comes in to land. From high up you see whole districts, lower down the main streets, and on the ground you can read the shop signs.
+
+## Heard in the wild
+
+— A: On a phone the graph shows forty labels stacked on top of each other at the default zoom.
+— B: Hide each one until its node is big enough on screen. That's semantic zoom, not a smaller font.
+— A: Then people won't know the labels exist.
+— B: They will if a pinch reveals them. Test that the label count actually grows.
+
+## Check
+
+On a phone-sized viewport with touch emulation, pinch to zoom in on the graph. The number of visible labels must increase as the zoom grows, and no label may appear on a node smaller than the size threshold.

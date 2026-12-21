@@ -1,0 +1,27 @@
+---
+short: Dispositivo o paso que hace imposible un error, o lo muestra al momento, en el punto del proceso donde se produciría.
+replaces:
+  - no sobrescribir originales
+  - que no pueda romper nada aunque se equivoque
+  - a prueba de despistes
+---
+
+El poka-yoke (diseño a prueba de errores) consiste en preparar un proceso para que un despiste humano previsible no pueda ocurrir o se detecte en el momento en que ocurre. Hay dos tipos. Un dispositivo de control detiene el proceso: un enchufe que solo entra en un sentido, un formulario que no se envía si falta un campo. Un dispositivo de aviso deja seguir el proceso, pero hace que el error salte a la vista: un pitido, un aviso en rojo, un recuento que no cuadra. En los dos casos, la comprobación está en el paso donde se produce el despiste, no en una inspección posterior.
+
+La palabra es japonesa y significa «evitar errores involuntarios». Shigeo Shingo la desarrolló dentro del sistema de producción de Toyota y la explicó en su libro Zero Quality Control, de 1986, donde defiende que inspeccionar en el origen y blindar contra errores lleva a cero defectos. En software aparece como confirmaciones antes de una acción destructiva, como negarse a escribir encima de un archivo que ya existe y como comprobaciones de nombres que impiden que un archivo acabe en el sitio equivocado. Es la mitad defensiva de un [[golden-path|golden path]]: el camino dice por dónde ir y el poka-yoke cierra los desvíos.
+
+Importa porque la formación y los avisos del manual fallan con la rutina y el cansancio. Un paso que no se puede hacer mal, o que falla haciendo ruido, protege al usuario aunque lea en diagonal.
+
+## Intuition
+
+La manguera de gasóleo de la gasolinera, demasiado ancha para entrar en la boca del depósito de un coche de gasolina. El conductor puede ir cansado o despistado; el combustible equivocado no entra igualmente.
+
+## Heard in the wild
+
+— A: Los usuarios copian nuestros archivos en su carpeta y a veces machacan los suyos.
+— B: El servidor sabe que ya había uno con ese nombre. Mete un poka-yoke: o lo rechazas o avisas.
+— A: Un aviso con los nombres exactos, antes del botón de descarga.
+
+## Check
+
+Enumera cada paso donde un despiste probable perdería o sobrescribiría datos del usuario y provoca ese despiste a propósito. Cada intento tiene que quedar bloqueado, o frenado por un aviso que nombre los archivos en riesgo, antes de que cambie ningún dato.

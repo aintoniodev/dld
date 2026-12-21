@@ -1,0 +1,29 @@
+---
+short: Pesos de una forecast combination (unión de varias previsiones) que cambian según el régimen o el acierto reciente en vez de ser fijos.
+replaces:
+  - "decías que habíamos mejorado MLP?"
+  - "tiene aún más margen de mejora?"
+  - fiarse más de cada modelo los días en que acierta
+  - la misma mezcla para todo tipo de días
+---
+
+Los time-varying combination weights (pesos de combinación que cambian con el tiempo) dejan que los pesos de una [[forecast-combination|forecast combination]] varíen en lugar de fijarse una sola vez. En la versión por regímenes, una regla asigna cada periodo a un régimen, como los días laborables, los festivos o los días que siguen a un error grande, y cada régimen tiene sus propios pesos. En la versión suave, los pesos se desplazan poco a poco según una variable observada, como el error reciente de cada previsión. En ambos casos, la combinación se apoya en el miembro que mejor funciona en las condiciones del momento.
+
+Deutsch, Granger y Teräsvirta plantearon las dos versiones en 1994: sacaron pesos cambiantes de modelos de switching regression (regresión que salta entre regímenes) y de smooth transition regression (regresión que pasa de un régimen a otro de forma gradual). Trabajos posteriores dejaron que los pesos derivaran como un paseo aleatorio y los siguieron con un filtro de Kalman, y las revisiones del campo presentan los pesos cambiantes como una forma de afrontar cambios estructurales en las previsiones.
+
+Importa cuando los miembros brillan en condiciones distintas. Un miembro neuronal puede ganar a uno lineal en los días raros y perder en los normales, y un único peso fijo diluye esa diferencia. El precio es tener más pesos, cada uno estimado con menos periodos, así que el resultado habitual de que los pesos estimados suelen perder contra la media simple pesa todavía más. Declara los regímenes antes de ver ninguna puntuación de prueba y ajusta los pesos solo con datos anteriores, o los regímenes se convierten en una forma de ajustarse al periodo de prueba.
+
+## Intuition
+
+Un entrenador que saca a un delantero cuando el campo está seco y a otro cuando llueve, y lo decide con el parte del tiempo antes del partido, no viendo el resultado.
+
+## Heard in the wild
+
+— A: Con pesos por régimen el error de test baja un tres por ciento.
+— B: ¿Los regímenes estaban fijados antes de mirar los meses de test?
+— A: El corte lo elegí después de echar un vistazo.
+— B: Entonces parte de ese tres por ciento es el corte. Repítelo con un año nuevo.
+
+## Check
+
+Declara los regímenes o la regla de los pesos antes de puntuar nada. En un periodo posterior que los pesos no hayan visto, da el error de la combinación con pesos cambiantes menos el de la de pesos fijos, con un intervalo de confianza. Adopta los pesos cambiantes solo si todo el intervalo queda por debajo de cero.

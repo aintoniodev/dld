@@ -21,7 +21,6 @@ export function TermPanel({ data, slug, closing, hint, onOpen, onClose }: Props)
     root.current?.scrollTo({ top: 0 });
   }, [slug]);
 
-  if (!data.terms[slug]) return null;
   return (
     <aside className="panel" data-panel data-closing={closing || undefined} inert={closing} aria-label={data.ui.panelLabel} ref={root} tabIndex={-1} style={panelTint(data, slug)} onClick={followTermLinks(onOpen)}>
       <TermPanelSheet data={data} slug={slug} onOpen={onOpen} onClose={onClose}

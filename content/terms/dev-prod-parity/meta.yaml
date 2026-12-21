@@ -1,0 +1,5 @@
+name: Dev/prod parity
+section: evaluation
+sources:
+  - title: "The Twelve-Factor App: X. Dev/prod parity"
+    url: https://12factor.net/dev-prod-parity

@@ -1,0 +1,31 @@
+---
+short: Gives a new model and its baseline the same number of tuning trials and compares their expected best score as the budget grows.
+replaces:
+  - tune it with the same budget as the old one
+  - the new model got far more tuning
+---
+
+Hyperparameter tuning budget parity gives a new model and the baseline it is compared with the same number of hyperparameter search trials, the same search method and the same validation data. After each trial you record the best validation score found so far. Because that best score depends on the luck of which settings were drawn, the fair summary is its expected value at every budget, from one trial up to the full count, drawn as one curve per model.
+
+Dodge, Gururangan, Card, Schwartz and Smith proposed reporting this expected validation performance in 2019. They showed that some published gains came from more intensive tuning rather than a better model, and that which model looks best can flip as the budget grows: a simple model may lead at small budgets and a flexible one at large ones. Equal tuning is one part of a [[matched-capacity-baseline|matched-capacity baseline]], which also matches parameters and compute. Picking among many trials on one validation set also slowly fits that set, the risk the [[ladder-mechanism|ladder mechanism]] guards against, so each search's winner is scored once on data the search never saw.
+
+It matters most when a new model arrives with a large search behind it while the incumbent keeps the settings it already had. The new model's gain may then belong to the search, not to the design.
+
+## Intuition
+
+Judging two chefs by their best dish after the same number of attempts. Give one chef twenty tries and the other three, and you are judging patience, not cooking.
+
+## Heard in the wild
+
+— A: The new net beats the old one by two percent.
+— B: How many trials did each get?
+— A: Two hundred for the new one. The old one kept its defaults.
+— B: Then give the old one two hundred too and plot both curves.
+
+## Check
+
+Plot the best validation score found so far against the number of trials for each model, with the same trial count for both. Then score each model's chosen settings once on a later window the tuning never touched, and compare those two numbers.
+
+## Avoid
+
+Matching "the same compute" by wall-clock time when one model trains far faster. State the budget as trials, or report both trials and time.

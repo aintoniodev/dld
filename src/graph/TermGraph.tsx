@@ -28,7 +28,7 @@ export function TermGraph({ data, slug, onOpen, onUnavailable }: Props) {
       highlight={highlight}
       colourBySection
       onSelect={(next) => {
-        const href = next === slug ? undefined : data.terms[next]?.pageHref;
+        const href = next === slug ? undefined : data.nodes.find((node) => node.slug === next)?.pageHref;
         if (href) onOpen(href);
       }}
       onUnavailable={onUnavailable}

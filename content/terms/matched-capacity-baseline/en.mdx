@@ -5,7 +5,7 @@ replaces:
   - the new model is just bigger
 ---
 
-A matched-capacity baseline is a reference model sized and trained to match a new model's resources, so that a comparison between them measures the design and nothing else. Capacity here means the number of trainable parameters, and often the training budget too: epochs, tuning trials and compute. You pick the baseline's width or depth so its parameter count lands as close as possible to the new model's, give it the same data, features and tuning effort, and compare the two errors.
+A matched-capacity baseline is a reference model sized and trained to match a new model's resources, so that a comparison between them measures the design and nothing else. Capacity here means the number of trainable parameters, and often the training budget too: epochs, tuning trials and compute. You pick the baseline's width or depth so its parameter count lands as close as possible to the new model's, give it the same data, features and [[hyperparameter-tuning-budget-parity|tuning effort]], and compare the two errors.
 
 Collins, Sohl-Dickstein and Sussillo argued in 2017 that recurrent [[neural-network|neural networks]] should be compared at equal parameter counts rather than equal numbers of units, and found that common architectures performed almost the same once matched. Melis, Dyer and Blunsom then retuned older language models at fixed budgets of 10 and 24 million parameters and found that a well-tuned standard design beat several newer ones. A [[recursion-depth-ablation|recursion-depth ablation]] applies the same idea within one model, holding the parameters fixed while removing the repetition.
 

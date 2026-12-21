@@ -1,0 +1,33 @@
+---
+short: Reconstruye un modelo publicado tal como lo especifica su artículo antes de juzgarlo en un problema nuevo, y declara cada desviación.
+replaces:
+  - mejora esas métricas con trm
+  - creo que sí que nos podría servir
+  - igual hay que ser más fieles a los papers
+  - usa la a100 que tenemos en [servicio de cómputo en la nube]
+  - ¿nuestra versión es de verdad el modelo del paper?
+  - lo hemos implementado a nuestra manera
+---
+
+La faithful reproduction (reimplementación fiel a lo que dice el artículo) vuelve a programar un modelo publicado según la especificación que da su artículo, antes de juzgarlo en un problema nuevo. Se recogen todas las decisiones que el artículo declara: capas y anchuras, número de pasos de recursión o de refinamiento, cómo fluyen los gradientes, la codificación de la entrada, la pérdida, los ajustes del optimizador y el número de parámetros que resulta. Después se construye el modelo para que coincida. Si el benchmark (conjunto de pruebas de referencia) del artículo es público, se vuelve a ejecutar y se comprueba que sale la cifra publicada. Solo entonces se cambia una cosa cada vez para los datos nuevos.
+
+Pineau y sus coautores informaron en 2021 sobre el programa de reproducibilidad del congreso NeurIPS de 2019, en el que voluntarios volvieron a programar artículos aceptados a partir de su descripción. En su clasificación, repetir el mismo código con los mismos datos es trabajo reproducible, y reconstruir un método a partir de su descripción comprueba si el resultado es robusto, algo que según ellos tiene valor propio. Su lista de comprobación pide a los artículos que describan el modelo, los rangos de hiperparámetros y cómo se hicieron los experimentos, justo la lista con la que se contrasta una reproducción. En una comparación justa va antes de la [[hyperparameter-tuning-budget-parity|hyperparameter tuning budget parity]] y de un [[matched-capacity-baseline|matched-capacity baseline]].
+
+Importa porque una adaptación que se aparta del artículo, por ejemplo con una red más profunda o con otro esquema de gradientes, prueba un modelo nuevo con el nombre del antiguo. Si falla, no se sabe si ha fallado la idea o la desviación, y si gana, el artículo se lleva un mérito que no es suyo.
+
+## Intuition
+
+Cocinar un plato la primera vez exactamente como dice la receta, antes de añadir tus toques. Si ese primer plato decepciona, sabes que la culpa es de la receta y no de tus toques.
+
+## Heard in the wild
+
+— A: Nuestro port tiene tres capas ocultas por actualización. El paper usa una sola capa afín.
+— B: Pues iguala primero el paper y enseña que llegas a su métrica. Lo haces más profundo después, como un cambio aparte.
+
+## Check
+
+Rellena una tabla con una fila por cada decisión declarada, con capas, anchuras, pasos de recursión, esquema de gradientes y número de parámetros, y en cada una el valor del artículo y el tuyo. Cada diferencia debe aparecer con su motivo. Si el benchmark del artículo está disponible, vuelve a ejecutarlo y alcanza la cifra publicada dentro de una tolerancia fijada de antemano.
+
+## Avoid
+
+Llamar «reproducción independiente» a ejecutar el propio código de los autores. Eso demuestra que el código funciona, no que el artículo describa el modelo lo bastante bien como para reconstruirlo.

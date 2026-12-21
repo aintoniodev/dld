@@ -1,0 +1,27 @@
+---
+short: Runs exploratory testing in time-boxed sessions, each with a written mission and a report of what was covered, found and left open.
+replaces:
+  - make sure there are no hidden bugs
+  - just poke around and see what breaks
+  - test it properly but we have no test plan
+---
+
+Session-based test management is a way to run exploratory testing so that its results can be counted and reviewed. The work is split into sessions: uninterrupted, time-boxed blocks, often about an hour or two. Each session starts from a charter, a one-line mission in the form "explore this area, with these tools or data, to discover this kind of information". During the session the tester designs and runs tests as they learn. At the end they fill in a session sheet: what was covered, the bugs and issues found, the time spent on setup versus testing, and what remains unexplored. A short debrief with a lead follows.
+
+Jonathan and James Bach described the method in 2000 to answer a common objection to exploratory testing: that it cannot be planned or audited. Charters give it a plan, and session sheets give it records. It complements scripted tests, which check what was predicted, by looking for what nobody predicted. A [[go-no-go-gate|go/no-go gate]] can then read the sheets: how many sessions ran, on which areas, and what they found.
+
+It matters because "no hidden bugs" cannot be proven, but "these areas were explored for this long, and here is what came out" can be reported and repeated. The sheets show where testing was thin, which is where the next session goes.
+
+## Intuition
+
+Searching a large house for lost keys room by room, setting a timer for each room and noting what you checked. When the timer ends, you know which rooms were searched and which were not.
+
+## Heard in the wild
+
+— A: Can you confirm the beta has no hidden bugs before Friday?
+— B: Not "none". I'll run four sessions with charters and give you the sheets.
+— A: Fine. Put the import edge cases in the first charter.
+
+## Check
+
+Write a charter for each session before it starts and fill a session sheet at its end, with coverage, findings and open areas. Every reported bug must name its session and the steps to reproduce it; any area left without a session is listed as a gap.

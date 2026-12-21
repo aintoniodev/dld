@@ -232,3 +232,16 @@ body:has(.papers-feed) main {
   margin: 0.25rem 0 0;
   color: var(--muted);
 }
+
+/* Touch targets: at least 44×44px on a coarse pointer (see site.css). */
+@media (pointer: coarse) {
+  .paper-pills a {
+    min-height: 44px;
+  }
+
+  .paper-page-terms a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

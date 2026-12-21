@@ -1,0 +1,32 @@
+---
+short: Builds an ensemble by repeatedly adding, from a library of models, the one that most improves the ensemble's score on held-out data.
+replaces:
+  - the model got better but the ensemble didn't
+  - tune the model for the blend, not on its own
+  - which of these models should go into the mix
+---
+
+Ensemble selection builds an ensemble, an averaged set of models, from a large library of trained models, and judges each model by what it adds to the ensemble rather than by its own score. Starting from an empty or small ensemble, at each step it tries adding every model in the library, keeps the one that most improves the averaged prediction on a held-out set, and repeats. Models may repeat.
+
+Caruana, Niculescu-Mizil, Crew and Ksikes introduced it in 2004, with libraries of about two thousand models built from many algorithms and parameter settings, so one search does both model choice and tuning. It can target any metric, such as accuracy or ROC area. The held-out set is scored so often that the selection can overfit it. The paper counters this by choosing with replacement, starting from the best few single models, and repeating the selection on random halves of the library. It is a greedy cousin of the weights in a [[forecast-combination|forecast combination]] and of stacking, where a second model learns the weights.
+
+It matters when a member keeps improving on its own while the ensemble stands still. Tuning a member by its own error favours settings that copy what the others already get right. Tuning it by the ensemble's error favours settings that bring new information, which the [[ambiguity-decomposition|ambiguity decomposition]] says is what lowers the ensemble's error. Such heavy reuse of one set calls for the [[ladder-mechanism|ladder mechanism]] or a final check on fresh data.
+
+## Intuition
+
+Picking a five-a-side team by trying each candidate alongside the players already chosen and keeping whoever lifts the team's results most, rather than whoever scores most alone.
+
+## Heard in the wild
+
+— A: The member's validation error dropped four percent and the blend didn't move.
+— B: You tuned it on its own error. Rerun the search scoring the ensemble instead.
+— A: It might pick a worse member, then. One that misses on different days.
+— B: That's the point.
+
+## Check
+
+Run the member's tuning twice on the same budget, once scored by its own error and once by the ensemble's error on held-out data. Plot the best-so-far ensemble error against trials for both. The ensemble-scored run must end lower, and the gain must hold on data neither search saw.
+
+## Avoid
+
+Confusing it with "model selection", which keeps one best model. Ensemble selection keeps a weighted set and judges each candidate by the set's score.

@@ -1,0 +1,5 @@
+name: Golden path
+section: visualization-interaction
+sources:
+  - title: How We Use Golden Paths to Solve Fragmentation in Our Software Ecosystem (Spotify Engineering, 2020)
+    url: https://engineering.atspotify.com/2020/8/how-we-use-golden-paths-to-solve-fragmentation-in-our-software-ecosystem

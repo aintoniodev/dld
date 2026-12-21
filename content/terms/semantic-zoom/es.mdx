@@ -1,0 +1,25 @@
+---
+short: Zoom que cambia lo que se dibuja en cada escala, de modo que etiquetas y detalle aparecen a medida que un elemento crece en pantalla.
+replaces: ["tenemos que mejorar la experiencia móvil", "en el móvil no se leen las etiquetas", "no puedo hacer zoom en el grafo desde el móvil", "salen todas las etiquetas a la vez"]
+---
+
+El semantic zoom (zoom que cambia el contenido según la escala) es una forma de ampliar en la que el contenido cambia con la escala, no solo su tamaño. En cada nivel de zoom la interfaz decide cómo dibujar cada objeto según lo grande que se ve en pantalla. Un nodo visto de lejos es un punto; más cerca, gana una etiqueta; más cerca aún, muestra una descripción breve. El zoom geométrico, en cambio, amplía la misma imagen, así que el texto que no se leía sigue sin leerse hasta que se hace grande, y todas las etiquetas se amontonan a la vez.
+
+Perlin y Fox describieron el semantic zooming en Pad, una interfaz de 1993 construida sobre una superficie infinita en la que el usuario se adentra ampliando, y donde cada objeto puede elegir una representación distinta en cada escala. Bederson y Hollan rehicieron la idea en Pad++ en 1994, con el empeño puesto en que el zoom siguiera siendo interactivo en escenas grandes. Trabaja junto al [[focus-context|focus+context]]: el focus+context mantiene visible el entorno alrededor de un elemento, mientras que el semantic zoom cambia el nivel de detalle de toda la vista. También lleva a cabo el paso de zoom del [[visual-information-seeking-mantra|visual information-seeking mantra]]. Una regla habitual ata el detalle al tamaño en pantalla: una etiqueta aparece cuando su nodo ocupa píxeles suficientes para sostenerla.
+
+Importa sobre todo en pantallas pequeñas. Un móvil no puede enseñar a la vez todas las etiquetas de un grafo denso, así que el semantic zoom mantiene limpia la vista general y deja el detalle a un pellizco de distancia. Sin él, quien diseña o esconde texto que el lector necesita o lo dibuja tan pequeño que no se lee.
+
+## Intuition
+
+Mirar por la ventanilla de un avión mientras aterriza. Desde arriba ves barrios enteros, más abajo las calles principales y, ya en tierra, puedes leer los letreros de las tiendas.
+
+## Heard in the wild
+
+— A: En el móvil el grafo saca cuarenta etiquetas apiladas unas encima de otras con el zoom por defecto.
+— B: Escóndelas hasta que el nodo sea lo bastante grande en pantalla. Eso es semantic zoom, no bajar la fuente.
+— A: Entonces la gente no sabrá que hay etiquetas.
+— B: Sí, si al hacer pinch aparecen. Mete un test que compruebe que el número de etiquetas sube.
+
+## Check
+
+En una ventana del tamaño de un móvil con emulación táctil, pellizca para ampliar el grafo. El número de etiquetas visibles debe aumentar a medida que crece el zoom, y ninguna etiqueta debe aparecer en un nodo más pequeño que el umbral de tamaño.

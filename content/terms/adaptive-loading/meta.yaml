@@ -1,0 +1,5 @@
+name: Adaptive loading
+section: visualization-interaction
+sources:
+  - title: "web.dev: Adaptive loading: improving web performance on slow devices"
+    url: https://web.dev/articles/adaptive-loading-cds-2019
