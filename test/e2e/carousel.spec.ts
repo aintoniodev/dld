@@ -24,8 +24,9 @@ async function swipe(page: Page, direction: "next" | "previous") {
 }
 
 const nameOf = async (page: Page, slug: string): Promise<string> => {
-  const data = (await (await page.request.get(`${BASE}/data/es.json`)).json()) as { terms: Record<string, { name: string }> };
-  return data.terms[slug]!.name;
+  // The index JSON carries every Term's name; its content is fetched per Term when opened.
+  const data = (await (await page.request.get(`${BASE}/data/es.json`)).json()) as { nodes: { slug: string; name: string }[] };
+  return data.nodes.find((node) => node.slug === slug)!.name;
 };
 
 for (const reducedMotion of ["reduce", "no-preference"] as const) {

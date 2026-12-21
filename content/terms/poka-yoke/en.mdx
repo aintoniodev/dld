@@ -1,0 +1,27 @@
+---
+short: A device or step that makes a mistake impossible, or shows it at once, at the point in the process where it would happen.
+replaces:
+  - make sure they can't break anything
+  - don't let them overwrite the originals
+  - idiot-proof it
+---
+
+Poka-yoke is mistake-proofing: designing a process so that a predictable human slip either cannot happen or is caught the moment it does. There are two kinds. A control device stops the process: a plug that only fits one way, a form that refuses to submit with a field missing. A warning device lets the process go on but makes the error loud: a buzzer, a red banner, a count that does not match. Either way the check sits at the step where the slip occurs, not at an inspection afterwards.
+
+The word is Japanese for "avoiding inadvertent errors". Shigeo Shingo developed it in the Toyota Production System and set it out in his 1986 book Zero Quality Control, which argues that inspecting at the source and mistake-proofing together reach zero defects. In software it shows up as confirmations before destructive actions, refusing to write over a file that exists, and naming checks that stop a file from landing in the wrong place. It is the defensive half of a [[golden-path|golden path]]: the path says which way to go, poka-yoke stops the wrong turns.
+
+It matters because training and warnings in a manual fail under routine and fatigue. A step that cannot be done wrong, or that fails loudly, protects the user even when they skim.
+
+## Intuition
+
+A fuel nozzle for diesel that is too wide to fit into a petrol car's filler neck. The driver can be tired or distracted; the wrong fuel still cannot go in.
+
+## Heard in the wild
+
+— A: Users copy our files into their folder and sometimes replace their own.
+— B: The server knows a file with that name was there. Poka-yoke it: refuse or warn.
+— A: A warning with the exact names, before the download button.
+
+## Check
+
+List every step where a likely slip would lose or overwrite the user's data, then try that slip on purpose. Each attempt must be blocked, or stopped by a warning that names the files at risk, before any data changes.

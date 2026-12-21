@@ -1,0 +1,30 @@
+---
+short: Turns each column of a table row into its own vector of the same width, so a model can read the row as a set of tokens.
+replaces:
+  - one embedding per column
+  - feed the table to a transformer
+---
+
+Feature tokenization turns each column of a table into its own token, a vector of fixed width, so a model can treat one row as a set of tokens, much as a language model treats a sentence as a sequence of words. For a numeric feature, the token is a learned vector belonging to that feature, scaled by the feature's value, plus a learned bias of its own. For a categorical feature, it is a learned vector looked up for the category, plus a bias. A row with nine features becomes nine tokens of the same width.
+
+Gorishniy, Rubachev, Khrulkov and Babenko introduced it in 2021 as the front end of FT-Transformer, which adds one extra learned token, applies a stack of attention layers and predicts from that extra token. Because every token is built with its own feature's weights, it already carries which feature it came from. [[tab-trm|Tab-TRM]] states that it adds no positional encoding, the signal that marks word order in a sentence, because each position is a fixed, named feature. Numeric features can pass through a richer encoder first, such as [[piecewise-linear-encoding|piecewise linear encoding]].
+
+It matters because the number of tokens sets the cost of every layer after it, and attention's cost grows with the square of that number. A port that adds positional encoding, or merges several features into one token, has changed the model it claims to copy.
+
+## Intuition
+
+Giving every guest at a dinner a name card in a colour of their own. Swap the seats and you still know who is who, so nobody needs to number the chairs.
+
+## Heard in the wild
+
+— A: I added position codes to the feature tokens, like in a text transformer.
+— B: Columns have no order. Each token already knows its feature from its own weights.
+— A: So the codes only add noise. Dropping them.
+
+## Check
+
+Print the number of tokens per row and check that it equals the number of features plus any extra learned tokens. Confirm in the code that nothing marking position is added to the tokens.
+
+## Avoid
+
+Reading it as the "tokenization" of text, which splits strings into pieces. Nothing is split here: each column becomes exactly one token.

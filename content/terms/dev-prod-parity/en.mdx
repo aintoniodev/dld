@@ -1,0 +1,27 @@
+---
+short: Keeping the setting where something is tested as close as possible to where it really runs, and listing every gap that remains.
+replaces:
+  - it worked on my machine
+  - it passed in the lab so it will work for them
+  - don't assume it's the same as the test setup
+---
+
+Dev/prod parity is the practice of making the environment where software is built and tested match the environment where it really runs: the same kind and version of each backing service, the same people, and as little delay as possible between a change and its release. Where a gap cannot be closed, it is written down, because each gap is a place where a passing test says nothing about the real run.
+
+The phrase is the tenth factor of The Twelve-Factor App, a set of practices for web services published by engineers at Heroku in 2011. It names three gaps: time between writing and shipping, the people who write and the people who operate, and the tools used in each place. Its typical warning is a lighter database in development and a different one in production. The same reasoning applies to a pilot run by an operator on a prepared machine and the same product used by a stranger at home. Machine learning has a close cousin in [[hyperparameter-tuning-budget-parity|hyperparameter tuning budget parity]], which keeps a comparison fair by matching what each side was given.
+
+It matters because results travel only as far as the setting they came from. A pilot that passed under conditions the real user will not have is evidence about the pilot, not about the product.
+
+## Intuition
+
+Rehearsing a play in an empty hall with the script on the table, then opening in a full theatre with no prompter. Every difference between the two nights is a line someone might forget.
+
+## Heard in the wild
+
+— A: The pilot on the lab machine went perfectly. Ship the home version?
+— B: Check dev/prod parity first. The lab had an operator, read-only copies and a fresh catalogue.
+— A: Right, and at home there is none of that. Table the gaps.
+
+## Check
+
+Build a table with one row per step of the real run, comparing the test setting with the real one and marking each row same, different or not measured. Every different or unmeasured row must be closed or named as a gap in the verdict.

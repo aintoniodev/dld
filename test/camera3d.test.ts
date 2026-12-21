@@ -1,5 +1,18 @@
 import { describe, expect, it } from "vitest";
-import { cameraPosition, homePose, pickNode, project, type Pose } from "../src/graph/camera3d.ts";
+import {
+  BUBBLE_RADIUS_PX,
+  cameraPosition,
+  clampZoomDistance,
+  doubleTapDistance,
+  homePose,
+  LABEL_MIN_DIAMETER_PX,
+  pickNearestNode,
+  pickNode,
+  pinchDistance,
+  project,
+  projectedDiameter,
+  type Pose,
+} from "../src/graph/camera3d.ts";
 
 const viewport = { width: 1000, height: 600 };
 // Looking down -Z at the origin from 100 units away (azimuth 0, polar 90 degrees).
@@ -78,5 +91,103 @@ describe("picking", () => {
   it("still hits a small, far node within a finger's reach", () => {
     const tiny = [{ slug: "tiny", position: [0, 0, 0] as const, radius: 0.2 }];
     expect(pickNode(tiny, front, viewport, 506, 300)).toBe("tiny");
+  });
+});
+
+describe("bubble cursor (tap picking)", () => {
+  // Two overlapping nodes: "near" sits in front of the camera (z=40) but its centre is further from
+  // the finger; "far" is behind it (z=-40) with its edge closer to the finger.
+  const nearCentre = project([-1.9, 0, 40], front, viewport)!; // ≈ (480, 300)
+  const farCentre = project([4.4, 0, -40], front, viewport)!; // ≈ (520, 300)
+  const nodes = [
+    { slug: "near", position: [-1.9, 0, 40] as const, radius: 2 },
+    { slug: "far", position: [4.4, 0, -40] as const, radius: 2 },
+  ];
+
+  it("picks the node nearest the finger, not the one nearest the camera", () => {
+    expect(nearCentre.x).toBeCloseTo(480, 0);
+    expect(farCentre.x).toBeCloseTo(520, 0);
+    // The finger is at 515: 5px from far's centre, 35px from near's. Depth says "near"; the bubble says "far".
+    expect(pickNearestNode(nodes, front, viewport, 515, 300)).toBe("far");
+  });
+
+  it("measures to the node's projected edge, not its centre", () => {
+    // One node centred at the origin, radius 8 (≈51px on screen): a finger 70px from the centre is
+    // 19px from its edge (inside the capture radius) but 70px from the centre (well outside it).
+    const big = [{ slug: "big", position: [0, 0, 0] as const, radius: 8 }];
+    expect(pickNearestNode(big, front, viewport, 570, 300)).toBe("big");
+  });
+
+  it("breaks an edge tie (finger inside two discs) by centre distance, then by depth", () => {
+    // Both discs contain the finger at (500, 300) (gap 0). "front" is nearer the camera but its
+    // centre is 6px away; "back"'s centre is under the finger. List order puts "front" first.
+    const tied = [
+      { slug: "front", position: [0.56, 0, 40] as const, radius: 3 }, // centre ≈ (506, 300), depth 60
+      { slug: "back", position: [0, 0, -40] as const, radius: 8 }, // centre (500, 300), depth 140
+    ];
+    expect(pickNearestNode(tied, front, viewport, 500, 300)).toBe("back");
+    // Same centre distance for both: the nearer to the camera wins.
+    const sameCentre = [
+      { slug: "back", position: [0, 0, -40] as const, radius: 8 },
+      { slug: "front", position: [0, 0, 40] as const, radius: 3 },
+    ];
+    expect(pickNearestNode(sameCentre, front, viewport, 500, 300)).toBe("front");
+  });
+
+  it("ignores nodes inside the near plane or projected off-screen", () => {
+    // Depth 0.5 < near plane 1: an inflated radius that would otherwise swallow the tap.
+    const tooClose = [{ slug: "clipped", position: [0, 0, 99.5] as const, radius: 8 }];
+    expect(pickNearestNode(tooClose, front, viewport, 500, 300)).toBeNull();
+    // Centre far off-screen to the right, disc reaching back into the viewport.
+    const offscreen = [{ slug: "away", position: [300, 0, 0] as const, radius: 230 }];
+    expect(pickNearestNode(offscreen, front, viewport, 990, 300)).toBeNull();
+  });
+
+  it("captures nothing beyond the 22px capture radius from every edge", () => {
+    expect(BUBBLE_RADIUS_PX).toBe(22);
+    expect(pickNearestNode(nodes, front, viewport, 650, 300)).toBeNull();
+    // 23px past far's edge (520 + ≈9px radius + 23 ≈ 552) is outside; 21px past it is inside.
+    expect(pickNearestNode(nodes, front, viewport, 552, 300)).toBeNull();
+    expect(pickNearestNode(nodes, front, viewport, 550, 300)).toBe("far");
+  });
+});
+
+describe("semantic zoom", () => {
+  const home = 400;
+
+  it("clamps every gesture to one range: a quarter of the framed distance (4x in) to 1.6x it (out)", () => {
+    expect(clampZoomDistance(500, home)).toBe(500); // inside the range: untouched
+    expect(clampZoomDistance(5000, home)).toBe(640);
+    expect(clampZoomDistance(50, home)).toBe(100);
+    expect(clampZoomDistance(200, home)).toBe(200);
+    expect(clampZoomDistance(Number.NaN, home)).toBe(home);
+  });
+
+  it("a pinch that doubles the finger separation halves the distance, clamped at 4x", () => {
+    expect(pinchDistance(home, 2, home)).toBe(200);
+    expect(pinchDistance(home, 8, home)).toBe(100);
+    expect(pinchDistance(200, 0.5, home)).toBe(400);
+    expect(pinchDistance(200, 0.1, home)).toBe(640); // pinching far out stops at the same 1.6x limit as the wheel
+  });
+
+  it("guards the pinch against degenerate factors (zero separation, NaN, Infinity)", () => {
+    for (const factor of [0, -1, Number.NaN, Number.POSITIVE_INFINITY, Number.NEGATIVE_INFINITY]) {
+      expect(pinchDistance(200, factor, home)).toBe(200);
+    }
+    expect(pinchDistance(200, 1, home)).toBe(200);
+  });
+
+  it("double-tap toggles between the framed view and the closest zoom", () => {
+    expect(doubleTapDistance(home, home)).toBe(home / 4);
+    expect(doubleTapDistance(home / 4, home)).toBe(home);
+    expect(doubleTapDistance(home / 3, home)).toBe(home);
+  });
+
+  it("a label appears once its node spans at least 28px", () => {
+    const scale = project([0, 0, 0], front, viewport)!.scale;
+    expect(LABEL_MIN_DIAMETER_PX).toBe(28);
+    expect(projectedDiameter(28 / scale / 2, scale)).toBeCloseTo(28, 5);
+    expect(projectedDiameter(1, scale)).toBeLessThan(LABEL_MIN_DIAMETER_PX);
+    expect(projectedDiameter(10, scale)).toBeGreaterThan(LABEL_MIN_DIAMETER_PX);
   });
 });

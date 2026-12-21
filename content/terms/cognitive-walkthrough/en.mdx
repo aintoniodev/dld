@@ -1,0 +1,31 @@
+---
+short: An inspection that steps through a task one action at a time, asking whether a first-time user would find and understand each step.
+replaces:
+  - is the path clear for someone new
+  - will they know what to do next
+  - can a newcomer follow this on their own
+---
+
+A cognitive walkthrough is a usability inspection in which an evaluator, not a real user, works through a task the way a first-time user would. It starts from three things: the task, the exact sequence of correct actions that completes it, and a description of who the user is and what they already know. At each action the evaluator asks four questions. Will the user try to achieve this effect? Will they notice that the control is there? Will they connect the control with the effect they want? After acting, will they see that they are making progress? Every "no" is written down as a failure story at that step.
+
+The method was set out in a practitioner's guide by Wharton, Rieman, Lewis and Polson in 1994. It targets learning by exploration: people meeting a product without a manual. It is slower than a [[five-second-test|five-second test]], which judges one screen, and it often ends in a fix to the wording, where [[plain-language|plain language]] applies. Its fourth question is the [[gulf-of-evaluation|gulf of evaluation]], checked one step at a time.
+
+It matters because the people who built a flow cannot see its gaps: they already know where everything is. Fixed questions at every action turn "is it clear?" into a list of the steps where a newcomer would stall, before any newcomer has to.
+
+## Intuition
+
+Writing directions for a friend who has never been to your town, then reading them back while picturing each corner through their eyes: is the sign there, does it say what you wrote, will they know they took the right street?
+
+## Heard in the wild
+
+— A: The setup flow tested fine with the whole team.
+— B: The team knows every menu. Do a cognitive walkthrough as a newcomer.
+— A: Step four fails. Nothing on screen says the upload finished.
+
+## Check
+
+For every step of the task, write the exact on-screen label the user must act on and the feedback they see afterwards. A step with no visible control or no visible feedback counts as a failure and must be fixed or documented.
+
+## Avoid
+
+Calling any "quick click through the app" a cognitive walkthrough. The method needs the correct action sequence written down first and the four questions asked at every step.

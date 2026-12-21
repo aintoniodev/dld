@@ -288,6 +288,8 @@ test.describe("the Colour theme reads on every surface", () => {
   test("header, search results, settings menu, About dialog, panel, formula and graph labels (desktop)", async ({ page }) => {
     await page.goto(`${BASE}/?term=attention`);
     await expect(page.getByRole("complementary").getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
+    // The heading is there before the Term's JSON arrives; the blocks below it are the loaded state.
+    await expect(page.locator(".panel .panel-blocks")).toBeVisible();
     expect(await background(page)).toBe(COLOR_BG);
 
     for (const selector of [".main-nav a", ".language-toggle a", ".main-nav a[aria-current]", ".graph-label", ".panel h2", ".panel h3", ".panel-meta", ".panel-formula", ".panel-chips a", ".panel-avoid h3"]) {
@@ -315,6 +317,9 @@ test.describe("the Colour theme reads on every surface", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     await page.goto(`${BASE}/?term=attention`);
     await expect(page.locator(".carousel")).toBeVisible();
+    await expect(
+      page.locator(".carousel > .panel").filter({ has: page.getByRole("heading", { level: 2, name: "Attention", exact: true }) }).locator(".panel-blocks"),
+    ).toBeVisible();
     for (const selector of [".carousel > .panel h2", ".carousel > .panel h3", ".carousel .panel-formula", ".carousel .panel-chips a"]) await expectReadable(page, selector);
 
     for (const path of ["terms/attention/", "papers/", "papers/attention-is-all-you-need/"]) {

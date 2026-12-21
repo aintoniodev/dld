@@ -177,3 +177,17 @@
 .term-page .panel-chips a:focus-visible {
   color: var(--panel);
 }
+
+/* Touch targets: at least 44×44px on a coarse pointer (see site.css). */
+@media (pointer: coarse) {
+  .term-page-pager a {
+    min-height: 44px;
+    justify-content: center;
+  }
+
+  .term-page-graph {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,3 @@
+name: Truncated backpropagation through recursion
+section: training-optimization
+papers: [less-is-more-recursive-reasoning-with-tiny-networks, tab-trm-tiny-recursive-model-for-insurance-pricing-on-tabular-data]

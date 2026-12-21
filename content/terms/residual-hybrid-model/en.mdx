@@ -1,0 +1,30 @@
+---
+short: Fits a linear model first, then trains a neural network on the linear model's residuals and adds the two forecasts together.
+replaces:
+  - the network keeps learning what the baseline already knows
+  - let the neural net predict what the linear model misses
+---
+
+A residual hybrid model forecasts a time series in two stages. A linear model, classically ARIMA (a model that predicts each value from past values and past errors), fits the series first. Its residuals, the gaps between the series and the linear forecast, hold what it could not explain. A [[neural-network|neural network]] then learns to forecast those residuals from their recent past, and the final forecast is the linear forecast plus the predicted residual.
+
+Zhang proposed the design in 2003, arguing that real series mix linear and nonlinear structure that neither model captures alone, and reported on real data sets that the hybrid forecast better than either model used separately. Each stage gets a simpler job: the linear model takes the trend, and the network spends its capacity on what remains. Later studies warn that the residuals may hold little learnable structure, and that the sum assumes the two parts simply add.
+
+It matters when a network sits beside a linear model in a [[forecast-combination|forecast combination]]. Trained on the raw target, the network relearns what the linear model already predicts, so its errors track the linear model's and the ensemble gains little, as the [[ambiguity-decomposition|ambiguity decomposition]] predicts. Trained on residuals, it can only add what the linear model misses. For an honest test, train the network on residuals the linear model produced on data it was not fitted to, since in-sample residuals look smaller and cleaner than the ones met in use.
+
+## Intuition
+
+Proofreading after a spell-checker. The checker catches the typos, and the human reader spends attention only on what it missed, instead of re-reading the whole draft for the same typos.
+
+## Heard in the wild
+
+— A: Our net and the linear baseline miss on exactly the same days.
+— B: It's relearning the baseline. Train it on the baseline's residuals instead.
+— A: Out-of-fold residuals, though. In-sample ones are too clean.
+
+## Check
+
+Train the network once on the raw target and once on the linear model's out-of-sample residuals. For each, report the correlation of its errors with the linear model's errors and the change in ensemble error, with a confidence interval. The residual version must show lower correlation and a larger ensemble gain.
+
+## Avoid
+
+Calling any average of a linear model and a network "a hybrid". In a residual hybrid the network predicts the linear model's errors, and the two outputs are added, not averaged.

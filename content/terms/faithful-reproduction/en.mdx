@@ -1,0 +1,29 @@
+---
+short: Rebuilds a published model exactly as its paper specifies before judging it on a new problem, and states every deviation.
+replaces:
+  - stick closer to the paper
+  - is our version really the paper's model
+---
+
+Faithful reproduction re-implements a published model to the specification its paper states, before the model is judged on a new problem. You collect every stated choice: layers and widths, the number of recursion or refinement steps, how gradients flow, the input encoding, the loss, the optimizer settings and the resulting parameter count. Then you build the model to match. Where the paper's benchmark is public, you rerun it and check that you get the reported number. Only after that do you change one thing at a time for the new data.
+
+Pineau and colleagues reported in 2021 on the reproducibility programme of the NeurIPS 2019 conference, in which volunteers re-implemented accepted papers from their descriptions. In their taxonomy, rerunning the same code on the same data is reproducible work, and rebuilding a method from its description tests whether the result is robust, which they argue has value of its own. Their checklist asks papers to describe the model, the hyperparameter ranges and how experiments were run, the list a reproduction checks against. It comes before [[hyperparameter-tuning-budget-parity|tuning budget parity]] and a [[matched-capacity-baseline|matched-capacity baseline]] in a fair comparison.
+
+It matters because a port that drifts from the paper, say a deeper network or a different gradient scheme, tests a new model under the old name. If it fails, you cannot tell whether the idea failed or the drift did, and if it wins, the paper gets credit it did not earn.
+
+## Intuition
+
+Cooking a dish exactly as the recipe says the first time, before adding your own touches. If that first plate disappoints, you know the recipe is to blame and not your touches.
+
+## Heard in the wild
+
+— A: Our port has three hidden layers per update. The paper used a single affine layer.
+— B: Then match the paper first and show you hit its score. Deepen it afterwards, as a separate change.
+
+## Check
+
+Fill a table with one row per stated choice, including layers, widths, recursion steps, gradient scheme and parameter count, giving the paper's value and yours. Every mismatch must be listed with its reason. When the paper's benchmark is available, rerun it and match the reported score within a tolerance fixed in advance.
+
+## Avoid
+
+Calling a run of the authors' own code "an independent reproduction". It shows the code runs, not that the paper describes the model well enough to rebuild it.

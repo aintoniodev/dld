@@ -1,0 +1,8 @@
+name: Make an improved member lift its forecasting ensemble
+problem:
+  en: A neural member of a forecasting ensemble keeps improving on its own while the ensemble does not; bound how much any member could still add, then make this one add more.
+  es: Un miembro neuronal de un ensemble de previsión mejora por su cuenta pero el ensemble no; hay que acotar cuánto podría aportar todavía cualquier miembro y después hacer que este aporte más.
+vague: ["decías que habíamos mejorado MLP?", "tiene aún más margen de mejora?"]
+terms: [virtual-best-solver, ensemble-selection, residual-hybrid-model, negative-correlation-learning, time-varying-combination-weights, ladder-mechanism]
+alsoConsidered: [value-of-information, bayes-error, ambiguity-decomposition]
+cast: 2026-12-18

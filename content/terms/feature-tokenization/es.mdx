@@ -1,0 +1,34 @@
+---
+short: Convierte cada columna de una fila de una tabla en su propio vector de la misma anchura, para leer la fila como un conjunto de tokens.
+replaces:
+  - mejora esas métricas con trm
+  - creo que sí que nos podría servir
+  - igual hay que ser más fieles a los papers
+  - usa la a100 que tenemos en [servicio de cómputo en la nube]
+  - un embedding por cada columna
+  - meter la tabla en un transformer
+---
+
+La feature tokenization (una representación propia para cada variable) convierte cada columna de una tabla en su propio token (vector de anchura fija), para que un modelo trate una fila como un conjunto de tokens, igual que un modelo de lenguaje trata una frase como una secuencia de palabras. Para una variable numérica, el token es un vector aprendido propio de esa variable, multiplicado por su valor, más un sesgo aprendido también propio. Para una variable categórica, es un vector aprendido que se busca según la categoría, más un sesgo. Una fila con nueve variables se convierte en nueve tokens de la misma anchura.
+
+Gorishniy, Rubachev, Khrulkov y Babenko la presentaron en 2021 como la entrada de FT-Transformer, que añade un token aprendido más, aplica una pila de capas de attention (mecanismo que pondera unas entradas frente a otras) y predice a partir de ese token extra. Como cada token se construye con los pesos de su propia variable, ya lleva consigo de qué variable sale. [[tab-trm|Tab-TRM]] afirma que no añade positional encoding (señal que marca el orden de las palabras en una frase), porque cada posición es una variable fija y con nombre. Las variables numéricas pueden pasar antes por un codificador más rico, como la [[piecewise-linear-encoding|piecewise linear encoding]].
+
+Importa porque el número de tokens fija el coste de todas las capas siguientes, y el coste de la attention crece con el cuadrado de ese número. Una adaptación que añade positional encoding, o que junta varias variables en un mismo token, ha cambiado el modelo que dice copiar.
+
+## Intuition
+
+Dar a cada invitado de una cena una tarjeta con su nombre en un color propio. Aunque cambien de sitio, sigues sabiendo quién es quién, así que nadie tiene que numerar las sillas.
+
+## Heard in the wild
+
+— A: He metido códigos de posición en los tokens de las features, como en un transformer de texto.
+— B: Las columnas no tienen orden. Cada token ya sabe de qué feature es por sus propios pesos.
+— A: O sea, que solo meten ruido. Los quito.
+
+## Check
+
+Imprime el número de tokens por fila y comprueba que es igual al número de variables más los tokens aprendidos extra. Confirma en el código que no se suma a los tokens nada que marque la posición.
+
+## Avoid
+
+Entenderla como la «tokenización» de un texto, que parte cadenas en trozos. Aquí no se parte nada: cada columna se convierte exactamente en un token.

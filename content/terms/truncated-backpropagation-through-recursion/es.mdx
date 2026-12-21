@@ -1,0 +1,33 @@
+---
+short: Ejecuta sin gradientes todas las vueltas de un modelo recursivo salvo la última, y solo hace backpropagation a través de esa última.
+replaces:
+  - mejora esas métricas con trm
+  - creo que sí que nos podría servir
+  - igual hay que ser más fieles a los papers
+  - usa la a100 que tenemos en [servicio de cómputo en la nube]
+  - hacer backprop solo por la última vuelta
+  - al desenrollar la recursión se queda sin memoria
+---
+
+La truncated backpropagation through recursion (cálculo de gradientes solo en la última vuelta de una recursión) entrena un modelo recursivo, uno que aplica muchas veces la misma red pequeña para ir afinando su estado, calculando los gradientes solo a través de la última tanda de actualizaciones. Primero el modelo ejecuta las vueltas anteriores con el seguimiento de gradientes apagado y toma su resultado como punto de partida fijo. Después ejecuta una vuelta más con el seguimiento encendido, y la backpropagation (algoritmo que calcula cuánto ha influido cada peso en la pérdida) recorre hacia atrás solo esa vuelta. La memoria crece con el coste de una vuelta, no con la profundidad total.
+
+La usa el Tiny Recursive Model, que Jolicoeur-Martineau propuso en 2025: de sus vueltas de recursión, todas menos la última se ejecutan sin gradientes, y la última se recorre entera con backpropagation, en lugar de la aproximación del gradiente de un solo paso del HRM anterior. Funciona junto con la [[deep-supervision|deep supervision]], que pasa el estado ya separado del gradiente de cada paso al siguiente, de modo que la red aprende a mejorar cualquier estado que reciba. [[tab-trm|Tab-TRM]] hace lo contrario. Su recursión es corta y sus redes diminutas, así que hace backpropagation por todas las actualizaciones del estado latente y de la respuesta: el desenrollado completo.
+
+Importa al llevar un modelo recursivo a un problema nuevo, porque el esquema de gradientes forma parte del método. Los dos esquemas pueden llegar a soluciones distintas con los mismos pesos y la misma profundidad, así que una adaptación debe decir cuál usa y compararlos con el mismo ajuste antes de cambiar.
+
+## Intuition
+
+Ensayar un discurso leyéndolo en voz alta cinco veces, pero tomando notas solo en la última lectura. Las primeras sirven para calentar; todas las correcciones salen de la final.
+
+## Heard in the wild
+
+— A: El port mantiene los bucles sin gradiente de TRM, pero el paper que seguimos lo desenrolla todo.
+— B: Entonces no es el modelo del paper. Ajusta los dos esquemas y compáralos antes de quedarte con uno.
+
+## Check
+
+Entrena el modelo una vez con el esquema truncado y otra con el desenrollado completo, cada uno con sus propios ajustes optimizados, con los mismos datos y semillas. Da la diferencia emparejada del error de validación por semilla con un intervalo de confianza, y la memoria y el tiempo por paso de entrenamiento de cada uno.
+
+## Avoid
+
+Confundirla con la «truncated backpropagation through time», que corta una secuencia larga en ventanas para una red recurrente. Aquí el corte cae entre vueltas de refinamiento sobre una misma entrada, y solo se conserva la última.

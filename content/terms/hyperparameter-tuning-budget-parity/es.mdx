@@ -1,0 +1,35 @@
+---
+short: Da al modelo nuevo y a su referencia el mismo número de pruebas de ajuste y compara su mejor resultado esperado según crece el presupuesto.
+replaces:
+  - mejora esas métricas con trm
+  - creo que sí que nos podría servir
+  - igual hay que ser más fieles a los papers
+  - usa la a100 que tenemos en [servicio de cómputo en la nube]
+  - ajústalo con el mismo presupuesto que el otro
+  - al modelo nuevo le hemos dado muchas más vueltas de ajuste
+---
+
+La hyperparameter tuning budget parity (igualdad en el presupuesto de ajuste de hiperparámetros) da al modelo nuevo y al modelo de referencia con el que se compara el mismo número de pruebas de búsqueda de hiperparámetros, el mismo método de búsqueda y los mismos datos de validación. Tras cada prueba se anota la mejor puntuación de validación encontrada hasta ese momento. Como esa mejor puntuación depende de la suerte con los ajustes que salgan, el resumen justo es su valor esperado para cada presupuesto, desde una prueba hasta el total, dibujado como una curva por modelo.
+
+Dodge, Gururangan, Card, Schwartz y Smith propusieron en 2019 publicar este rendimiento de validación esperado. Mostraron que algunas mejoras publicadas salían de un ajuste más intenso y no de un modelo mejor, y que el modelo que parece mejor puede cambiar al crecer el presupuesto: uno sencillo puede ir delante con presupuestos pequeños y uno flexible con presupuestos grandes. Igualar el ajuste es una parte de un [[matched-capacity-baseline|matched-capacity baseline]], que además iguala parámetros y cómputo. Elegir entre muchas pruebas con un mismo conjunto de validación también acaba ajustando ese conjunto, el riesgo contra el que protege el [[ladder-mechanism|ladder mechanism]], así que el ganador de cada búsqueda se puntúa una sola vez con datos que la búsqueda no ha visto.
+
+Importa sobre todo cuando un modelo nuevo llega con una búsqueda grande detrás y el modelo actual conserva los ajustes que ya tenía. Entonces la mejora del nuevo puede ser mérito de la búsqueda y no del diseño.
+
+## Intuition
+
+Juzgar a dos cocineros por su mejor plato tras el mismo número de intentos. Si a uno le das veinte y al otro tres, estás juzgando la paciencia, no la cocina.
+
+## Heard in the wild
+
+— A: La red nueva le gana a la antigua por dos puntos.
+— B: ¿Cuántos trials ha tenido cada una?
+— A: Doscientos la nueva. La antigua, los hiperparámetros por defecto.
+— B: Pues dale doscientos a la antigua también y pinta las dos curvas.
+
+## Check
+
+Dibuja, para cada modelo, la mejor puntuación de validación encontrada hasta el momento frente al número de pruebas, con el mismo número de pruebas para los dos. Después puntúa una sola vez los ajustes elegidos de cada modelo en una ventana posterior que el ajuste no haya tocado, y compara esas dos cifras.
+
+## Avoid
+
+Igualar «el mismo cómputo» por tiempo de reloj cuando un modelo entrena mucho más rápido que el otro. Expresa el presupuesto en pruebas, o da a la vez pruebas y tiempo.

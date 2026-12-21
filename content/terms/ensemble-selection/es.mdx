@@ -1,0 +1,33 @@
+---
+short: Construye un ensemble (conjunto de modelos promediados) añadiendo cada vez el modelo de una biblioteca que más mejora su puntuación.
+replaces:
+  - "decías que habíamos mejorado MLP?"
+  - "tiene aún más margen de mejora?"
+  - el modelo mejora por su cuenta pero el conjunto no
+  - qué modelos meto en la mezcla
+---
+
+La ensemble selection (elegir modelos por lo que aportan al conjunto) construye un ensemble a partir de una biblioteca grande de modelos ya entrenados y juzga cada modelo por lo que aporta al conjunto, no por su propia puntuación. Partiendo de un ensemble vacío o pequeño, en cada paso prueba a añadir cada modelo de la biblioteca, se queda con el que más mejora la predicción promediada en un conjunto reservado y vuelve a empezar. Un modelo puede entrar más de una vez.
+
+Caruana, Niculescu-Mizil, Crew y Ksikes la presentaron en 2004, con bibliotecas de unos dos mil modelos sacados de muchos algoritmos y configuraciones, de modo que una sola búsqueda elige modelo y ajusta sus parámetros a la vez. Sirve para cualquier métrica, como la accuracy (proporción de aciertos) o el área bajo la curva ROC. El conjunto reservado se consulta tantas veces que la selección puede sobreajustarlo. El artículo lo frena eligiendo con reemplazo, arrancando con los pocos mejores modelos sueltos y repitiendo la selección sobre mitades de la biblioteca sacadas al azar. Es una prima greedy (que en cada paso toma lo mejor inmediato) de los pesos de una [[forecast-combination|forecast combination]] y del stacking (un segundo modelo que aprende los pesos).
+
+Importa cuando un miembro mejora por su cuenta y el ensemble no se mueve. Ajustar un miembro por su propio error premia las configuraciones que copian lo que los demás ya aciertan. Ajustarlo por el error del ensemble premia las que traen información nueva, que según la [[ambiguity-decomposition|ambiguity decomposition]] es lo que baja el error del conjunto. Consultar tanto el mismo conjunto pide el [[ladder-mechanism|ladder mechanism]] o una comprobación final con datos nuevos.
+
+## Intuition
+
+Montar un equipo de fútbol sala probando a cada candidato junto a los que ya están elegidos y quedarte con el que más mejora los resultados del equipo, no con el que más goles mete por su cuenta.
+
+## Heard in the wild
+
+— A: El error de validación del miembro ha bajado un cuatro por ciento y el blend ni se ha movido.
+— B: Lo has tuneado con su propio error. Repite la búsqueda puntuando el ensemble.
+— A: Igual elige un miembro peor, entonces. Uno que falle en otros días.
+— B: De eso se trata.
+
+## Check
+
+Ajusta el miembro dos veces con el mismo presupuesto: una puntuando su propio error y otra el error del ensemble en datos reservados. Dibuja para ambas el mejor error del ensemble hasta el momento frente al número de pruebas. La ajustada con el ensemble debe acabar más abajo, y la mejora debe mantenerse en datos que ninguna búsqueda vio.
+
+## Avoid
+
+Confundirla con la «model selection», que se queda con un único modelo. La ensemble selection guarda un conjunto ponderado y juzga cada candidato por la puntuación del conjunto.

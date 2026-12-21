@@ -5,13 +5,13 @@ import type { GraphConnection, GraphNode } from "../src/graph/types.ts";
 // A small dictionary: a hub (attention) in one Section, a leaf (dropout) and an isolated Term.
 const sections = ["fundamentals", "regularization", "attention"];
 const nodes: GraphNode[] = [
-  { slug: "softmax", name: "Softmax", section: "fundamentals", degree: 1 },
-  { slug: "logit", name: "Logit", section: "fundamentals", degree: 1 },
-  { slug: "dropout", name: "Dropout", section: "regularization", degree: 1 },
-  { slug: "overfitting", name: "Overfitting", section: "regularization", degree: 1 },
-  { slug: "isolated", name: "Isolated", section: "regularization", degree: 0 },
-  { slug: "attention", name: "Attention", section: "attention", degree: 4 },
-  { slug: "transformer", name: "Transformer", section: "attention", degree: 1 },
+  { slug: "softmax", name: "Softmax", section: "fundamentals", degree: 1, pageHref: "/terms/softmax/" },
+  { slug: "logit", name: "Logit", section: "fundamentals", degree: 1, pageHref: "/terms/logit/" },
+  { slug: "dropout", name: "Dropout", section: "regularization", degree: 1, pageHref: "/terms/dropout/" },
+  { slug: "overfitting", name: "Overfitting", section: "regularization", degree: 1, pageHref: "/terms/overfitting/" },
+  { slug: "isolated", name: "Isolated", section: "regularization", degree: 0, pageHref: "/terms/isolated/" },
+  { slug: "attention", name: "Attention", section: "attention", degree: 4, pageHref: "/terms/attention/" },
+  { slug: "transformer", name: "Transformer", section: "attention", degree: 1, pageHref: "/terms/transformer/" },
 ];
 const connections: GraphConnection[] = [
   { source: "attention", target: "softmax" },
@@ -32,7 +32,7 @@ describe("node size", () => {
   });
 
   it("grows with the number of Connections", () => {
-    const withTwo: GraphNode[] = [...nodes, { slug: "pair", name: "Pair", section: "attention", degree: 2 }];
+    const withTwo: GraphNode[] = [...nodes, { slug: "pair", name: "Pair", section: "attention", degree: 2, pageHref: "/terms/pair/" }];
     const layout = bySlug(layoutGraph(withTwo, connections, sections));
     const radii = [0, 1, 2, 4].map((degree) => layout.get(degree === 0 ? "isolated" : degree === 1 ? "softmax" : degree === 2 ? "pair" : "attention")!.radius);
     expect(radii).toEqual([...radii].sort((a, b) => a - b));
@@ -132,7 +132,7 @@ describe("twelve Sections, some of them empty", () => {
     "fundamentals", "training-optimization", "regularization", "architectures", "attention-transformers", "generative-models",
     "representations-embeddings", "evaluation", "statistics-inference", "decision-search", "vision-imaging", "visualization-interaction",
   ];
-  const spread: GraphNode[] = twelve.map((section, i) => ({ slug: `term-${i}`, name: `Term ${i}`, section, degree: 0 }));
+  const spread: GraphNode[] = twelve.map((section, i) => ({ slug: `term-${i}`, name: `Term ${i}`, section, degree: 0, pageHref: `/terms/term-${i}/` }));
 
   it("gives one non-overlapping cluster to each Section that has Terms", () => {
     const layout = layoutGraph(spread, [], twelve);
