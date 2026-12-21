@@ -1,0 +1,28 @@
+---
+short: Expresa la precisión de una previsión frente a otra de referencia, como uno menos el cociente de errores, y «mejor» pasa a ser un número.
+replaces:
+  - por qué no tenemos el puto mejor sistema de predicción de demanda de la historia
+  - cuánto mejoramos respecto a la referencia
+  - un número que diga lo buena que es la previsión
+---
+
+Un skill score (mejora relativa a una previsión de referencia) dice cuánto mejor es una previsión que una previsión de referencia, como uno menos el cociente entre el error de la previsión y el de la referencia. Una puntuación de cero significa que no es mejor que la referencia, uno que es perfecta y una negativa que es peor. Con el error cuadrático como medida, Murphy describió la forma estándar en 1988 y mostró cómo se relaciona con la correlación entre previsiones y resultados.
+
+La referencia da el significado. En meteorología se usa la climatología, el promedio a largo plazo para esa fecha, o la persistencia, el último valor repetido. En otros campos se elige una referencia barata y difícil de despreciar: el valor de ayer, la misma hora de la semana pasada o la previsión que ya publica quien ocupa el puesto. El mismo sistema puntúa alto frente a una referencia débil y casi cero frente a una fuerte, así que la puntuación no significa nada hasta que se nombra la referencia.
+
+Importa porque «mejor», sin más, es una afirmación sin número. El error en bruto depende de lo difícil que fuese el periodo y no se puede comparar entre conjuntos de datos. El skill score descuenta esa dificultad, de modo que se pueden comparar sistemas probados en periodos o lugares distintos, y una mejora parece tan pequeña como es. Una puntuación positiva y pequeña frente a una referencia fuerte, tras muchos experimentos, cuenta una historia distinta de una grande frente a una referencia ingenua. Como cualquier puntuación calculada sobre un periodo finito, necesita un intervalo.
+
+## Intuition
+
+Decir que un corredor es un tres por ciento más rápido que el campeón del año pasado, en vez de dar un tiempo. El porcentaje sirve en cualquier circuito, pero solo significa algo cuando sabes quién era el campeón.
+
+## Heard in the wild
+
+— A: Tenemos el mejor sistema jamás construido.
+— B: ¿Skill score contra qué? Contra el valor de ayer sale 0,6.
+— A: Contra la previsión del propio operador sale 0,02.
+— B: Pues cuenta esa.
+
+## Check
+
+Da la puntuación con su referencia nombrada, sobre un periodo declarado de previsiones en vivo. Añade un intervalo y repítela con cada referencia que alguien pudiera llamar razonablemente la que hay que batir.

@@ -1,0 +1,32 @@
+---
+short: Detecta y elimina las rupturas de un registro por cambios de instrumento o de definición, para que toda la serie siga una definición.
+replaces:
+  - piensa como lo haría un putísimo extraterrestre que tuviese todo el conocimiento habido y por haber
+  - la serie cambió de definición a mitad
+  - los datos antiguos no significan lo mismo que los nuevos
+---
+
+La homogenization (corregir un registro para que siga una sola definición) en el sentido de la climatología es detectar y eliminar las rupturas de un registro largo que vienen de cambios en cómo se midió y no de cambios en lo que se midió. Una estación se traslada, se sustituye un instrumento o cambia la hora de observación, y la serie sube o baja de golpe sin que haya cambiado el tiempo. Una serie homogeneizada sigue una sola definición de principio a fin.
+
+El método habitual es relativo. Se compara una serie candidata con series vecinas que comparten la misma señal, de modo que el cambio real se cancela y una ruptura aparece como un escalón en la diferencia. El standard normal homogeneity test de Alexandersson, de 1986, rastrea esa diferencia en busca del escalón más probable. Cuando se acepta una ruptura, se ajusta el tramo más antiguo para que enlace con el más reciente. Venema y sus colegas compararon en 2012 muchos algoritmos de este tipo con datos sintéticos con rupturas conocidas e insertadas, la única manera de saber lo bien que las encuentra cada uno.
+
+Vale para cualquier registro largo cuya definición cambie: un cambio de medición, una redefinición de lo que incluye un total, una fuente de datos nueva. Sin ella, un modelo entrenado con todo el registro aprende el escalón como si fuera comportamiento y lo extrapola. Los detectores online como la [[bayesian-online-changepoint-detection|Bayesian online changepoint detection]] avisan de las rupturas según ocurren; la homogeneización trabaja después, sobre el registro completo. Ajustar exige criterio, porque un ajuste equivocado añade una ruptura propia.
+
+## Intuition
+
+Montar una película rodada con dos cámaras de color distinto. Corriges las bobinas antiguas hasta que toda la película parece rodada con una sola cámara.
+
+## Heard in the wild
+
+— A: El total cae unos puntos desde un mes y el tiempo no lo explica.
+— B: Ese mes cambió la definición. Homogeneiza antes de entrenar.
+— A: ¿Subo entonces los años antiguos?
+— B: Estima el escalón frente a series de referencia y luego vuelve a buscarlo.
+
+## Check
+
+Tras el ajuste, pasa un test de ruptura en la fecha de cambio conocida. No debe encontrar ningún escalón en los residuos.
+
+## Avoid
+
+Tomar la palabra en el sentido de otro campo. En materiales significa volver uniforme un material, y en matemáticas sustituir un medio que varía muy deprisa por uno promedio efectivo. Aquí significa eliminar rupturas que no son cambio real.

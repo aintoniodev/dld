@@ -1,0 +1,31 @@
+---
+short: Scores a full predictive distribution against what happened; for a single-number forecast it reduces to absolute error.
+replaces:
+  - is the uncertainty of the forecast any good
+  - one number for the whole forecast distribution
+---
+
+The continuous ranked probability score, or CRPS, grades a forecast that states a whole distribution of possible outcomes instead of one number. For each outcome, it takes the forecast's cumulative distribution, which gives the probability of landing below each value, and compares it with a step function that jumps from zero to one at the value that actually happened. The score is the integrated squared difference between the two curves, and lower is better. It is in the same units as the quantity forecast.
+
+Two properties explain its use. It is strictly proper, which means a forecaster minimises the expected score only by reporting the distribution they truly believe, so it cannot be gamed by hedging. And when the forecast is a single number, its distribution is itself a step, and the score becomes the absolute error, so point and probabilistic forecasts can be compared on one scale. Gneiting and Raftery set out the theory of proper scoring rules in 2007.
+
+It matters when the uncertainty of a forecast counts as much as its centre. Two systems with the same point error can differ widely in how well their spread matches reality, and only a distribution score sees that. Reported next to the point error, it shows whether an improvement in the point forecast came with honest uncertainty or at its expense.
+
+## Intuition
+
+Marking a forecaster who gives odds for every possible rainfall total. Confident and right earns the best mark, confident and wrong the worst, and a sensible spread of odds sits in between.
+
+## Heard in the wild
+
+— A: The new model cut the point error by two percent.
+— B: What did the CRPS do?
+— A: It got worse. The intervals went too narrow.
+— B: So the centre improved and the uncertainty didn't. Not a clear win.
+
+## Check
+
+Report the CRPS next to the point-error metric for the same forecasts and the same period. If one improves while the other worsens, explain why before calling the new model better.
+
+## Avoid
+
+Reading the CRPS as a measure of interval width or coverage. It mixes sharpness and calibration into one number, so check calibration separately.

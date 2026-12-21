@@ -1,0 +1,3 @@
+name: Homogenization
+section: statistics-inference
+papers: [benchmarking-homogenization-algorithms-for-monthly-data, a-homogeneity-test-applied-to-precipitation-data]

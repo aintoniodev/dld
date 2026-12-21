@@ -1,0 +1,27 @@
+---
+short: Builds prediction intervals whose miscoverage level is adjusted after each outcome, so coverage holds when the data shift.
+replaces:
+  - the intervals stopped being right after the change
+  - keep the uncertainty bands honest as things drift
+---
+
+Adaptive conformal inference builds prediction intervals around a forecast and keeps their coverage honest while the data change. A conformal interval is sized from recent forecast errors so that it should contain the outcome a chosen share of the time, say 90 percent. That promise assumes the future resembles the past. When the data shift, the intervals miss more or less often than promised.
+
+Gibbs and Candès proposed a simple online fix in 2021. After each outcome, the method checks whether the interval covered it and nudges the miscoverage level used for the next interval. If the last interval missed, the level is lowered, so the next interval is wider; if it covered, the level rises, so the next is narrower. A step size sets how fast it reacts. The guarantee is on the long-run average: the share of misses converges to the target whatever the distribution does, with no assumption that it stays stable.
+
+It matters for forecasting under drift, where an interval fitted on old data goes stale. The guarantee is about the long-run rate, not about every period or every situation, such as the evening peak, so coverage should be checked by sub-period. The intervals can also grow wide after a shift, which is the price of staying valid. It is an online counterpart to [[state-space-adaptive-regression|state-space adaptive regression]], which tracks drift in the point forecast instead of in the intervals.
+
+## Intuition
+
+Setting a thermostat by feel. After each cold day you turn it up a notch, after each warm day down a notch. You need no theory of the weather, and the long-run average stays near what you want even when the season changes.
+
+## Heard in the wild
+
+— A: Our 90 percent intervals covered 84 percent last month.
+— B: They were fitted before the demand shift. Run them adaptively so the level corrects itself.
+— A: They got very wide in January.
+— B: That's the shift being paid for. Check coverage month by month.
+
+## Check
+
+Measure empirical coverage in every sub-period, including the weeks after a known shift. It must stay within a stated tolerance of the target in each one, not only on average.

@@ -1,0 +1,32 @@
+---
+short: "Dice que una previsión contiene toda la información de una rival: la rival recibe peso cero en la mejor combinación de las dos."
+replaces:
+  - por qué no tenemos el puto mejor sistema de predicción de demanda de la historia
+  - qué sabe la previsión del otro que la nuestra no
+  - la previsión rival aporta algo o ya lo tenemos todo
+---
+
+El forecast encompassing (una previsión ya contiene lo que sabe la otra) es una prueba de si una previsión deja a su rival sin utilidad. La previsión A engloba a la previsión B cuando, en la mejor combinación ponderada de las dos, B recibe peso cero. Entonces B no tiene información que A no tenga, y promediarlas no puede ayudar. Si B conserva un peso positivo, B sabe algo que A no sabe, aunque A tenga menos error en conjunto.
+
+Chong y Hendry plantearon la idea en 1986, y Harvey, Leybourne y Newbold dieron tests para ella en 1998. Esos tests parten solo de los errores de previsión e incluyen una corrección para muestras pequeñas. En la práctica se estima el peso de la rival y se pregunta si difiere de cero. Si se repite por subgrupos, como cada hora, tipo de día o estación, enseña dónde sabe algo la rival. Un peso significativo en unas celdas y no en otras dice que la ventaja de la rival es local, que es más útil que un único veredicto global.
+
+Es más exigente que comparar errores. Una rival con más error puede no quedar englobada, y entonces merece la pena combinarla, que es el caso que aprovecha una [[forecast-combination|forecast combination]]. Tener menos error que la referencia no demuestra que un modelo la englobe. El [[superior-predictive-ability-test|superior predictive ability test]] pregunta si un modelo supera a una referencia; el encompassing pregunta si la referencia aún aporta algo.
+
+## Intuition
+
+Dos tertulianos que pronostican los resultados de la Liga. Si, después de leer al primero, el segundo nunca te cuenta nada nuevo, el primero ya cubre al segundo. Si el segundo conoce mejor una categoría, sigue mereciendo la pena escucharle para esa.
+
+## Heard in the wild
+
+— A: Nuestro modelo le gana a la previsión del operador en error todos los meses.
+— B: ¿Y lo engloba? Ajusta el peso de la rival por hora.
+— A: Sale significativo en el pico de la tarde.
+— B: Pues ahí saben algo. Averigua el qué.
+
+## Check
+
+Ajusta el peso de la previsión rival en la combinación, en conjunto y por subgrupos (hora, tipo de día, estación), con su test. Las celdas con un peso significativo muestran dónde sabe algo la rival; anótalas.
+
+## Avoid
+
+Concluir «las englobamos» porque el error medio es menor. Un error menor no pone a cero el peso de la rival, así que contrasta el propio peso.

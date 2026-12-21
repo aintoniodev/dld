@@ -1,0 +1,32 @@
+---
+short: Regresa el valor real sobre la previsión, y por extensión el error sobre lo que se sabía de antemano, para comprobar su eficiencia.
+replaces:
+  - por qué no tenemos el puto mejor sistema de predicción de demanda de la historia
+  - qué estamos dejando sin usar en la previsión
+  - qué dato conocido de antemano predice nuestro error
+---
+
+Una regresión de Mincer–Zarnowitz comprueba si una previsión es eficiente regresando el valor real sobre la previsión. Si la previsión no tiene sesgo y aprovecha bien su información, el término independiente es cero y la pendiente es uno. Una pendiente menor que uno indica que la previsión se mueve demasiado; un término independiente distinto de cero indica un sesgo constante.
+
+El capítulo de Mincer y Zarnowitz de 1969 hace exactamente esa regresión del valor real sobre el previsto. La lectura más amplia, en la que se regresa el error de previsión sobre cualquier variable conocida en el momento de prever y una previsión eficiente deja errores que nada de lo sabido de antemano puede predecir, es una generalización posterior, igual que el nombre. Las dos formas están ligadas: el error es el valor real menos la previsión, así que una pendiente distinta de uno es un error predecible.
+
+La forma ampliada convierte una sospecha vaga, que al modelo le falta algo, en una lista. Se prueba como predictor del error cada variable disponible en el momento de emitir la previsión, la use el modelo o no, y una significativa es información que la previsión desaprovecha. Los errores de una serie temporal están autocorrelados y se prueban muchas variables, así que el test necesita errores estándar robustos a la autocorrelación y una corrección por comparaciones múltiples; si no, algunas variables saldrán significativas por pura suerte. Diagnostica una sola previsión y es prima del [[forecast-encompassing|forecast encompassing]], que plantea una pregunta parecida sobre una previsión rival.
+
+## Intuition
+
+Revisar una báscula de baño pesando objetos conocidos. Si las lecturas se desvían siguiendo un patrón, como marcar de más con lo pesado, sabes que la báscula falla y en cuánto.
+
+## Heard in the wild
+
+— A: El error sube en las mañanas frías. ¿Será ruido?
+— B: Regresa el error sobre temperatura, carga retrasada y calendario, con errores robustos.
+— A: La revisión de temperatura sale significativa.
+— B: Entonces la previsión pasa de algo que tenía a mano.
+
+## Check
+
+Regresa el error sobre cada variable disponible al emitir la previsión, esté o no en el modelo, con errores robustos a la autocorrelación y una corrección por comparaciones múltiples. Anota las significativas.
+
+## Avoid
+
+Llamar «la regresión de Mincer–Zarnowitz» a cualquier regresión de errores sobre predictores. El capítulo de 1969 regresa el valor real sobre el previsto; la forma del error sobre la información es una generalización posterior.

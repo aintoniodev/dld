@@ -1,0 +1,31 @@
+---
+short: Feeds a forecasting system a simulated or oracle version of a data source it lacks, to measure the most that source could add.
+replaces:
+  - how much could a new data source ever help
+  - what would we gain with perfect information about this
+---
+
+An observing system simulation experiment, or OSSE, measures what a data source would be worth before anyone pays to acquire it. The forecasting system is run twice: once as it is, and once with a simulated version of the candidate source added. The difference in forecast error is the most that source could improve the forecast, so a source with a small gain can be dropped without building anything.
+
+The method comes from weather and ocean forecasting, where a proposed satellite costs years and a large budget. A long model simulation, the nature run, stands in for the real atmosphere. Synthetic observations with realistic errors are drawn from it for the instrument under study, and the forecast system that uses them is scored against the nature run. Arnold and Dey reviewed the practice in 1986, and Hoffman and Atlas described in 2016 how to make such experiments trustworthy, mainly by checking that the simulated errors match real ones.
+
+Outside meteorology there is often no nature run, only history. The usual substitute is an oracle: swap in the true, realized value of the source for a past period and rerun the system. That value is perfect and free of noise, so the measured gain is an upper bound on what the real source would deliver. It is a form of [[value-of-information|value of information]], measured by rerunning the system instead of by a decision model, and it complements estimates such as the [[bayes-error|Bayes error]] that bound how low any model could go.
+
+## Intuition
+
+Test-driving a route with a perfect map before buying a navigation device. If the trip barely improves even with a flawless map, the real device, with its mistakes, will not help either.
+
+## Heard in the wild
+
+— A: Is the extra data feed worth paying for?
+— B: Swap in the realized values for last year and rerun. That's the ceiling.
+— A: The gain is 0.1 percent.
+— B: Then the real feed, with its errors, gains less. Skip it.
+
+## Check
+
+Rerun the system once per candidate source with the oracle value swapped in, and report the gain of each run in the metric's units. Close any source whose ceiling is below the keep threshold.
+
+## Avoid
+
+Reading the oracle gain as the expected gain. In meteorology the nature run is simulated, with realistic observation errors; with the realized value there is no error, so the gain is an upper bound, never a forecast of what the real source would bring.

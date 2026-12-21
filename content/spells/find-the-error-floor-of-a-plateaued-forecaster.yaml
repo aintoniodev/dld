@@ -1,0 +1,28 @@
+name: Find the error floor of a plateaued forecaster
+problem:
+  en: A day-ahead demand forecaster barely beats a national grid operator's own forecast and has stopped improving after some thirty failed experiments; measure how much of the remaining error is noise no model can remove, how much is information the operator has and the team lacks, and how much is the model, and attack every slice.
+  es: Un sistema de previsión de demanda a un día apenas mejora la previsión del propio operador de la red nacional y ha dejado de mejorar tras unos treinta experimentos fallidos; hay que medir cuánto del error restante es ruido que ningún modelo puede quitar, cuánto es información que tiene el operador y al equipo le falta, y cuánto es del modelo, y atacar cada parte.
+vague:
+  - por qué no tenemos el puto mejor sistema de predicción de demanda de la historia
+  - piensa como lo haría un putísimo extraterrestre que tuviese todo el conocimiento habido y por haber
+  - lo post lo que sea que venga después del post quantum
+  - que no tenga sentido
+terms:
+  - observing-system-simulation-experiment
+  - forecast-encompassing
+  - mincer-zarnowitz-regression
+  - global-forecasting-model
+  - reusable-holdout
+  - skill-score
+  - continuous-ranked-probability-score
+  - adaptive-conformal-inference
+  - bayesian-online-changepoint-detection
+  - homogenization
+  - bayes-error
+  - noise-ceiling
+  - partial-pooling
+  - ambiguity-decomposition
+alsoConsidered:
+  - value-of-information
+  - ladder-mechanism
+cast: 2026-12-21

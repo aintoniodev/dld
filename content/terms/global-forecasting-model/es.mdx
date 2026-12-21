@@ -1,0 +1,33 @@
+---
+short: Ajusta un solo modelo con muchas series temporales a la vez en vez de uno por serie, de modo que lo raro tiene muchos más ejemplos.
+replaces:
+  - piensa como lo haría un putísimo extraterrestre que tuviese todo el conocimiento habido y por haber
+  - lo post lo que sea que venga después del post quantum
+  - que no tenga sentido
+  - un único modelo para todas las series en lugar de uno por serie
+---
+
+Un global forecasting model (un modelo para muchas series a la vez) es un solo modelo, con un solo conjunto de parámetros, ajustado con muchas series temporales a la vez. Un modelo local se ajusta con una única serie. Para prever cualquier serie, el modelo global toma su pasado reciente y las entradas adicionales que haya, y la misma función sirve para todas.
+
+Montero-Manso y Hyndman mostraron en 2021 que lo global es algo más que una comodidad. Un modelo global lo bastante complejo puede reproducir lo que haría un modelo distinto para cada serie, así que puede igualar o mejorar a los locales incluso cuando las series no tienen relación entre sí. La razón son los datos. Una situación rara en una serie, como un festivo o una racha de tiempo extremo, es rara en todas, pero entre muchas series hay muchos más ejemplos de ella de los que aprender.
+
+Está en un extremo del abanico que cubre el [[partial-pooling|partial pooling]]. El modelo global junta todo por completo, el local no junta nada, y en medio las series comparten unos parámetros y se quedan con otros. Ayuda más cuando una serie es corta, cambia con el tiempo o tiene pocos casos de los regímenes que importan. El precio es que una sola función tiene que servir a todas las series, así que una con dinámica distinta puede necesitar parámetros propios o una entrada que diga de qué serie se trata.
+
+## Intuition
+
+Un médico que ha visto a miles de pacientes de todo tipo, frente a otro que solo conoce a una familia. Ante una enfermedad rara, el primero ha visto ya casos suficientes para reconocerla.
+
+## Heard in the wild
+
+— A: Nuestros modelos por serie nunca ven festivos suficientes para ajustarlos.
+— B: Junta todas las series en un modelo global y puntúa los festivos aparte.
+— A: ¿No le confundirán las series sin relación?
+— B: En el estudio no le hicieron daño. Pruébalo y lo ves.
+
+## Check
+
+Puntúa el modelo global frente al modelo por serie en la serie objetivo, y aparte en sus regímenes raros (festivos, tiempo extremo). Da las dos puntuaciones en las unidades de la métrica.
+
+## Avoid
+
+Llamar «global» a cualquier modelo con muchas entradas. Global significa un modelo compartido por muchas series, no un modelo con muchas variables.

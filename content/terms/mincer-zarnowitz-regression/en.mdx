@@ -1,0 +1,31 @@
+---
+short: Regresses the realized value on the forecast, and by extension the forecast error on anything known in advance, to test efficiency.
+replaces:
+  - is the model leaving information on the table
+  - what else known in advance could predict the error
+---
+
+A Mincer–Zarnowitz regression checks whether a forecast is efficient by regressing the realized value on the forecast. If the forecast is unbiased and uses its information well, the intercept is zero and the slope is one. A slope below one means the forecast swings too much; a nonzero intercept means a constant bias.
+
+The 1969 chapter by Mincer and Zarnowitz runs exactly this regression of actual on predicted values. The wider reading, in which the forecast error is regressed on any variable known at forecast time and an efficient forecast leaves errors that nothing known in advance can predict, is a later generalisation, and so is the name. The two forms are linked: the error is the actual minus the forecast, so a slope other than one is a predictable error.
+
+The extended form turns a vague worry, that the model is missing something, into a list. Each variable available at issue time, whether the model uses it or not, is tried as a predictor of the error, and a significant one is information the forecast fails to exploit. Errors in a time series are autocorrelated, and many variables are tried, so the test needs autocorrelation-robust standard errors and a correction for multiple comparisons; otherwise some variables look significant by luck. It diagnoses a single forecast, and is kin to [[forecast-encompassing|forecast encompassing]], which asks a similar question of a rival forecast.
+
+## Intuition
+
+Checking a bathroom scale by weighing known objects. If the readings drift off in a pattern, such as always reading high for heavy things, you know the scale is wrong and by how much.
+
+## Heard in the wild
+
+— A: The error is bigger on cold mornings. Is that just noise?
+— B: Regress the error on temperature, lagged load and the calendar, with robust errors.
+— A: The temperature revision comes out significant.
+— B: Then the forecast ignores something it had access to.
+
+## Check
+
+Regress the error on every variable available at issue time, in or out of the model, with autocorrelation-robust errors and a multiple-comparison correction. List the significant ones.
+
+## Avoid
+
+Calling any regression of errors on predictors "the Mincer–Zarnowitz regression". The 1969 chapter regresses actual on predicted values; the error-on-information form is a later generalisation.

@@ -1,0 +1,32 @@
+---
+short: Da a un sistema de previsión una versión simulada o perfecta de una fuente de datos que no tiene, para medir lo máximo que aportaría.
+replaces:
+  - por qué no tenemos el puto mejor sistema de predicción de demanda de la historia
+  - piensa como lo haría un putísimo extraterrestre que tuviese todo el conocimiento habido y por haber
+  - cuánto ganaríamos con un dato que todavía no tenemos
+---
+
+Un observing system simulation experiment, u OSSE (experimento que simula una fuente de datos antes de conseguirla), mide cuánto valdría una fuente de datos antes de que nadie pague por ella. El sistema de previsión se ejecuta dos veces: tal como está y con una versión simulada de la fuente candidata añadida. La diferencia en el error de previsión es lo máximo que esa fuente podría mejorarla, así que una fuente con poca ganancia se descarta sin haber construido nada.
+
+El método viene de la previsión del tiempo y de los océanos, donde un satélite nuevo cuesta años y un presupuesto enorme. Una simulación larga de un modelo, el nature run (simulación que hace de realidad), sustituye a la atmósfera real. De ella se sacan observaciones sintéticas con errores realistas para el instrumento estudiado, y el sistema que las usa se puntúa contra el nature run. Arnold y Dey repasaron la práctica en 1986, y Hoffman y Atlas explicaron en 2016 cómo hacer fiables estos experimentos, sobre todo comprobando que los errores simulados se parecen a los reales.
+
+Fuera de la meteorología suele faltar el nature run y solo hay histórico. El sustituto habitual es un oracle (el valor real, conocido de antemano): se coloca el valor verdadero de la fuente en un periodo pasado y se vuelve a ejecutar el sistema. Ese valor es perfecto y no lleva ruido, de modo que la ganancia medida es una cota superior de lo que daría la fuente real. Es una forma de [[value-of-information|value of information]] que se mide reejecutando el sistema en vez de con un modelo de decisión, y complementa estimaciones como el [[bayes-error|Bayes error]], que acotan hasta dónde puede bajar cualquier modelo.
+
+## Intuition
+
+Probar una ruta con un mapa perfecto antes de comprar un GPS. Si el viaje apenas mejora ni siquiera con un mapa sin fallos, el GPS de verdad, con sus errores, tampoco ayudará.
+
+## Heard in the wild
+
+— A: ¿Merece la pena pagar el feed de datos extra?
+— B: Mete los valores reales del año pasado y vuelve a lanzarlo. Ese es el techo.
+— A: La mejora es de un 0,1 por ciento.
+— B: Pues el feed de verdad, con sus errores, dará menos. Descártalo.
+
+## Check
+
+Vuelve a ejecutar el sistema una vez por cada fuente candidata con el valor real colocado en su sitio, y da la ganancia de cada ejecución en las unidades de la métrica. Cierra toda fuente cuyo techo quede por debajo del umbral para conservarla.
+
+## Avoid
+
+Leer la ganancia del oracle como la ganancia esperada. En meteorología el nature run es simulado y las observaciones llevan errores realistas; con el valor real no hay error, así que la ganancia es una cota superior y nunca una previsión de lo que traería la fuente real.
