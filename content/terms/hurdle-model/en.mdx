@@ -1,0 +1,31 @@
+---
+short: Predicts first whether an outcome happens at all and then, only where it does, how large it is, with a separate model for each part.
+replaces:
+  - first decide whether it happens at all, then how much
+  - most of the cases are zero
+  - predict whether and how much
+---
+
+A hurdle model predicts an outcome in two parts. The first part is a binary model that says whether the outcome happens at all, for example whether a customer buys anything this week. The second part is a separate model, fitted only on the cases where the outcome did happen, that says how large it is, for example how much the customer spends. The prediction is the product of the two: the probability of clearing the hurdle times the expected size beyond it.
+
+The idea comes from Cragg's 1971 paper on household demand for durable goods, where many households buy nothing and the rest buy varying amounts. The name "hurdle" came later. The main alternative is one model that explains zeros and sizes together, such as the Tobit model, which forces a single set of coefficients to decide both whether and how much. A hurdle model gives each part its own predictors and its own error. Versions for counts, where the second part models positive counts, are common in ecology and health. It differs from a zero-inflated model, in which zeros can also come from the second part.
+
+It matters because the two parts fail in different ways. A model can be good at saying when something happens and poor at saying how much, or the reverse, and one blended error hides which. Scoring the parts separately shows where the next improvement must come from, and keeps a flood of zeros from drowning out the sizes.
+
+## Intuition
+
+Deciding whether to go to the gym at all, and only then how long to stay. Whether you go depends on one set of things, such as the weather and your week, and how long you stay on another, such as the plan for that day.
+
+## Heard in the wild
+
+— A: Most items have no local adjustment, so one regressor predicts a tiny value everywhere and is useless.
+— B: Make it a hurdle model: a classifier for whether there is one, then a regressor trained only on items that have it.
+— A: And score the two parts separately, or the zeros hide the sizes.
+
+## Check
+
+Report two numbers on held-out groups: the Brier score of the predicted probability that the outcome happens, and the error of the predicted size on the cases where it does happen. A single blended error does not show which part is weak.
+
+## Avoid
+
+Using "hurdle" and "zero-inflated" as synonyms. In a hurdle model every zero comes from the first part; a zero-inflated model also lets the second part produce zeros.

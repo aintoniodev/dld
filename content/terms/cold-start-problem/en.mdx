@@ -1,0 +1,27 @@
+---
+short: The difficulty of predicting for a new user or item with no history, using content or side information instead of past behaviour.
+replaces:
+  - what do we do for a brand-new user
+  - it has no history to learn from
+  - the first time we see them
+---
+
+The cold-start problem is the difficulty of making a recommendation or a prediction for a new user or item that has no history. Methods that learn from past behaviour, such as collaborative filtering, need interactions to work from. A new user has rated nothing and a new item has been chosen by nobody, so there is nothing to compare them with.
+
+The usual answer is to use side information instead of behaviour. Content-based methods describe the newcomer by its attributes, or by a profile, and give it what similar known cases received. Schein and colleagues' 2002 paper proposed a probabilistic model that combines content with collaborative data, and a metric that scores how well a method recommends items nobody has rated yet. The simplest fallback is the most popular choice, which ignores the newcomer and feeds [[popularity-bias|popularity bias]].
+
+The word shifts meaning between fields and projects. In recommender research it names a newcomer with no history. A product may also call a mode "cold" when the system gets no input at all from the person for the task at hand. Those are different situations, and whether the cold-start sense applies depends on what the model still knows about the newcomer. Say which one you mean before stating a goal.
+
+## Intuition
+
+A new waiter who has never met a regular. With no memory of anyone's order, they can only guess from what is visible, such as the time of day and the look of the table, or fall back on the house favourite.
+
+## Heard in the wild
+
+— A: In the product, "cold" means the user gives us nothing for the new project.
+— B: In the recommender sense that is cold-start: no history to learn from. We can still use similar past projects.
+— A: So copy the nearest known one, not the most common one.
+
+## Check
+
+Find the most similar known group from side information alone and copy its recipe, then score that on held-out groups. It must beat copying the most frequent recipe; if it does not, the side information is not helping and the fallback is all you have.

@@ -1,0 +1,31 @@
+---
+short: Predice primero si un resultado ocurre y, solo donde ocurre, de qué tamaño es, con un modelo distinto para cada parte.
+replaces:
+  - "se supone que deberíamos ser capaces de aprender cuándo y cómo las usa, no?"
+  - primero si ocurre y luego cuánto
+  - la mayoría de los casos son cero
+---
+
+Un hurdle model predice un resultado en dos partes. La primera es un modelo binario que dice si el resultado ocurre o no, por ejemplo si un cliente compra algo esta semana. La segunda es un modelo aparte, ajustado solo con los casos en que el resultado sí ocurrió, que dice de qué tamaño es, por ejemplo cuánto gasta ese cliente. La predicción es el producto de las dos: la probabilidad de saltar el obstáculo por el tamaño esperado una vez saltado.
+
+La idea viene del artículo de Cragg de 1971 sobre la demanda de bienes duraderos en los hogares, donde muchos no compran nada y el resto compra cantidades variables. El nombre «hurdle» (obstáculo) llegó después. La alternativa principal es un único modelo que explica ceros y tamaños a la vez, como el Tobit model (modelo para datos recortados en cero), que obliga a un solo conjunto de coeficientes a decidir si ocurre y cuánto. El hurdle model da a cada parte sus propios predictores y su propio error. Hay versiones para conteos, donde la segunda parte modela conteos positivos, muy usadas en ecología y salud. Se distingue del zero-inflated model (modelo en el que los ceros pueden venir también de la segunda parte).
+
+Importa porque las dos partes fallan de forma distinta. Un modelo puede acertar mucho al decir cuándo ocurre algo y poco al decir cuánto, o al revés, y un único error mezclado no deja ver cuál es. Puntuar cada parte por separado enseña de dónde tiene que venir la siguiente mejora y evita que una avalancha de ceros tape los tamaños.
+
+## Intuition
+
+Decidir si vas al gimnasio y, solo entonces, cuánto rato te quedas. Que vayas depende de unas cosas, como el tiempo y cómo tengas la semana, y cuánto te quedas, de otras, como el plan que lleves ese día.
+
+## Heard in the wild
+
+— A: En casi todos los elementos no hay ajuste local, así que un solo regresor predice un valor mínimo en todas partes. No sirve.
+— B: Hazlo como un hurdle model: un clasificador que diga si hay ajuste y un regresor entrenado solo con los que lo tienen.
+— A: Y puntúa cada parte por separado, que si no los ceros tapan los tamaños.
+
+## Check
+
+Da dos números con grupos reservados: el Brier score (error cuadrático medio de una probabilidad) de la probabilidad predicha de que el resultado ocurra, y el error del tamaño predicho en los casos en que sí ocurre. Un único error mezclado no muestra qué parte falla.
+
+## Avoid
+
+Usar «hurdle» y «zero-inflated» como sinónimos. En un hurdle model todos los ceros salen de la primera parte; un zero-inflated model deja que también la segunda produzca ceros.

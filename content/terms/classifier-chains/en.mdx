@@ -1,0 +1,27 @@
+---
+short: Trains one binary classifier per label in sequence, each taking the earlier labels as inputs, to capture how labels go together.
+replaces:
+  - predict several yes-or-no labels at once
+  - label A usually comes with label B
+  - each decision depends on the earlier ones
+---
+
+Classifier chains are a method for multi-label classification, where each example can carry several labels at once. The method trains one binary classifier per label and arranges them in a chain. The first classifier sees only the original features. Each later one sees the features plus the labels earlier in the chain: the true labels during training, and the earlier classifiers' own predictions at prediction time. Later classifiers can therefore use how labels tend to go together.
+
+Read, Pfahringer, Holmes and Frank introduced the method in 2011. It keeps the low cost of one classifier per label, called binary relevance, and recovers the dependence between labels that binary relevance ignores. Treating every combination of labels as its own class captures that dependence too, but the number of classes grows very fast. The order of the chain is arbitrary and affects the result, so the paper averages several chains with random orders in an ensemble.
+
+It helps only when labels co-occur in a way the features do not already explain. Mistakes also travel down the chain: a wrong early prediction becomes a wrong input for the next classifier. If labels are close to independent, the chain adds complexity and error propagation and no accuracy.
+
+## Intuition
+
+Packing a suitcase item by item, deciding each one after seeing what is already inside. If a coat is in, a scarf becomes likelier. But if an early choice was wrong, every later one inherits the mistake.
+
+## Heard in the wild
+
+— A: The local mask types mostly come together, and independent classifiers miss that.
+— B: Try classifier chains, so each label sees the earlier answers. Fix an order, or average a few random ones.
+— A: Check subset accuracy against independent first. If the labels barely co-occur, it's wasted effort.
+
+## Check
+
+Use it only if labels co-occur often, and measure that first. Compare subset accuracy, the share of examples whose whole label set is right, against predicting each label independently on the same folds. The chain should win by more than the spread between folds.

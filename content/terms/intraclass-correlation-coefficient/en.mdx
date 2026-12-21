@@ -1,0 +1,27 @@
+---
+short: The share of a measurement's total variance that lies between groups rather than within them, telling if it is set per group or per item.
+replaces:
+  - is it decided per group or per item
+  - how much of this is just which group it came from
+  - does it vary between groups or inside them
+---
+
+The intraclass correlation coefficient, or ICC, is the share of the total variance of a measurement that lies between groups rather than within them. Take the same measurement on several items in each of several groups. If the items in a group look alike and the groups differ from one another, the ICC is near one. If items within a group vary as much as items across the whole data, it is near zero. Equivalently, it is the correlation between two items drawn from the same group.
+
+Shrout and Fleiss described it in 1979 for rater reliability: several judges score a set of targets, and the ICC says how much of the variation in scores belongs to the targets. Their paper separates several forms, depending on whether the judges are a sample or fixed. In multilevel models, which fit data with groups inside groups, the same coefficient is read as the share of variance between groups, and it is estimated from a model with only a separate intercept for each group.
+
+It tells you where to spend effort. A high ICC means the behaviour is decided per group, so predicting it comes down to predicting each group's level, and the number of groups, not the number of items, sets how much evidence you have. A low ICC means it is decided per item. A value in between calls for features at both levels, and for [[partial-pooling|partial pooling]] to estimate each group's level from few items.
+
+## Intuition
+
+Comparing children's heights across several families. If knowing the family tells you almost everything about a child's height, the variation is between families. If siblings differ as much as strangers, the family tells you almost nothing.
+
+## Heard in the wild
+
+— A: Is using a brush a per-session habit or a per-photo choice?
+— B: Compute the ICC for each label first. Above 0.75 it's the session, so we only have as many examples as sessions.
+— A: Then we stop tuning the per-photo model for that label.
+
+## Check
+
+Before training any model, tabulate the ICC of each label over all the groups. Treat 0.75 or more as a group-level decision and 0.25 or less as an item-level one; between the two, expect both levels to matter and plan features for each.

@@ -1,0 +1,10 @@
+name: Learn when and how a user applies local masks
+problem:
+  en: A model that edits photos in a photographer's style writes no local masks when the photographer edits nothing in the new shoot, so it must learn from many past shoots when each mask is applied and with what settings, a two-part, two-level prediction with few groups.
+  es: Un modelo que edita fotos al estilo de un fotógrafo no escribe ninguna máscara local cuando el fotógrafo no edita nada en la sesión nueva, así que debe aprender de muchas sesiones pasadas cuándo se aplica cada máscara y con qué ajustes, una predicción en dos partes y dos niveles con pocos grupos.
+vague:
+  - "se supone que deberíamos ser capaces de aprender cuándo y cómo las usa, no?"
+  - "por qué no cuando es cold?"
+  - "estima con todas las sesiones que tenemos. vale ya de centrarte en un par"
+terms: [hurdle-model, intraclass-correlation-coefficient, brier-skill-score, linear-probe, cold-start-problem, within-group-centering, classifier-chains, learning-from-demonstrations, noise-ceiling, selective-prediction, partial-pooling]
+cast: 2026-12-21

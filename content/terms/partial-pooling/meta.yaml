@@ -1,4 +1,7 @@
 name: Partial pooling
 section: statistics-inference
 papers: [multilevel-hierarchical-modeling-what-it-can-and-cannot-do]
+sources:
+  - title: "Gelman, A. & Hill, J. (2007), Data Analysis Using Regression and Multilevel/Hierarchical Models, Cambridge University Press, ch. 12"
+    url: https://doi.org/10.1017/CBO9780511790942
 formula: '\hat{\mu}_j = \lambda_j \, \bar{y}_j + (1 - \lambda_j) \, \bar{y}'
