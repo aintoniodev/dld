@@ -1,0 +1,26 @@
+---
+short: An interval for a difference between conditions, built by resampling tasks with replacement while keeping each task's runs together.
+replaces:
+  - is the saving real or just noise
+  - error bars without assuming a normal distribution
+  - how sure are we about the difference
+---
+
+A paired bootstrap confidence interval estimates the uncertainty of a difference between two conditions measured on the same units. The bootstrap, introduced by Efron in 1979, builds a sampling distribution by drawing new datasets from the observed one with replacement and recomputing the statistic on each. The paired version resamples whole units, here tasks, so each drawn task carries its results under every condition with it. The middle 95% of the recomputed differences, or a refined version of that range, is the interval.
+
+It fits the analysis of a [[randomized-complete-block-design|randomized complete block design]], where the task is the block, and it is a natural way to put an interval on a [[geometric-mean-of-per-task-ratios|geometric mean of per-task ratios]]. It makes no assumption that token counts follow a normal distribution, which matters because they are skewed: a few long tasks consume most of the budget.
+
+It matters because pairing removes the spread between tasks from the uncertainty. Resampling each condition independently would mix easy and hard tasks across conditions and give a much wider, often misleading, interval. A saving whose paired interval excludes zero can be told apart from [[seed-variance|seed variance]] and from the mix of tasks.
+
+## Intuition
+
+Testing new glasses by having each person read with the old pair and the new, then reshuffling the people, never splitting a person's two readings.
+
+## Heard in the wild
+
+— A: Your bootstrap resamples runs, not tasks. The interval is way too tight.
+— B: Right, repeated runs of one task aren't independent. I'll resample tasks and keep the conditions paired.
+
+## Check
+
+Resample tasks with replacement at least a few thousand times, carrying all conditions of each task together, and report the interval for each difference of interest. Call a difference real only if its interval excludes zero.

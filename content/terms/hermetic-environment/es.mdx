@@ -1,0 +1,28 @@
+---
+short: Ejecución con todas sus entradas declaradas y fijadas, para que nada de la máquina se cuele y las mismas entradas den lo mismo.
+replaces:
+  - sesiones limpias
+  - riguroso y reproducible
+  - tal cual viene
+  - en mi máquina sale distinto
+---
+
+Un hermetic environment (entorno aislado con todas sus entradas declaradas y fijadas) es un entorno de compilación o de ejecución en el que cada entrada se declara y se fija de antemano, y nada más puede influir en el resultado. El término viene de los sistemas de compilación: la documentación de Bazel llama hermética a una compilación que, con el mismo código fuente y la misma configuración, devuelve siempre la misma salida porque está aislada de los cambios de la máquina. En un benchmark (conjunto de pruebas de referencia) de agentes, las entradas incluyen la versión de la herramienta, el identificador del modelo, el nivel de razonamiento, el directorio de configuración, los ajustes, los plugins, las herramientas y los hooks (scripts que se disparan ante ciertos eventos) cargados al arrancar y el estado del repositorio.
+
+Está debajo de toda comparación entre condiciones. Cada ejecución escribe un manifiesto con sus entradas, a ser posible leído de lo que la herramienta informa al arrancar y no de lo que dice un fichero de configuración. Al comparar dos manifiestos solo debería aparecer la intervención. Se parece a la [[dev-prod-parity|dev/prod parity]], que acerca el entorno de prueba al real; la hermeticidad, en cambio, acerca las ejecuciones entre sí.
+
+Importa porque unos ajustes personales, un estado guardado en caché o una actualización en segundo plano pueden cambiar el consumo de tokens (unidades de texto que procesa el modelo) más que la técnica que se prueba. Si las ejecuciones no son herméticas, la diferencia entre condiciones puede venir de la máquina y no del tratamiento.
+
+## Intuition
+
+Hacer dos bizcochos en cocinas cerradas, con los ingredientes pesados y el mismo horno. Si saben distinto, ha sido el cambio de receta, no una corriente de aire ni un puñado de harina sin pesar.
+
+## Heard in the wild
+
+— A: Ayer la ejecución de serie gastó muchos menos tokens. Mismo prompt.
+— B: Mira el manifiesto. En una se cargaron mis hooks globales y en la otra no.
+— A: O sea, que ninguna era hermética. Repite las dos con un directorio de configuración vacío.
+
+## Check
+
+Escribe un manifiesto por ejecución con la versión de la herramienta, el modelo, el nivel de razonamiento, un hash de los ajustes y las herramientas, plugins y hooks que se informan al arrancar. La diferencia entre los manifiestos de dos condiciones solo debe mostrar la intervención.

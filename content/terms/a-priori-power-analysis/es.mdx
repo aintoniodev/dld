@@ -1,0 +1,26 @@
+---
+short: Fija cuántas repeticiones necesita un estudio antes de hacerlo, a partir del efecto más pequeño que importa y del ruido esperado.
+replaces:
+  - repeticiones suficientes para no sacar conclusiones de una sola corrida
+  - ¿cuántas ejecuciones hacen falta?
+  - con tres ejecuciones nos vale
+---
+
+Un a priori power analysis (cálculo previo del tamaño de muestra necesario) fija el tamaño de muestra de un estudio antes de reunir los datos principales. Parte de tres datos: el efecto más pequeño que importaría, la variabilidad esperada del resultado y las tasas de error que se aceptan, normalmente un 5 % de probabilidad de falso positivo y un 80 % o 90 % de probabilidad, llamada potencia, de detectar el efecto si es real. Con ellos calcula cuántas tareas o repeticiones necesita el estudio. El libro de Cohen de 1988 convirtió el procedimiento en estándar en las ciencias del comportamiento y dio tablas para las pruebas habituales.
+
+La variabilidad suele salir de un piloto, que es también donde va un [[go-no-go-gate|go/no-go gate]], y el número resultante entra en la [[pre-registration|pre-registration]]. En un [[randomized-complete-block-design|randomized complete block design]], el ruido que cuenta es la dispersión de las diferencias emparejadas dentro de cada tarea, que suele ser mucho menor que la dispersión bruta, así que emparejar reduce las ejecuciones necesarias.
+
+Importa porque un estudio demasiado pequeño no distingue un ahorro real del ruido, y su resultado nulo no informa de nada. Elegir el número de ejecuciones después de ver resultados, o por comodidad, deja que el tamaño de muestra se incline hacia la respuesta que se esperaba.
+
+## Intuition
+
+Decidir cuántas veces vas a tirar una moneda sospechosa antes de empezar. Tres tiradas no destapan un sesgo pequeño, así que calculas de antemano cuántas harían falta.
+
+## Heard in the wild
+
+— A: ¿Tres ejecuciones por celda, como la otra vez?
+— B: Con la dispersión del piloto necesitamos doce para ver un ahorro del 10 %. Con tres estaríamos leyendo ruido.
+
+## Check
+
+Antes de las ejecuciones principales, anota el efecto más pequeño de interés, la variabilidad estimada en el piloto, la potencia objetivo, la tasa de falsos positivos y el tamaño de muestra que implican. Ejecuta al menos ese número e incluye el cálculo en el informe.

@@ -1,0 +1,27 @@
+---
+short: Prueba, registrada en cada ejecución, de que una intervención se aplicó tal como se diseñó, y no solo de que se activó en la configuración.
+replaces:
+  - la aproximación más fiel posible
+  - ¿se llegó a activar la técnica?
+  - lo activamos, así que habrá funcionado
+---
+
+La treatment fidelity (grado en que una intervención se aplicó tal como se diseñó) es el grado en que una intervención se aplicó según su diseño, junto con las pruebas que lo demuestran. La idea viene de la investigación clínica y conductual: el NIH Behavior Change Consortium, en un artículo de 2004 encabezado por Bellg, propuso prácticas para comprobar que un tratamiento se diseñó, se aplicó, se recibió y se puso en práctica como se pretendía, en lugar de darlo por hecho a partir del protocolo.
+
+En un benchmark (conjunto de pruebas de referencia) de agentes, el protocolo es la configuración y la aplicación es lo que pasó en la ejecución. Un plugin puede estar instalado y no dispararse nunca, un paso de compresión puede saltarse en salidas cortas y una skill puede cargarse y quedar sin usar. La fidelidad se mide con los registros: cuántas veces se activó la intervención en cada ejecución. Las ejecuciones en las que no se activó nunca se marcan y se quedan en el análisis, según el principio de intention-to-treat (analizar por lo asignado, no por lo recibido), porque quitarlas haría que la técnica pareciera mejor de lo que es. Complementa un [[hermetic-environment|hermetic environment]], que muestra qué se cargó, y la [[faithful-reproduction|faithful reproduction]], que comprueba que una técnica coincide con su fuente.
+
+Importa porque un resultado nulo con cero activaciones no dice nada de la técnica, y uno positivo podría deberse a otra cosa que cambió.
+
+## Intuition
+
+Un médico que receta unas pastillas y en la siguiente visita cuenta los blísteres vacíos. Que el paciente mejore significa poco hasta saber que se las tomó.
+
+## Heard in the wild
+
+— A: La técnica B no ahorró nada en un tercio de las tareas.
+— B: Mira el contador de activaciones. En esas ejecuciones no saltó ni una vez.
+— A: Pues las marcamos como cero activaciones y se quedan dentro.
+
+## Check
+
+Cuenta en los registros las activaciones de la intervención en cada ejecución. Marca las que tengan cero activaciones y mantenlas en el análisis principal, indicando la proporción de ejecuciones marcadas por condición; ninguna ejecución puede quitarse por no haberse activado.

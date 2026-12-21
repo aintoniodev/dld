@@ -1,0 +1,26 @@
+---
+short: How far the effect of two changes applied together departs from what their separate effects predict.
+replaces:
+  - do the two techniques stack
+  - is the combination better than the sum of its parts
+  - they cancel each other out
+---
+
+An interaction effect is the part of a combined result that the separate effects of its factors do not explain. In a [[2x2-full-factorial-design|2x2 full factorial design]] with factors A and B, it is the effect of A when B is on minus the effect of A when B is off. If the difference is zero the factors are additive; if it is positive they reinforce each other, and if it is negative they overlap or interfere.
+
+The scale decides what counts as additive. On raw token counts, two techniques that each save 30% look sub-additive even when they act independently, because savings multiply. On a log scale, independent percentage effects add, so an interaction there means a real overlap or synergy. Montgomery's textbook estimates it from the four cell means, with its own confidence interval, alongside the main effects.
+
+It matters because many claims about combining methods are claims about interaction: that a stack beats each part, or that two tricks are redundant. Without an estimate and an interval, "they combine well" is an impression. A large interaction also warns that a main effect, averaged over the other factor, hides two different stories.
+
+## Intuition
+
+Two funny friends at a dinner. Together they may feed off each other and double the laughs, or keep talking over each other and get fewer than either alone.
+
+## Heard in the wild
+
+— A: The paper says the two tricks stack. Where's the evidence?
+— B: Only the combined row. Without the single rows you can't tell stacking from one trick doing all the work.
+
+## Check
+
+Estimate the interaction from the four cell means on a log scale and report it with a confidence interval. Call the combination super-additive or sub-additive only if the interval excludes zero; otherwise report it as consistent with additive effects.

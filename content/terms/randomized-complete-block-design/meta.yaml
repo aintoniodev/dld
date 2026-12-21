@@ -1,0 +1,5 @@
+name: Randomized complete block design
+section: statistics-inference
+sources:
+  - title: Design and Analysis of Experiments (Douglas C. Montgomery)
+    url: https://www.wiley.com/en-us/Design+and+Analysis+of+Experiments%2C+10th+Edition-p-9781119492443

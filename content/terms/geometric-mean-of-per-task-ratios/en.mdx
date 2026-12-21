@@ -1,0 +1,30 @@
+---
+short: Summarizes a change across tasks by taking each task's treatment-to-baseline ratio and averaging the ratios multiplicatively.
+replaces:
+  - the average saving per task
+  - one huge task dominates the total
+  - how much does a typical task save
+---
+
+The geometric mean of per-task ratios summarizes how a treatment changes a quantity across many tasks. For each task you divide the treatment's value by the baseline's, then multiply the ratios together and take the root whose order is the number of tasks. Equivalently, you average the logarithms of the ratios and convert back. A result of 0.7 means a typical task uses 70% of the baseline's tokens.
+
+Fleming and Wallace argued in 1986, for computer benchmarks, that the geometric mean is the consistent way to average normalized results: it ranks systems the same way whichever one is chosen as the reference, which the arithmetic mean of ratios does not. In an agent benchmark it complements the ratio of totals, which the few longest tasks dominate, and it is the log scale on which a [[2x2-full-factorial-design|2x2 full factorial design]] estimates its effects. A [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] gives it an interval.
+
+It matters because the two summaries answer different questions. The ratio of totals tells you about the bill; the geometric mean tells you about the typical task. A technique that saves heavily on one huge task and nothing elsewhere looks very different under each, so a report should say which one it leads with.
+
+## Intuition
+
+Judging a discount card after a month of shopping by the typical percentage off each receipt, not by the monthly total, which one big furniture purchase would swamp.
+
+## Heard in the wild
+
+— A: Total tokens fell 40%. Nice.
+— B: One giant refactor did all of that. The geometric mean across tasks is 0.95.
+
+## Check
+
+Report the geometric mean of per-task ratios alongside the ratio of totals, both with intervals, and state which is the headline. Tasks with a zero value must be listed and handled by a rule fixed in advance.
+
+## Avoid
+
+Averaging the ratios arithmetically. Halving and doubling do not cancel under an arithmetic mean, so it overstates increases and understates savings.

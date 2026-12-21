@@ -1,0 +1,30 @@
+---
+short: La mayor caída de éxito que una opción más barata puede mostrar frente a la de referencia sin dejar de contar como no peor, fijada antes.
+replaces:
+  - Ahorrar tokens rompiendo la tarea no cuenta como ganar
+  - más barato, siempre que no sea peor
+  - ¿cuánto acierto podemos sacrificar por el ahorro?
+---
+
+Un non-inferiority margin (pérdida máxima tolerable, fijada de antemano) es la mayor caída del resultado principal que una opción nueva puede mostrar frente a una de referencia sin dejar de contar como no peor. Se fija antes del estudio, según lo que el campo aceptaría a cambio de otras ventajas de la opción nueva, como un coste menor. La opción nueva se declara no inferior cuando todo el intervalo de confianza de su diferencia con la referencia queda por encima de menos el margen.
+
+La idea viene de los ensayos clínicos, en los que un fármaco más barato o más seguro no tiene que superar al estándar, solo no ser apreciablemente peor. Piaggio y sus colegas explicaron cómo informar de estos ensayos en la extensión de CONSORT publicada en JAMA en 2012, incluido cómo se eligió el margen. En un benchmark (conjunto de pruebas de referencia) de agentes, limita la caída de tareas resueltas, según un [[fail-to-pass-pass-to-pass-oracle|FAIL_TO_PASS / PASS_TO_PASS oracle]], que puede mostrar una condición que ahorra tokens (unidades de texto que procesa el modelo), y el intervalo suele salir de un [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]].
+
+Importa porque «no hay diferencia significativa» en un estudio pequeño no demuestra que no haya diferencia. Una prueba de no inferioridad convierte ese consuelo vago en una afirmación con un número, mientras que un margen escrito después de ver los datos invita a elegir uno lo bastante ancho para pasar.
+
+## Intuition
+
+Acordar antes de una cata que el café más barato puede sacar como mucho medio punto menos que el tuyo. Después decide la cata, no el precio.
+
+## Heard in the wild
+
+— A: El éxito ha bajado del 62 % al 59 %. No es significativo, así que vale, ¿no?
+— B: Con veinte tareas, no. El margen era de tres puntos y el intervalo llega a menos nueve.
+
+## Check
+
+Fija el margen por escrito antes de las ejecuciones principales. Declara no inferior una condición más barata solo si el extremo inferior del intervalo de confianza de su diferencia en tareas resueltas queda por encima de menos el margen.
+
+## Avoid
+
+Leer «no es significativamente peor» como «no inferior». Solo un intervalo que se mantiene por encima del margen fijado de antemano respalda esa afirmación.

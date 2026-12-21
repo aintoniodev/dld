@@ -1,0 +1,26 @@
+---
+short: Total spend divided by the number of tasks actually solved, so a method cannot look cheaper by failing more often.
+replaces:
+  - saving tokens by breaking the task is not a win
+  - cheaper, but does it still work
+  - which setup gives the most for the money
+---
+
+Cost per resolved task divides the total cost of a set of runs, in money or in tokens, by the number of tasks those runs actually solved. A task counts as solved only by an objective judge, such as a [[fail-to-pass-pass-to-pass-oracle|FAIL_TO_PASS / PASS_TO_PASS oracle]]. A condition that spends less per run but solves fewer tasks can end up costing more per solved task.
+
+Kapoor and colleagues made the case for this framing in "AI Agents That Matter" in 2024. They showed that leaderboards ranking agents by accuracy alone hid large differences in cost, and that simple baselines often matched elaborate agents at a fraction of the price. They proposed plotting each method as a point with cost on one axis and accuracy on the other, and keeping only the Pareto frontier: the methods that no other method beats on both at once. It sits next to a [[non-inferiority-margin|non-inferiority margin]], which bounds how much accuracy a cheaper method may lose.
+
+It matters because a cost metric alone rewards giving up early. An agent that stops after two turns uses very few tokens and solves nothing. Dividing by resolved tasks, and reading the frontier, keeps savings and success in the same picture.
+
+## Intuition
+
+Comparing two plumbers by what each job costs once the leak has actually stopped. The cheap one who needs three visits per leak is not cheap.
+
+## Heard in the wild
+
+— A: Condition C uses 30% fewer tokens per run. Ship it?
+— B: It also resolves eight fewer tasks. Per resolved task it costs more, and it's off the frontier.
+
+## Check
+
+Divide each condition's total cost by its count of oracle-resolved tasks, and plot all conditions on an accuracy-against-cost chart with the Pareto frontier drawn. No condition may be called a win unless it lies on that frontier.

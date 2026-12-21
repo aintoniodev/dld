@@ -1,0 +1,26 @@
+---
+short: The size of an effect as drawn in a chart divided by its size in the data; an honest chart keeps it close to one.
+replaces:
+  - a chart ready to attach to a post
+  - the bars make the difference look bigger than it is
+  - the axis doesn't start at zero
+---
+
+The lie factor compares how big an effect looks in a graphic with how big it is in the numbers. Tufte defined it in 1983 as the size of the effect shown in the graphic divided by the size of the effect in the data. A value of one means the picture is proportionate; above one it exaggerates, and below one it understates. Tufte suggested that values outside roughly 0.95 to 1.05 signal a substantial distortion.
+
+Common causes of a high lie factor are a value axis that does not start at zero on a bar chart, areas or volumes scaled by their side length so that a doubling looks like a quadrupling, and axes stretched or cut to make a slope steeper. Leaving out error bars hides a related problem: a gap that looks large may be smaller than the noise, which a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] would show.
+
+It matters most for charts meant to travel alone, such as a figure posted to social media, where the reader sees no table and no caveats. A result such as [[cost-per-resolved-task|cost per resolved task]] drawn on a truncated axis can make a 5% saving look like a halving.
+
+## Intuition
+
+A fishing photo with the fish held right up to the lens. The fish is real, but the picture sells a catch twice its size.
+
+## Heard in the wild
+
+— A: Our technique's bar is a third the height of stock. Looks great.
+— B: The axis starts at 80k. The real cut is 12%. That's a lie factor of about five.
+
+## Check
+
+Measure the plotted size of the main effect and divide it by its size in the data; the result must lie between 0.95 and 1.05. Bar charts must start at zero, and every compared value must show its interval.

@@ -1,0 +1,6 @@
+name: FAIL_TO_PASS / PASS_TO_PASS oracle
+section: evaluation
+papers: [swe-bench-can-language-models-resolve-real-world-github-issues]
+sources:
+  - title: SWE-bench
+    url: https://swebench.com
