@@ -1,0 +1,26 @@
+---
+short: The expected share of false positives among all the findings declared significant when many hypotheses are tested at once.
+replaces:
+  - did it only look good because we tried so many
+  - how many of these winners are just luck
+---
+
+The false discovery rate, or FDR, is the expected share of false positives among all the results declared significant. Suppose a team tests hundreds of candidate signals and keeps the ones that look useful. Each test has a small chance of passing by luck, so some winners are flukes, and the more candidates are tried, the larger the share of flukes among them. The FDR puts a number on that share. Controlling it at ten percent means that, on average, no more than one in ten declared discoveries is false.
+
+Benjamini and Hochberg introduced it in 1995, with a step-up procedure. Sort the p-values from smallest to largest, find the largest one that falls below its rank divided by the number of tests, times the chosen rate, and declare it and every smaller one significant. This is less strict than corrections such as Bonferroni, which guard against even a single false positive, so it keeps more power when there are many tests. The [[superior-predictive-ability-test|Superior Predictive Ability test]] handles multiple testing for a pool of forecasting models; FDR suits long lists of candidates where a few errors are acceptable.
+
+The procedure is only as honest as its count. Every candidate screened has to be reported, including the ones that failed, because a winner among ten tries and a winner among ten thousand mean different things.
+
+## Intuition
+
+Panning for gold in a stream with a sieve that lets in a few pebbles. With ten scoops, a pebble in the pan is a surprise. With ten thousand scoops, the pan always holds some, and the question is what share of the glitter is real.
+
+## Heard in the wild
+
+— A: Forty of the three hundred data sources came out significant at five percent.
+— B: Three hundred tries at five percent gives fifteen flukes before any real signal.
+— A: So I run Benjamini–Hochberg at ten percent and report all three hundred.
+
+## Check
+
+Apply the Benjamini–Hochberg procedure across every source screened, at a stated rate. Report how many sources were tested in total, not only the ones that passed.

@@ -5,6 +5,7 @@ replaces:
   - demasiadas ideas para probarlas todas
   - probarlo todo rápido
   - descartar pronto las malas ideas
+  - hagamos una campaña
 ---
 
 El successive halving (eliminar la peor mitad en cada ronda) reparte un presupuesto fijo de cómputo entre muchas candidatas, normalmente configuraciones de hiperparámetros. Empieza dándoles a todas un presupuesto pequeño, como unas pocas epochs (pasadas completas por los datos de entrenamiento), las ordena por una puntuación de validación, descarta la peor mitad y da a las supervivientes el doble de presupuesto. Repite hasta que queda una. Cada ronda cuesta más o menos lo mismo, así que el gasto total solo crece con el logaritmo del número de candidatas.

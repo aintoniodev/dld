@@ -1,0 +1,27 @@
+---
+short: Ordena muchísimos predictores candidatos por su correlación marginal con la respuesta y conserva los primeros antes de ajustar un modelo.
+replaces:
+  - hagamos una campaña
+  - Exhaustivamente buscar información y añadirla al modelo
+---
+
+El sure independence screening, o SIS (cribado que casi seguro conserva los predictores relevantes), es un primer filtro para problemas con muchos más predictores candidatos que observaciones. Para cada candidato por separado calcula la correlación con la respuesta, los ordena por su valor absoluto y se queda con los primeros, a menudo un número cercano al tamaño de la muestra dividido entre su logaritmo. Solo los supervivientes pasan al modelo que de verdad se ajusta, de modo que el ajuste se enfrenta a unas pocas docenas de candidatos y no a decenas de miles.
+
+Fan y Lv lo propusieron en 2008 para modelos lineales y demostraron que, bajo ciertas condiciones, todo predictor realmente relevante sobrevive al corte con probabilidad que tiende a uno cuando crece la muestra. Las condiciones importan. Un predictor que solo cuenta combinado con otros, o cuyo efecto queda tapado por su correlación con otros predictores, puede tener una correlación marginal débil y quedar fuera. Las versiones iteradas vuelven a cribar los residuos tras cada pasada para rescatar esos casos.
+
+El cribado es barato y da una lista ordenada, lo que lo hace un primer paso natural cuando se buscan entradas nuevas entre muchas fuentes de datos externas. Pero ordenar cientos de candidatas y quedarse con las mejores invita a los falsos positivos, así que los supervivientes siguen necesitando una prueba honesta, como el control de la [[false-discovery-rate|false discovery rate]], y hay que dar el número de candidatas examinadas junto al resultado.
+
+## Intuition
+
+Ordenar una montaña de currículos por un solo número, como los años de experiencia, y entrevistar solo a los cincuenta primeros. Es rápido y suele conservar a los buenos, pero puede perder a alguien cuya fuerza solo se ve junto a un equipo concreto.
+
+## Heard in the wild
+
+— A: Tenemos seiscientas series candidatas y dos años de datos. Así no puedo ajustar nada.
+— B: Criba primero. Ordena por correlación, quédate con las cuarenta primeras y luego ajusta.
+— A: ¿Y si la criba tira una que sí vale?
+— B: Mete una señal falsa de fuerza conocida y mira si sobrevive.
+
+## Check
+
+Da la lista ordenada con el punto de corte usado. Añade a las candidatas una señal sintética de fuerza conocida y comprueba que sobrevive al cribado.
