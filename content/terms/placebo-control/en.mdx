@@ -1,0 +1,31 @@
+---
+short: A control arm given an inert intervention that matches the real one in form, so the comparison isolates the effect of its content.
+replaces:
+  - maybe any extra prompt would help
+  - is it the knowledge or just having instructions
+  - compare against a dummy skill
+---
+
+A placebo control is a control arm that receives an intervention matched to the real one in form but lacking its active ingredient. In a drug trial it is a pill that looks, tastes and is taken like the drug. The ICH E10 guideline on control groups lists the placebo concurrent control among its main designs, usually run with randomisation and blinding. The effect of the treatment is the difference between the treated arm and the placebo arm, not between the treated arm and no intervention.
+
+For an agent given a skill, the inert version is a skill of the same length, structure and tone that holds nothing relevant to the task. One way to build it is to take the skill written for another domain and change its description so it triggers on the same tasks. Three arms then separate two effects. No skill against placebo measures what having any skill does, through a longer context, a reminder to plan or a change of tone. Placebo against the real skill measures the content. An [[active-control|active control]] answers a different question: whether the skill beats the best existing alternative.
+
+It matters because an extra block of instructions can change an agent's behaviour whatever it says. Without a placebo arm, that general effect is credited to the knowledge.
+
+## Intuition
+
+Testing whether a lucky charm helps students in exams by giving another group an ordinary keyring of the same size and weight. Any lift both groups share comes from carrying something, not from the charm.
+
+## Heard in the wild
+
+— A: Agents with the skill solve 12% more tasks than with nothing.
+— B: And with the placebo skill? Last time an irrelevant playbook of the same length added 8%.
+— A: So the content is worth about four points.
+
+## Check
+
+Run three arms on every task: no skill, a placebo skill matched in length, structure and tone, and the real skill. The headline effect must be the real skill minus the placebo, with the placebo minus no skill reported beside it.
+
+## Avoid
+
+Using an empty or one-line prompt as "the placebo". If it does not match the real intervention in length and form, the comparison still mixes the content with the mere presence of instructions.

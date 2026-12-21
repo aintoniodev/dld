@@ -1,0 +1,31 @@
+---
+short: The effect of a treatment on the units that take it when assigned, found by dividing the as-assigned effect by the gap in uptake.
+replaces:
+  - does it work when the agent actually uses it
+  - the skill only helps if it gets loaded
+  - drop the runs where it was ignored
+---
+
+The complier average causal effect (CACE) is the effect of a treatment on compliers: the units that take the treatment when assigned to it and do not take it otherwise. Its contrast is the intention-to-treat effect, which compares the groups as randomised, whatever each unit then did. The CACE is the intention-to-treat effect on the outcome divided by the difference in uptake between the groups. Random assignment works as an instrument: it shifts uptake, and it reaches the outcome only through uptake.
+
+Angrist, Imbens and Rubin set out in 1996 the assumptions behind this ratio. Assignment must be random, it must change uptake, it must affect the outcome only through the treatment, and no unit may do the opposite of what it was assigned. In an agent experiment the treatment is a skill installed as it would be in production, and uptake is whether the agent loaded it in a given run, which [[treatment-fidelity|treatment fidelity]] records.
+
+It matters because the tempting shortcut is biased: comparing only the runs where the agent used the skill against the control arm mixes the skill's effect with whatever made those runs load it, such as being easier. The intention-to-treat effect stays the headline, because it is what installing the skill delivers. The CACE adds how large the effect is where the skill was actually used.
+
+## Intuition
+
+Posting a discount voucher to half the houses in a town and comparing sales. The gap across the whole half is what posting achieves; dividing it by the share who redeemed the voucher tells you what the voucher did for them.
+
+## Heard in the wild
+
+— A: The skill arm wins by four points, but the agent only loaded the skill in 40% of runs.
+— B: Then the effect among compliers is about ten points. Report both, with the four as headline.
+— A: And the runs where it ignored the skill stay in.
+
+## Check
+
+Report the effect by assignment as the headline, then the uptake rate in each arm and the effect among compliers, computed as the assignment effect divided by the difference in uptake. Every run without uptake must stay in the analysis.
+
+## Avoid
+
+Comparing "the runs that used the skill" with the control arm and calling it the effect. That per-protocol comparison is biased whenever the runs that take up the treatment differ from those that do not.

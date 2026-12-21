@@ -1,0 +1,31 @@
+---
+short: The drift toward the average of units picked for an extreme first score when they are measured again, with no intervention at all.
+replaces:
+  - the tasks it failed got better on their own
+  - we picked the hard ones and they improved
+  - it improved, but would it have anyway
+---
+
+Regression to the mean is the tendency of units selected for an extreme value on one noisy measurement to come out closer to the average when measured again. Each score mixes a stable part with chance. Units picked for being extreme were, on average, also lucky or unlucky, and the luck does not repeat. Barnett, van der Pols and Dobson explained it for epidemiologists in 2005, with the case of patients enrolled because of a high reading whose next reading falls without any treatment.
+
+In an agent benchmark it appears when tasks are chosen from a pilot run. The tasks the baseline failed once look easier the second time in every arm, because some of those failures were bad luck. An improvement measured on the same runs used for selection is then partly or wholly artificial. The remedies are to keep selection runs and measurement runs apart, to measure both arms on fresh runs, and to compare with a concurrent control, as a [[randomized-complete-block-design|randomized complete block design]] does, since the control regresses just as much. [[seed-variance|Seed variance]] sets how large the effect can be: the noisier a single run, the stronger the pull back.
+
+It matters because a before-and-after comparison on tasks picked for poor scores shows progress from any intervention, including none.
+
+## Intuition
+
+Giving extra coaching to the footballers who had their worst game last weekend and seeing them play better in the next match. Most would have bounced back anyway, because a terrible game is partly bad luck.
+
+## Heard in the wild
+
+— A: The new prompt fixed 70% of the tasks the baseline failed in the pilot.
+— B: Rerun the baseline on those same tasks. It'll probably fix half on its own.
+— A: Right, regression to the mean. Fresh runs for both arms, then.
+
+## Check
+
+Mark every run in the log as selection or measurement, and read only measurement runs in the analysis. Both arms must be measured on fresh runs, never on the runs used to choose or calibrate the tasks.
+
+## Avoid
+
+Reading "the worst cases improved most" as proof that a fix works. Without a control measured the same way, that pattern is what chance alone produces.

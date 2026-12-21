@@ -6,7 +6,7 @@ replaces:
   - objective check that the task was completed
 ---
 
-A FAIL_TO_PASS / PASS_TO_PASS oracle decides whether a code change solves a task by running two sets of tests the agent never sees. FAIL_TO_PASS tests fail on the original code and must pass after the change: they show the requested behaviour now exists. PASS_TO_PASS tests pass on the original code and must still pass: they show nothing else broke. A task counts as resolved only when every FAIL_TO_PASS test passes and no PASS_TO_PASS test regresses.
+A FAIL_TO_PASS / PASS_TO_PASS [[test-oracle|oracle]] decides whether a code change solves a task by running two sets of tests the agent never sees. FAIL_TO_PASS tests fail on the original code and must pass after the change: they show the requested behaviour now exists. PASS_TO_PASS tests pass on the original code and must still pass: they show nothing else broke. A task counts as resolved only when every FAIL_TO_PASS test passes and no PASS_TO_PASS test regresses.
 
 The names come from SWE-bench, the benchmark Jimenez and colleagues built from real issues and pull requests in Python repositories and presented at ICLR 2024. Each task pairs an issue with the tests that the human fix added or changed. The oracle runs in a fixed container, so it works best inside a [[hermetic-environment|hermetic environment]], and its verdict is what [[cost-per-resolved-task|cost per resolved task]] divides by.
 

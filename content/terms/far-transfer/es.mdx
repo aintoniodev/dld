@@ -1,0 +1,27 @@
+---
+short: Aplicar lo aprendido en un entorno distinto del de aprendizaje en dominio, contexto o tarea, y no en uno que se le parece.
+replaces:
+  - convirtiéndolo en playbooks y/o skills para agentes
+  - ¿sabe usar la idea en un caso que el libro no trae?
+  - el examen se parece demasiado al temario
+---
+
+La far transfer (aplicar lo aprendido en un contexto muy distinto) es el uso de un conocimiento en un contexto que se aleja mucho de aquel en el que se aprendió, frente a la near transfer (aplicarlo en una situación parecida a la original), en la que la situación nueva se parece mucho a la de partida. Barnett y Ceci propusieron en 2002 una taxonomía que permite describir lo «lejos» que se llega en varias dimensiones: el dominio de conocimiento, el contexto físico y social, el tiempo transcurrido, la función que cumple el conocimiento y la forma de la prueba. Un estudio que afirme que hay transferencia debería decir hasta dónde llegó en cada una.
+
+Para un agente con una skill (conjunto de instrucciones que el agente puede cargar) destilada de un libro, la near transfer es una tarea que el libro trata casi tal cual, así que la skill puede ayudar de memoria. La far transfer es una tarea que exige aplicar la idea del libro a un caso que el libro no contiene, en otro dominio o planteado de otra forma. Etiquetar cada tarea como cercana o lejana antes de las ejecuciones, y exigir una buena proporción de lejanas, evita que el benchmark (conjunto de pruebas de referencia) premie una chuleta. La etiqueta protege además frente a la [[criterion-contamination|criterion contamination]], porque las tareas copiadas de la fuente son cercanas por construcción.
+
+Importa porque las pruebas de near transfer abundan, mientras que las de far transfer son más escasas y discutidas. Afirmar que una skill enseña una forma de pensar, y no una lista de respuestas, exige resultados en tareas lejanas.
+
+## Intuition
+
+Un cocinero que aprendió una salsa con una ficha de receta y la repite con la ficha delante, frente a otro que usa la misma técnica con un ingrediente que la ficha ni menciona. Solo el segundo demuestra que entendió el método.
+
+## Heard in the wild
+
+— A: La skill sube diez puntos en nuestro conjunto.
+— B: ¿Cuántas tareas son near? Si salen tal cual del libro, eso es una chuleta.
+— A: Dos tercios. Separando, las far no ganan nada.
+
+## Check
+
+Etiqueta cada tarea como cercana o lejana antes de cualquier ejecución, con al menos la mitad lejanas, y da el efecto por separado en cada grupo. Una skill que solo gana en las cercanas debe presentarse como memoria, no como transferencia.

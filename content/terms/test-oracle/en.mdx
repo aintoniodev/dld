@@ -1,0 +1,27 @@
+---
+short: A mechanism that decides, with no human judgement, whether the output or behaviour observed in a test is correct.
+replaces:
+  - who decides if the answer is right
+  - we need an automatic grader
+  - grading by eye doesn't scale
+---
+
+A test oracle is the part of a test that decides whether the observed output is correct. Running a program on an input is only half a test; the oracle supplies the verdict, pass or fail. Oracles come in several kinds: an expected value written in advance, a property every correct output must satisfy, a second implementation to compare against, or an implicit check such as the program not crashing. Barr, Harman, McMinn, Shahbaz and Yoo surveyed them in 2015 and called the difficulty of building one the oracle problem.
+
+In benchmarks for models and agents the oracle is what makes a score objective. Code tasks use hidden tests and tools that detect crashes or undefined behaviour, as in the [[fail-to-pass-pass-to-pass-oracle|FAIL_TO_PASS / PASS_TO_PASS oracle]]. Numeric tasks compare against an exact value within a stated tolerance. Factual tasks compare a closed answer with its primary source. A person or a model acting as judge can stand in for an oracle, but its verdict can shift with the condition under test.
+
+It matters because a benchmark is only as good as its oracle. An oracle that accepts wrong answers inflates every arm, and one that rejects right answers hides real gains. Validating it before the runs, on a known wrong answer and a known right one, catches both.
+
+## Intuition
+
+A coin-sorting machine that drops each coin into a slot by its size and weight. Nobody has to look at the coins, but one badly cut slot lets fakes into the wrong pile.
+
+## Heard in the wild
+
+— A: Can we grade the numeric tasks with a model as judge?
+— B: No need. Each has an exact answer; compare within the tolerance and that's your oracle.
+— A: Fine, but first check it rejects the obvious wrong answer.
+
+## Check
+
+Before any run, show that each task's oracle fails the naive or wrong answer and passes the reference answer, and save that validation with the task. Every verdict in the results must come from the oracle, not from a person or a model reading the output.
