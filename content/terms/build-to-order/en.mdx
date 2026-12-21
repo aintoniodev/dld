@@ -1,0 +1,31 @@
+---
+short: Produces or buys only the units customers have already ordered and paid for, instead of stocking up on a forecast.
+replaces:
+  - only make what has already been paid for
+  - we don't want to get stuck with unsold stock
+  - take orders first and buy afterwards
+---
+
+Build-to-order is a way of running supply in which production or purchasing starts only once a customer order is confirmed. Orders are collected first, often with payment. At a cutoff the seller counts them and makes or buys exactly that quantity, broken down by every variant that matters. Nothing is made on a guess, so nothing is left over. Operations texts also call it make-to-order or made-to-order.
+
+It sits opposite make-to-stock, where goods are made ahead of demand from a forecast and held until someone buys them. Choosing between the two is a trade: build-to-order removes unsold stock and the cash tied up in it, but the customer waits for delivery. Gunasekaran and Ngai reviewed the research on it in 2005 and described a supply chain organised around the order rather than the warehouse. For clothing, the count per variant is a [[size-curve|size curve]], and a prepaid order only counts once [[payment-reconciliation|payment reconciliation]] has matched its money.
+
+It matters when a wrong forecast costs real money: a small run of custom goods, a pre-sale, a short print run. Under make-to-stock, a forecasting error turns into boxes nobody paid for. Under build-to-order, the same error only changes how many units get made.
+
+## Intuition
+
+Ordering a birthday cake from a bakery. The baker takes your name and a deposit on Monday and bakes on Friday, so no cake ever sits on the shelf waiting for a buyer.
+
+## Heard in the wild
+
+— A: Can we order fifty and sell what we can?
+— B: If thirty sell, twenty sit in a box. Build-to-order: count paid orders at midnight and buy exactly that.
+— A: Then the cutoff has to be firm, or the count keeps moving.
+
+## Check
+
+At the cutoff, the quantity bought from the supplier for each variant must equal the number of confirmed, paid orders for that variant. Any unit bought beyond that count, or any paid order left without a unit, fails the check.
+
+## Avoid
+
+Calling it "dropshipping". Dropshipping means a supplier ships stock it already holds straight to the buyer; under build-to-order the units do not exist until the orders are counted.

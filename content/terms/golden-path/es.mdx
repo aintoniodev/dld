@@ -1,0 +1,27 @@
+---
+short: La única ruta recomendada y soportada por un sistema, documentada de principio a fin, con cualquier otra marcada como no soportada.
+replaces:
+  - que sea claro para él el camino que tiene que seguir y probar
+  - hay demasiadas maneras de hacerlo
+  - dile exactamente qué tiene que seguir
+---
+
+Un golden path (camino recomendado y soportado de principio a fin) es la única ruta por un sistema que sus responsables recomiendan, documentan entera y se comprometen a mantener. Dice qué entradas se admiten, en qué orden van los pasos, qué herramienta se usa en cada uno y qué aspecto debe tener el resultado. Salirse del camino no está prohibido, pero queda marcado como no soportado: si algo falla, cada uno se las apaña. El camino es tajante a propósito: cambia libertad de elección por una ruta que se sabe que funciona.
+
+Los equipos de ingeniería de Spotify describieron los golden paths en 2020 como su respuesta a la fragmentación, cuando cada equipo autónomo se había inventado su propia forma de sacar un servicio. Escribieron tutoriales paso a paso, primero para el backend (la parte que corre en el servidor) y después para datos, aprendizaje automático y web. Hoy la idea aparece en la ingeniería de plataformas y en las guías de arranque de productos. Un golden path va de la mano del [[poka-yoke|poka-yoke]], que cierra los desvíos previsibles, y un [[cognitive-walkthrough|cognitive walkthrough]] sirve para comprobar que un novato puede seguirlo de verdad.
+
+Importa porque cada ruta soportada de más multiplica lo que hay que probar y explicar. Nombrar un solo camino permite probarlo entero, escribir una guía corta y responder «¿funciona?» para ese camino, no para cada combinación que alguien pueda intentar.
+
+## Intuition
+
+La senda balizada de una montaña, con las marcas pintadas en las rocas y despejada por el parque. Puedes trepar por otro lado, pero solo la senda balizada se ha recorrido, cartografiado y revisado esta temporada.
+
+## Heard in the wild
+
+— A: Los testers no paran de encontrar fallos con formatos que nunca probamos.
+— B: Pues que la guía marque un golden path: estos formatos, una carpeta y nada más.
+— A: Y todo lo demás, no soportado hasta que lo probemos.
+
+## Check
+
+Escribe el camino como pasos numerados con las entradas admitidas y enumera cada desvío conocido como no soportado, con su motivo. Recorre el camino entero en un entorno limpio: tiene que salir bien sin ningún paso que no esté en la lista escrita.

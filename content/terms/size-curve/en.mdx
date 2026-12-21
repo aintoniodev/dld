@@ -1,0 +1,27 @@
+---
+short: The share of a garment's total units that each size gets, used to decide how many of each size to buy or make.
+replaces:
+  - how many of each size do we order
+  - the size breakdown
+  - some sizes sell out and others are left over
+---
+
+A size curve is the distribution of a product's units across its sizes: what fraction of the total goes to small, medium, large and so on. Retail buyers use it to split one order quantity into a quantity per size. It is estimated from past sales of similar products or, when the buyer already holds orders, read straight from them. Plotted against size, it usually rises to a peak around the middle sizes and tails off at the extremes, which is where the name comes from.
+
+It sits between demand forecasting and allocation. A forecast says how many units to buy in total; the size curve says how to break them down, by product, by store or by customer group. Retail planning guides from SAS and Anaplan describe the same failure: one generic curve applied to every product, so some sizes sell out while others end up marked down. Curves differ by product and by audience, so a curve borrowed from another line is a guess. Under [[build-to-order|build-to-order]] there is nothing to estimate, since the curve is simply the count of paid orders for each size.
+
+It matters because an order can be right in total and wrong in every size. Recording the size with every order, and checking that the per-size counts add up to the total, keeps the breakdown usable for the purchase.
+
+## Intuition
+
+Buying football boots for a school team. Knowing you need thirty pairs is not enough; you need to know how many are size 38, how many 40 and how many 42.
+
+## Heard in the wild
+
+— A: Twenty sweatshirts sold. Shall I order four of each size?
+— B: Look at the size curve first. Twelve of them are L or XL.
+— A: So a flat split leaves us short of exactly what people paid for.
+
+## Check
+
+Size must be a required field on every order. At the cutoff, the counts for each size must add up to the total number of paid orders, and the purchase must use those per-size counts rather than a guessed split.

@@ -1,0 +1,28 @@
+---
+short: Matches each incoming payment to the order it pays for, so that every order's status rests on money actually received.
+replaces:
+  - who has actually paid
+  - match the transfers to the orders
+  - people book and then never pay
+---
+
+Payment reconciliation is the process of matching each payment that arrives to the order or invoice it settles, and flagging whatever does not match. It is the everyday form of bank reconciliation in accounting, where a business compares its own records with the bank's statement line by line. Each order carries a unique reference and an amount. When money comes in, the reference identifies the order, the amount is checked, and the order is marked paid once and only once.
+
+It matters most when payment does not pass through a gateway that confirms it automatically, as with bank transfers or phone payment apps, where a person reads the incoming payments and confirms them by hand. The reference is what makes the match unambiguous: without it, two buyers paying the same amount on the same day cannot be told apart. The confirmation step has to be idempotent, meaning that confirming the same payment twice has the same result as confirming it once, and only the people allowed to handle money should be able to run it.
+
+In a [[build-to-order|build-to-order]] sale, the purchase is only as good as the count of paid orders. Reconciliation turns "these people said they would pay" into "these orders are paid", which is the number the seller can safely act on.
+
+## Intuition
+
+Ticking off names on a school trip list as each parent hands over an envelope with the child's name on it. An envelope with no name goes into a separate pile until someone claims it.
+
+## Heard in the wild
+
+— A: Two transfers of 35 euros came in with no note. Whose are they?
+— B: That's why reconciliation needs a reference per order. Show the code on the checkout screen.
+— A: And the confirm button?
+— B: Idempotent and staff-only. A double click can't count twice.
+
+## Check
+
+Show each buyer a unique payment reference with the exact amount. Confirming the same payment twice must leave the paid count unchanged, a payment without a matching reference must stay unassigned, and only authorised staff may confirm.

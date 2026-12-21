@@ -1,0 +1,27 @@
+---
+short: An automatic response that denies permissions or stops resources once actual or forecast cloud spending crosses a set threshold.
+replaces:
+  - make sure it stays free
+  - we can't get a surprise bill
+  - stop it before it costs money
+---
+
+A budget action is a rule attached to a cloud spending budget that acts on its own when the budget is crossed, instead of only sending an alert. The input is a budget, such as a monthly amount, and a threshold, measured on actual cost so far or on forecast cost for the period. When the threshold is crossed, the action runs: it attaches a deny policy to chosen identities, applies an organisation-wide restriction, or stops named machines. It can run straight away or wait for a person to approve it.
+
+AWS added budget actions to AWS Budgets in 2020, and they can be declared in infrastructure templates beside the resources they guard. They sit at the end of a chain: a free plan or spending cap limits what the account can be charged at all, alerts tell a person, and the action is the part that still works when nobody reads the alert. Stopping is not always zero cost, since storage attached to a stopped machine keeps billing, so the action must target what actually accrues charges. Choosing the threshold is a small [[value-of-information|value of information]] question: how much spend is worth risking before the system halts itself.
+
+It matters because "it's free" is a claim about the future. An alert says money is being spent; a budget action is the mechanism that stops it.
+
+## Intuition
+
+A prepaid phone that cuts the call when the credit runs out, instead of a contract phone that sends you a text saying you went over and then bills you anyway.
+
+## Heard in the wild
+
+— A: The account is on the free plan, so we're safe, right?
+— B: Until someone upgrades it. There's no budget action in the templates.
+— A: Then declare one at a dollar, with a deny on the deploy role.
+
+## Check
+
+The infrastructure templates must declare a budget with an action, not only an alert, at a stated threshold. Trigger it in a test account or with a forecast threshold and confirm the guarded identity is denied, or the guarded resources stop, within the action's stated delay.

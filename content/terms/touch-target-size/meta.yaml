@@ -1,0 +1,7 @@
+name: Touch target size
+section: visualization-interaction
+sources:
+  - title: "W3C: Understanding Success Criterion 2.5.8 Target Size (Minimum)"
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html
+  - title: "W3C: Understanding Success Criterion 2.5.5 Target Size (Enhanced)"
+    url: https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html
