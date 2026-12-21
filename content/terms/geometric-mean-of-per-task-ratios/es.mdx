@@ -1,0 +1,30 @@
+---
+short: Resume un cambio entre tareas calculando el cociente entre tratamiento y línea base en cada tarea y promediándolos de forma multiplicativa.
+replaces:
+  - el ahorro medio por tarea
+  - una tarea enorme se come todo el total
+  - ¿cuánto ahorra una tarea normal?
+---
+
+La geometric mean of per-task ratios (media geométrica de los cocientes calculados tarea a tarea) resume cómo cambia un tratamiento una magnitud a lo largo de muchas tareas. Para cada tarea se divide el valor con tratamiento entre el de la línea base; después se multiplican los cocientes y se saca la raíz de orden igual al número de tareas. Es lo mismo que promediar los logaritmos de los cocientes y deshacer el logaritmo. Un resultado de 0,7 significa que una tarea típica usa el 70 % de los tokens (unidades de texto que procesa el modelo) de la línea base.
+
+Fleming y Wallace defendieron en 1986, para benchmarks (conjuntos de pruebas de referencia) de ordenadores, que la media geométrica es la forma coherente de promediar resultados normalizados: ordena los sistemas igual sea cual sea el que se tome como referencia, cosa que no hace la media aritmética de los cocientes. En un benchmark de agentes complementa el cociente de totales, que dominan las pocas tareas más largas, y es la escala logarítmica en la que un [[2x2-full-factorial-design|2x2 full factorial design]] estima sus efectos. Un [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] le pone un intervalo.
+
+Importa porque los dos resúmenes responden a preguntas distintas. El cociente de totales habla de la factura; la media geométrica, de la tarea típica. Una técnica que ahorra mucho en una tarea enorme y nada en las demás se ve muy distinta con cada uno, así que un informe debe decir con cuál abre.
+
+## Intuition
+
+Valorar una tarjeta de descuento tras un mes de compras por el porcentaje típico de rebaja de cada tique, no por el total del mes, que una sola compra de muebles desbarataría.
+
+## Heard in the wild
+
+— A: Los tokens totales han bajado un 40 %. Bien, ¿no?
+— B: Eso lo ha hecho entero un refactor gigante. La media geométrica por tarea sale 0,95.
+
+## Check
+
+Informa de la geometric mean of per-task ratios junto al cociente de totales, ambos con intervalo, y di cuál es la cifra principal. Las tareas con valor cero deben listarse y tratarse con una regla fijada de antemano.
+
+## Avoid
+
+Promediar los cocientes con la media aritmética. Reducir a la mitad y duplicar no se compensan en esa media, así que exagera los aumentos y quita peso a los ahorros.

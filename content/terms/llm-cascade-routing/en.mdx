@@ -1,0 +1,26 @@
+---
+short: Sends each request to a cheap language model first and passes it to a costlier one only when the cheap answer looks unreliable.
+replaces:
+  - use a cheaper model for the easy parts
+  - only call the big model when it's needed
+  - delegate the grunt work to a smaller model
+---
+
+LLM cascade routing sends each request through a sequence of language models ordered by cost. The cheapest model answers first; a scoring function judges whether its answer is reliable enough, and if not, the request moves on to the next, more expensive model. Chen, Zaharia and Zou described the approach in FrugalGPT in 2023, reporting that a learned cascade could match the best single model's accuracy on several benchmarks at a fraction of its cost.
+
+In a coding agent the same idea appears when the main model delegates routine sub-tasks, such as searching files or summarizing output, to a smaller model. The saving is real only if the accounting is complete: the small model's own tokens, the retries when its answer is rejected, and any drop in tasks solved. That is why a benchmark of such a technique needs [[construct-validity|construct validity]] in its token metric and reports [[cost-per-resolved-task|cost per resolved task]], not the expensive model's tokens alone.
+
+It matters because a cascade moves cost rather than removing it. Counting only the expensive model's usage makes any delegation look like a pure saving, even when the total bill rises or more tasks fail.
+
+## Intuition
+
+A help desk where a junior takes every call first and passes it to the senior engineer only when stuck. It saves senior time only if the junior's hours and the botched first answers are counted too.
+
+## Heard in the wild
+
+— A: Delegating search to the small model halved the main model's tokens.
+— B: And the small model burned twice that. Count both, then compare per solved task.
+
+## Check
+
+Report tokens and cost for every model in the cascade, including rejected answers and retries, next to the expensive model's share. Count the cascade as a saving only if total cost per resolved task falls and the number of resolved tasks does not.

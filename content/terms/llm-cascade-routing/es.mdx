@@ -1,0 +1,26 @@
+---
+short: Envía cada petición primero a un modelo de lenguaje barato y solo la pasa a uno más caro cuando la respuesta barata no parece fiable.
+replaces:
+  - usar un modelo más barato para lo fácil
+  - llamar al modelo grande solo cuando haga falta
+  - delegar lo pesado en un modelo pequeño
+---
+
+El LLM cascade routing (encadenar modelos de lenguaje del más barato al más caro) envía cada petición por una secuencia de modelos de lenguaje ordenados por coste. Contesta primero el más barato; una función de puntuación juzga si su respuesta es lo bastante fiable y, si no lo es, la petición pasa al siguiente modelo, más caro. Chen, Zaharia y Zou describieron el enfoque en FrugalGPT en 2023, y mostraron que una cascada aprendida podía igualar la precisión del mejor modelo individual en varios benchmarks (conjuntos de pruebas de referencia) por una fracción de su coste.
+
+En un agente de programación aparece la misma idea cuando el modelo principal delega subtareas rutinarias, como buscar en ficheros o resumir una salida, en un modelo más pequeño. El ahorro solo es real si la contabilidad es completa: los tokens (unidades de texto que procesa el modelo) del modelo pequeño, los reintentos cuando se rechaza su respuesta y cualquier caída en las tareas resueltas. Por eso un benchmark de esta técnica necesita [[construct-validity|construct validity]] en su métrica de tokens e informa del [[cost-per-resolved-task|cost per resolved task]], no solo de los tokens del modelo caro.
+
+Importa porque una cascada mueve el coste en lugar de eliminarlo. Si solo se cuenta el consumo del modelo caro, cualquier delegación parece un ahorro limpio, aunque la factura total suba o fallen más tareas.
+
+## Intuition
+
+Un servicio de atención en el que un becario coge todas las llamadas y solo pasa al técnico sénior las que no sabe resolver. Ahorra tiempo del sénior solo si se cuentan también las horas del becario y las respuestas fallidas.
+
+## Heard in the wild
+
+— A: Delegar la búsqueda en el modelo pequeño ha recortado a la mitad los tokens del principal.
+— B: Y el pequeño ha quemado el doble. Cuenta los dos y compara por tarea resuelta.
+
+## Check
+
+Informa de los tokens y el coste de cada modelo de la cascada, incluidas las respuestas rechazadas y los reintentos, junto a la parte del modelo caro. Cuenta la cascada como ahorro solo si el coste total por tarea resuelta baja y el número de tareas resueltas no.

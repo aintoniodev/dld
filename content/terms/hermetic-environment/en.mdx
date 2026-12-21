@@ -1,0 +1,27 @@
+---
+short: A run whose every input is declared and pinned, so nothing from the host machine leaks in and the same inputs give comparable results.
+replaces:
+  - clean sessions
+  - it behaves differently on my machine
+  - my personal settings leaked into the benchmark
+---
+
+A hermetic environment is a setting for a build or a run in which every input is declared and fixed in advance, and nothing else can affect the result. The term comes from build systems: Bazel's documentation calls a build hermetic when the same source code and configuration always give the same output, because the build is isolated from changes on the host. For an agent benchmark the inputs include the tool version, the model identifier, the reasoning effort, the configuration directory, the settings, the plugins, the tools and hooks loaded at start-up, and the state of the repository.
+
+It sits underneath every comparison between conditions. Each run writes a manifest of its inputs, ideally read from what the tool reports at start-up rather than from what a config file says. Comparing two manifests should show only the intervention. It is close to [[dev-prod-parity|dev/prod parity]], which keeps a test setting close to the real one; hermeticity instead keeps runs close to each other.
+
+It matters because personal settings, cached state or a background update can change token usage more than the technique under test. When runs are not hermetic, a difference between conditions may come from the machine and not from the treatment.
+
+## Intuition
+
+Baking two cakes in sealed kitchens, with weighed ingredients and the same oven. If they taste different, it was the recipe change, not a draught or a cup of flour nobody measured.
+
+## Heard in the wild
+
+— A: The stock run used way fewer tokens yesterday. Same prompt.
+— B: Check the manifest. My global hooks loaded in one and not the other.
+— A: So neither run was hermetic. Rerun both with an empty config directory.
+
+## Check
+
+Write a manifest for every run with the tool version, model, effort, a hash of the settings, and the tools, plugins and hooks reported at start-up. A diff of the manifests of two conditions must show only the intervention.

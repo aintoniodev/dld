@@ -1,0 +1,30 @@
+---
+short: Da por resuelto un cambio de código solo si los tests ocultos que fallaban ahora pasan y todos los que pasaban siguen pasando.
+replaces:
+  - si la tarea se completó bien según una comprobación objetiva
+  - tareas de código reales y comparables entre condiciones
+  - el agente dice que está hecho, pero ¿lo está?
+---
+
+Un FAIL_TO_PASS / PASS_TO_PASS oracle (juez automático basado en dos grupos de tests ocultos) decide si un cambio de código resuelve una tarea ejecutando dos grupos de tests que el agente nunca ve. Los tests FAIL_TO_PASS fallan con el código original y tienen que pasar después del cambio: muestran que el comportamiento pedido ya existe. Los tests PASS_TO_PASS pasan con el código original y tienen que seguir pasando: muestran que no se ha roto nada más. Una tarea cuenta como resuelta solo si pasan todos los FAIL_TO_PASS y no empeora ningún PASS_TO_PASS.
+
+Los nombres vienen de SWE-bench, el benchmark (conjunto de pruebas de referencia) que Jimenez y sus colegas construyeron a partir de issues y pull requests reales de repositorios de Python y presentaron en ICLR 2024. Cada tarea une un issue con los tests que añadió o cambió el arreglo humano. El oráculo se ejecuta en un contenedor fijo, así que funciona mejor dentro de un [[hermetic-environment|hermetic environment]], y su veredicto es el denominador del [[cost-per-resolved-task|cost per resolved task]].
+
+Importa porque lo que dice el propio agente, o un modelo que puntúa el diff, puede equivocarse de una forma ligada a la condición que se prueba. Una técnica que ahorra tokens (unidades de texto que procesa el modelo) parando antes de tiempo quedaría bien ante un juez indulgente. Un script que ejecuta tests ocultos da el mismo veredicto diga lo que diga el agente.
+
+## Intuition
+
+Un examen de conducir en el que el examinador comprueba que ya sabes aparcar en línea y que sigues parando en los semáforos en rojo. Aprender la maniobra nueva no vale si olvidas las normas de siempre.
+
+## Heard in the wild
+
+— A: El agente dice que el bug está arreglado y el diff me parece bien.
+— B: El fail-to-pass oculto sigue fallando y se han roto dos pass-to-pass. No está resuelto.
+
+## Check
+
+Ejecuta los tests ocultos con un script después de cada intento. Marca una tarea como resuelta solo si pasan todos los FAIL_TO_PASS y no falla ningún PASS_TO_PASS; ni el informe del agente ni el juicio de ningún modelo pueden intervenir en el veredicto.
+
+## Avoid
+
+Dar una tarea por resuelta porque «los tests pasan». Si son tests que escribió el agente, o solo los antiguos, no dicen nada del cambio pedido.

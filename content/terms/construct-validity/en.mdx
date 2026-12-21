@@ -1,0 +1,30 @@
+---
+short: How well a measurement captures the concept it claims to measure, rather than a neighbouring quantity that happens to move with it.
+replaces:
+  - which tokens are we even counting
+  - the number went down, but did the thing improve
+  - separate measured facts from estimates
+---
+
+Construct validity is the degree to which a measurement reflects the concept, or construct, it is meant to measure. Cronbach and Meehl introduced the idea in 1955 for psychological tests, where traits such as anxiety cannot be observed directly. A score has construct validity when it behaves as the concept predicts and does not track some other quantity instead.
+
+In machine learning evaluation the construct often hides behind a familiar word. "Token usage" can mean fresh input tokens, tokens written to a prompt cache, tokens read back from it, output tokens, tokens spent by a cheaper worker model the agent delegates to, or a price-weighted sum of all of these. A technique can cut one while raising another, or move work to a model the metric does not count. A construct-valid benchmark names its headline quantity before any run, reports the others separately, and labels measured numbers apart from estimates. It pairs with [[pre-registration|pre-registration]], which fixes that headline in advance.
+
+It matters because a metric that drifts away from its construct rewards the wrong behaviour. A result such as "40% fewer tokens" cannot be interpreted until the reader knows which tokens, and whether the work simply moved elsewhere.
+
+## Intuition
+
+Judging a diet by stepping on the scale right after a long run. The number drops, but it is water, not fat, and tomorrow it comes back.
+
+## Heard in the wild
+
+— A: They claim a 60% token cut. Impressive.
+— B: Output tokens only. Cache reads went up, and a smaller model did half the work off the books.
+
+## Check
+
+No figure or table may say "tokens" without saying which. Report fresh input, cache creation, cache reads, output and tokens spent by delegated workers separately, mark each number as measured or estimated, and name the headline metric before the first main run.
+
+## Avoid
+
+Treating construct validity as reliability. A metric can repeat perfectly from run to run and still measure the wrong thing.

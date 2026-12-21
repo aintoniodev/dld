@@ -1,0 +1,4 @@
+name: Geometric mean of per-task ratios
+section: evaluation
+papers: [how-not-to-lie-with-statistics]
+formula: '\left( \prod_{i=1}^{N} \frac{t_i}{b_i} \right)^{1/N}'

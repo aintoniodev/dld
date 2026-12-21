@@ -1,0 +1,30 @@
+---
+short: Hasta qué punto una medida recoge el concepto que dice medir, y no una magnitud vecina que se mueve con él por casualidad.
+replaces:
+  - Separa hechos medidos de estimaciones
+  - ¿qué tokens estamos contando exactamente?
+  - la cifra ha bajado, pero ¿ha mejorado algo?
+---
+
+La construct validity (validez de una medida respecto al concepto que pretende medir) es el grado en que una medida refleja el concepto, o constructo, que debería medir. Cronbach y Meehl presentaron la idea en 1955 para los tests psicológicos, en los que rasgos como la ansiedad no se pueden observar directamente. Una puntuación tiene construct validity cuando se comporta como predice el concepto y no sigue a otra magnitud en su lugar.
+
+En la evaluación de machine learning, el constructo suele esconderse detrás de una palabra conocida. El «consumo de tokens» (unidades de texto que procesa el modelo) puede referirse a tokens de entrada nuevos, a tokens escritos en una caché de prompts, a tokens leídos de ella, a tokens de salida, a los que gasta un modelo más barato en el que el agente delega trabajo, o a una suma de todos ellos ponderada por precio. Una técnica puede recortar uno y subir otro, o trasladar trabajo a un modelo que la métrica no cuenta. Un benchmark (conjunto de pruebas de referencia) con construct validity dice qué cantidad es la principal antes de cualquier ejecución, informa de las demás por separado y distingue las cifras medidas de las estimadas. Va de la mano de la [[pre-registration|pre-registration]], que fija esa cifra principal de antemano.
+
+Importa porque una métrica que se aleja de su constructo premia el comportamiento equivocado. Un resultado como «un 40 % menos de tokens» no se puede interpretar hasta saber qué tokens y si el trabajo simplemente se ha ido a otra parte.
+
+## Intuition
+
+Juzgar una dieta pesándose justo después de correr una hora. La báscula baja, pero es agua y no grasa, y mañana vuelve.
+
+## Heard in the wild
+
+— A: Dicen que recortan un 60 % de tokens. Impresionante.
+— B: Solo los de salida. Las lecturas de caché subieron y un modelo pequeño hizo la mitad del trabajo sin que constara.
+
+## Check
+
+Ninguna cifra ni tabla puede decir «tokens» sin decir cuáles. Informa por separado de la entrada nueva, la escritura en caché, la lectura de caché, la salida y los tokens que gastan los trabajadores delegados, marca cada número como medido o estimado y nombra la métrica principal antes de la primera ejecución principal.
+
+## Avoid
+
+Confundir la construct validity con la fiabilidad. Una métrica puede repetirse a la perfección de una ejecución a otra y seguir midiendo lo que no es.

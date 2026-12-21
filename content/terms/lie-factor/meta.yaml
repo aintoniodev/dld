@@ -1,0 +1,6 @@
+name: Lie factor
+section: visualization-interaction
+sources:
+  - title: The Visual Display of Quantitative Information (Edward R. Tufte, 1983)
+    url: https://www.edwardtufte.com/book/the-visual-display-of-quantitative-information/
+formula: '\text{lie factor} = \frac{\text{size of effect shown in graphic}}{\text{size of effect in data}}'

@@ -1,0 +1,22 @@
+name: Benchmark token-saving techniques for a coding agent
+problem:
+  en: Design a controlled, reproducible benchmark of a coding agent's token usage under four conditions (stock, technique A, technique B, both), where token savings count only if objectively verified task success does not drop.
+  es: Diseñar un benchmark controlado y reproducible del consumo de tokens de un agente de programación en cuatro condiciones (de serie, técnica A, técnica B y ambas), en el que el ahorro de tokens solo cuenta si no baja el éxito en las tareas, verificado de forma objetiva.
+vague:
+  - riguroso y reproducible
+  - tal cual viene
+  - Combinando ambas técnicas
+  - tareas de código reales y comparables entre condiciones
+  - sesiones limpias
+  - orden aleatorizado o contrabalanceado
+  - repeticiones suficientes para no sacar conclusiones de una sola corrida
+  - si la tarea se completó bien según una comprobación objetiva
+  - Ahorrar tokens rompiendo la tarea no cuenta como ganar
+  - Separa hechos medidos de estimaciones
+  - la aproximación más fiel posible
+  - veredicto honesto con limitaciones
+  - una gráfica lista para adjuntar al tweet
+  - con la voz de [persona]
+terms: [2x2-full-factorial-design, fail-to-pass-pass-to-pass-oracle, hermetic-environment, construct-validity, treatment-fidelity, pre-registration, cost-per-resolved-task, randomized-complete-block-design]
+alsoConsidered: [paired-bootstrap-confidence-interval, non-inferiority-margin, geometric-mean-of-per-task-ratios, a-priori-power-analysis, interaction-effect, lie-factor, llm-cascade-routing, go-no-go-gate]
+cast: 2026-12-21

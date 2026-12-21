@@ -1,0 +1,30 @@
+---
+short: Fijar por escrito y con fecha las hipótesis, la métrica principal, la muestra y el análisis antes de tener los datos que los ponen a prueba.
+replaces:
+  - veredicto honesto con limitaciones
+  - riguroso y reproducible
+  - decidir qué cuenta antes de mirar los resultados
+---
+
+La pre-registration (registro del plan de un estudio antes de tener los datos) consiste en dejar constancia del plan de un estudio antes de que existan los datos que lo pondrán a prueba. El plan nombra las hipótesis, el resultado principal, la muestra y el número de repeticiones, las reglas para excluir datos y el análisis que se hará. Lleva una marca de tiempo, a menudo de un registro público o de un hash del fichero, para que no se pueda retocar después sin que se note. Nosek y sus colegas defendieron en PNAS en 2018 que separa la investigación confirmatoria, que pone a prueba una predicción, de la exploratoria, que la genera, y que las dos sirven solo si van etiquetadas.
+
+Se sitúa después de cualquier piloto y antes de las ejecuciones principales, así que encaja con un [[a-priori-power-analysis|a priori power analysis]] para el número de repeticiones y con un [[go-no-go-gate|go/no-go gate]] para el piloto. Fija qué métrica es la principal, como pide la [[construct-validity|construct validity]], y no prohíbe cambios: cualquier desviación está permitida, pero tiene que figurar en el informe.
+
+Importa porque, con suficientes métricas, subconjuntos y gráficas, alguna comparación favorecerá a cualquier técnica. Decidir de antemano qué cuenta convierte un resultado en una prueba, y una lista honesta de desviaciones permite al lector juzgar cuánto pesó la exploración en la conclusión.
+
+## Intuition
+
+Cantar la bola en el billar antes de tirar. Meter una bola solo cuenta si es la que dijiste; un rebote con suerte a otra tronera no vale.
+
+## Heard in the wild
+
+— A: El mejor resultado sale en lecturas de caché, pero el plan decía tokens de entrada totales.
+— B: Pues el informe abre con la entrada total. Lo de la caché va como exploratorio y marcado como desviación.
+
+## Check
+
+Registra un hash del plan, con hipótesis, métrica principal, tamaño de muestra, reglas de exclusión y análisis, antes de la primera ejecución principal. El informe debe citar ese hash y enumerar cada desviación del plan con su motivo.
+
+## Avoid
+
+Pensar que la pre-registration prohíbe el análisis exploratorio. Solo exige etiquetarlo como exploratorio.

@@ -1,0 +1,30 @@
+---
+short: The largest loss in success a cheaper option may show against the reference and still count as no worse, fixed before the study.
+replaces:
+  - cheaper, as long as it's not worse
+  - how much accuracy can we give up for the savings
+  - the drop isn't significant, so it's fine
+---
+
+A non-inferiority margin is the largest drop in the main outcome that a new option may show against a reference while still counting as no worse. It is fixed before the study, from what the field would accept in exchange for the new option's other benefits, such as lower cost. The new option is declared non-inferior when the whole confidence interval for its difference from the reference lies above minus the margin.
+
+The idea comes from clinical trials, where a cheaper or safer drug need not beat the standard one, only not be meaningfully worse. Piaggio and colleagues set out how to report such trials in the 2012 CONSORT extension in JAMA, including how the margin was chosen. In an agent benchmark it bounds the drop in tasks resolved, as judged by a [[fail-to-pass-pass-to-pass-oracle|FAIL_TO_PASS / PASS_TO_PASS oracle]], that a token-saving condition may show, and the interval often comes from a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]].
+
+It matters because "no significant difference" in a small study is not evidence of no difference. A non-inferiority test turns that vague comfort into a claim with a number, while a margin written after seeing the data invites one wide enough to pass.
+
+## Intuition
+
+Agreeing before a coffee tasting that the cheaper blend may score at most half a point below yours. Then the tasting decides, not the price tag.
+
+## Heard in the wild
+
+— A: Success fell from 62% to 59%. Not significant, so we're fine?
+— B: Not with twenty tasks. Our margin was three points and the interval reaches minus nine.
+
+## Check
+
+Fix the margin in writing before the main runs. Declare a cheaper condition non-inferior only if the lower end of the confidence interval for its difference in resolved tasks lies above minus the margin.
+
+## Avoid
+
+Reading "not significantly worse" as "non-inferior". Only an interval that stays above the margin set in advance supports that claim.
