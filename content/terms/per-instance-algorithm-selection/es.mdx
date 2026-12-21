@@ -1,0 +1,33 @@
+---
+short: Aprende a elegir, para cada caso nuevo, la opción de un conjunto fijo que se espera que dé el mejor resultado en ese caso.
+replaces:
+  - "entiendedno el contexto y sesión de cada una"
+  - "depende del caso"
+  - "no hay una que valga para todo"
+  - "saber cuál toca cada vez"
+---
+
+La per-instance algorithm selection (elegir una opción distinta para cada caso) consiste en escoger, para cada caso nuevo, una opción de un conjunto fijo, de manera que la elegida rinda lo mejor posible en ese caso. Las opciones pueden ser solvers (programas que resuelven el problema), modelos o estilos. Un selector mira unos rasgos del caso que cuesta poco calcular, predice qué opción le va mejor y ejecuta solo esa. John Rice planteó el problema en 1976 con cuatro piezas: el espacio de problemas, los rasgos que los describen, los algoritmos disponibles y una medida del rendimiento.
+
+Los datos de entrenamiento salen de ejecutar todas las opciones en un conjunto de casos pasados y apuntar la puntuación. El selector puede predecir la puntuación de cada opción, comparar opciones de dos en dos con [[cost-sensitive-pairwise-ranking|cost-sensitive pairwise ranking]] o copiar lo que se eligió en casos parecidos. El resultado se mide entre dos referencias. La mejor opción fija es la que dejarías puesta para todo, y el [[virtual-best-solver|virtual best solver]] es acertar siempre. La nota del selector es la parte de la distancia entre ambas que recupera.
+
+Compensa cuando las opciones se complementan y cada una gana donde las otras pierden. Si una gana casi siempre, elegir añade riesgo y no aporta nada. Además, los selectores se sobreajustan con facilidad, porque cada caso cuenta una sola vez; por eso necesitan [[nested-cross-validation|nested cross-validation]] o grupos enteros reservados. El [[llm-cascade-routing|LLM cascade routing]] aplica la misma idea a modelos de lenguaje de distinto precio.
+
+## Intuition
+
+Mirar por la ventana antes de elegir entre el paraguas, las gafas de sol y el abrigo. Tener los tres solo sirve si antes echas un vistazo al cielo.
+
+## Heard in the wild
+
+— A: El estilo dos gana de media, así que pongo el dos y listo.
+— B: Gana de media y pierde en todas las sesiones de interior. Elige por caso.
+— A: ¿Y cuánto tiene que acertar el selector?
+— B: Enséñame qué parte de la distancia cierra. Por debajo de cero, es peor que dejar el dos fijo.
+
+## Check
+
+En grupos reservados enteros, informa del resultado medio de la mejor opción fija, del selector y de acertar siempre. El selector tiene que recuperar la parte de esa distancia que fijaste de antemano. Si barajas los rasgos, esa parte debe volver a quedarse cerca de cero.
+
+## Avoid
+
+Llamarla «model averaging». Promediar mezcla la salida de todas las opciones; seleccionar se queda con una en cada caso.

@@ -1,0 +1,33 @@
+---
+short: The region of inputs similar enough to the training data for the model's cross-validated error to hold.
+replaces:
+  - "it has never seen anything like this"
+  - "how far can I trust it"
+  - "does it work outside our data"
+  - "this one is too different"
+---
+
+The area of applicability is the set of inputs for which a model's cross-validated error can be trusted. Meyer and Pebesma defined it in 2021 for maps, where a model trained in a few places is asked to predict a whole continent. Each new input gets a dissimilarity index: its distance to the nearest training example, measured on the model's own variables, weighted by how much each one matters to the model, and divided by the typical distance between training examples.
+
+The threshold comes from the training data. Every training example gets the same index, computed against the examples in the other cross-validation folds, and the largest value that is not an outlier becomes the limit. New inputs below it are inside the area; the rest are outside. The folds have to match the real use, so with grouped data they come from [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]].
+
+Inside the area, the published error is a fair promise. Outside it the model may still be right, but nothing measured supports it, so a system should fall back to something safer or ask a person. That differs from [[selective-prediction|selective prediction]], which abstains on the model's own confidence; a model can be very confident about an input unlike anything it has seen. The index looks only at inputs, so it cannot notice when the relation between inputs and answers has changed.
+
+## Intuition
+
+A local guide who knows every street of the old town. Ask about a village two valleys away and you still get a confident answer, but now it is a guess.
+
+## Heard in the wild
+
+— A: The model did fine on 12 shoots. Can I run it on the underwater ones?
+— B: Check the area of applicability first. I bet most of them fall outside.
+— A: 80% are outside.
+— B: Then our error figure says nothing about them. Use the default and flag it.
+
+## Check
+
+Fix the threshold from the cross-validation folds. On held-out groups, report the share of inputs inside, and the error inside and outside. The error inside must match the cross-validated one, and the error outside should be clearly higher.
+
+## Avoid
+
+Reading “inside” as “correct”. Inside means the average error applies; a single prediction can still be wrong.

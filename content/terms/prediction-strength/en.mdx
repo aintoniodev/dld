@@ -1,0 +1,33 @@
+---
+short: Picks the number of clusters as the largest one whose groups are found again in data the clustering never saw.
+replaces:
+  - "how many types are there really"
+  - "one style or several"
+  - "are these groups real"
+  - "did we make up those categories"
+---
+
+Prediction strength measures whether a grouping of the data would be found again in new data. Split the data in two halves and cluster each one separately into the same number of groups. Then assign the points of the second half to the nearest centre from the first half, and look at every pair that the second half's own clustering put together: what share of those pairs does the first half also keep together? The score is that share in the worst of the groups, averaged over several random splits.
+
+One group always scores one, because every pair agrees. Real groups keep the score high, and splitting a genuine group in two makes it fall, since the cut lands in a different place each time. Tibshirani and Walther suggest taking the largest number of groups whose score stays above 0.8 or 0.9. The method works with any clustering, including [[k-medoids|k-medoids]].
+
+Its honest answer can be “one”, which other criteria, such as the average silhouette, cannot give. This matters when people want types: customers, patients or editing styles often vary along a continuum, and any algorithm will cut a continuum into as many pieces as you ask for. With grouped data, split by whole groups, as in [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]]; otherwise near-copies on both sides make any grouping look stable.
+
+## Intuition
+
+Two librarians sorting half the library each, without talking. If their shelves match, the categories were in the books; if not, each of them made them up.
+
+## Heard in the wild
+
+— A: I clustered their edits and got five styles.
+— B: You asked for five. How many survive on the other half of the shoots?
+— A: Prediction strength is already under 0.8 at two.
+— B: Then the data shows one style that varies, not five.
+
+## Check
+
+Plot the score from one group up to the most you would accept, splitting by whole groups, with its spread over repeated splits. Keep the largest number above the threshold set beforehand. Data simulated with no groups must come out as one.
+
+## Avoid
+
+Confusing it with how accurate a prediction is. It scores how well a clustering repeats itself, and says nothing about whether the groups are useful.

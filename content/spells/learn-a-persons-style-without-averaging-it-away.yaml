@@ -1,0 +1,16 @@
+name: Learn a person's style without averaging it away
+problem:
+  en: From an expert's past work, a model must learn one or several personal styles and apply the right one to each new item, reading the item and its group, instead of settling on an average or a fixed preset.
+  es: A partir del trabajo pasado de un experto, un modelo debe aprender uno o varios estilos personales y aplicar el que toca a cada caso nuevo, leyendo el caso y su grupo, sin quedarse en una media ni en un preset fijo.
+vague:
+  - "cómo él va a dejar la foto"
+  - "varios caminos llevan a la misma solución"
+  - "saquemos su estilo (o varios si detectamos varios)"
+  - "entiendedno el contexto y sesión de cada una"
+  - "no un simple preset"
+  - "evitemos simplemente caer en un mean"
+  - "entendamos cada foto y sesión y sus contextos"
+  - "consigue mejorar lo que tenemos"
+terms: [mode-averaging, per-instance-algorithm-selection, placebo-test, concept-bottleneck-model, kling-gupta-efficiency, bilinear-style-content-model, incomplete-chromatic-adaptation, equifinality, area-of-applicability, prediction-strength]
+alsoConsidered: [quantile-mapping, human-targeted-translation-edit-rate, controlled-variable, k-medoids, usable-information, decision-focused-learning, within-group-centering]
+cast: 2026-12-21

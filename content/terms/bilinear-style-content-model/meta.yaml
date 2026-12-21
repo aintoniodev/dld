@@ -1,0 +1,4 @@
+name: Bilinear style-content model
+section: representations-embeddings
+papers: [separating-style-and-content-with-bilinear-models]
+formula: 'y_k^{sc} = \sum_{i} \sum_{j} w_{ijk} \, a_i^{s} \, b_j^{c}'

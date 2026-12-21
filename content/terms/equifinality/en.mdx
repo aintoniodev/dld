@@ -1,0 +1,33 @@
+---
+short: The situation where many different settings lead to the same outcome, so the outcome cannot tell which one was used.
+replaces:
+  - "there are many ways to get there"
+  - "different settings, same photo"
+  - "they never do it the same way twice"
+  - "the numbers don't match but it looks right"
+---
+
+Equifinality means that many different sets of parameters or settings reach the same acceptable outcome. The word comes from systems theory, and Keith Beven made it central in hydrology: thousands of parameter sets for a river model may match the measured flow equally well while having little in common. Searching for the one correct set is then the wrong question.
+
+The practical response is to judge candidates by what they produce. GLUE, the method of Beven and Freer, samples many parameter sets, rejects those whose output falls outside limits fixed beforehand, and keeps all the rest, weighted by how well they did. Predictions come from the whole group, which also shows the uncertainty that a single best fit would hide. Comparing two recipes follows the same rule: run both on the same inputs and measure the distance between the results, never the distance between the settings.
+
+It overlaps with [[non-identifiability|non-identifiability]], which is a property of a model and its data, often proved on paper. Equifinality is the broader, practical observation, and it includes recipes that differ slightly in outcome but all count as good enough. A [[sloppy-model|sloppy model]] explains one common cause, where only a few combinations of parameters matter. When learning from people the consequence is direct: one expert, on two days, can use unlike settings for the same look, so a loss computed on the settings punishes correct answers.
+
+## Intuition
+
+Reaching the same village by the coast road, the motorway or the mountain pass. From the photo of the arrival, nobody can tell which way you came.
+
+## Heard in the wild
+
+— A: The model gets their sliders wrong on almost every photo.
+— B: Render both. Do the pictures look different?
+— A: Barely. They used shadows, we used exposure.
+— B: Equifinality. Score the picture and stop grading the sliders.
+
+## Check
+
+Run the candidates on one fixed set of inputs and tabulate the distance between every pair of outcomes. Candidates closer than a tolerance fixed beforehand count as the same, however different their settings are. Training and evaluation must both use that distance between outcomes.
+
+## Avoid
+
+“Any setting works, then.” Only those whose outcome stays inside the tolerance are equivalent, and only on the inputs where you tested them.

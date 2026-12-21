@@ -1,0 +1,33 @@
+---
+short: "Costumbre del ojo de descontar solo parte del color de la luz: una escena con luz cálida se sigue viendo algo cálida."
+replaces:
+  - "neutro queda raro"
+  - "déjale algo de tono cálido"
+  - "está demasiado corregida"
+  - "que no pierda el ambiente de la luz"
+---
+
+La incomplete chromatic adaptation (el ojo descuenta solo parte del color de la luz) es el resto de color que la visión no llega a cancelar. En un salón iluminado con velas, los ojos se ajustan a esa luz y el papel blanco empieza a verse blanco, pero no del todo: queda un rastro naranja. El grado de adaptación, que se suele llamar D, va de cero, sin ningún ajuste, a uno, cuando el color de la luz se descuenta por completo.
+
+El grado sube con el brillo de la luz y baja cuanto más intenso es su color. CIECAM02 (modelo estándar de cómo se perciben los colores) lo calcula a partir del brillo de la escena y de lo que la rodea, con valores de entre 0,65 y uno en la práctica. También hace falta tiempo. En un experimento, casi todo el cambio llegó en unos segundos y el resto a lo largo de un minuto, cuando la adaptación iba por el 90 %.
+
+En fotografía, esto explica por qué un balance de blancos técnicamente neutro suele quedar frío o sin vida. Quien mira espera que quede algo del atardecer o de la lámpara. Por eso los sistemas recientes aprenden la corrección preferida y no la neutra, y la decisión de un experto se puede escribir con un número por foto: la parte del tono que quita. Ese número depende de la luz, así que hay que predecirlo a partir de ella. El [[inverse-rendering|inverse rendering]] aborda la otra mitad del problema: averiguar qué luz había.
+
+## Intuition
+
+Acostumbrarse al olor de una panadería. Al minuto casi no lo notas, pero algo de pan queda, y una habitación sin ningún olor se haría rara.
+
+## Heard in the wild
+
+— A: He neutralizado la luz de las bombillas y la cena parece una oficina.
+— B: Nadie en esa mesa la vio neutra. Déjale algo de naranja.
+— A: ¿Cuánto?
+— B: Apréndelo de sus ediciones. En interiores dejaba cerca del 30 %.
+
+## Check
+
+En cada foto, divide el tono que quitó el experto entre el tono que metía la luz. La parte predicha debe seguir a la del experto en escenas con luces distintas y ganar, en grupos reservados, tanto a neutralizar del todo como a una parte fija.
+
+## Avoid
+
+Dar lo neutro por correcto y todo lo demás por error. Lo neutro es la corrección completa; lo que la gente ve y prefiere suele quedarse antes.

@@ -1,0 +1,33 @@
+---
+short: Learns to pick, for each new case, the option from a fixed set that is expected to do best on that case.
+replaces:
+  - "it depends on the case"
+  - "there's no single best setting"
+  - "know which one to use each time"
+  - "one size doesn't fit all"
+---
+
+Per-instance algorithm selection is the task of choosing, for every new problem instance, one option from a fixed set so that the chosen one does as well as possible on that instance. The options can be solvers, models or styles. A selector looks at cheap features of the instance, predicts which option suits it and runs only that one. John Rice set out the problem in 1976 with four parts: a space of problems, the features that describe them, the available algorithms and a measure of performance.
+
+Training data comes from running every option on a set of past instances and recording the scores. The selector can predict each option's score, compare options two at a time with [[cost-sensitive-pairwise-ranking|cost-sensitive pairwise ranking]], or copy the choice made for similar instances. Two reference points frame the result. The single best option is the one you would fix for everything, and the [[virtual-best-solver|virtual best solver]] is the perfect choice every time. A selector is judged by the share of the distance between those two that it recovers.
+
+It pays off when options complement each other and each wins where the others lose. If one option wins almost everywhere, selecting adds risk and no gain. Selectors also overfit easily, because each instance counts only once, so they need [[nested-cross-validation|nested cross-validation]] or whole groups held out. [[llm-cascade-routing|LLM cascade routing]] applies the same idea to language models of different prices.
+
+## Intuition
+
+Looking out of the window before choosing between the umbrella, the sunglasses and the coat. Owning all three helps only if you check the sky first.
+
+## Heard in the wild
+
+— A: Style two wins on average, so I'll ship style two.
+— B: It wins on average and loses on every indoor shoot. Select per instance.
+— A: How good does the selector have to be?
+— B: Show me how much of the gap it closes. Below zero, it's worse than always using style two.
+
+## Check
+
+On whole groups held out, report the average result of the best fixed option, the selector and a perfect choice per instance. The selector must recover the share of that gap you fixed in advance. Shuffling the features must take the share back to about zero.
+
+## Avoid
+
+Calling it “model averaging”. Averaging blends the output of every option; selection commits to one option per instance.
