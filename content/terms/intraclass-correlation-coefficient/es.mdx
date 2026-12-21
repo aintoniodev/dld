@@ -1,0 +1,28 @@
+---
+short: La parte de la varianza total de una medida que se da entre grupos y no dentro de ellos, y dice si se decide por grupo o por elemento.
+replaces:
+  - "se supone que deberíamos ser capaces de aprender cuándo y cómo las usa, no?"
+  - ¿se decide por grupo o por elemento?
+  - cuánto depende solo del grupo del que viene
+  - varía entre grupos o dentro de ellos
+---
+
+El intraclass correlation coefficient, o ICC (coeficiente de correlación intraclase), es la parte de la varianza total de una medida que se da entre grupos y no dentro de ellos. Imagina la misma medida tomada en varios elementos de cada uno de varios grupos. Si los elementos de un grupo se parecen entre sí y los grupos se distinguen unos de otros, el ICC se acerca a uno. Si los elementos de un mismo grupo varían tanto como los de todos los datos juntos, se acerca a cero. Dicho de otro modo, es la correlación entre dos elementos sacados del mismo grupo.
+
+Shrout y Fleiss lo describieron en 1979 para medir la fiabilidad entre evaluadores: varios jueces puntúan un conjunto de objetivos y el ICC dice cuánta de la variación de las puntuaciones corresponde a los objetivos. Su artículo distingue varias formas, según los jueces sean una muestra o estén fijados. En los multilevel models (modelos para datos con grupos dentro de grupos), el mismo coeficiente se lee como la parte de varianza entre grupos y se estima con un modelo que solo tiene una constante propia para cada grupo.
+
+Dice dónde conviene gastar esfuerzo. Un ICC alto significa que el comportamiento se decide por grupo, así que predecirlo se reduce a predecir el nivel de cada grupo, y lo que marca cuánta evidencia tienes es el número de grupos, no el de elementos. Un ICC bajo significa que se decide por elemento. Un valor intermedio pide variables en los dos niveles y [[partial-pooling|partial pooling]] para estimar el nivel de cada grupo con pocos elementos.
+
+## Intuition
+
+Comparar la estatura de los niños de varias familias. Si saber la familia te dice casi todo sobre la estatura de un niño, la variación es entre familias. Si los hermanos se diferencian tanto como los desconocidos, la familia no te dice casi nada.
+
+## Heard in the wild
+
+— A: ¿El uso del pincel es un hábito de cada sesión o una decisión foto a foto?
+— B: Calcula primero el ICC de cada etiqueta. Si pasa de 0,75, lo decide la sesión y solo tenemos tantos ejemplos como sesiones.
+— A: Pues dejamos de afinar el modelo por foto para esa etiqueta.
+
+## Check
+
+Antes de entrenar ningún modelo, haz una tabla con el ICC de cada etiqueta sobre todos los grupos. Considera una decisión de grupo un valor de 0,75 o más, y una decisión de elemento uno de 0,25 o menos; entre medias, espera que importen los dos niveles y prepara variables para cada uno.

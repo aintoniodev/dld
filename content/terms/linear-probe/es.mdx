@@ -1,0 +1,27 @@
+---
+short: Un clasificador lineal entrenado con la salida congelada de una red preentrenada para medir qué codifica ya, sin cambiar la red.
+replaces:
+  - ¿ya sabe esto el modelo preentrenado?
+  - qué contienen las features congeladas
+  - mirar qué capturan los embeddings antes de hacer fine-tuning
+---
+
+Un linear probe es un clasificador lineal sencillo, entrenado con la salida congelada de un modelo preentrenado, para medir qué codifica ya esa salida. La red no se modifica. Sus pesos quedan fijos, se calculan los [[hidden-state|hidden states]] de una capa para cada ejemplo y se ajusta un modelo lineal, normalmente una regresión logística, que predice una etiqueta a partir de ellos. El acierto del probe con datos reservados dice con qué facilidad se puede leer esa información.
+
+Alain y Bengio introdujeron el nombre en 2016 y entrenaron un probe en cada capa de una [[neural-network|neural network]] para ver cómo cambia con la profundidad la información que se lee de forma lineal. El probe es débil a propósito. Si un modelo lineal lee bien la etiqueta, la representación ya la contiene de forma accesible. Si falla, la información puede no estar, o estar pero solo al alcance de un modelo no lineal. También se usa como prueba barata de si merece la pena hacer fine-tuning (reajustar el modelo para una tarea) de un modelo preentrenado.
+
+La puntuación necesita una referencia. Un probe puede salir bien porque la etiqueta se predice con entradas más simples, como los metadatos que acompañan a las features (variables de entrada), y no con lo que aprendió la red. Compáralo con un modelo que solo vea esas entradas simples, entrenado con los mismos folds (particiones de validación), antes de atribuirle el mérito al modelo preentrenado.
+
+## Intuition
+
+Averiguar si un alumno ya sabe un tema con una sola pregunta sencilla, sin enseñarle nada. Si responde bien a la pregunta de una línea, el conocimiento ya estaba en su cabeza. Si no, puede faltar o solo salir con una pregunta más difícil.
+
+## Heard in the wild
+
+— A: Antes de hacer fine-tuning, mete un linear probe sobre las features congeladas para la etiqueta de máscara.
+— B: Saca un 71 %. La baseline con solo metadatos saca un 69 %.
+— A: Entonces las features no aportan casi nada. No gastes GPU en el fine-tuning todavía.
+
+## Check
+
+Entrena el probe y un modelo que use solo las features de metadatos con los mismos folds e informa de ambos. El probe debe ganar al modelo de solo metadatos con grupos reservados; si no, las features congeladas no aportan nada que los metadatos no dieran ya.

@@ -1,0 +1,27 @@
+---
+short: Entrena un clasificador binario por etiqueta, en secuencia y con las etiquetas anteriores como entrada, para captar su relación.
+replaces:
+  - predecir varias etiquetas de sí o no a la vez
+  - la etiqueta A suele ir con la B
+  - cada decisión depende de las anteriores
+---
+
+Los classifier chains (cadenas de clasificadores) son un método de multi-label classification (clasificación en la que cada ejemplo puede llevar varias etiquetas a la vez). El método entrena un clasificador binario por etiqueta y los pone en cadena. El primero solo ve las variables originales. Cada uno de los siguientes ve esas variables más las etiquetas anteriores de la cadena: las verdaderas durante el entrenamiento y las predichas por los clasificadores anteriores al predecir. Así, los últimos pueden aprovechar qué etiquetas suelen ir juntas.
+
+Read, Pfahringer, Holmes y Frank presentaron el método en 2011. Conserva el bajo coste de un clasificador por etiqueta, lo que se llama binary relevance (cada etiqueta por separado), y recupera la dependencia entre etiquetas que esta ignora. Tratar cada combinación de etiquetas como una clase propia también capta esa dependencia, pero el número de clases crece muy deprisa. El orden de la cadena es arbitrario y afecta al resultado, de modo que el artículo promedia varias cadenas con órdenes aleatorios en un ensemble (conjunto de modelos que votan).
+
+Solo ayuda cuando las etiquetas coinciden de una manera que las variables no explican ya. Además, los errores viajan por la cadena: una predicción temprana equivocada pasa a ser una entrada equivocada para el siguiente clasificador. Si las etiquetas son casi independientes, la cadena añade complejidad y propagación de errores, y ninguna precisión.
+
+## Intuition
+
+Hacer una maleta pieza a pieza, decidiendo cada una después de ver lo que ya hay dentro. Si ya va el abrigo, la bufanda se vuelve más probable. Pero si una elección temprana fue un error, todas las siguientes lo heredan.
+
+## Heard in the wild
+
+— A: Los tipos de máscara local casi siempre salen juntos y los clasificadores independientes no lo pillan.
+— B: Prueba con classifier chains, así cada etiqueta ve las respuestas anteriores. Fija un orden o promedia unos cuantos aleatorios.
+— A: Antes mira la subset accuracy frente a la independiente. Si las etiquetas casi no coinciden, es esfuerzo tirado.
+
+## Check
+
+Úsalo solo si las etiquetas coinciden a menudo, y mídelo antes. Compara la subset accuracy (proporción de ejemplos con todo el conjunto de etiquetas bien) con predecir cada etiqueta por separado, en los mismos folds. La cadena debe ganar por más que la dispersión entre folds.

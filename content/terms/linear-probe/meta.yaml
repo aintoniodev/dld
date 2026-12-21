@@ -1,0 +1,3 @@
+name: Linear probe
+section: representations-embeddings
+papers: [understanding-intermediate-layers-using-linear-classifier-probes]
