@@ -1,0 +1,25 @@
+---
+short: Splitting touch input on an embedded map or canvas so one finger scrolls the page and two fingers move the view.
+replaces: ["the graph traps the scroll", "can't scroll past the canvas on my phone", "swiping moves the graph instead of the page", "dragging on the graph scrolls the page instead"]
+---
+
+Cooperative gesture handling is a rule for sharing touch input between a page and an interactive area embedded in it, such as a map or a 3D canvas. A one-finger swipe scrolls the page as usual, and only gestures with two fingers pan, zoom or rotate the embedded view. The name comes from the Google Maps JavaScript API, whose gestureHandling option accepts "cooperative" alongside "greedy", where every gesture moves the map, and "none". On desktop the same mode zooms the map only when the scroll wheel is used with a modifier key held down.
+
+The problem it solves is scroll trapping. A canvas that fills most of a phone screen and claims every touch leaves the reader stuck: each swipe meant to reach the content below moves the scene instead. The opposite failure also happens, where the page keeps every vertical drag and the canvas can only be moved sideways. Cooperative handling keeps the page's own scrolling and gives the canvas a deliberate gesture of its own. In a browser it is built with the CSS touch-action property and pointer events, which decide which gestures the browser handles and which reach the page's code. The two-finger pinch pairs naturally with [[semantic-zoom|semantic zoom]], since the same gesture that zooms also reveals detail.
+
+It matters for any page that embeds a large interactive view. Without it, phone users either cannot leave the canvas or cannot use it, and both feel like a broken page.
+
+## Intuition
+
+Walking down a market aisle past the stalls. Brushing past keeps you moving along the aisle; you only handle the goods when you stop and use both hands.
+
+## Heard in the wild
+
+— A: People on phones say they can't get past the graph to the definitions.
+— B: The canvas swallows every touch, so each swipe orbits the camera.
+— A: Go cooperative, then? One finger scrolls, two fingers orbit and pinch?
+— B: Yes, and show a short hint the first time someone drags it with one finger.
+
+## Check
+
+On a phone-sized viewport with touch emulation, a one-finger vertical swipe over the canvas must change the page's scroll position. A two-finger pinch over the canvas must change the camera zoom and leave the scroll position unchanged.

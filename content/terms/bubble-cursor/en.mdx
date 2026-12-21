@@ -1,0 +1,29 @@
+---
+short: A pointer that selects whichever target is nearest, so each target's hit area grows to fill the empty space around it.
+replaces: ["hard to tap the right node", "tapping picks the wrong item", "the nodes are too small to hit", "the node in front always wins"]
+---
+
+The bubble cursor is a selection technique that picks the target closest to the pointer instead of only the one exactly under it. Grossman and Balakrishnan introduced it at CHI 2005 for mouse pointing: a circle around the cursor grows or shrinks so that it always contains exactly one target, the nearest one. In effect each target owns every point that is closer to it than to any other target, a region called its Voronoi cell, so a small dot surrounded by empty space becomes much easier to hit.
+
+The time it takes to point at something depends on its distance and its width, a relationship known as Fitts's law. The bubble cursor raises the effective width without moving or enlarging anything on screen. In the authors' experiments it was faster than a normal point cursor and than an earlier technique called object pointing, and its times followed Fitts's law once each target's width was taken from its cell. On touch screens the same rule picks the node nearest the finger, usually with a maximum capture radius so that a tap on empty space selects nothing. It complements [[touch-target-size|touch target size]], which sets a minimum hit area for each control.
+
+It matters in dense scenes such as 3D graphs, where picking along a ray from the camera often returns the node nearest the viewer rather than the one the user aimed at. Measuring distance on the screen, not in depth, selects the node the user sees under their finger.
+
+## Intuition
+
+Calling for a waiter in a quiet café. You don't need to point at anyone exactly: whoever is closest comes over, and if nobody is within earshot, nobody comes.
+
+## Heard in the wild
+
+— A: Taps on the graph keep opening the node behind the one I touched.
+— B: The raycast returns the first hit along the depth. Switch to a bubble cursor in screen space.
+— A: Then a tap in empty space opens something on the far side.
+— B: Cap the radius at 22 pixels. Beyond that, select nothing.
+
+## Check
+
+Write a unit test with two overlapping nodes at different depths: a tap must select the node whose centre on screen is closest to the touch point. A tap farther than the capture radius from every node must select nothing.
+
+## Avoid
+
+"A bubble cursor is a big fixed hit circle" is wrong. A fixed area cursor can cover several targets at once, while the bubble cursor resizes so that it always holds exactly one.
