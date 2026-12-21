@@ -1,0 +1,27 @@
+---
+short: States forecast accuracy against a reference forecast, as one minus the ratio of their errors, so "best" becomes a number.
+replaces:
+  - how much better are we than the baseline
+  - one number for how good the forecast is
+---
+
+A skill score states how much better a forecast is than a reference forecast, as one minus the ratio of the forecast's error to the reference's error. A score of zero means no better than the reference, one means a perfect forecast, and a negative score means worse. With squared error as the measure, Murphy described the standard form in 1988 and showed how it relates to the correlation between forecasts and outcomes.
+
+The reference carries the meaning. Meteorology uses climatology, the long-run average for the date, or persistence, the latest value repeated. Other fields pick a baseline that is cheap and hard to dismiss: yesterday's value, the same hour last week, or the forecast that an incumbent already publishes. The same system scores high against a weak reference and close to zero against a strong one, so a score means nothing until its reference is named.
+
+It matters because "best" is otherwise a claim without a number. Raw error depends on how hard the period was and cannot be compared across datasets. A skill score divides that difficulty out, so systems tested on different periods or places can be compared, and a gain looks as small as it really is. A small positive score over a strong reference, after many experiments, tells a different story from a large one over a naive baseline. Like any score computed on a finite period, it needs an interval around it.
+
+## Intuition
+
+Saying a runner is three percent faster than last year's champion, instead of quoting a time. The percentage travels across courses, but it means something only once you know who the champion was.
+
+## Heard in the wild
+
+— A: We have the best system ever built.
+— B: Skill score against what? Against yesterday's value it's 0.6.
+— A: Against the operator's own forecast it's 0.02.
+— B: Report that one.
+
+## Check
+
+Report the score with its reference named, over a stated period of live forecasts. Add an interval, and repeat it for each reference that anyone could reasonably call the one to beat.

@@ -1,4 +1,7 @@
 name: Partial pooling
 section: statistics-inference
-papers: [multilevel-hierarchical-modeling-what-it-can-and-cannot-do]
+papers: [multilevel-hierarchical-modeling-what-it-can-and-cannot-do, data-analysis-using-steins-estimator-and-its-generalizations]
+sources:
+  - title: "Stein's Paradox in Statistics (Efron and Morris, Scientific American, 1977)"
+    url: https://doi.org/10.1038/scientificamerican0577-119
 formula: '\hat{\mu}_j = \lambda_j \, \bar{y}_j + (1 - \lambda_j) \, \bar{y}'

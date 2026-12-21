@@ -1,0 +1,28 @@
+---
+short: Construye intervalos de predicción cuyo nivel de fallo se ajusta tras cada resultado, para que la cobertura aguante si los datos cambian.
+replaces:
+  - lo post lo que sea que venga después del post quantum
+  - los intervalos dejaron de acertar tras el cambio
+  - que las bandas de incertidumbre sigan siendo fiables cuando los datos derivan
+---
+
+La adaptive conformal inference (intervalos que corrigen su nivel tras cada resultado) construye intervalos de predicción alrededor de una previsión y mantiene su cobertura fiable mientras los datos cambian. Un intervalo conforme se dimensiona con los errores recientes de previsión para que contenga el resultado una proporción elegida de las veces, por ejemplo el 90 por ciento. Esa promesa supone que el futuro se parece al pasado. Cuando los datos cambian, los intervalos fallan más o menos veces de las prometidas.
+
+Gibbs y Candès propusieron en 2021 una solución online sencilla. Tras cada resultado, el método comprueba si el intervalo lo cubrió y ajusta un poco el nivel de fallo que usará en el siguiente. Si el último intervalo falló, el nivel baja y el siguiente intervalo es más ancho; si cubrió, el nivel sube y el siguiente es más estrecho. Un tamaño de paso fija lo rápido que reacciona. La garantía es sobre el promedio a largo plazo: la proporción de fallos converge al objetivo haga lo que haga la distribución, sin suponer que se mantiene estable.
+
+Importa al prever con deriva, donde un intervalo ajustado con datos viejos se queda obsoleto. La garantía es sobre la tasa a largo plazo, no sobre cada periodo ni cada situación, como el pico de la tarde, así que conviene comprobar la cobertura por subperiodos. Además, los intervalos pueden ensancharse mucho tras un cambio, que es el precio de seguir siendo válidos. Es el equivalente online de la [[state-space-adaptive-regression|state-space adaptive regression]], que sigue la deriva en la previsión puntual y no en los intervalos.
+
+## Intuition
+
+Regular un termostato a ojo. Tras cada día frío lo subes un punto, tras cada día templado lo bajas un punto. No necesitas una teoría del tiempo, y el promedio a largo plazo se queda cerca de lo que quieres aunque cambie la estación.
+
+## Heard in the wild
+
+— A: Nuestros intervalos del 90 por ciento cubrieron el 84 el mes pasado.
+— B: Los ajustamos antes del cambio de demanda. Ponlos en modo adaptativo y que el nivel se corrija solo.
+— A: En enero se ensancharon un montón.
+— B: Es lo que cuesta el cambio. Mira la cobertura mes a mes.
+
+## Check
+
+Mide la cobertura empírica en cada subperiodo, incluidas las semanas posteriores a un cambio conocido. Debe quedar dentro de una tolerancia declarada respecto al objetivo en todos ellos, no solo de media.

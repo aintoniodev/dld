@@ -1,0 +1,32 @@
+---
+short: Puntúa una distribución predictiva completa frente a lo que ocurrió; si la previsión es un solo número, equivale al error absoluto.
+replaces:
+  - por qué no tenemos el puto mejor sistema de predicción de demanda de la historia
+  - la incertidumbre de la previsión está bien ajustada o no
+  - un número para toda la distribución de la previsión
+---
+
+El continuous ranked probability score, o CRPS (puntuación para una distribución completa de resultados), califica una previsión que da toda una distribución de resultados posibles en vez de un solo número. Para cada resultado toma la distribución acumulada de la previsión, que da la probabilidad de quedar por debajo de cada valor, y la compara con una función escalón que salta de cero a uno en el valor que de verdad ocurrió. La puntuación es la diferencia al cuadrado entre las dos curvas, integrada, y cuanto más baja mejor. Está en las mismas unidades que la magnitud prevista.
+
+Dos propiedades explican su uso. Es strictly proper (estrictamente propia): quien prevé minimiza la puntuación esperada solo si da la distribución en la que de verdad cree, así que no se puede manipular con cautelas. Y cuando la previsión es un solo número, su distribución es ya un escalón y la puntuación pasa a ser el error absoluto, de modo que las previsiones puntuales y las probabilísticas se comparan en una sola escala. Gneiting y Raftery expusieron en 2007 la teoría de las reglas de puntuación propias.
+
+Importa cuando la incertidumbre de una previsión cuenta tanto como su centro. Dos sistemas con el mismo error puntual pueden diferir mucho en lo bien que su dispersión se ajusta a la realidad, y solo una puntuación de distribución lo ve. Junto al error puntual, enseña si la mejora de la previsión puntual vino con una incertidumbre honesta o a costa de ella.
+
+## Intuition
+
+Calificar a una meteoróloga que da probabilidades para cada cantidad de lluvia posible. Seguridad y acierto dan la mejor nota, seguridad y fallo la peor, y un reparto sensato de probabilidades queda en medio.
+
+## Heard in the wild
+
+— A: El modelo nuevo bajó el error puntual un dos por ciento.
+— B: ¿Y el CRPS?
+— A: Peor. Los intervalos se han quedado demasiado estrechos.
+— B: Pues mejoró el centro pero no la incertidumbre. No es una victoria clara.
+
+## Check
+
+Da el CRPS junto a la métrica de error puntual para las mismas previsiones y el mismo periodo. Si una mejora y la otra empeora, explica por qué antes de decir que el modelo nuevo es mejor.
+
+## Avoid
+
+Leer el CRPS como una medida de la anchura o la cobertura de los intervalos. Mezcla en un solo número la nitidez y la calibración, así que comprueba la calibración aparte.

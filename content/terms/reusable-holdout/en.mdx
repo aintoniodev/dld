@@ -1,0 +1,27 @@
+---
+short: Answers validation queries on a holdout through a threshold and noise, so one holdout can check many adaptive analyses.
+replaces:
+  - we keep reusing the same validation set
+  - how many times can we peek at the holdout
+---
+
+A reusable holdout is a way to check many analyses against one holdout set without wearing it out. Normally each look at a holdout leaks a little about it, and choosing the next idea by those looks slowly fits the holdout itself. This is adaptive overfitting, and it makes validation scores too good. The reusable holdout of Dwork and colleagues, called Thresholdout, stands between the analyst and the data and answers queries only through a threshold and noise.
+
+For each query, a statistic is computed on the training set and on the holdout. If the two agree to within the threshold, the mechanism returns the training value and reveals nothing new about the holdout. If they disagree, which signals overfitting, it returns the holdout value with random noise added, and the answer uses up part of a limited budget. When the budget is spent, the holdout is retired. The noise and the budget come from the theory of differential privacy, which bounds how much any answer can reveal about the holdout, so a large number of adaptively chosen queries stay valid.
+
+It is kin to the [[ladder-mechanism|ladder mechanism]], which also rations what a holdout reveals by reporting a score only when it moves by a meaningful amount. The price is noise in what is reported and a finite number of informative queries, so the final result still deserves one confirmation on data that no query touched.
+
+## Intuition
+
+A safe-deposit box watched by a clerk who only says "close enough", or gives a blurred reading. You can come back many times, but each visit tells you very little and the clerk keeps count.
+
+## Heard in the wild
+
+— A: We ran two hundred ideas past the same validation year.
+— B: Behind a reusable holdout, or raw?
+— A: Raw.
+— B: Then part of that gain is fitted. Put the holdout behind a threshold and a budget.
+
+## Check
+
+Log every holdout query with its threshold, noise scale and remaining budget. Analysts must see only the mechanism's answer, a pass or fail wherever the analysis allows it, and never the raw holdout score.

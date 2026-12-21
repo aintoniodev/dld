@@ -1,0 +1,31 @@
+---
+short: Detects and removes breaks in a record caused by changed instruments or definitions, so the whole series follows one definition.
+replaces:
+  - the series changed definition partway through
+  - the old data does not mean the same thing as the new
+---
+
+Homogenization, in the climatology sense, is detecting and removing breaks in a long record that come from changes in how it was measured instead of changes in what was measured. A station moves, an instrument is replaced or the observation hour shifts, and the series steps up or down with no change in the weather. A homogenized series follows one definition from start to end.
+
+The usual method is relative. A candidate series is compared with neighbouring series that share the same signal, so real change cancels out and a break shows as a step in the difference. Alexandersson's standard normal homogeneity test of 1986 scans that difference for the most likely step. Once a break is accepted, the older segment is adjusted to join the newer one. Venema and colleagues benchmarked many such algorithms in 2012 on synthetic data with known, inserted breaks, the only way to know how well each one finds them.
+
+It applies to any long record whose definition changes: a metering change, a redefinition of what a total includes, a new data source. Without it, a model trained on the whole record learns the step as if it were behaviour and extrapolates it. Online detectors such as [[bayesian-online-changepoint-detection|Bayesian online changepoint detection]] flag breaks as they happen; homogenization works afterwards, on the full record. Adjusting takes judgement, because a wrong adjustment adds a break of its own.
+
+## Intuition
+
+Joining a film shot on two cameras with different colour. You grade the older reels until the whole film looks as if one camera had shot it.
+
+## Heard in the wild
+
+— A: The total drops a few percent from one month on, and the weather doesn't explain it.
+— B: The definition changed that month. Homogenize before you train.
+— A: Raise the older years, then?
+— B: Estimate the step against reference series, then test for it again afterwards.
+
+## Check
+
+After adjustment, run a break test at the known change date. It must find no step in the residuals.
+
+## Avoid
+
+Taking the word in another field's sense. In materials work it means making a material uniform, and in mathematics it replaces a rapidly varying medium by an effective average one. Here it means removing breaks that are not real change.

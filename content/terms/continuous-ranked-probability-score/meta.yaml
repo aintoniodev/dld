@@ -1,0 +1,4 @@
+name: Continuous ranked probability score
+section: evaluation
+papers: [strictly-proper-scoring-rules-prediction-and-estimation]
+formula: '\mathrm{CRPS}(F, y) = \int_{-\infty}^{\infty} \left( F(x) - \mathbf{1}\{x \ge y\} \right)^{2} dx'

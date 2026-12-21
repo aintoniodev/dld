@@ -1,0 +1,27 @@
+---
+short: Keeps, after each new observation, a posterior over how long ago the process behind a series last changed abruptly.
+replaces:
+  - tell when the series changed without waiting for it to fail
+  - separate a real break from noise as it happens
+---
+
+Bayesian online changepoint detection tracks, as each observation of a series arrives, how long ago the process behind it last changed. The quantity it maintains is the run length, the number of steps since the last abrupt change. After every observation it updates a probability for each possible run length, a posterior, so at any moment it says how likely it is that a change has just happened.
+
+Adams and MacKay published the algorithm in 2007. It needs two ingredients: a predictive model for the data within a stretch with no change, usually simple enough to update in closed form, and a hazard function, the prior chance of a change at each step. Each new value reweights every run length by how well its model predicted the value. The probability then either grows by one step or drops back to zero, in proportion to the hazard. The cost per step grows with the number of run lengths kept, so implementations prune the unlikely ones.
+
+It matters for series with abrupt breaks, such as a change in how a quantity is measured or a policy change. A gradual-drift tracker like [[state-space-adaptive-regression|state-space adaptive regression]] adapts too slowly to a step, and a fixed history window, as in [[forecast-combination-across-estimation-windows|forecast combination across estimation windows]], may straddle the break. The output is a probability, not a verdict, so a threshold on it trades detection delay against false alarms.
+
+## Intuition
+
+A doctor reading a patient's chart one visit at a time, tracking not just today's reading but how many visits ago the pattern changed, with the odds attached.
+
+## Heard in the wild
+
+— A: Did the demand level step when the metering changed?
+— B: Replay history through the detector. Most of the probability sits on run length zero at that date.
+— A: How many false alarms?
+— B: Two a year at that threshold. Tune the hazard.
+
+## Check
+
+Replay history through the detector and report the detection delay on known breaks and the false alarms per year. Fix the threshold before looking at the result.

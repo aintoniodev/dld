@@ -3,6 +3,7 @@ short: Separa el error cuadrático de un ensemble (conjunto de modelos promediad
 replaces:
   - meter este modelo en la mezcla ayuda de verdad
   - todos los modelos fallan en lo mismo
+  - que no tenga sentido
 ---
 
 La ambiguity decomposition (reparto del error de un ensemble en dos partes) escribe el error cuadrático de un ensemble que promedia a sus miembros como dos términos. El primero es la media ponderada de los errores cuadráticos de cada miembro. El segundo, la ambiguity (cuánto discrepan los miembros), es la media ponderada de lo lejos que queda la predicción de cada miembro de la del ensemble, al cuadrado. El error del ensemble es el primero menos el segundo. Como la ambiguity nunca es negativa, la predicción promediada nunca es peor que la media de los miembros, y la mejora justo en lo que discrepan.

@@ -1,0 +1,31 @@
+---
+short: Fits one model across many time series at once instead of one per series, so rare situations have many more examples.
+replaces:
+  - one model for everything instead of one per series
+  - learn the rare situations from other series
+---
+
+A global forecasting model is one model, with one set of parameters, fitted on many time series at once. A local model is fitted on a single series alone. To forecast any one series, a global model takes that series' recent past and any extra inputs, and the same function serves every series.
+
+Montero-Manso and Hyndman showed in 2021 that globality is more than a convenience. A global model that is complex enough can reproduce what a separate model per series would do, so it can match or beat local models even when the series are unrelated. The reason is data. A rare situation in one series, such as a holiday or a spell of extreme weather, is rare in every series, but across many series there are many more examples of it to learn from.
+
+It sits at one end of the range that [[partial-pooling|partial pooling]] covers. A global model pools completely, a local model not at all, and in between the series share some parameters and keep others. It helps most when a single series is short, shifts over time, or has too few cases of the regimes that matter. The price is that one function must serve every series, so a series with different dynamics may need its own parameters or an input that says which series it is.
+
+## Intuition
+
+A doctor who has seen thousands of patients of every kind, against one who knows only a single family. For a rare illness, the first doctor has met enough cases to recognise it.
+
+## Heard in the wild
+
+— A: Our per-series models never see enough bank holidays to fit them.
+— B: Pool all the series into one global model and score the holidays separately.
+— A: Won't unrelated series confuse it?
+— B: They didn't hurt in the study. Try it and see.
+
+## Check
+
+Score the global model against the per-series model on the target series, and separately on its rare regimes (holidays, extreme weather). Report both scores in the metric's units.
+
+## Avoid
+
+Calling any model with many inputs "global". Global means one model shared across many series, not a model with many features.

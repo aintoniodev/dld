@@ -1,0 +1,28 @@
+---
+short: Responde a las consultas sobre un conjunto reservado con un umbral y ruido, para que valide muchos análisis adaptativos sin gastarse.
+replaces:
+  - que no tenga sentido
+  - seguimos usando el mismo conjunto de validación
+  - cuántas veces podemos mirar el conjunto reservado
+---
+
+Un reusable holdout (conjunto reservado que aguanta muchas consultas) es una forma de contrastar muchos análisis con un solo conjunto reservado sin gastarlo. Normalmente cada vistazo a un holdout filtra un poco de información sobre él, y elegir la siguiente idea según esos vistazos acaba ajustando el propio holdout. Es el adaptive overfitting (sobreajuste por elegir mirando el mismo conjunto de prueba), y hace que las puntuaciones de validación salgan demasiado buenas. El reusable holdout de Dwork y sus coautores, llamado Thresholdout, se interpone entre el analista y los datos y responde a las consultas solo a través de un umbral y ruido.
+
+En cada consulta se calcula un estadístico con el conjunto de entrenamiento y con el holdout. Si coinciden dentro del umbral, el mecanismo devuelve el valor del entrenamiento y no revela nada nuevo del holdout. Si discrepan, lo que indica sobreajuste, devuelve el valor del holdout con ruido aleatorio añadido, y esa respuesta gasta parte de un presupuesto limitado. Cuando el presupuesto se agota, el holdout se retira. El ruido y el presupuesto vienen de la teoría de la differential privacy (privacidad diferencial: acota lo que cualquier respuesta puede revelar de los datos), de modo que un gran número de consultas elegidas de forma adaptativa siguen siendo válidas.
+
+Es pariente del [[ladder-mechanism|ladder mechanism]], que también raciona lo que revela un holdout al publicar una puntuación solo cuando cambia en una cantidad con sentido. El precio es el ruido en lo que se publica y un número finito de consultas informativas, así que el resultado final sigue pidiendo una confirmación con datos que ninguna consulta haya tocado.
+
+## Intuition
+
+Una caja de seguridad vigilada por un empleado que solo dice «casi» o da una lectura borrosa. Puedes volver muchas veces, pero cada visita te cuenta muy poco y el empleado lleva la cuenta.
+
+## Heard in the wild
+
+— A: Hemos pasado doscientas ideas por el mismo año de validación.
+— B: ¿Detrás de un reusable holdout o a pelo?
+— A: A pelo.
+— B: Entonces parte de esa mejora es ajuste. Pon el holdout detrás de un umbral y un presupuesto.
+
+## Check
+
+Registra cada consulta al holdout con su umbral, la escala del ruido y el presupuesto restante. Los analistas deben ver solo la respuesta del mecanismo, un sí o un no cuando el análisis lo permita, y nunca la puntuación en bruto del holdout.

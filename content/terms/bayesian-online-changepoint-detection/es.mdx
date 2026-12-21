@@ -1,0 +1,28 @@
+---
+short: Mantiene, tras cada observación, una distribución sobre cuánto hace que cambió bruscamente el proceso que genera una serie.
+replaces:
+  - lo post lo que sea que venga después del post quantum
+  - saber cuándo ha cambiado la serie sin esperar a que falle
+  - distinguir una ruptura real del ruido según ocurre
+---
+
+La Bayesian online changepoint detection (detección bayesiana de cambios, observación a observación) sigue, a medida que llega cada valor de una serie, cuánto hace que cambió el proceso que la genera. La cantidad que mantiene es el run length (pasos desde el último cambio brusco). Tras cada observación actualiza una probabilidad para cada run length posible, una distribución a posteriori, de modo que en cualquier momento dice lo probable que es que acabe de ocurrir un cambio.
+
+Adams y MacKay publicaron el algoritmo en 2007. Necesita dos ingredientes: un modelo predictivo para los datos dentro de un tramo sin cambios, normalmente lo bastante simple para actualizarlo en forma cerrada, y una hazard function (probabilidad previa de que haya un cambio en cada paso). Cada valor nuevo reajusta cada run length según lo bien que su modelo lo predijo. Después la probabilidad crece un paso o vuelve a cero, en proporción al hazard. El coste por paso crece con el número de run lengths que se guardan, así que las implementaciones descartan los poco probables.
+
+Importa en series con rupturas bruscas, como un cambio en cómo se mide una magnitud o un cambio de normativa. Un seguidor de deriva gradual como la [[state-space-adaptive-regression|state-space adaptive regression]] se adapta demasiado despacio a un escalón, y una ventana fija de historia, como en la [[forecast-combination-across-estimation-windows|forecast combination across estimation windows]], puede quedar a caballo de la ruptura. La salida es una probabilidad, no un veredicto, así que el umbral que se le ponga cambia retraso de detección por falsas alarmas.
+
+## Intuition
+
+Una médica que lee la historia clínica visita a visita y apunta no solo la lectura de hoy sino cuántas visitas hace que cambió el patrón, con sus probabilidades.
+
+## Heard in the wild
+
+— A: ¿Escaló el nivel de demanda cuando cambió la medición?
+— B: Pasa el histórico por el detector. Casi toda la probabilidad cae en run length cero ese día.
+— A: ¿Y cuántas falsas alarmas?
+— B: Dos al año con ese umbral. Ajusta el hazard.
+
+## Check
+
+Pasa el histórico por el detector y da el retraso de detección en las rupturas conocidas y las falsas alarmas por año. Fija el umbral antes de mirar el resultado.

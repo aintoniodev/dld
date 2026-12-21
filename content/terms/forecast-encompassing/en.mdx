@@ -1,0 +1,31 @@
+---
+short: "Says one forecast contains all the information of a rival: the rival gets zero weight in the best combination of the two."
+replaces:
+  - is the other forecast adding anything
+  - does our model already hold what they know
+---
+
+Forecast encompassing is a test of whether one forecast makes a rival redundant. Forecast A encompasses forecast B when, in the best weighted combination of the two, B receives zero weight. Then B holds no information that A lacks, and averaging them cannot help. If B keeps a positive weight, B knows something A does not, even when A has the lower error overall.
+
+Chong and Hendry framed the idea in 1986, and Harvey, Leybourne and Newbold gave tests for it in 1998. The tests work from the forecast errors alone and include a correction for small samples. In practice one estimates the rival's weight and asks whether it differs from zero. Repeated on subgroups, such as each hour, day type or season, it shows where the rival knows something. A weight that is significant in some cells and not in others says the rival's edge is local, which is a more useful finding than one overall verdict.
+
+It is stricter than comparing error scores. A rival with a higher error can still fail to be encompassed, and is then worth combining, which is the case a [[forecast-combination|forecast combination]] exploits. A lower error than the benchmark does not show that a model encompasses it. The [[superior-predictive-ability-test|superior predictive ability test]] asks whether a model beats a benchmark; encompassing asks whether the benchmark still adds anything.
+
+## Intuition
+
+Two pundits predicting football results. If, after reading the first, the second never tells you anything new, the first covers the second. If the second knows one league better, he is still worth hearing for that league.
+
+## Heard in the wild
+
+— A: Our model beats the operator's forecast on error every month.
+— B: Does it encompass it? Fit the rival's weight by hour.
+— A: The weight is significant at the evening peak.
+— B: Then they know something there. Find out what.
+
+## Check
+
+Fit the combination weight of the rival forecast, overall and by subgroup (hour, day type, season), with its test. Cells with a significant weight show where the rival knows something; report them.
+
+## Avoid
+
+Concluding "we encompass them" from a lower average error. A lower error does not make the rival's weight zero, so test the weight itself.

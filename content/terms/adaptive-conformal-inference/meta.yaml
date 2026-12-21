@@ -1,0 +1,3 @@
+name: Adaptive conformal inference
+section: statistics-inference
+papers: [adaptive-conformal-inference-under-distribution-shift]
