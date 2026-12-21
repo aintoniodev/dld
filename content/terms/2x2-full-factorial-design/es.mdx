@@ -1,0 +1,31 @@
+---
+short: Cruza dos factores con dos niveles cada uno y ejecuta las cuatro combinaciones para medir cada efecto y su interacción con los mismos datos.
+replaces:
+  - tal cual viene
+  - Combinando ambas técnicas
+  - probar cada técnica por separado y las dos juntas
+---
+
+Un 2x2 full factorial design (experimento que prueba todas las combinaciones de dos factores) tiene dos factores, cada uno con dos niveles, y ejecuta las cuatro combinaciones. Con dos intervenciones A y B, las celdas son: ninguna, solo A, solo B y las dos. Cada tarea se mide en las cuatro celdas, y el análisis saca tres cantidades de las mismas ejecuciones: el main effect (cambio medio que produce un factor) de A, es decir, su cambio medio en los dos niveles de B; el de B; y el [[interaction-effect|interaction effect]] entre A y B.
+
+Se decide al principio del plan experimental, antes de elegir el análisis. Suele combinarse con un [[randomized-complete-block-design|randomized complete block design]], para que cada tarea pase por todas las celdas, y los efectos se estiman a menudo en escala logarítmica, donde una reducción porcentual se convierte en una diferencia. El manual de Montgomery sobre diseño de experimentos lo presenta como el miembro más pequeño de la familia factorial de dos niveles.
+
+Importa porque probar un cambio cada vez no muestra cómo se combinan los cambios. Dos técnicas que recortan el coste un tercio cada una pueden solaparse y ahorrar poco juntas, o reforzarse. Solo la celda combinada, ejecutada junto a las individuales, lo aclara.
+
+## Intuition
+
+Probar un guiso sin sal, solo con sal, solo con limón y con las dos cosas. Solo el cuarto plato dice si la sal y el limón juntos suman más, o menos, que cada uno por su cuenta.
+
+## Heard in the wild
+
+— A: Hemos medido cada técnica por separado. ¿Sumamos los ahorros y listo?
+— B: Sin la celda con las dos activadas, no. Igual comprimen los mismos tokens dos veces.
+— A: Vale, pues cuatro condiciones por tarea.
+
+## Check
+
+Ejecuta cada tarea en las cuatro celdas. Informa del main effect de cada factor y de la interacción entre ambos en escala logarítmica, cada uno con su intervalo; cualquier afirmación sobre la combinación debe apoyarse en la interacción, no en sumar los efectos por separado.
+
+## Avoid
+
+Llamar «factorial» a un estudio con solo la línea base, A sola y A más B. Sin la celda de B sola, la interacción no se puede separar del efecto propio de B.

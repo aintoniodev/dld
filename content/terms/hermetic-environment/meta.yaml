@@ -1,0 +1,5 @@
+name: Hermetic environment
+section: evaluation
+sources:
+  - title: Hermeticity (Bazel documentation)
+    url: https://bazel.build/basics/hermeticity

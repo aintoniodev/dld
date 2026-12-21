@@ -1,0 +1,26 @@
+---
+short: Cuánto se aparta el efecto de aplicar dos cambios a la vez de lo que predicen sus efectos por separado.
+replaces:
+  - Combinando ambas técnicas
+  - ¿se suman o se pisan?
+  - juntas no ahorran lo que prometían por separado
+---
+
+Un interaction effect (parte del efecto conjunto que no explican los efectos por separado) es la parte de un resultado combinado que los efectos separados de sus factores no explican. En un [[2x2-full-factorial-design|2x2 full factorial design]] con factores A y B, es el efecto de A cuando B está activado menos el efecto de A cuando B está desactivado. Si la diferencia es cero, los factores son aditivos; si es positiva, se refuerzan, y si es negativa, se solapan o se estorban.
+
+La escala decide qué cuenta como aditivo. Sobre recuentos brutos de tokens (unidades de texto que procesa el modelo), dos técnicas que ahorran un 30 % cada una parecen subaditivas aunque actúen de forma independiente, porque los ahorros se multiplican. En escala logarítmica, los efectos porcentuales independientes se suman, así que una interacción en esa escala indica un solapamiento o una sinergia de verdad. El manual de Montgomery la estima a partir de las medias de las cuatro celdas, con su propio intervalo de confianza, junto a los main effects (cambios medios que produce cada factor).
+
+Importa porque muchas afirmaciones sobre combinar métodos son afirmaciones sobre interacción: que la combinación supera a cada parte, o que dos trucos son redundantes. Sin una estimación y un intervalo, «combinan bien» es una impresión. Una interacción grande avisa además de que un main effect, promediado sobre el otro factor, esconde dos historias distintas.
+
+## Intuition
+
+Dos amigos graciosos en una cena. Juntos pueden picarse y doblar las risas, o pisarse los chistes y hacer reír menos que cada uno por su lado.
+
+## Heard in the wild
+
+— A: El paper dice que los dos trucos se suman. ¿Dónde está la prueba?
+— B: Solo en la fila combinada. Sin las filas sueltas no sabes si suman o si uno hace todo el trabajo.
+
+## Check
+
+Estima la interacción a partir de las medias de las cuatro celdas en escala logarítmica e infórmala con un intervalo de confianza. Llama superaditiva o subaditiva a la combinación solo si el intervalo excluye el cero; si no, infórmala como compatible con efectos aditivos.

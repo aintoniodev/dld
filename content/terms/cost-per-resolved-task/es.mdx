@@ -1,0 +1,26 @@
+---
+short: Gasto total dividido entre el número de tareas resueltas de verdad, para que un método no parezca más barato a base de fallar más.
+replaces:
+  - Ahorrar tokens rompiendo la tarea no cuenta como ganar
+  - una gráfica lista para adjuntar al tweet
+  - más barato, pero ¿sigue funcionando?
+---
+
+El cost per resolved task (coste dividido entre las tareas que se resolvieron) divide el coste total de un conjunto de ejecuciones, en dinero o en tokens (unidades de texto que procesa el modelo), entre el número de tareas que esas ejecuciones resolvieron de verdad. Una tarea cuenta como resuelta solo si lo dice un juez objetivo, como un [[fail-to-pass-pass-to-pass-oracle|FAIL_TO_PASS / PASS_TO_PASS oracle]]. Una condición que gasta menos por ejecución pero resuelve menos tareas puede acabar costando más por tarea resuelta.
+
+Kapoor y sus colegas defendieron este enfoque en «AI Agents That Matter» en 2024. Mostraron que las clasificaciones que ordenan agentes solo por acierto ocultaban grandes diferencias de coste, y que líneas base sencillas igualaban a menudo a agentes complejos por una fracción del precio. Propusieron dibujar cada método como un punto con el coste en un eje y el acierto en el otro, y quedarse con la Pareto frontier (los métodos que ningún otro supera en los dos ejes a la vez). Se coloca junto a un [[non-inferiority-margin|non-inferiority margin]], que limita cuánto acierto puede perder un método más barato.
+
+Importa porque una métrica de coste por sí sola premia rendirse pronto. Un agente que para tras dos turnos gasta muy pocos tokens y no resuelve nada. Dividir entre tareas resueltas, y leer la frontera, mantiene el ahorro y el éxito en la misma imagen.
+
+## Intuition
+
+Comparar dos fontaneros por lo que cuesta cada avería que de verdad dejó de gotear. El barato que necesita tres visitas por fuga no es barato.
+
+## Heard in the wild
+
+— A: La condición C gasta un 30 % menos de tokens por ejecución. ¿La sacamos?
+— B: También resuelve ocho tareas menos. Por tarea resuelta sale más cara, y está fuera de la frontera.
+
+## Check
+
+Divide el coste total de cada condición entre su número de tareas resueltas según el oráculo, y dibuja todas las condiciones en una gráfica de acierto frente a coste con la Pareto frontier. Ninguna condición puede declararse ganadora si no está en esa frontera.

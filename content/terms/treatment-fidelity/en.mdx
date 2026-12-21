@@ -1,0 +1,27 @@
+---
+short: Evidence, recorded for each run, that an intervention was actually delivered and received as designed, not just switched on in a config.
+replaces:
+  - was the technique even active
+  - we enabled it, so it must have run
+  - the closest approximation to the original
+---
+
+Treatment fidelity is the degree to which an intervention was delivered as designed, together with the evidence that shows it. The idea comes from clinical and behavioural research: the NIH Behavior Change Consortium, in a 2004 paper led by Bellg, set out practices for checking that a treatment was designed, delivered, received and enacted as intended, rather than assuming so from the protocol.
+
+In an agent benchmark the protocol is the configuration, and the delivery is what happened in the run. A plugin can be installed but never triggered, a compression step can be skipped on short outputs, and a skill can be loaded but ignored. Fidelity is measured from logs: how many times the intervention fired in each run. Runs where it never fired are flagged and kept in the analysis, following the intention-to-treat principle, because dropping them would make the technique look better than it is. It complements a [[hermetic-environment|hermetic environment]], which shows what was loaded, and [[faithful-reproduction|faithful reproduction]], which checks that a technique matches its source.
+
+It matters because a null result with zero activations says nothing about the technique, and a positive result might come from something else that changed.
+
+## Intuition
+
+A doctor prescribing pills and counting the empty blister packs at the next visit. Whether the patient improved means little until you know the pills were taken.
+
+## Heard in the wild
+
+— A: Technique B saved nothing on a third of the tasks.
+— B: Check the activation count. On those runs it never fired.
+— A: So we flag them as zero-activation runs and keep them in.
+
+## Check
+
+Count the intervention's activations in every run from the logs. Flag runs with zero activations and keep them in the main analysis, reporting the share of flagged runs per condition; no run may be dropped for failing to activate.

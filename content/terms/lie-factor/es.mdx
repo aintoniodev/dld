@@ -1,0 +1,26 @@
+---
+short: El tamaño de un efecto tal como se dibuja en una gráfica dividido entre su tamaño en los datos; en una gráfica honesta ronda el uno.
+replaces:
+  - una gráfica lista para adjuntar al tweet
+  - la gráfica exagera la diferencia
+  - el eje no empieza en cero
+---
+
+El lie factor (cociente entre el efecto dibujado y el efecto real) compara lo grande que parece un efecto en una gráfica con lo grande que es en las cifras. Tufte lo definió en 1983 como el tamaño del efecto mostrado en la gráfica dividido entre el tamaño del efecto en los datos. Un valor de uno significa que el dibujo es proporcionado; por encima de uno exagera, y por debajo se queda corto. Tufte propuso que los valores fuera de un intervalo aproximado de 0,95 a 1,05 indican una distorsión importante.
+
+Las causas habituales de un lie factor alto son un eje de valores que no empieza en cero en un diagrama de barras, áreas o volúmenes escalados por la longitud del lado, de modo que el doble parece el cuádruple, y ejes estirados o recortados para que una pendiente parezca más empinada. Quitar las barras de error esconde un problema parecido: una diferencia que parece grande puede ser menor que el ruido, cosa que mostraría un [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]].
+
+Importa sobre todo en gráficas pensadas para circular solas, como una figura publicada en redes sociales, donde el lector no ve ninguna tabla ni ninguna advertencia. Un resultado como el [[cost-per-resolved-task|cost per resolved task]] dibujado con el eje recortado puede hacer que un ahorro del 5 % parezca una reducción a la mitad.
+
+## Intuition
+
+La foto del pescador que acerca el pez a la cámara. El pez es real, pero la foto vende una captura del doble de tamaño.
+
+## Heard in the wild
+
+— A: La barra de nuestra técnica mide un tercio de la de serie. Queda genial.
+— B: El eje empieza en 80.000. El recorte real es del 12 %. Eso es un lie factor de cinco, más o menos.
+
+## Check
+
+Mide el tamaño dibujado del efecto principal y divídelo entre su tamaño en los datos; el resultado debe quedar entre 0,95 y 1,05. Los diagramas de barras deben empezar en cero y cada valor comparado debe mostrar su intervalo.

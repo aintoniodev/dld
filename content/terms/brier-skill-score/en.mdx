@@ -1,0 +1,27 @@
+---
+short: One minus the ratio of a probability forecast's squared error to a reference's, so zero means no better than the reference.
+replaces:
+  - is it better than just guessing the average
+  - the probabilities look good but are they useful
+  - accuracy is high because it is rarely yes
+---
+
+The Brier skill score measures how much better a probabilistic forecast of a yes-or-no outcome is than a reference forecast. The Brier score is the mean squared difference between the forecast probability and what happened, coded as one or zero, and lower is better. The skill score is one minus the ratio of the forecast's Brier score to the reference's. It is one for a perfect forecast, zero for one no better than the reference, and negative for one worse.
+
+The usual reference is the base rate, the forecast that always gives the overall frequency of the outcome, which meteorologists call climatology. The score then answers a plain question: does the model know more than the average? When the outcome is rare, a raw Brier score looks excellent even for a model that always says no, and only the skill score shows that nothing was learned.
+
+Hamill and Juras showed in 2006 that the reference needs care. If forecasts pool places or groups whose base rates differ, a forecast that only tells which group it is looking at earns positive skill without predicting anything inside a group. Scoring each group on its own avoids this. When the groups are held out, as in [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]], compute each group's reference from the other groups, so the reference never sees the group it is scored on.
+
+## Intuition
+
+A weather forecaster compared with someone who announces "it rains on one day in five" every morning. In a city that is dry most days, if she does not beat that line, her fine detail is decoration.
+
+## Heard in the wild
+
+— A: The Brier score is 0.04. Great, right?
+— B: Only one case in twenty is positive. Always predicting the base rate gets 0.048, so the skill score is only 0.16.
+— A: And it's negative on three held-out groups. Pooled numbers hid that.
+
+## Check
+
+Compute the score separately for each held-out group, with the base rate taken from the other groups as the reference. It should be above zero on at least two thirds of the groups; an average alone can hide groups where the model is worse than the base rate.

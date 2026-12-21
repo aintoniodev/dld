@@ -1,0 +1,30 @@
+---
+short: Judges a code change as solved only if hidden tests that failed before now pass and every test that passed before still passes.
+replaces:
+  - did the agent actually fix it
+  - it says it's done, but is it
+  - objective check that the task was completed
+---
+
+A FAIL_TO_PASS / PASS_TO_PASS oracle decides whether a code change solves a task by running two sets of tests the agent never sees. FAIL_TO_PASS tests fail on the original code and must pass after the change: they show the requested behaviour now exists. PASS_TO_PASS tests pass on the original code and must still pass: they show nothing else broke. A task counts as resolved only when every FAIL_TO_PASS test passes and no PASS_TO_PASS test regresses.
+
+The names come from SWE-bench, the benchmark Jimenez and colleagues built from real issues and pull requests in Python repositories and presented at ICLR 2024. Each task pairs an issue with the tests that the human fix added or changed. The oracle runs in a fixed container, so it works best inside a [[hermetic-environment|hermetic environment]], and its verdict is what [[cost-per-resolved-task|cost per resolved task]] divides by.
+
+It matters because an agent's own claim of success, or a model grading the diff, can be wrong in ways that track the condition under test. A technique that cuts tokens by stopping early would look good to a lenient judge. A script that runs hidden tests gives the same verdict whatever the agent says.
+
+## Intuition
+
+A driving test where the examiner checks both that you can now parallel park and that you still stop at red lights. Learning the new manoeuvre does not count if you forgot the old rules.
+
+## Heard in the wild
+
+— A: The agent says the bug is fixed, and the diff looks right to me.
+— B: The hidden fail-to-pass test still fails, and two pass-to-pass tests broke. Not resolved.
+
+## Check
+
+Run the hidden tests by script after each attempt. Mark a task resolved only if every FAIL_TO_PASS test passes and no PASS_TO_PASS test fails; neither the agent's own report nor any model's judgement may play a part in the verdict.
+
+## Avoid
+
+Counting a task as solved because "the tests pass". If those are tests the agent wrote, or only the old ones, they say nothing about the requested change.

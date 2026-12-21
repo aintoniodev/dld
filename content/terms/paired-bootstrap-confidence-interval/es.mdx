@@ -1,0 +1,26 @@
+---
+short: Intervalo para una diferencia entre condiciones, construido remuestreando tareas con reposición sin separar las ejecuciones de cada tarea.
+replaces:
+  - ¿el ahorro es real o es ruido?
+  - barras de error sin suponer que todo es normal
+  - ¿cuánto nos fiamos de la diferencia?
+---
+
+Un paired bootstrap confidence interval (intervalo que remuestrea unidades sin separar sus condiciones) estima la incertidumbre de una diferencia entre dos condiciones medidas sobre las mismas unidades. El bootstrap (remuestreo con reposición de los datos observados), propuesto por Efron en 1979, construye una distribución muestral sacando conjuntos de datos nuevos del observado, con reposición, y recalculando el estadístico en cada uno. La versión emparejada remuestrea unidades enteras, aquí tareas, de modo que cada tarea sacada se lleva consigo sus resultados en todas las condiciones. El 95 % central de las diferencias recalculadas, o una versión refinada de ese rango, es el intervalo.
+
+Encaja en el análisis de un [[randomized-complete-block-design|randomized complete block design]], donde la tarea es el bloque, y es una forma natural de poner un intervalo a una [[geometric-mean-of-per-task-ratios|geometric mean of per-task ratios]]. No supone que los recuentos de tokens (unidades de texto que procesa el modelo) sigan una distribución normal, y eso importa porque son asimétricos: unas pocas tareas largas se comen casi todo el presupuesto.
+
+Importa porque emparejar quita de la incertidumbre la dispersión entre tareas. Remuestrear cada condición por separado mezclaría tareas fáciles y difíciles entre condiciones y daría un intervalo mucho más ancho y a menudo engañoso. Un ahorro cuyo intervalo emparejado excluye el cero se puede distinguir de la [[seed-variance|seed variance]] y de la mezcla de tareas.
+
+## Intuition
+
+Probar unas gafas nuevas haciendo que cada persona lea con las viejas y con las nuevas, y luego barajar a las personas sin separar nunca sus dos lecturas.
+
+## Heard in the wild
+
+— A: Tu bootstrap remuestrea ejecuciones, no tareas. El intervalo sale demasiado estrecho.
+— B: Cierto, las repeticiones de una tarea no son independientes. Remuestreo tareas y mantengo las condiciones emparejadas.
+
+## Check
+
+Remuestrea tareas con reposición al menos unos miles de veces, llevando juntas todas las condiciones de cada tarea, e informa del intervalo de cada diferencia que interese. Da una diferencia por real solo si su intervalo excluye el cero.

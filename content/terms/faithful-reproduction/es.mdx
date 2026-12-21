@@ -7,6 +7,7 @@ replaces:
   - usa la a100 que tenemos en [servicio de cómputo en la nube]
   - ¿nuestra versión es de verdad el modelo del paper?
   - lo hemos implementado a nuestra manera
+  - la aproximación más fiel posible
 ---
 
 La faithful reproduction (reimplementación fiel a lo que dice el artículo) vuelve a programar un modelo publicado según la especificación que da su artículo, antes de juzgarlo en un problema nuevo. Se recogen todas las decisiones que el artículo declara: capas y anchuras, número de pasos de recursión o de refinamiento, cómo fluyen los gradientes, la codificación de la entrada, la pérdida, los ajustes del optimizador y el número de parámetros que resulta. Después se construye el modelo para que coincida. Si el benchmark (conjunto de pruebas de referencia) del artículo es público, se vuelve a ejecutar y se comprueba que sale la cifra publicada. Solo entonces se cambia una cosa cada vez para los datos nuevos.

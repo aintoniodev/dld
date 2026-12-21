@@ -1,0 +1,27 @@
+---
+short: A linear classifier trained on a pretrained network's frozen features to measure what they already encode, without changing the network.
+replaces:
+  - does the pretrained model already know this
+  - what do the frozen features contain
+  - check what the embeddings capture before fine-tuning
+---
+
+A linear probe is a simple linear classifier trained on the frozen output of a pretrained model, to measure what that output already encodes. The network is not changed. Its weights stay fixed, the [[hidden-state|hidden states]] of one layer are computed for each example, and a linear model, usually logistic regression, is fitted to predict a label from them. The probe's accuracy on held-out data says how easily that information can be read out.
+
+Alain and Bengio introduced the name in 2016 and trained a probe on every layer of a [[neural-network|neural network]] to see how the linearly readable information changes with depth. The probe is weak on purpose. If a linear model reads the label well, the representation already holds it in an accessible form. If it fails, the information may be absent, or present but only readable by a nonlinear model. Probes are also used as a cheap test of whether a pretrained model is worth fine-tuning for a task.
+
+The score needs a reference. A probe can do well because the label is predictable from simpler inputs, such as metadata that travels with the features, and not from what the network learned. Compare it with a model that sees only those simpler inputs, trained on the same folds, before crediting the pretrained model.
+
+## Intuition
+
+Finding out whether a student already knows a topic by asking one simple question and teaching nothing. If the one-line question gets the right answer, the knowledge was already in their head. If not, it may be missing or only reachable by a harder question.
+
+## Heard in the wild
+
+— A: Before we fine-tune, put a linear probe on the frozen features for the mask label.
+— B: It gets 71%. The metadata-only baseline gets 69%.
+— A: Then the features add almost nothing. Don't spend GPU time on fine-tuning yet.
+
+## Check
+
+Train the probe and a model that uses only the metadata features on the same folds, and report both. The probe must beat the metadata-only model on held-out groups; if it does not, the frozen features add nothing the metadata did not already give.

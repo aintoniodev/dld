@@ -1,0 +1,27 @@
+---
+short: La dificultad de predecir para un usuario o elemento nuevo sin historial, usando contenido o información auxiliar en vez de conducta pasada.
+replaces:
+  - por qué no cuando es cold?
+  - qué hacemos con alguien nuevo sin historial
+  - no tiene historial del que aprender
+---
+
+El cold-start problem (problema del arranque en frío) es la dificultad de hacer una recomendación o una predicción para un usuario o un elemento nuevo que no tiene historial. Los métodos que aprenden de la conducta pasada, como el collaborative filtering (filtrado que se apoya en lo que hicieron usuarios parecidos), necesitan interacciones de las que partir. Un usuario nuevo no ha valorado nada y un elemento nuevo no lo ha elegido nadie, así que no hay con qué compararlos.
+
+La respuesta habitual es usar información auxiliar en vez de conducta. Los métodos basados en contenido describen al recién llegado por sus atributos, o por un perfil, y le dan lo que recibieron los casos conocidos parecidos. El artículo de Schein y sus coautores de 2002 propuso un modelo probabilístico que combina contenido con datos colaborativos y una métrica que puntúa lo bien que un método recomienda elementos que nadie ha valorado todavía. El recurso más simple es lo más popular, que ignora al recién llegado y alimenta el [[popularity-bias|popularity bias]].
+
+La palabra cambia de significado según el campo y el proyecto. En la investigación sobre recomendadores nombra a un recién llegado sin historial. Un producto puede llamar «cold» también a un modo en el que el sistema no recibe nada de la persona para la tarea en curso. Son situaciones distintas, y que valga el sentido de cold-start depende de lo que el modelo sepa todavía del recién llegado. Aclara cuál de las dos quieres decir antes de fijar un objetivo.
+
+## Intuition
+
+Un camarero nuevo que no conoce a ningún cliente habitual. Sin recordar lo que pide nadie, solo puede adivinar por lo que ve, como la hora o el aspecto de la mesa, o recurrir a lo que más se pide en la casa.
+
+## Heard in the wild
+
+— A: En el producto, «cold» significa que el usuario no nos da nada para el proyecto nuevo.
+— B: Para un recomendador eso es cold-start: no hay historial. Aun así podemos tirar de proyectos pasados parecidos.
+— A: Vale, copiamos el más cercano que conozcamos, no el más frecuente.
+
+## Check
+
+Busca el grupo conocido más parecido usando solo información auxiliar, copia su receta y puntúala con grupos reservados. Debe ganar a copiar la receta más frecuente; si no, la información auxiliar no ayuda y solo te queda el recurso de siempre.

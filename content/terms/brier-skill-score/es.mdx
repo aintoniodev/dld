@@ -1,0 +1,28 @@
+---
+short: Uno menos el cociente entre el error cuadrático de una previsión probabilística y el de una de referencia; cero es no mejorar la referencia.
+replaces:
+  - "se supone que deberíamos ser capaces de aprender cuándo y cómo las usa, no?"
+  - ¿es mejor que decir siempre la media?
+  - las probabilidades parecen buenas pero ¿sirven de algo?
+  - la precisión sale alta porque casi nunca ocurre
+---
+
+El Brier skill score mide cuánto mejor es una previsión probabilística de un resultado de sí o no que una previsión de referencia. El Brier score (error cuadrático medio de la probabilidad) es la media de la diferencia al cuadrado entre la probabilidad prevista y lo que pasó, codificado como uno o cero; cuanto más bajo, mejor. El skill score es uno menos el cociente entre el Brier score de la previsión y el de la referencia. Vale uno si la previsión es perfecta, cero si no mejora la referencia y es negativo si la empeora.
+
+La referencia habitual es la base rate (frecuencia global del resultado), la previsión que siempre da esa frecuencia, que los meteorólogos llaman climatología. La puntuación responde entonces a una pregunta sencilla: ¿sabe el modelo más que la media? Cuando el resultado es raro, un Brier score bruto sale excelente incluso para un modelo que siempre dice que no, y solo el skill score deja ver que no se ha aprendido nada.
+
+Hamill y Juras mostraron en 2006 que la referencia exige cuidado. Si las previsiones juntan lugares o grupos con frecuencias base distintas, una previsión que solo averigua en qué grupo está obtiene un skill positivo sin predecir nada dentro de ningún grupo. Puntuar cada grupo por separado lo evita. Cuando los grupos están reservados, como en la [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]], calcula la referencia de cada grupo con los demás, para que nunca vea el grupo que se puntúa.
+
+## Intuition
+
+Una meteoróloga comparada con alguien que cada mañana anuncia «llueve un día de cada cinco». En una ciudad seca la mayoría de los días, si no le gana a esa frase, su detalle fino es decoración.
+
+## Heard in the wild
+
+— A: El Brier score sale 0,04. Genial, ¿no?
+— B: Solo uno de cada veinte casos es positivo. Decir siempre la base rate da 0,048, así que el skill score es solo 0,16.
+— A: Y en tres grupos reservados es negativo. Las cifras agrupadas lo tapaban.
+
+## Check
+
+Calcula la puntuación por separado en cada grupo reservado, con la base rate de los demás grupos como referencia. Debe ser mayor que cero en al menos dos tercios de los grupos; una media por sí sola puede esconder grupos donde el modelo es peor que la base rate.

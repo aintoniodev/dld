@@ -1,0 +1,31 @@
+---
+short: Crosses two factors at two levels each and runs all four combinations, so each effect and their interaction come from one dataset.
+replaces:
+  - test each technique alone and both together
+  - does combining them help more than either one
+  - stock versus tweaked versus both
+---
+
+A 2x2 full factorial design is an experiment with two factors, each set at two levels, in which every one of the four combinations is run. With two interventions A and B the cells are: neither, A only, B only, and both. Each task is measured in all four cells, and the analysis reads three quantities from the same runs: the main effect of A (its average change across both levels of B), the main effect of B, and the [[interaction-effect|interaction effect]] of A and B.
+
+It sits at the start of an experimental plan, before any analysis choice. It is usually combined with a [[randomized-complete-block-design|randomized complete block design]], so every task sees every cell, and the effects are often estimated on a log scale, where a percentage reduction becomes a difference. Montgomery's textbook on the design of experiments treats it as the smallest member of the two-level factorial family.
+
+It matters because testing one change at a time cannot see how changes combine. Two techniques that each cut cost by a third may overlap and save little together, or reinforce each other. Only running the combined cell, alongside the single ones, shows which.
+
+## Intuition
+
+Tasting a stew with no salt, salt only, lemon only, and both. Only the fourth plate tells you whether salt and lemon together do more, or less, than each alone.
+
+## Heard in the wild
+
+— A: We measured each technique on its own. Can we just add the savings up?
+— B: Not without the both-on cell. They might compress the same tokens twice.
+— A: Fine, four conditions per task then.
+
+## Check
+
+Run every task in all four cells. Report the main effect of each factor and their interaction on a log scale, each with an interval; any claim about the combination must rest on the interaction, not on summing the single effects.
+
+## Avoid
+
+Calling a study with only the baseline, A alone and A plus B "factorial". Without the B-alone cell the interaction cannot be separated from B's own effect.

@@ -1,0 +1,26 @@
+---
+short: Ejecuta cada condición una vez dentro de cada bloque, como una tarea, en orden aleatorio, para que las diferencias entre bloques no cuenten.
+replaces:
+  - tareas de código reales y comparables entre condiciones
+  - orden aleatorizado o contrabalanceado
+  - hay tareas que son más difíciles que otras
+---
+
+Un randomized complete block design (diseño en el que cada bloque pasa por todas las condiciones en orden aleatorio) agrupa las unidades experimentales en bloques parecidos entre sí, ejecuta cada condición una vez en cada bloque y sortea el orden de las condiciones dentro de cada bloque. En un benchmark (conjunto de pruebas de referencia) de agentes de programación, un bloque es una tarea: cada tarea se resuelve en todas las condiciones, en un orden barajado con una semilla que queda registrada.
+
+El análisis se empareja por bloque. En lugar de comparar la media de todas las ejecuciones de una condición con la de otra, compara las condiciones dentro de la misma tarea y después agrupa esas diferencias. Así sale de la comparación la dispersión de dificultad entre tareas, que suele ser mucho mayor que el efecto que se busca. Encaja con un [[2x2-full-factorial-design|2x2 full factorial design]], cuyas cuatro celdas pasan a ser las condiciones de cada bloque, y con las estimaciones de [[seed-variance|seed variance]] que salen de repetir bloques. El manual de Montgomery lo presenta como el diseño estándar cuando se conoce de antemano un factor molesto, como la dificultad de la tarea.
+
+Importa porque una comparación sin bloques puede quedar ahogada o sesgada según qué tareas caigan en qué condición. Sortear el orden dentro del bloque reparte además la deriva en el tiempo, como un servicio que va más lento por la tarde, en vez de cargársela a una sola condición.
+
+## Intuition
+
+Probar cuatro zapatillas haciendo que cada corredor se ponga las cuatro, en orden sorteado, en la misma pista. Así los corredores rápidos y lentos dejan de decidir qué zapatilla parece mejor.
+
+## Heard in the wild
+
+— A: A la condición D le han tocado las tareas fáciles por casualidad. Sus números son buenísimos.
+— B: Por eso cada tarea pasa por las cuatro. Compara dentro de la tarea y luego agrupa.
+
+## Check
+
+Cada tarea debe aparecer una vez en cada condición. Guarda la semilla y el orden dentro del bloque de cada ejecución, y calcula los efectos como diferencias emparejadas dentro de cada tarea antes de agruparlas entre tareas.

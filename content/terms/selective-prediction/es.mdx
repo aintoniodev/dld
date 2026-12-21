@@ -5,6 +5,7 @@ replaces:
   - que solo conteste cuando esté seguro
   - mejorar las métricas
   - pasarle los casos difíciles a una persona
+  - "por qué no cuando es cold?"
 ---
 
 La selective prediction (predecir solo cuando hay confianza suficiente) acompaña a un modelo con una regla que decide, para cada entrada, si responde o se abstiene. La regla suele poner un umbral a una puntuación de confianza, como la probabilidad más alta del softmax (función que convierte puntuaciones en probabilidades) o el desacuerdo dentro de un ensemble (conjunto de modelos que votan). Dos números describen el resultado: la coverage (proporción de entradas que el modelo responde) y el selective risk (error sobre esa proporción). Bajar el umbral sube la coverage y, normalmente, también el riesgo.

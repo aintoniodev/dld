@@ -1,0 +1,26 @@
+---
+short: Chooses how many repetitions a study needs before running it, from the smallest effect worth detecting and the expected noise.
+replaces:
+  - how many runs do we need
+  - enough repetitions to not draw conclusions from a single run
+  - three runs felt like enough
+---
+
+An a priori power analysis sets the sample size of a study before the main data are collected. It takes three inputs: the smallest effect that would matter, the expected variability of the outcome, and the error rates you accept, usually a 5% chance of a false positive and an 80% or 90% chance, called power, of detecting the effect if it is real. From these it computes how many tasks or repetitions the study needs. Cohen's 1988 book made the procedure standard in the behavioural sciences and gave tables for common tests.
+
+The variability usually comes from a pilot, which is also where a [[go-no-go-gate|go/no-go gate]] sits, and the resulting number goes into the [[pre-registration|pre-registration]]. In a [[randomized-complete-block-design|randomized complete block design]] the relevant noise is the spread of paired differences within tasks, which is often much smaller than the raw spread, so pairing lowers the number of runs needed.
+
+It matters because a study that is too small cannot tell a real saving from noise, and its null result is uninformative. Choosing the number of runs after looking at results, or by convenience, lets the sample size bend towards the answer one hoped for.
+
+## Intuition
+
+Deciding how many times to flip a suspicious coin before you start. Three flips cannot reveal a slight bias, so you work out in advance how many would.
+
+## Heard in the wild
+
+— A: Three runs per cell, like last time?
+— B: The pilot spread says we need twelve to see a 10% saving. With three we'd be reading noise.
+
+## Check
+
+Before the main runs, write down the smallest effect of interest, the pilot's estimate of variability, the target power, the false-positive rate and the sample size they imply. Run at least that many and include the calculation in the report.

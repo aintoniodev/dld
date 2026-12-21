@@ -1,0 +1,26 @@
+---
+short: Runs every condition once inside each block, such as a task, in random order, so differences between blocks drop out of the comparison.
+replaces:
+  - some tasks are just harder than others
+  - run the conditions in a fair order
+  - the same tasks under every setup
+---
+
+A randomized complete block design groups experimental units into blocks that are alike, runs every condition once in each block, and randomizes the order of conditions within each block. In a benchmark of coding agents a block is a task: each task is solved under every condition, in a shuffled order drawn from a recorded seed.
+
+The analysis is paired by block. Instead of comparing the average of all runs under one condition with the average under another, it compares conditions within the same task and then pools those differences. This removes the spread in difficulty between tasks, which usually dwarfs the effect of interest. It pairs with a [[2x2-full-factorial-design|2x2 full factorial design]], whose four cells become the conditions inside each block, and with estimates of [[seed-variance|seed variance]] from repeated blocks. Montgomery's textbook presents it as the standard design when one nuisance factor, such as task difficulty, is known in advance.
+
+It matters because an unblocked comparison can be swamped or biased by which tasks landed in which condition. Randomizing the order inside the block also spreads drift over time, such as a service slowing down in the afternoon, instead of loading it onto one condition.
+
+## Intuition
+
+Testing four running shoes by having each runner wear all four, in a shuffled order, on the same track. Fast and slow runners stop deciding which shoe looks best.
+
+## Heard in the wild
+
+— A: Condition D got the easy tasks by chance. Its numbers look amazing.
+— B: That's why every task runs under all four. Compare within the task, then pool.
+
+## Check
+
+Every task must appear once under every condition. Save the seed and the within-block run order for each run, and compute effects as paired differences within each task before pooling them across tasks.
