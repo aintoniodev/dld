@@ -1,0 +1,27 @@
+---
+short: Mantener el entorno donde se prueba algo lo más parecido posible a donde se usa de verdad, y apuntar cada diferencia que quede.
+replaces:
+  - en mi máquina funciona
+  - no asumir paridad
+  - en la VM sí iba
+---
+
+La dev/prod parity (igualdad entre el entorno de pruebas y el real) es la práctica de hacer que el entorno donde se construye y se prueba un software se parezca al entorno donde de verdad se usa: el mismo tipo y la misma versión de cada servicio del que depende, las mismas personas y el menor tiempo posible entre un cambio y su publicación. Cuando una diferencia no se puede cerrar, se apunta, porque en cada diferencia una prueba superada no dice nada del uso real.
+
+La expresión es el décimo factor de The Twelve-Factor App, un conjunto de prácticas para servicios web que publicaron ingenieros de Heroku en 2011. Nombra tres distancias: el tiempo entre escribir y publicar, las personas que escriben frente a las que operan, y las herramientas de cada sitio. Su ejemplo típico es una base de datos ligera en desarrollo y otra distinta en producción. El mismo razonamiento vale para un piloto que lleva un operador en una máquina preparada frente al mismo producto en casa de un desconocido. En aprendizaje automático tiene un primo cercano, la [[hyperparameter-tuning-budget-parity|hyperparameter tuning budget parity]], que mantiene justa una comparación igualando lo que recibe cada lado.
+
+Importa porque un resultado solo vale hasta donde llega el entorno del que salió. Un piloto que salió bien en condiciones que el usuario real no tendrá es evidencia sobre el piloto, no sobre el producto.
+
+## Intuition
+
+Ensayar una obra en un salón vacío con el guion encima de la mesa y estrenarla en un teatro lleno sin apuntador. Cada diferencia entre las dos noches es una frase que alguien puede olvidar.
+
+## Heard in the wild
+
+— A: El piloto en la máquina del laboratorio fue perfecto. ¿Sacamos ya la versión de casa?
+— B: Mira antes la dev/prod parity. En el laboratorio había operador, copias de solo lectura y un catálogo limpio.
+— A: Y en casa no hay nada de eso. Vale, saco la tabla de diferencias.
+
+## Check
+
+Haz una tabla con una fila por cada paso del uso real que compare el entorno de prueba con el real y marque cada fila como igual, distinta o sin medir. Cada fila distinta o sin medir tiene que cerrarse o figurar como laguna en el veredicto.

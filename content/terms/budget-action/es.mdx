@@ -1,0 +1,27 @@
+---
+short: Respuesta automática que retira permisos o detiene recursos cuando el gasto en la nube, real o previsto, cruza un umbral fijado.
+replaces:
+  - que es gratis
+  - que no nos llegue una factura sorpresa
+  - que se pare antes de costar dinero
+---
+
+Una budget action (acción automática al superar un presupuesto) es una regla asociada a un presupuesto de gasto en la nube que actúa por sí sola cuando se supera, en vez de limitarse a enviar un aviso. Recibe un presupuesto, por ejemplo una cantidad mensual, y un umbral, medido sobre el coste real acumulado o sobre el coste previsto del periodo. Cuando se cruza el umbral, la acción se ejecuta: añade una política de denegación a las identidades elegidas, aplica una restricción a toda la organización o detiene unas máquinas concretas. Puede ejecutarse al instante o esperar a que una persona la apruebe.
+
+AWS añadió las budget actions a AWS Budgets en 2020, y se pueden declarar en las plantillas de infraestructura junto a los recursos que protegen. Son el último eslabón de una cadena: un plan gratuito o un tope de gasto limita lo que se le puede cobrar a la cuenta, los avisos informan a una persona, y la acción es la parte que sigue funcionando cuando nadie lee el aviso. Detener no siempre sale gratis, porque el almacenamiento de una máquina parada sigue facturando, así que la acción tiene que apuntar a lo que de verdad genera gasto. Elegir el umbral es una pequeña cuestión de [[value-of-information|value of information]]: cuánto gasto merece la pena arriesgar antes de que el sistema se pare solo.
+
+Importa porque «es gratis» es una afirmación sobre el futuro. Un aviso dice que se está gastando dinero; una budget action es el mecanismo que lo corta.
+
+## Intuition
+
+Un móvil de prepago que corta la llamada cuando se acaba el saldo, frente a uno de contrato que te manda un SMS diciendo que te has pasado y luego te lo cobra igual.
+
+## Heard in the wild
+
+— A: La cuenta está en el plan gratuito, así que vamos sobrados, ¿no?
+— B: Hasta que alguien la pase a pago. En las plantillas no hay ninguna budget action.
+— A: Pues declara una a un dólar, con un deny sobre el rol de despliegue.
+
+## Check
+
+Las plantillas de infraestructura tienen que declarar un presupuesto con una acción, no solo un aviso, con un umbral explícito. Dispárala en una cuenta de prueba o con un umbral sobre el previsto y comprueba que la identidad protegida queda denegada, o que los recursos se detienen, dentro del plazo que fija la acción.

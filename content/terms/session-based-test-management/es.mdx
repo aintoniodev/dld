@@ -1,0 +1,27 @@
+---
+short: Organiza las pruebas exploratorias en sesiones de tiempo fijo, con una misión escrita y un parte de lo cubierto, lo hallado y lo pendiente.
+replaces:
+  - que no hay hidden bugs
+  - trastea a ver qué se rompe
+  - pruébalo bien aunque no haya plan de pruebas
+---
+
+La session-based test management (gestión de pruebas exploratorias por sesiones) es una forma de llevar las pruebas exploratorias de manera que sus resultados se puedan contar y revisar. El trabajo se divide en sesiones: bloques de tiempo fijo y sin interrupciones, a menudo de una o dos horas. Cada sesión parte de un charter (la misión de la sesión en una línea), con la forma «explora esta zona, con estas herramientas o datos, para descubrir este tipo de información». Durante la sesión, quien prueba diseña y ejecuta pruebas a medida que aprende. Al final rellena un parte de sesión: qué cubrió, qué fallos y problemas encontró, cuánto tiempo fue preparación y cuánto pruebas, y qué queda sin explorar. Después hay un repaso breve con un responsable.
+
+Jonathan y James Bach describieron el método en 2000 para responder a una objeción habitual contra las pruebas exploratorias: que no se pueden planificar ni auditar. Los charters le dan un plan y los partes le dan un registro. Complementa a las pruebas guionizadas, que comprueban lo que se predijo, buscando lo que nadie predijo. Un [[go-no-go-gate|go/no-go gate]] puede leer después los partes: cuántas sesiones hubo, en qué zonas y qué salió.
+
+Importa porque «no hay fallos ocultos» no se puede demostrar, pero «estas zonas se exploraron durante tanto tiempo y esto es lo que salió» sí se puede contar y repetir. Los partes enseñan dónde se probó poco, que es adonde va la siguiente sesión.
+
+## Intuition
+
+Buscar las llaves por una casa grande habitación por habitación, con un temporizador para cada una y apuntando lo que has mirado. Cuando suena, sabes qué habitaciones has revisado y cuáles no.
+
+## Heard in the wild
+
+— A: ¿Me confirmas que la beta no tiene bugs ocultos antes del viernes?
+— B: «Ninguno» no te lo puedo firmar. Hago cuatro sesiones con charter y te paso los partes.
+— A: Vale. Mete los casos raros de la importación en el primer charter.
+
+## Check
+
+Escribe un charter para cada sesión antes de empezarla y rellena un parte al terminar, con lo cubierto, lo hallado y lo pendiente. Cada fallo que se reporte tiene que nombrar su sesión y los pasos para reproducirlo; cualquier zona sin sesión figura como laguna.

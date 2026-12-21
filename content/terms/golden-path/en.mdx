@@ -1,0 +1,27 @@
+---
+short: The one opinionated, supported route through a system, documented end to end, with every other route marked as unsupported.
+replaces:
+  - which way should they do it
+  - there are too many ways to do this
+  - tell them exactly what to follow
+---
+
+A golden path is the single route through a system that its owners recommend, document from start to finish and promise to support. It names the inputs that are allowed, the order of the steps, the tools at each step and what the result should look like. Anything off the path is not forbidden, but it is marked as unsupported: if it breaks, the person is on their own. The path is opinionated on purpose, trading choice for a route that is known to work.
+
+Spotify's engineering teams described golden paths in 2020 as their answer to fragmentation, when autonomous teams had each built their own way of shipping a service. They wrote step-by-step tutorials, first for backend engineering and then for data, machine learning and web work. The idea now appears in platform engineering and in onboarding guides for products. A golden path pairs with [[poka-yoke|poka-yoke]], which blocks the predictable wrong turns, and a [[cognitive-walkthrough|cognitive walkthrough]] is a way to test that a newcomer can actually follow it.
+
+It matters because every extra supported route multiplies what must be tested and explained. Naming one path lets a team test it fully, write one short guide, and answer "does it work?" for that path rather than for every combination someone might try.
+
+## Intuition
+
+The marked trail on a mountain, painted on rocks and kept clear by the park. You may scramble elsewhere, but only the marked trail has been walked, mapped and checked this season.
+
+## Heard in the wild
+
+— A: Testers keep hitting bugs with file formats we never tried.
+— B: Then the guide names a golden path: these formats, one folder, nothing else.
+— A: And we label everything else unsupported until we test it.
+
+## Check
+
+Write the path as numbered steps with its allowed inputs, and list every known way off it as unsupported, each with its reason. Run the whole path end to end on a clean setup; it must succeed with no step outside the written list.
