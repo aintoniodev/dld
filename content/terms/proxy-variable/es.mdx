@@ -1,0 +1,30 @@
+---
+short: Una variable observada que se usa en lugar de un factor que importa pero no se puede observar directamente.
+replaces:
+  - Si lo que nos falta. Son datos.
+  - Exhaustivamente buscar información y añadirla al modelo
+---
+
+Una proxy variable (variable observada que hace de sustituta de otra que no se ve) es una cantidad que se usa en lugar de un factor que importa pero no se puede medir. Un estudio de salarios quiere la capacidad de una persona, que nadie observa, y usa en su lugar una nota de test. Un previsor de demanda quiere saber cuánta gente está en casa y usa la temperatura o un índice de movilidad. Dejar fuera el factor sesga el modelo, porque su efecto se cuela en los demás predictores. Incluir un buen proxy quita la mayor parte de esa distorsión.
+
+El manual de econometría de Wooldridge expone las condiciones en su sección sobre proxies de variables explicativas no observadas. El proxy tiene que estar relacionado con el factor que falta, y, una vez dentro del modelo, el factor ausente no debe guardar relación con los demás predictores. Si falla esa segunda condición, los demás coeficientes siguen absorbiendo parte del efecto del factor. Además, un proxy cambia lo que significa un coeficiente: la estimación pertenece al proxy, no al factor, y no puede leerse como el efecto propio del factor.
+
+Cuando a un modelo le falta información y la pieza que falta no se puede comprar, los proxies son el rodeo habitual. El trabajo está en demostrar que el sustituto es bueno. Una columna que solo se correlaciona con el resultado no prueba que siga al factor.
+
+## Intuition
+
+Calcular cuánto llovió por la noche mirando la profundidad de los charcos del patio. No viste la lluvia, pero los charcos subieron y bajaron con ella, y puedes comprobarlo comparándolos en noches en que sí había pluviómetro.
+
+## Heard in the wild
+
+— A: No podemos observar cuánta gente está en casa, así que meto el índice de movilidad como proxy.
+— B: ¿Sigue la ocupación en los días en que tenemos encuesta?
+— A: Aún no lo he mirado. Primero los comparo en los días de encuesta.
+
+## Check
+
+Para cada factor no observado que se nombre, lista sus proxies candidatos y demuestra que cada uno se mueve con el factor en las ocasiones en que el factor se conoce.
+
+## Avoid
+
+Leer el coeficiente de un proxy como el efecto del factor. El coeficiente es del proxy, que solo sigue al factor con mayor o menor fidelidad.

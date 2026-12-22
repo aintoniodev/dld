@@ -1,0 +1,27 @@
+---
+short: Ranks a huge set of candidate predictors by marginal correlation with the response and keeps only the top ones before fitting a model.
+replaces:
+  - too many candidate columns to try them all
+  - which of these thousands of inputs is worth a look
+---
+
+Sure independence screening, or SIS, is a first filter for problems with far more candidate predictors than observations. For each candidate on its own, it computes the correlation with the response, ranks the candidates by its absolute size and keeps the top few, often a number near the sample size divided by its logarithm. Only the survivors go on to the model that is actually fitted, so the fitting step faces a few dozen candidates rather than tens of thousands.
+
+Fan and Lv proposed it in 2008 for linear models and proved that, under conditions, every truly relevant predictor survives the cut with probability approaching one as the sample grows. The conditions matter. A predictor that matters only in combination with others, or whose effect is hidden by its correlation with other predictors, can have a weak marginal correlation and be dropped. Iterated versions screen the residuals again after each pass to rescue such cases.
+
+Screening is cheap and produces a ranked list, which makes it a natural first step when many external data sources are searched for new inputs. But ranking hundreds of candidates and keeping the best invites false positives, so the survivors still need an honest test, such as [[false-discovery-rate|false discovery rate]] control, and the number of candidates screened has to be reported with the result.
+
+## Intuition
+
+Sorting a mountain of job applications by one number, such as years of experience, and interviewing only the top fifty. It is fast and usually keeps the strong candidates, but it can miss someone whose strength shows only next to a particular team.
+
+## Heard in the wild
+
+— A: We have six hundred candidate series and two years of data. I can't fit anything on that.
+— B: Screen first. Rank by correlation, keep the top forty, then fit.
+— A: And if the screen drops a real one?
+— B: Plant a fake signal of known strength and see whether it survives.
+
+## Check
+
+Report the ranked list with the cut-off used. Add a synthetic signal of known strength to the candidates and confirm that it survives the screen.

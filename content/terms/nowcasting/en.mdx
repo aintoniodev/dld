@@ -1,0 +1,26 @@
+---
+short: Estimates the current state of a quantity from indicators published with different delays, so the newest rows are only partly filled.
+replaces:
+  - the latest data is only half there
+  - what is happening right now, before it is published
+---
+
+Nowcasting estimates the present value of a quantity that is itself measured late. A country's economic output, for example, is published weeks after the quarter ends, but related indicators arrive earlier and at different speeds. Combining them gives an estimate of the current value before the official figure exists, and the estimate is updated as each new indicator comes in.
+
+At any given date, the data panel is ragged. The older rows are complete, while the newest rows hold values for the fast indicators and gaps for the slow ones. Giannone, Reichlin and Small called this the "jagged edge" in 2008. They showed how a dynamic factor model can extract a few common drivers from a large panel and still use every row, however incomplete. Later work uses regressions on the same ragged panel, mixed-frequency models such as [[midas-regression|MIDAS regression]] and machine learning.
+
+A nowcast is only honest if the panel is rebuilt as it stood on each forecast date, with every indicator's real delay and its [[real-time-data-vintage|real-time data vintage]]. Otherwise the backtest feeds the estimate values that had not been published yet, which is [[leakage|leakage]], and the apparent accuracy does not survive live use.
+
+## Intuition
+
+Judging how busy a restaurant is by looking at the parking lot, the queue at the door and a few early reviews. None of the three is the final count of diners, each one arrives at a different time, and the guess improves with every one you add.
+
+## Heard in the wild
+
+— A: The nowcast looks sharp in the backtest, but the retail index arrives three weeks late.
+— B: Did you give it that delay? Rebuild the panel as it stood each morning.
+— A: No. I used the finished table. Redoing it now.
+
+## Check
+
+Rebuild the data panel as it stood at each forecast time, giving each indicator its real publication delay, and score the estimate on that panel only.

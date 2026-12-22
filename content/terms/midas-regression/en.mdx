@@ -1,0 +1,27 @@
+---
+short: A regression that uses predictors sampled at a different frequency from the target, weighting their many lags with a few parameters.
+replaces:
+  - the predictor is daily but the target is monthly
+  - how to use fast data to predict a slow series
+---
+
+A MIDAS regression, short for mixed-data sampling, predicts a quantity measured at one frequency from predictors measured more often, such as a quarterly figure from daily series. Giving every daily lag its own coefficient would need far too many parameters for the data available. MIDAS replaces them with a weighting function of the lag, controlled by two or three parameters that are estimated together with the rest of the regression. The weights can decay smoothly, peak at some lag or stay flat.
+
+Ghysels, Sinko and Valkanov studied the method and its extensions in 2007, including different shapes for the weights. The alternatives are to average the fast series down to the slow frequency before regressing, which throws away the timing, or to use a factor model as in [[nowcasting|nowcasting]]. MIDAS suits cases where the timing of the information matters, for example when a reading from late in the period should count more than one from early in it.
+
+A flexible weighting can still overfit a short sample, and a simple rule is often hard to beat. The honest test is to compare it, on the same data and the same splits, with the plain alternative of repeating the latest low-frequency value. A weighting scheme that cannot beat that baseline adds complexity without information.
+
+## Intuition
+
+Judging a student's term by their daily homework marks, but giving recent days more weight than the first weeks. Instead of a separate weight for each of ninety days, you choose a single curve, steep or gentle, that fixes all ninety at once.
+
+## Heard in the wild
+
+— A: The target is monthly and I have thirty daily readings per month. Thirty coefficients is silly.
+— B: Use MIDAS with a decaying weight curve. Two parameters, not thirty.
+— A: And the baseline?
+— B: Just repeat last month's value, on the same splits.
+
+## Check
+
+Compare it with the plain alternative of repeating the latest low-frequency value, on the same data and the same splits. Keep the weighted version only if it scores better.
