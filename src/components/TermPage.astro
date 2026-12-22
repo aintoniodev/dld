@@ -3,6 +3,7 @@ import "../styles/term-page.css";
 import { getRelativeLocaleUrl } from "astro:i18n";
 import type { Lang } from "../content/index.ts";
 import { adjacentSlug, positionOf } from "../graph/model.ts";
+import { PALETTE_SIZE } from "../graph/sections.ts";
 import Base from "../layouts/Base.astro";
 import { buildTermBlocks } from "../site/build-term-blocks.ts";
 import { loadSiteDictionary } from "../site/dictionary.ts";
@@ -22,6 +23,7 @@ const termsBySlug = new Map(terms.map((candidate) => [candidate.slug, candidate]
 const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
 const spellsBySlug = new Map(spells.map((spell) => [spell.slug, spell]));
 const term = termsBySlug.get(slug)!;
+const sectionIndex = sections.findIndex((section) => section.slug === term.section);
 const sectionName = sections.find((section) => section.slug === term.section)?.name ?? term.section;
 
 // The same blocks, in the same order, as the panel; links to other Terms go to their pages.
@@ -44,7 +46,9 @@ const next = adjacentSlug(order, slug, 1);
 <Base lang={lang} path={`terms/${slug}/`} title={term.name} description={term.content[lang].short}>
   <article class="term-page" aria-labelledby="term-page-name">
     <p class="term-page-meta">
-      <span>{sectionName}</span>
+      <a class="term-page-section" href={`${getRelativeLocaleUrl(lang)}#section-${term.section}`} data-tone={sectionIndex % PALETTE_SIZE}>
+        <span class="section-dot" aria-hidden="true"></span>{sectionName}
+      </a>
       <span>{String(position).padStart(2, "0")} / {total}</span>
       <a class="term-page-graph" href={termHrefInLang(lang, slug)}>{ui.viewInGraph}</a>
     </p>

@@ -103,6 +103,22 @@
   background: var(--surface-2);
 }
 
+.term-page-section {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding-block: 0.25rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.term-page-section:hover,
+.term-page-section:focus-visible {
+  color: var(--fg);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
 .term-page-graph {
   margin-inline-start: auto;
   padding-block: 0.25rem;
@@ -185,6 +201,7 @@
     justify-content: center;
   }
 
+  .term-page-section,
   .term-page-graph {
     display: inline-flex;
     align-items: center;
