@@ -88,7 +88,62 @@ function arrangeSection(members: readonly { radius: number }[]): [number, number
   return positions;
 }
 
-/** Lays out `graph`: one cluster per Section on a sphere, the Section's Terms inside it. */
+/** Moves apart every pair of spheres closer than their radii plus `gap`. Returns whether any had to move. */
+function separate(centres: [number, number, number][], radii: readonly number[], gap: number): boolean {
+  let moved = false;
+  for (let a = 0; a < centres.length; a++) {
+    for (let b = a + 1; b < centres.length; b++) {
+      const wanted = radii[a]! + radii[b]! + gap;
+      const offset = sub(centres[b]!, centres[a]!);
+      const apart = length(offset);
+      if (apart >= wanted) continue;
+      const away = apart === 0 ? direction(a + b, centres.length * 2) : scale(offset, 1 / apart);
+      // The smaller sphere gives way to the bigger one.
+      const share = radii[b]! / (radii[a]! + radii[b]!);
+      const push = wanted - apart + 1e-6;
+      centres[a] = sub(centres[a]!, scale(away, push * share));
+      centres[b] = add(centres[b]!, scale(away, push * (1 - share)));
+      moved = true;
+    }
+  }
+  return moved;
+}
+
+/**
+ * Packs the Section clusters into a ball around the origin. They start spread out in dictionary order, then are drawn
+ * inwards while kept apart, so small Sections fill the space between the big ones. Deterministic: fixed passes, no chance.
+ */
+function packClusters(radii: readonly number[], gap: number): [number, number, number][] {
+  if (radii.length <= 1) return radii.map(() => [0, 0, 0]);
+  const total = radii.reduce((sum, radius) => sum + radius, 0);
+  let centres = radii.map((_, index) => scale(direction(index, radii.length), total));
+  for (let pass = 0; pass < 300; pass++) {
+    centres = centres.map((centre) => scale(centre, 0.96));
+    for (let settle = 0; settle < 8 && separate(centres, radii, gap); settle++);
+  }
+  for (let settle = 0; settle < 500 && separate(centres, radii, gap); settle++);
+  // Whatever the passes left touching, a little uniform growth clears.
+  let growth = 1;
+  for (let a = 0; a < centres.length; a++) {
+    for (let b = a + 1; b < centres.length; b++) {
+      growth = Math.max(growth, (radii[a]! + radii[b]! + gap) / length(sub(centres[a]!, centres[b]!)));
+    }
+  }
+  // Centre the ball on the origin, which is what the camera turns around: step towards the farthest cluster, less each time.
+  let middle: Vec3 = [0, 0, 0];
+  for (let step = 1; step <= 400; step++) {
+    let farthest = 0;
+    let reach = -1;
+    centres.forEach((centre, index) => {
+      const distance = length(sub(centre, middle)) + radii[index]!;
+      if (distance > reach) [reach, farthest] = [distance, index];
+    });
+    middle = add(middle, scale(sub(centres[farthest]!, middle), 1 / (step + 1)));
+  }
+  return centres.map((centre) => scale(sub(centre, middle), growth));
+}
+
+/** Lays out `graph`: one cluster per Section, packed into a ball, the Section's Terms inside it. */
 export function layoutGraph(nodes: GraphShape["nodes"], connections: GraphShape["connections"], sections: readonly string[]): GraphLayout {
   const maxDegree = nodes.reduce((max, node) => Math.max(max, node.degree), 0);
   const known = new Set(nodes.map((node) => node.slug));
@@ -107,25 +162,14 @@ export function layoutGraph(nodes: GraphShape["nodes"], connections: GraphShape[
     return { section, members, local, radius };
   });
 
-  // Cluster centres on a sphere just wide enough that no two clusters touch.
-  const centres: Vec3[] = groups.length === 1 ? [[0, 0, 0]] : groups.map((_, index) => direction(index, groups.length));
-  let spread = 0;
-  if (groups.length > 1) {
-    for (let a = 0; a < groups.length; a++) {
-      for (let b = a + 1; b < groups.length; b++) {
-        const apart = length(sub(centres[a]!, centres[b]!));
-        spread = Math.max(spread, (groups[a]!.radius + groups[b]!.radius + GAP * 2) / apart);
-      }
-    }
-  }
+  const centres = packClusters(groups.map((group) => group.radius), GAP * 2);
 
   const layoutNodes: LayoutNode[] = [];
   const clusters: Cluster[] = [];
   let extent = 0;
   groups.forEach((group, index) => {
-    const centre = scale(centres[index]!, spread);
+    const centre = centres[index]!;
     clusters.push({ section: group.section, centre, radius: group.radius });
-    extent = Math.max(extent, length(centre) + group.radius);
     group.members.forEach((member, i) => {
       layoutNodes.push({
         slug: member.slug,
@@ -134,6 +178,7 @@ export function layoutGraph(nodes: GraphShape["nodes"], connections: GraphShape[
         radius: member.radius,
         position: add(centre, group.local[i]!),
       });
+      extent = Math.max(extent, length(add(centre, group.local[i]!)) + member.radius);
     });
   });
 

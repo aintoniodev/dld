@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { syncLanguageLinks } from "../site/language-links.ts";
 import { adjacentSlug } from "./model.ts";
 import { pagePreferences } from "./preferences.ts";
@@ -57,6 +57,15 @@ export function Explorer({ data, onGraphSettled, onGraphLoading }: { data: Graph
   const [shown, setShown] = useState(selected);
   if (selected && shown !== selected) setShown(selected);
   const closing = !selected && shown !== null;
+
+  // How much of the graph the panel hides, so the open Term is centred in the part still showing.
+  const [panelWidth, setPanelWidth] = useState(0);
+  useLayoutEffect(() => {
+    const measure = () => setPanelWidth(selected && !narrow ? (root.current?.querySelector<HTMLElement>("[data-panel]")?.offsetWidth ?? 0) : 0);
+    measure();
+    addEventListener("resize", measure);
+    return () => removeEventListener("resize", measure);
+  }, [selected, shown, narrow]);
 
   useEffect(() => {
     if (!closing) return;
@@ -128,7 +137,9 @@ export function Explorer({ data, onGraphSettled, onGraphLoading }: { data: Graph
             highlight={highlight}
             colours={colours}
             colourBySection={preferences.colourBySection}
+            coveredRight={panelWidth}
             onSelect={openTerm}
+            onClear={closeTerm}
             onReady={() => onGraphSettled?.()}
             onUnavailable={() => {
               setGraphAvailable(false);

@@ -45,6 +45,11 @@ export interface UiStrings {
   copyFailed: string;
   graphLabel: string;
   graphHint: string;
+  /** Names the graph's zoom buttons as a group; the same word in both languages. */
+  zoom: string;
+  zoomIn: string;
+  zoomOut: string;
+  resetView: string;
   allTerms: string;
   panelLabel: string;
   close: string;
@@ -124,6 +129,10 @@ export const UI: Record<Lang, UiStrings> = {
     copyFailed: "No se pudo copiar",
     graphLabel: "Grafo de términos",
     graphHint: "Cada nodo es un término; las líneas son conexiones. Pulsa un nodo para abrir el término.",
+    zoom: "Zoom",
+    zoomIn: "Acercar",
+    zoomOut: "Alejar",
+    resetView: "Restablecer la vista",
     allTerms: "Todos los términos, en texto",
     panelLabel: "Término",
     close: "Cerrar",
@@ -190,6 +199,10 @@ export const UI: Record<Lang, UiStrings> = {
     copyFailed: "Could not copy",
     graphLabel: "Graph of Terms",
     graphHint: "Each node is a Term; lines are Connections. Select a node to open the Term.",
+    zoom: "Zoom",
+    zoomIn: "Zoom in",
+    zoomOut: "Zoom out",
+    resetView: "Reset the view",
     allTerms: "All Terms, as text",
     panelLabel: "Term",
     close: "Close",

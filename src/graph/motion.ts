@@ -7,6 +7,10 @@ export const HOVER_TAU = 0.13;
 export const SCALE_OMEGA = 22;
 /** Natural frequency of the camera target spring, in radians per second. */
 export const CAMERA_OMEGA = 9;
+/** Natural frequency of the zoom and panel-offset springs, in radians per second. */
+export const ZOOM_OMEGA = 11;
+/** Time constant of the coast after the reader lets go of a drag, in seconds. */
+export const COAST_TAU = 0.28;
 /** Time constant of the one-shot hover pulse, in seconds. */
 export const PULSE_TAU = 0.09;
 

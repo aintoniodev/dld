@@ -416,6 +416,10 @@ h2 {
   pointer-events: none;
 }
 
+.search-icon {
+  display: flex;
+}
+
 .search-input {
   flex: 1;
   min-width: 0;
@@ -530,6 +534,51 @@ h2 {
   max-width: calc(100% - 1.5rem);
   /* The legend is only a key: clicks go through to the nodes under it. Only the buttons take them. */
   pointer-events: none;
+}
+
+/* Zoom buttons, in the graph's bottom right corner; beside the Term panel while it is open. */
+.graph-zoom {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--control-line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  transition: right var(--dur-panel) var(--ease-out);
+}
+
+.has-panel .graph-zoom {
+  right: calc(clamp(22rem, 33.34vw, 44rem) + 1rem);
+}
+
+.graph-zoom button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-out);
+}
+
+.graph-zoom button + button {
+  border-top: 1px solid var(--line);
+}
+
+.graph-zoom button:hover {
+  background: var(--surface);
+}
+
+.graph-zoom button:focus-visible {
+  outline-offset: -3px;
 }
 
 .legend {
@@ -909,6 +958,11 @@ h2 {
 }
 
 @media (max-width: 49.99rem) {
+  /* The panel is a sheet over the whole width here, not a column beside the buttons. */
+  .has-panel .graph-zoom {
+    right: 1rem;
+  }
+
   .corner-mark {
     display: none;
   }
@@ -942,6 +996,11 @@ h2 {
   .settings .settings-button {
     min-width: 44px;
     min-height: 44px;
+  }
+
+  .graph-zoom button {
+    width: 44px;
+    height: 44px;
   }
 
   .settings-menu button,

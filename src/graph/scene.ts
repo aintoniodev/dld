@@ -16,12 +16,16 @@ import {
   WebGLRenderer,
   DoubleSide,
 } from "three";
+import { LineMaterial } from "three/examples/jsm/lines/LineMaterial.js";
+import { LineSegments2 } from "three/examples/jsm/lines/LineSegments2.js";
+import { LineSegmentsGeometry } from "three/examples/jsm/lines/LineSegmentsGeometry.js";
 import {
   cameraPosition,
   CAMERA_NEAR,
   clampPolar,
   clampZoomDistance,
   doubleTapDistance,
+  focusDistance,
   FOV,
   framedDistance,
   homePose,
@@ -39,6 +43,7 @@ import type { GraphLayout, Vec3 } from "./layout3d.ts";
 import { emphasis, connectionId } from "./model.ts";
 import {
   CAMERA_OMEGA,
+  COAST_TAU,
   damp,
   HOVER_TAU,
   isSpringSettled,
@@ -46,6 +51,7 @@ import {
   SCALE_OMEGA,
   stepCriticallyDampedSpring,
   type Spring,
+  ZOOM_OMEGA,
 } from "./motion.ts";
 
 export interface SceneState {
@@ -54,6 +60,8 @@ export interface SceneState {
   /** Terms to light up (search matches); null for no filter. An empty set dims everything. */
   highlight: ReadonlySet<string> | null;
   colourBySection: boolean;
+  /** Pixels of the graph's right side hidden under the Term panel; the open Term is centred in the rest. */
+  coveredRight?: number;
 }
 
 export interface SceneOptions {
@@ -63,6 +71,8 @@ export interface SceneOptions {
   /** Section slug → CSS colour (usually `var(--section-N)`), used while colouring by Section. */
   colours: Readonly<Record<string, string>>;
   onSelect(slug: string): void;
+  /** The reader clicked empty space with a mouse. */
+  onClear?(): void;
   /** Turn the whole scene slowly while nothing is going on. Default true; never under reduced motion. */
   autoRotate?: boolean;
   /** Rendering limits for a constrained device/connection; read from the browser when absent. */
@@ -71,6 +81,10 @@ export interface SceneOptions {
 
 export interface GraphScene {
   update(state: SceneState): void;
+  /** Zooms in (`factor` above 1) or out, within the same limits as every other zoom. */
+  zoomBy(factor: number): void;
+  /** Back to the opening view: the whole graph, or the open Term and its neighbours. */
+  resetView(): void;
   dispose(): void;
 }
 
@@ -79,10 +93,15 @@ type RGB = [number, number, number];
 const AUTO_ROTATE_SPEED = 0.07; // radians per second
 const IDLE_BEFORE_ROTATING = 2500; // ms after the last touch or selection
 const DRAG_THRESHOLD = 4; // px before a press becomes a rotation instead of a click
+const LIT_LINE_WIDTH = 2.25; // px, the Connections of the Term in focus
+const ALWAYS_NAMED = 6; // the most connected Terms keep their name on a small screen, where the rest are too small for one
 const RING_SCALE = 3.35; // ring plane size relative to the node's radius
 
 const mix = (a: RGB, b: RGB, amount: number): RGB => [a[0] + (b[0] - a[0]) * amount, a[1] + (b[1] - a[1]) * amount, a[2] + (b[2] - a[2]) * amount];
 const clamp01 = (value: number) => Math.min(1, Math.max(0, value));
+
+/** An sRGB channel as linear light: Three.js's line materials convert back on output (our node shader writes sRGB as is). */
+const toLinear = (channel: number) => (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4);
 
 /** Parses a computed CSS colour (`rgb()`, `rgba()` or `color(srgb …)`) into 0–1 channels and an alpha. */
 function parseColour(css: string): { rgb: RGB; alpha: number } {
@@ -131,7 +150,7 @@ void main() {
   vec3 col = uColor * shade;
 
   // Aerial perspective: far layers lose contrast and drift to the background colour.
-  float bgMix = clamp(uDim * 0.72 + uFar * 0.36 * (1.0 - 0.55 * uGlow), 0.0, 0.82);
+  float bgMix = clamp(uDim * 0.8 + uFar * 0.36 * (1.0 - 0.55 * uGlow), 0.0, 0.88);
   col = mix(col, uBg, bgMix);
   col = mix(col, uAccent, clamp(uGlow * 0.5 + uNear * 0.16, 0.0, 0.72));
 
@@ -287,10 +306,14 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   const positions = new Map(layout.nodes.map((node) => [node.slug, node.position]));
   const edgePoints: number[] = [];
   const edgeMids: Vec3[] = [];
+  /** How visible each Connection is at rest: short ones show a Section's structure, long ones would only bury it. */
+  const edgeRest: number[] = [];
   for (const { source, target } of layout.connections) {
     const from = positions.get(source)!;
     const to = positions.get(target)!;
     edgePoints.push(...from, ...to);
+    const span = Math.hypot(from[0] - to[0], from[1] - to[1], from[2] - to[2]) / (2 * layout.extent || 1);
+    edgeRest.push(0.28 + 0.34 * (1 - clamp01(span * 1.8)));
     edgeMids.push([(from[0] + to[0]) / 2, (from[1] + to[1]) / 2, (from[2] + to[2]) / 2]);
   }
   const edgeGeometry = new BufferGeometry();
@@ -301,6 +324,15 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   const edges = new LineSegments(edgeGeometry, edgeMaterial);
   edges.renderOrder = -1; // Draw Connections behind node faces, even where they cross in projection.
   scene.add(edges);
+
+  // The lit Connections again, as lines with a real width (WebGL's own are 1px). Rebuilt when what is lit changes.
+  const litMaterial = new LineMaterial({ vertexColors: true, linewidth: LIT_LINE_WIDTH, depthTest: false, depthWrite: false });
+  const litEdges = new LineSegments2(new LineSegmentsGeometry(), litMaterial);
+  litEdges.renderOrder = -0.5;
+  litEdges.frustumCulled = false;
+  litEdges.visible = false;
+  scene.add(litEdges);
+  let litIndices: number[] = [];
 
   const edgeLit = new Float32Array(layout.connections.length);
   const edgeDim = new Float32Array(layout.connections.length);
@@ -319,6 +351,12 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   let idleTimer: ReturnType<typeof setTimeout> | undefined;
   let disposed = false;
   let userHasZoomed = false;
+  // Zoom and the panel's offset glide to their goals; `coast` is the turn left over when a drag is let go.
+  let distanceGoal = pose.distance;
+  let distanceVelocity = 0;
+  let covered: Spring = { value: 0, velocity: 0 };
+  let coast: { azimuth: number; polar: number } | null = null;
+  let dragSpeed = { azimuth: 0, polar: 0, time: 0 };
   let firstUpdate = true;
   let firstFrame = true;
   let onScreen = true; // the graph scrolled out of view needs no frames
@@ -330,12 +368,12 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
 
   const refreshPalette = () => {
     const background = resolve("var(--bg)").rgb;
-    const edge = resolve("var(--connection)");
+    const neutral = resolve("var(--muted)").rgb;
     palette = {
-      neutral: resolve("var(--muted)").rgb,
+      neutral,
       accent: resolve("var(--accent)").rgb,
       background,
-      edge: mix(background, edge.rgb, edge.alpha * 0.8),
+      edge: neutral, // `edgeRest` sets how much of it shows, alike in every theme
     };
     sectionRgb = new Map(Object.entries(colours).map(([section, css]) => [section, resolve(css).rgb]));
     applyColours();
@@ -367,7 +405,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
         state.highlight?.has(node.slug) && !isPrimary ? 0.62 : 0,
         primary && isNear ? 0.24 : 0,
       );
-      const factor = isSelected ? 1.34 : isPrimary ? 1.22 : isFocus ? 1.15 : isNear ? 1.06 : 1;
+      // While something is in focus, the dimmed Terms are drawn first and never hide what is lit.
+      const behind = dim && (state.selected !== null || state.highlight !== null);
+      entry.mesh.renderOrder = behind ? -0.75 : 0;
+      entry.material.depthWrite = !behind;
+      const factor = isSelected ? 1.34 : isPrimary ? 1.22 : isFocus ? 1.15 : isNear ? 1.06 : dim ? 0.72 : 1;
       entry.targetScale = node.radius * factor;
       // Classes are toggled immediately (the label styling is synchronous); the visible opacity follows the animation.
       entry.label.classList.toggle("is-selected", isSelected);
@@ -382,7 +424,43 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       edgeTargetLit[index] = isLit ? 1 : 0;
       edgeTargetDim[index] = filtering && !isLit ? 1 : 0;
     }
+    rebuildLitEdges();
   }
+
+  /** Gives the wide lines the Connections that are lit now. */
+  function rebuildLitEdges() {
+    const next = [...edgeTargetLit.keys()].filter((index) => edgeTargetLit[index] === 1);
+    if (next.length === litIndices.length && next.every((index, i) => index === litIndices[i])) return;
+    litIndices = next;
+    litEdges.visible = next.length > 0;
+    litEdges.geometry.dispose();
+    if (next.length === 0) return;
+    const geometry = new LineSegmentsGeometry();
+    geometry.setPositions(next.flatMap((index) => edgePoints.slice(index * 6, index * 6 + 6)));
+    geometry.setColors(new Float32Array(next.length * 6));
+    litEdges.geometry = geometry;
+  }
+
+  /** Where the camera should rest: the whole graph, or the open Term with its neighbours in view. */
+  function restingDistance(): number {
+    const home = framedDistance(layout.extent, viewport);
+    const at = state.selected && animates() ? positions.get(state.selected) : undefined;
+    if (!at) return home;
+    let reach = 0;
+    for (const { source, target } of layout.connections) {
+      const other = source === state.selected ? target : target === state.selected ? source : undefined;
+      const to = other && positions.get(other);
+      if (to) reach = Math.max(reach, Math.hypot(to[0] - at[0], to[1] - at[1], to[2] - at[2]));
+    }
+    return focusDistance(reach, { ...viewport, coveredRight: state.coveredRight ?? 0 }, home);
+  }
+
+  /** Sets the distance at once, for a gesture that tracks the fingers. */
+  const setDistance = (distance: number) => {
+    pose = { ...pose, distance };
+    distanceGoal = distance;
+    distanceVelocity = 0;
+  };
 
   // --- animation and drawing -----------------------------------------------------------------
   function farAmount(depth: number): number {
@@ -442,6 +520,10 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     if (snap) {
       pose = { ...pose, target: [...cameraGoal] as Vec3 };
       cameraVelocity[0] = cameraVelocity[1] = cameraVelocity[2] = 0;
+      setDistance(distanceGoal);
+      // Without motion the view stays where the reader left it, so the panel does not push it aside either.
+      covered = { value: animates() ? (state.coveredRight ?? 0) : 0, velocity: 0 };
+      coast = null;
     } else {
       const nextTarget: [number, number, number] = [pose.target[0], pose.target[1], pose.target[2]];
       for (let axis = 0; axis < 3; axis++) {
@@ -456,8 +538,21 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
         cameraVelocity[axis] = next.velocity;
         if (Math.abs(next.value - goal) > 0.0005 || Math.abs(next.velocity) > 0.005) active = true;
       }
-      pose = { ...pose, target: nextTarget };
+      const zoom = stepCriticallyDampedSpring({ value: pose.distance, velocity: distanceVelocity }, distanceGoal, ZOOM_OMEGA, dt);
+      distanceVelocity = zoom.velocity;
+      const coveredGoal = state.coveredRight ?? 0;
+      covered = stepCriticallyDampedSpring(covered, coveredGoal, ZOOM_OMEGA, dt);
+      if (!isSpringSettled(zoom, distanceGoal, 0.01) || !isSpringSettled(covered, coveredGoal, 0.05)) active = true;
+      pose = { ...pose, target: nextTarget, distance: zoom.value };
+      if (coast) {
+        const { azimuth, polar } = coast;
+        pose = { ...pose, azimuth: pose.azimuth + azimuth * dt, polar: clampPolar(pose.polar + polar * dt) };
+        const left = Math.exp(-dt / COAST_TAU);
+        coast = Math.hypot(azimuth, polar) * left > 0.01 ? { azimuth: azimuth * left, polar: polar * left } : null;
+        active = true;
+      }
     }
+    viewport = { ...viewport, coveredRight: covered.value };
 
     firstFrame = false;
     return active;
@@ -503,11 +598,27 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       const screen = project(mid, pose, viewport);
       const far = screen ? farAmount(screen.depth) : 0;
       const lit = edgeLit[index]!;
-      let colour = mix(palette.edge, palette.accent, lit * 0.82);
-      colour = mix(colour, background, clamp01(edgeDim[index]! * 0.62 + far * 0.34 * (1 - 0.5 * lit)));
-      for (const vertex of [index * 2, index * 2 + 1]) edgeColours.setXYZ(vertex, colour[0], colour[1], colour[2]);
+      const strength = (edgeRest[index]! + (1 - edgeRest[index]!) * lit) * (1 - clamp01(edgeDim[index]! * 0.62 + far * 0.34 * (1 - 0.5 * lit)));
+      const { source, target } = layout.connections[index]!;
+      // Coloured by Section, a Connection runs from one Term's colour to the other's.
+      [source, target].forEach((slug, end) => {
+        const own = state.colourBySection ? mix(palette.edge, bySlug.get(slug)!.base, 0.7) : palette.edge;
+        const colour = mix(background, mix(own, palette.accent, state.colourBySection ? 0 : lit * 0.82), strength);
+        edgeColours.setXYZ(index * 2 + end, toLinear(colour[0]), toLinear(colour[1]), toLinear(colour[2]));
+      });
     }
     edgeColours.needsUpdate = true;
+    if (litIndices.length > 0) {
+      const colours = new Float32Array(litIndices.length * 6);
+      litIndices.forEach((index, i) => {
+        for (let end = 0; end < 2; end++) {
+          const vertex = index * 2 + end;
+          colours.set([edgeColours.getX(vertex), edgeColours.getY(vertex), edgeColours.getZ(vertex)], i * 6 + end * 3);
+        }
+      });
+      litEdges.geometry.setColors(colours);
+      litMaterial.linewidth = 1 + (LIT_LINE_WIDTH - 1) * edgeLit[litIndices[0]!]!;
+    }
   }
 
   function labelPriority({ node, label }: (typeof nodes)[number]) {
@@ -524,7 +635,9 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   // desktop reader could see is hidden by the 28px rule.
   const coarsePointer = matchMedia("(pointer: coarse)");
 
-  /** Keep the strongest label when two would collide; dimmed labels stay readable wherever there is room. */
+  const alwaysNamed = new Set([...layout.nodes].sort((a, b) => b.degree - a.degree || (a.slug < b.slug ? -1 : 1)).slice(0, ALWAYS_NAMED).map((node) => node.slug));
+
+  /** Keep the strongest label when two would collide; while a Term is open or a search is on, only the Terms it lights up keep theirs, until the reader zooms in to look around. */
   function drawLabels() {
     const placed: { left: number; right: number; top: number; bottom: number }[] = [];
     const home = framedDistance(layout.extent, viewport);
@@ -532,6 +645,8 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     // need only span 7px (its diameter has quadrupled too), and zoomed out it must span more.
     const semantic = coarsePointer.matches || viewport.width < 800;
     const minDiameter = semantic ? LABEL_MIN_DIAMETER_PX * (pose.distance / home) : 0;
+    const lookingAround = userHasZoomed && pose.distance < home * 0.6;
+    const focused = (state.selected !== null || state.highlight !== null) && !lookingAround;
     const ordered = [...nodes].sort((a, b) => labelPriority(b) - labelPriority(a) || b.node.radius - a.node.radius);
     for (const entry of ordered) {
       const { node, mesh, label, width, height } = entry;
@@ -540,16 +655,23 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
         label.style.opacity = "0";
         continue;
       }
-      const top = screen.y + mesh.scale.x * screen.scale + 5;
+      let top = screen.y + mesh.scale.x * screen.scale + 5;
       const left = screen.x - width / 2;
       const right = left + width;
-      const bottom = top + height;
-      const clear =
+      const fits = (y: number) =>
         left >= 0 &&
         right <= viewport.width &&
-        top >= 0 &&
-        bottom <= viewport.height &&
-        !placed.some((box) => left < box.right + 5 && right + 5 > box.left && top < box.bottom + 3 && bottom + 3 > box.top);
+        y >= 0 &&
+        y + height <= viewport.height &&
+        !placed.some((box) => left < box.right + 5 && right + 5 > box.left && y < box.bottom + 3 && y + height + 3 > box.top);
+      let clear = fits(top);
+      // A lit Term with no room for its name below gets it above.
+      const above = screen.y - mesh.scale.x * screen.scale - 5 - height;
+      if (!clear && labelPriority(entry) > 1 && fits(above)) {
+        top = above;
+        clear = true;
+      }
+      const bottom = top + height;
       const isFocus = label.classList.contains("is-focus");
       // Semantic zoom: zooming reveals labels, so a label appears only once its node spans the
       // (zoom-scaled) threshold on screen. The focused Term (selected, hovered or a search match)
@@ -557,10 +679,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       // Overlap culling above still applies.
       const tooSmall =
         !isFocus &&
+        !alwaysNamed.has(node.slug) &&
         !label.classList.contains("is-near") &&
         projectedDiameter(mesh.scale.x, screen.scale) < minDiameter;
-      const shown = clear && !tooSmall;
-      // Focus+context keeps dimmed labels visible (but quieter); semantic depth of field never blurs text.
+      const shown = clear && !tooSmall && !(focused && label.classList.contains("is-dim"));
+      // Hovering and zooming in keep dimmed labels (quieter), so names don't come and go under a passing pointer.
       const opacity = shown ? (isFocus ? 1 : 1 - 0.34 * entry.dim - 0.06 * (1 - entry.near)) : 0;
       label.style.opacity = opacity.toFixed(3);
       if (shown) placed.push({ left, right, top, bottom });
@@ -575,7 +698,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const dt = Math.min(0.05, Math.max(0, (now - lastStep) / 1000));
     lastStep = now;
     const animating = animate(dt);
-    const spinnable = (options.autoRotate ?? true) && adaptive.autoRotate && animates() && !pressed && !state.selected && !state.highlight;
+    const spinnable = (options.autoRotate ?? true) && adaptive.autoRotate && animates() && !pressed && !hovered && !state.selected && !state.highlight;
     const rotating = spinnable && now - lastTouch > IDLE_BEFORE_ROTATING;
     if (rotating) pose = { ...pose, azimuth: pose.azimuth + AUTO_ROTATE_SPEED * dt };
 
@@ -583,6 +706,8 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     camera.position.set(x, y, z);
     camera.lookAt(...pose.target);
     camera.updateMatrixWorld();
+    const { width, height, coveredRight = 0 } = viewport;
+    camera.setViewOffset(width, height, coveredRight / 2, 0, width, height); // also updates the projection
 
     // Depth cue for nodes: the farther behind the graph's centre line, the more they fade toward the page.
     for (const entry of nodes) {
@@ -626,11 +751,10 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const width = container.clientWidth;
     const height = container.clientHeight;
     if (width === 0 || height === 0) return;
-    viewport = { width, height };
+    viewport = { ...viewport, width, height };
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.updateProjectionMatrix();
-    if (!userHasZoomed) pose = { ...pose, distance: framedDistance(layout.extent, viewport) };
+    if (!userHasZoomed) setDistance(restingDistance());
     invalidate();
   };
   const observer = new ResizeObserver(resize);
@@ -696,6 +820,8 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     if (event.isPrimary && !pinch) activePointers.clear();
     activePointers.set(event.pointerId, { x: event.clientX, y: event.clientY, type: event.pointerType, pinched: false });
     lastTouch = performance.now();
+    coast = null;
+    dragSpeed = { azimuth: 0, polar: 0, time: 0 };
     if (event.pointerType === "touch") {
       syncPinch();
       if (pinch) {
@@ -728,9 +854,9 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       const centroidX = (a.x + b.x) / 2;
       const centroidY = (a.y + b.y) / 2;
       const home = framedDistance(layout.extent, viewport);
+      setDistance(pinchDistance(pinch.distance, separation / pinch.separation, home));
       pose = {
         ...pose,
-        distance: pinchDistance(pinch.distance, separation / pinch.separation, home),
         azimuth: pose.azimuth - (centroidX - pinch.centroidX) * 0.006,
         polar: clampPolar(pose.polar - (centroidY - pinch.centroidY) * 0.006),
       };
@@ -759,6 +885,13 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       pressed.y = event.clientY;
       pose = { ...pose, azimuth: pose.azimuth - dx * 0.006, polar: clampPolar(pose.polar - dy * 0.006) };
       lastTouch = performance.now();
+      // The drag's recent speed, smoothed over a few events, so letting go carries on at the pace of the hand.
+      const seconds = Math.max(0.004, (event.timeStamp - (dragSpeed.time || event.timeStamp - 16)) / 1000);
+      dragSpeed = {
+        azimuth: dragSpeed.azimuth * 0.6 + ((-dx * 0.006) / seconds) * 0.4,
+        polar: dragSpeed.polar * 0.6 + ((-dy * 0.006) / seconds) * 0.4,
+        time: event.timeStamp,
+      };
       canvas.style.cursor = "grabbing";
       invalidate();
       return;
@@ -768,6 +901,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const over = pickNode(layout.nodes, pose, viewport, at.x, at.y);
     if (over !== hovered) {
       hovered = over;
+      lastTouch = performance.now();
       if (over && animates()) {
         const entry = bySlug.get(over);
         if (entry) entry.pulse = 1; // a short, one-shot confirmation of the hover
@@ -787,17 +921,22 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const wasScroll = event.pointerType === "touch" && touchAxis === "scroll";
     pressed = null;
     canvas.style.cursor = hovered ? "pointer" : "grab";
+    if (event.type === "pointerup" && wasDrag && animates() && event.timeStamp - dragSpeed.time < 60) {
+      const limit = (speed: number) => Math.min(4, Math.max(-4, speed));
+      coast = { azimuth: limit(dragSpeed.azimuth), polar: limit(dragSpeed.polar) };
+    }
     if (event.type === "pointerup" && !wasDrag && !wasScroll && !wasPinched) {
       const at = local(event);
       if (event.pointerType === "touch") {
         // Double-tap toggles the semantic zoom and nothing else: it must not also tap-select (the
         // zoom has just moved every node, and a second selection would push a second history entry).
-        const now = performance.now();
+        // Timed by when the finger lifted, not by now: opening a Term on the first tap can keep a slow phone busy past the limit.
+        const now = event.timeStamp;
         const home = framedDistance(layout.extent, viewport);
         if (lastTap && now - lastTap.time < 300 && Math.hypot(event.clientX - lastTap.x, event.clientY - lastTap.y) < 40) {
           const distance = doubleTapDistance(pose.distance, home);
           userHasZoomed = true;
-          pose = { ...pose, distance };
+          distanceGoal = distance;
           lastTap = null;
           // Zooming in centres on the tapped node when nothing is open (the camera springs there).
           if (distance < home && !state.selected) {
@@ -813,6 +952,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       } else {
         const slug = pickNode(layout.nodes, pose, viewport, at.x, at.y);
         if (slug) onSelect(slug);
+        else options.onClear?.();
       }
     }
     lastTouch = performance.now();
@@ -859,7 +999,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       event.preventDefault();
       userHasZoomed = true;
       const home = framedDistance(layout.extent, viewport);
-      pose = { ...pose, distance: clampZoomDistance(pose.distance * Math.exp(event.deltaY * 0.01), home) };
+      distanceGoal = clampZoomDistance(distanceGoal * Math.exp(event.deltaY * 0.01), home);
       invalidate();
     },
     { passive: false },
@@ -877,10 +1017,17 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   return {
     update(next) {
       const selectionChanged = next.selected !== state.selected;
+      const coveredChanged = (next.coveredRight ?? 0) !== (state.coveredRight ?? 0);
       state = next;
       applyColours();
+      if ((selectionChanged || coveredChanged) && !userHasZoomed) {
+        distanceGoal = restingDistance();
+        // A deep link opens already framed.
+        if (firstUpdate) setDistance(distanceGoal);
+      }
       if (selectionChanged) {
         lastTouch = performance.now();
+        coast = null;
         const to: Vec3 = (next.selected && positions.get(next.selected)) || [0, 0, 0];
         if (animates()) {
           if (!firstUpdate) cameraGoal = to;
@@ -900,6 +1047,24 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       firstUpdate = false;
       invalidate();
     },
+    zoomBy(factor) {
+      userHasZoomed = true;
+      lastTouch = performance.now();
+      distanceGoal = clampZoomDistance(distanceGoal / factor, framedDistance(layout.extent, viewport));
+      invalidate();
+    },
+    resetView() {
+      userHasZoomed = false;
+      coast = null;
+      lastTouch = performance.now();
+      const { azimuth, polar } = homePose(layout.extent, viewport);
+      // The short way round, however many turns the graph has made.
+      const turn = Math.PI * 2;
+      pose = { ...pose, azimuth: azimuth + Math.round((pose.azimuth - azimuth) / turn) * turn, polar };
+      cameraGoal = (state.selected && animates() && positions.get(state.selected)) || [0, 0, 0];
+      distanceGoal = restingDistance();
+      invalidate();
+    },
     dispose() {
       disposed = true;
       cancelAnimationFrame(frameId);
@@ -914,6 +1079,8 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       ringPlane.dispose();
       edgeGeometry.dispose();
       edgeMaterial.dispose();
+      litEdges.geometry.dispose();
+      litMaterial.dispose();
       for (const { material, ringMaterial } of nodes) {
         material.dispose();
         ringMaterial.dispose();
