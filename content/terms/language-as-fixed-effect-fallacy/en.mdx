@@ -1,0 +1,27 @@
+---
+short: Treating the sampled test items as if they were the whole population of interest, which shrinks error bars and confines the result.
+replaces:
+  - twenty runs on five tasks should be plenty
+  - the error bars look tiny
+  - does it hold for tasks we didn't pick
+---
+
+The language-as-fixed-effect fallacy is the error of analysing an experiment as if its stimuli, the words, items or tasks shown to participants, were the only ones of interest, while drawing conclusions about stimuli in general. Clark named it in 1973 in psycholinguistics, where studies tested a sample of words and generalised to the whole language; outside linguistics it is also called the stimulus-as-fixed-effect fallacy. When stimuli are treated as fixed, the variation between them drops out of the error term, confidence intervals come out too narrow, and the result strictly covers only the items used. Judd, Westfall and Kenny took the point to social psychology in 2012 and showed how to treat stimuli as a random factor with mixed models.
+
+In an evaluation of models or agents the stimuli are the tasks. Repeating a few tasks many times measures [[seed-variance|seed variance]] well but says little about variation from task to task, which is usually larger. Miller's 2024 paper on error bars for model evaluations recommends standard errors clustered by question, and paired comparisons on the same questions, as in a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] that resamples tasks.
+
+It matters because an effect that holds on six tasks run ten times each may vanish on the next six. More tasks with fewer repetitions buys more generalisation than the reverse.
+
+## Intuition
+
+Judging a whole restaurant chain by eating at one branch twenty times. You learn that branch very well and almost nothing about the others.
+
+## Heard in the wild
+
+— A: Six tasks, ten seeds each, and the interval excludes zero.
+— B: You resampled runs. Resample tasks and it'll be three times as wide.
+— A: So twenty tasks with three seeds would have been the better spend.
+
+## Check
+
+Compute the 95% interval by resampling or clustering on tasks, not on individual runs, and prefer more tasks over more repetitions per task. The report must state which population of tasks the result generalises to.

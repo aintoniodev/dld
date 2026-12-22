@@ -1,0 +1,33 @@
+---
+short: A model that first predicts concepts a person can name and correct, then computes its answer from those concepts alone.
+replaces:
+  - "tell me why it did that"
+  - "it should understand what's in the picture"
+  - "I want to be able to correct it"
+  - "it reacts to pixels, not to the scene"
+---
+
+A concept bottleneck model splits a prediction into two steps with named concepts in between. The first part reads the raw input and scores each concept on a fixed list, such as “backlit”, “warm indoor light” or “face in shadow”. The second part sees only those scores and produces the answer. Everything the model uses has to pass through the list, which is what makes it a bottleneck.
+
+The two parts can be trained separately, one after the other, or together with a weight that sets how much the concepts matter. Training needs concept labels as well as final answers, and these can come from people or from a vision-language model that answers questions about each image. It differs from a [[linear-probe|linear probe]], which looks for concepts inside a finished network without forcing the network to use them. The list also works as a compact set of inputs when data is scarce.
+
+The gain is control. A person can read why the answer came out, fix a wrong concept and watch the answer change, which the original paper calls an intervention. The cost is coverage: whatever the list leaves out is lost, so accuracy can fall below that of a direct model. Leakage is another risk, where the concept scores carry information that their names do not describe.
+
+## Intuition
+
+A doctor who writes the symptoms on the chart before naming the illness. A colleague can correct one symptom, and the diagnosis has to follow what the chart now says.
+
+## Heard in the wild
+
+— A: It warmed up a photo that was already warm. No idea why.
+— B: Look at the concepts. It scored “cold light” at 0.9.
+— A: And if I set that to zero?
+— B: The edit changes on the spot. That's what the bottleneck is for.
+
+## Check
+
+Measure how often each concept is right on a labelled sample. Correct one concept by hand and confirm that the answer moves in the expected direction. Then compare the error on held-out groups with the concepts, without them, and with a direct model.
+
+## Avoid
+
+“We added a caption, so it has a concept bottleneck.” If the answer can still read the raw input, nothing forces it through the concepts.

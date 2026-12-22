@@ -1,0 +1,30 @@
+---
+short: Mide la importancia de una variable como el aumento del error de predicción al reajustar el modelo sin ella.
+replaces:
+  - Exhaustivamente buscar información y añadirla al modelo
+  - no hacer nuevos modelos a nivel de arquitectura
+---
+
+El leave-one-covariate-out, o LOCO (dejar fuera una variable cada vez), mide cuánto importa una variable quitándola y volviendo a ajustar. Se ajusta el modelo completo y se anota su error con datos reservados. Después se reajusta el mismo modelo con todas las variables menos una y se anota otra vez el error. El aumento del error es la importancia de la variable que se dejó fuera, y repetirlo con cada variable las ordena en unidades de error de predicción.
+
+Lei, G'Sell, Rinaldo, Tibshirani y Wasserman lo definieron en 2018, dentro de su trabajo sobre inferencia predictiva sin supuestos de distribución. También le dieron un intervalo. El cambio de error se toma por cada ejemplo reservado, y la dispersión de esos cambios da un intervalo de confianza para la importancia, sin suponer que el modelo sea correcto. Un cambio cuyo intervalo incluye el cero no ha demostrado que la variable aporte algo. Un [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] puede servir para lo mismo.
+
+Se distingue de la [[permutation-feature-importance|permutation feature importance]], que baraja una columna en un modelo que no cambia. Las variables correlacionadas distorsionan a los dos de forma distinta. Barajar crea filas irreales, cosa que repara la [[conditional-permutation-importance|conditional permutation importance]], mientras que reajustar deja que un gemelo correlacionado cubra a la variable ausente, de modo que una señal duplicada hace que las dos copias parezcan poco importantes. El precio es un reajuste por variable, barato en modelos pequeños y caro en los grandes. Cuando la pregunta es si una fuente de datos añadida se gana su sitio, responde directamente.
+
+## Intuition
+
+Sacar a un jugador de un equipo de fútbol y repetir el mismo partido. Lo que baja el marcador es lo que valía ese jugador. Si un suplente cubre la posición a la perfección, la bajada es pequeña y el jugador parece prescindible.
+
+## Heard in the wild
+
+— A: ¿Cuáles de las seis fuentes nuevas merece la pena quedarse?
+— B: Reajusta sin cada una y compara el error reservado, con intervalos.
+— A: Dos mueven el error menos que el intervalo. Esas las quito.
+
+## Check
+
+Reajusta el modelo completo sin cada fuente añadida e informa del cambio en el error reservado con su intervalo. Una fuente cuyo intervalo incluye el cero no ha demostrado que ayude.
+
+## Avoid
+
+Confundirlo con la «leave-one-out cross-validation» (validación cruzada que deja fuera un ejemplo cada vez). Ese esquema deja fuera filas para evaluar; el leave-one-covariate-out deja fuera una columna y conserva las mismas filas de prueba.

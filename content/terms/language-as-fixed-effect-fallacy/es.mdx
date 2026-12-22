@@ -1,0 +1,27 @@
+---
+short: Tratar los elementos de prueba muestreados como si fueran toda la población de interés, lo que encoge los márgenes de error.
+replaces:
+  - montar benchmarks
+  - con veinte repeticiones de cinco tareas sobra
+  - ¿vale para las tareas que no elegimos?
+---
+
+La language-as-fixed-effect fallacy (tratar los estímulos de un experimento como los únicos que importan) es el error de analizar un experimento como si sus estímulos, las palabras, los ítems o las tareas que se presentan, fueran los únicos de interés, mientras se sacan conclusiones sobre los estímulos en general. Clark le puso nombre en 1973 en psicolingüística, donde los estudios probaban una muestra de palabras y generalizaban a toda la lengua; fuera de la lingüística también se llama stimulus-as-fixed-effect fallacy. Si los estímulos se tratan como fijos, la variación entre ellos desaparece del término de error, los intervalos de confianza salen demasiado estrechos y el resultado, en rigor, solo vale para los ítems usados. Judd, Westfall y Kenny llevaron la idea a la psicología social en 2012 y mostraron cómo tratar los estímulos como un factor aleatorio con modelos mixtos.
+
+Al evaluar modelos o agentes, los estímulos son las tareas. Repetir pocas tareas muchas veces mide bien la [[seed-variance|seed variance]], pero dice poco de la variación de una tarea a otra, que suele ser mayor. El artículo de Miller de 2024 sobre márgenes de error en evaluaciones de modelos recomienda errores estándar agrupados por pregunta y comparaciones emparejadas sobre las mismas preguntas, como un [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] que remuestrea tareas.
+
+Importa porque un efecto que aparece en seis tareas repetidas diez veces cada una puede desaparecer en las seis siguientes. Más tareas con menos repeticiones permite generalizar más que lo contrario.
+
+## Intuition
+
+Juzgar toda una cadena de restaurantes comiendo veinte veces en el mismo local. Acabas conociendo muy bien ese local y casi nada de los demás.
+
+## Heard in the wild
+
+— A: Seis tareas, diez semillas cada una, y el intervalo no toca el cero.
+— B: Has remuestreado ejecuciones. Remuestrea tareas y te sale el triple de ancho.
+— A: Vamos, que veinte tareas con tres semillas habrían salido más a cuenta.
+
+## Check
+
+Calcula el intervalo del 95 % remuestreando o agrupando por tareas, no por ejecuciones sueltas, y prioriza más tareas frente a más repeticiones por tarea. El informe debe decir a qué población de tareas se generaliza el resultado.

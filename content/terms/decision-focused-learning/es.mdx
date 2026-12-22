@@ -5,6 +5,7 @@ replaces:
   - la métrica con la que entrenamos no es la que importa
   - predicciones precisas, resultados malos
   - optimizar lo que sale al final
+  - "cómo él va a dejar la foto"
 ---
 
 El decision-focused learning (entrenar mirando la decisión final, no la predicción) ajusta un modelo predictivo según la calidad de la decisión a la que llevan sus predicciones. Un esquema habitual predice cantidades desconocidas, como costes o demanda, y se las pasa a un optimizador que elige una acción. El enfoque clásico en dos etapas ajusta primero el modelo para que acierte, por ejemplo con el error cuadrático, y solo después optimiza. El decision-focused learning, en cambio, mide la pérdida cuando el optimizador ya ha actuado, a menudo como regret (cuánto peor es la acción elegida que la mejor posible con los valores reales).

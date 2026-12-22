@@ -1,0 +1,29 @@
+---
+short: Corrects values by sending each quantile of one distribution to the same quantile of another, not only shifting the mean.
+replaces:
+  - "the shadows are right but the highlights aren't"
+  - "the average is fine and the extremes are off"
+  - "match the whole curve"
+  - "it needs more than a brightness shift"
+---
+
+Quantile mapping corrects a set of values so that their whole distribution matches a reference. For each value it finds the rank within its own distribution, say the 90th percentile, and replaces it with the value that has the same rank in the reference. Low, middle and high values each receive their own correction, and order is preserved: what was darker or drier stays so.
+
+Climate science uses it to repair model output. A simulation that rains too often and too softly is mapped onto station records, which fixes dry days and storms at once. Image processing calls the same operation histogram matching and applies it to brightness or colour. In practice a few quantiles are enough, with straight lines between them. That small version is also something a model can predict: five numbers per photo say how shadows, midtones and highlights should move. [[median-regression|Median regression]] and its relatives learn such quantiles directly.
+
+A shift of the mean treats every value alike, so it can make the average perfect while the extremes stay wrong. Quantile mapping removes that error, with two risks. It can distort trends, because values beyond the range of the reference have no quantile to borrow. It also copies the reference blindly: sending every case to one target distribution erases the differences between cases, so the target has to be predicted for each one.
+
+## Intuition
+
+Converting exam marks between two schools by position in the class. The tenth best of a hundred here gets the mark of the tenth best there, however strict each teacher is.
+
+## Heard in the wild
+
+— A: Mean brightness matches theirs to the decimal, and the photo still looks wrong.
+— B: Look at the quantiles. Your shadows are ten points too light and your highlights ten too dark.
+— A: And they cancel out in the mean.
+— B: Exactly. Move five quantiles, not one average.
+
+## Check
+
+On held-out cases, compare several quantiles of the corrected and reference distributions, extremes included. Each gap must shrink, and the final error must beat the one a plain shift of the mean gives. Confirm that the order of values never flips.

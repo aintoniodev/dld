@@ -1,0 +1,4 @@
+name: Quantile mapping
+section: statistics-inference
+papers: [bias-correction-of-gcm-precipitation-by-quantile-mapping]
+formula: '\hat{x} = F_o^{-1}\left( F_m(x) \right)'

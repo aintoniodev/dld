@@ -1,0 +1,33 @@
+---
+short: Scores an output by the fewest changes a person needs to make it acceptable, measured against their corrected version.
+replaces:
+  - "how much do I have to fix"
+  - "how far is it from usable"
+  - "it's almost there"
+  - "how much work does it save"
+---
+
+Human-targeted translation edit rate, or HTER, measures how much work an output still needs. A person takes the system's translation and changes as little as possible until it is fluent and means the same as the original. The score is the number of edits between the system's version and that corrected version, divided by the length of the reference. Inserting, deleting, replacing a word and moving a phrase each count as one edit.
+
+The important word is targeted. Ordinary automatic scores compare an output with a reference written independently, so they punish every valid choice that the reference's author happened not to make. Here the reference starts from the output itself, and only real faults count. Snover and colleagues found in 2006 that the score follows human judgement more closely than BLEU, the usual automatic score in translation. The recipe carries over to other crafts with several good versions, such as code, summaries or photo edits, which is a case of [[equifinality|equifinality]].
+
+The price is a person's time for every output scored, so it is used on samples, to decide whether a cheaper automatic score can be trusted. The result depends on who edits and how patient they are, which sets a [[noise-ceiling|noise ceiling]]. In exchange it answers a practical question that distances do not: how much effort the system saves compared with starting from nothing.
+
+## Intuition
+
+Judging a cook by how much salt and pepper you add before serving, not by how closely the dish matches your grandmother's recipe.
+
+## Heard in the wild
+
+— A: The score says we're far from their version.
+— B: Which version? They could have finished that photo four ways.
+— A: So give them ours and count what they change?
+— B: Yes. If they move one slider and stop, we were nearly there.
+
+## Check
+
+Give a person a sample of outputs and ask for the smallest change that makes each one acceptable. Report the size of those changes beside the usual distance to an independent reference. A better system must need fewer changes, judged by the same person without knowing which system made it.
+
+## Avoid
+
+“We compared it with the human version, so it is human-targeted.” The reference must be a correction of this output, not a version made separately.

@@ -1,0 +1,26 @@
+---
+short: La versión de una serie tal como estaba disponible en una fecha, antes de que revisiones o publicaciones tardías la cambiaran.
+replaces:
+  - Exhaustivamente buscar información y añadirla al modelo
+  - Si lo que nos falta. Son datos.
+---
+
+Una real-time data vintage (versión de una serie tal como estaba en una fecha) es una instantánea de una serie de datos tal como se podía consultar un día concreto. Muchas series no son definitivas cuando salen: las oficinas estadísticas las revisan, los sensores se recalibran y algunos registros llegan días después. Por eso la misma fecha de la serie tiene valores distintos en cada vintage. Al apilar las instantáneas queda una tabla con una fila por fecha de referencia y una columna por fecha de publicación, que enseña cómo cambió cada valor con el tiempo.
+
+Croushore y Stark construyeron en 2001 un conjunto de datos público en tiempo real para series macroeconómicas de Estados Unidos, tras mostrar que las conclusiones sacadas con las cifras revisadas de hoy podían diferir de las que habría sacado un previsor en su momento. Para un modelo de previsión, el vintage es lo que separa un backtest (prueba del modelo con datos pasados) justo de uno optimista. Entrenar y puntuar con la última versión de una serie le da correcciones que no habría tenido ese día. Es una forma de [[leakage|leakage]], y el [[nowcasting|nowcasting]] depende de evitarla.
+
+Muchas fuentes solo conservan su última versión. Cuando no hay vintages, hay dos salidas honestas: empezar a guardar una instantánea desde ahora y juzgar la fuente solo con los días recogidos en vivo, o aproximar el pasado con el plazo de publicación de la fuente y etiquetar el resultado como aproximado.
+
+## Intuition
+
+Leer el periódico de papel de esta mañana en lugar de la web corregida de hoy. El periódico es lo que de verdad pudiste leer en el desayuno, erratas incluidas, y una decisión tomada entonces hay que juzgarla con él.
+
+## Heard in the wild
+
+— A: El feed del tiempo nuevo mejora dos puntos en el backtest.
+— B: ¿Con el fichero tal como salió o con el archivo ya limpio? El feed en vivo llega con huecos.
+— A: Con el archivo. Esta noche empiezo a guardar el en vivo.
+
+## Check
+
+Lee cada entrada del backtest de la vintage fechada en el momento de emisión de la previsión o antes, y enseña la marca de publicación junto a cada valor. Guarda desde hoy una fuente sin vintages y pruébala solo con días en vivo.

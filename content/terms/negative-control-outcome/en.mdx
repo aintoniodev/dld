@@ -1,0 +1,27 @@
+---
+short: An outcome the treatment cannot plausibly change, measured like the real one, so any difference on it exposes bias in the comparison.
+replaces:
+  - it even helped on tasks it has nothing to do with
+  - is the harness favouring one arm
+  - sanity check on unrelated tasks
+---
+
+A negative control outcome is an outcome that the treatment has no plausible way to affect but that shares the sources of bias of the outcome of interest. It is measured in the same way and on the same units. If the treated and control groups differ on it, the difference cannot be the treatment's effect, so it points to bias: confounding, a measurement problem or a flaw in how the groups were handled. Lipsitch, Tchetgen Tchetgen and Cohen described the method for epidemiology in 2010, together with negative control exposures, as a way to detect confounding in observational studies.
+
+In an agent experiment, tasks outside a skill's domain can serve as negative control outcomes. A skill about statistics should not change success on unrelated text-processing tasks. If it does, something else differs between the arms: the context is longer, the harness treats them differently, or the skill works as a general reminder to be careful, which a [[placebo-control|placebo control]] would also reveal. A [[hermetic-environment|hermetic environment]] removes many of these causes in advance; the negative control shows whether any remain.
+
+It matters because it tests the experiment rather than the treatment. No difference on the negative control makes the main effect more credible; a difference warns that the same cause may be inflating the main effect.
+
+## Intuition
+
+Testing a new fertiliser on tomatoes and also weighing the stones in each plot. If the fertilised plots have heavier stones too, the scales or the plots are off, not the fertiliser.
+
+## Heard in the wild
+
+— A: The skill arm also does better on the off-domain tasks.
+— B: Then it isn't the knowledge. Check whether that arm got a longer timeout.
+— A: It did. A leftover config flag.
+
+## Check
+
+Include tasks outside the treatment's domain, graded like the rest. Their success rate must show no difference between arms beyond chance; if it does, investigate the harness before reporting any main effect.

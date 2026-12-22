@@ -1,0 +1,27 @@
+---
+short: Overlap between a test set and a model's training data, which turns the test into a measure of recall instead of ability.
+replaces:
+  - the model has probably seen these questions
+  - the benchmark leaked into training
+  - suspiciously high scores on the old tasks
+---
+
+Data contamination is the presence of test items, or close variants of them, in the data a model was trained on. A contaminated model can answer from memory, so its score measures recall of the test rather than the ability the test was built to measure. Public benchmarks are especially exposed, because their questions and answers circulate on the web that later models are trained on. White and colleagues built LiveBench in 2024 around this risk: its questions are refreshed regularly from recent sources, so they postdate the training cutoff of the models under test.
+
+That idea, a temporal holdout, works for any custom benchmark. Record the date each task's source material appeared, and compare results on tasks from before and after the model's training cutoff. A gap between the two groups suggests the older tasks are partly memorised. Contamination also shapes a [[knowledge-conflict|knowledge conflict]]: a model that memorised an answer is more likely to keep it when its context says otherwise. It differs from the leak that a [[reusable-holdout|reusable holdout]] guards against, which comes from the researcher reusing a test set; contamination comes from the model's own training data, usually out of the researcher's sight.
+
+It matters because it inflates scores without warning, and by different amounts for different models, which makes comparisons between them unreliable.
+
+## Intuition
+
+Setting a pub quiz with questions from last year's quiz book. The regulars who read it score well, which says more about their reading than about their general knowledge.
+
+## Heard in the wild
+
+— A: The model aces the 2019 tasks and struggles on the new ones.
+— B: Classic contamination. The old ones are all over the training data.
+— A: Then we only headline the post-cutoff split.
+
+## Check
+
+Record the publication date of each task's source and split the results into tasks from before and after the model's training cutoff. Report both groups, and flag a markedly higher score on the earlier tasks as possible contamination.

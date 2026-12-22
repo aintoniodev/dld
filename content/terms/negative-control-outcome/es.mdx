@@ -1,0 +1,27 @@
+---
+short: Resultado que el tratamiento no puede cambiar de forma plausible, medido igual que el real, para que una diferencia en él delate un sesgo.
+replaces:
+  - hasta mejora en tareas que no tienen nada que ver
+  - ¿el entorno de pruebas favorece a un brazo?
+  - comprobar con tareas que no vienen a cuento
+---
+
+Un negative control outcome (resultado que el tratamiento no debería mover) es un resultado en el que el tratamiento no tiene forma plausible de influir, pero que comparte las fuentes de sesgo del resultado que interesa. Se mide de la misma manera y en las mismas unidades. Si el grupo tratado y el de control difieren en él, la diferencia no puede ser efecto del tratamiento, así que apunta a un sesgo: confusión, un problema de medida o un fallo en cómo se trataron los grupos. Lipsitch, Tchetgen Tchetgen y Cohen describieron el método para la epidemiología en 2010, junto con las exposiciones de control negativo, como forma de detectar confusión en estudios observacionales.
+
+En un experimento con agentes, las tareas ajenas al dominio de una skill (conjunto de instrucciones que el agente puede cargar) pueden servir de negative control outcome. Una skill de estadística no debería cambiar el éxito en tareas de procesamiento de texto sin relación. Si lo cambia, algo más difiere entre los brazos: el contexto es más largo, el entorno de pruebas los trata distinto o la skill funciona como un recordatorio general de tener cuidado, cosa que también destaparía un [[placebo-control|placebo control]]. Un [[hermetic-environment|hermetic environment]] elimina muchas de estas causas de antemano; el control negativo muestra si queda alguna.
+
+Importa porque pone a prueba el experimento, no el tratamiento. Si no hay diferencia en el control negativo, el efecto principal gana credibilidad; si la hay, avisa de que la misma causa puede estar inflando el efecto principal.
+
+## Intuition
+
+Probar un abono nuevo en tomateras y pesar además las piedras de cada parcela. Si en las parcelas abonadas las piedras también pesan más, lo que falla es la báscula o las parcelas, no el abono.
+
+## Heard in the wild
+
+— A: El brazo con la skill también va mejor en las tareas de fuera del dominio.
+— B: Entonces no es el conocimiento. Mira si ese brazo tenía más timeout.
+— A: Sí. Un flag de configuración que se quedó puesto.
+
+## Check
+
+Incluye tareas ajenas al dominio del tratamiento, corregidas igual que las demás. Su tasa de éxito no debe diferir entre brazos más allá del azar; si difiere, revisa el entorno de pruebas antes de dar ningún efecto principal.

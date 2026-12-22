@@ -1,0 +1,3 @@
+name: Leave-one-covariate-out
+section: evaluation
+papers: [distribution-free-predictive-inference-for-regression]

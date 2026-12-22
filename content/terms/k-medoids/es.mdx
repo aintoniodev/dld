@@ -1,6 +1,6 @@
 ---
 short: Divide los datos en k grupos y representa cada uno con un miembro real, elegido para que la distancia total a los demás sea mínima.
-replaces: ["con lo que tenemos", "generar mejores alternativas", "unas pocas opciones representativas", "ejemplos reales, no medias"]
+replaces: ["con lo que tenemos", "generar mejores alternativas", "unas pocas opciones representativas", "ejemplos reales, no medias", "saquemos su estilo (o varios si detectamos varios)"]
 ---
 
 k-medoids (agrupamiento cuyos centros son puntos reales de los datos) reparte un conjunto de datos en k grupos y representa cada grupo con un medoid (miembro que hace de representante): el miembro cuya distancia total a los otros de su grupo es la menor. Recibe los datos, un número k y cualquier medida de disimilitud entre pares de puntos. Devuelve k puntos reales como representantes y asigna cada punto restante al más cercano. El objetivo es la suma, sobre todos los puntos, de la distancia a su representante más próximo.

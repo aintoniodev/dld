@@ -1,0 +1,33 @@
+---
+short: Zona de entradas lo bastante parecidas a los datos de entrenamiento como para que valga el error de la validación cruzada.
+replaces:
+  - "no se parece a nada de lo que ha visto"
+  - "hasta dónde me puedo fiar"
+  - "¿funcionará fuera de nuestros datos?"
+  - "esta foto es demasiado distinta"
+---
+
+La area of applicability (zona donde el modelo es de fiar) es el conjunto de entradas para las que vale el error medido con validación cruzada. Meyer y Pebesma la definieron en 2021 para mapas, donde a un modelo entrenado en unos pocos lugares se le pide que prediga un continente entero. Cada entrada nueva recibe un dissimilarity index (índice de cuánto se aleja de lo conocido): su distancia al ejemplo de entrenamiento más cercano, medida en las variables del propio modelo, con más peso para las que más le importan, y dividida entre la distancia típica entre ejemplos de entrenamiento.
+
+El umbral sale de los datos de entrenamiento. A cada ejemplo se le calcula el mismo índice frente a los ejemplos de los demás folds (partes en que se dividen los datos para evaluar), y el valor más alto que no sea atípico marca el límite. Las entradas nuevas que quedan por debajo están dentro; el resto, fuera. Los folds tienen que parecerse al uso real, así que con datos agrupados salen de la [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]].
+
+Dentro de la zona, el error publicado es una promesa justa. Fuera, el modelo puede acertar, pero ninguna medida lo respalda, así que el sistema debería usar una opción más segura o preguntar a una persona. No es lo mismo que la [[selective-prediction|selective prediction]], que se abstiene según la confianza del propio modelo: un modelo puede estar muy seguro ante algo que no se parece a nada de lo que ha visto. El índice solo mira las entradas, así que no nota si ha cambiado la relación entre entradas y respuestas.
+
+## Intuition
+
+Un guía que se sabe cada calle del casco antiguo. Pregúntale por un pueblo a dos valles de allí y te contestará igual de seguro, pero ya estará adivinando.
+
+## Heard in the wild
+
+— A: El modelo va bien en 12 sesiones. ¿Lo paso por las de debajo del agua?
+— B: Mira antes la area of applicability. Me juego algo a que casi todas caen fuera.
+— A: El 80 % está fuera.
+— B: Pues nuestro error no dice nada de ellas. Usa lo de serie y avisa.
+
+## Check
+
+Fija el umbral con los folds de la validación cruzada. En grupos reservados, informa de qué parte de las entradas cae dentro y del error dentro y fuera. El error de dentro debe parecerse al de la validación cruzada, y el de fuera debería ser claramente mayor.
+
+## Avoid
+
+Leer «dentro» como «acertado». Dentro significa que vale el error medio; una predicción suelta puede fallar igual.

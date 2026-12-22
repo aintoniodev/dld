@@ -1,0 +1,33 @@
+---
+short: Repite un análisis cambiando la supuesta causa por otra que no debería hacer nada, para ver si el resultado sigue saliendo.
+replaces:
+  - "entendamos cada foto y sesión y sus contextos"
+  - "demuestra que no es suerte"
+  - "igual habría mejorado con cualquier cosa"
+  - "¿de verdad entiende el contexto?"
+---
+
+Un placebo test (prueba con una causa falsa) repite un análisis después de cambiar la supuesta causa por algo que no debería tener efecto. Si el resultado vuelve a salir, la causa no era lo que lo producía y el análisis está recogiendo otra cosa: una tendencia, una filtración de datos o un fallo del método. Si el resultado desaparece, esa explicación rival pierde fuerza.
+
+El ingrediente falso puede ir en tres sitios. Un tratamiento placebo cambia la causa: una ley fechada dos años antes de tiempo, o el contexto de otra sesión. Un resultado placebo mantiene la causa y mira algo que no puede cambiar. Una población placebo aplica el método a un grupo al que la causa nunca llegó. En epidemiología, la misma herramienta se llama negative control (control en el que no debería verse nada). En aprendizaje automático, lo habitual es darle al modelo una entrada sacada de otro ejemplo, parecido a cómo la [[permutation-feature-importance|permutation feature importance]] baraja una variable. Importa cómo se cambia: intercambiar contextos entre grupos o dentro de un mismo grupo, como en la [[multi-level-block-permutation|multi-level block permutation]], responde a preguntas distintas.
+
+Vale sobre todo cuando un método viene con una historia sobre por qué funciona. Un modelo puede mejorar porque lee la escena o porque cualquier corrección de ese tamaño habría ayudado; solo un placebo distingue las dos cosas. Tiene límites. Un placebo que arrastra sin querer parte de la causa real parecerá funcionar, y uno muy ruidoso demuestra poco cuando no encuentra nada.
+
+## Intuition
+
+Dar a la mitad de los pacientes una pastilla de azúcar idéntica al medicamento. Si se curan igual de rápido, no era el medicamento lo que los curaba.
+
+## Heard in the wild
+
+— A: Con la escena como entrada, el error baja medio punto. ¡Entiende el contexto!
+— B: Métele la escena de otra foto y repítelo.
+— A: Sigue bajando un cuarto de punto.
+— B: Pues la mitad de tu mejora no tiene nada que ver con el contexto.
+
+## Check
+
+Ejecuta el mismo proceso con la entrada real, con la de otro grupo, con la de otro miembro del mismo grupo y con un valor fijo. La real tiene que ganar a todos los placebos por un margen fijado antes, en grupos reservados enteros.
+
+## Avoid
+
+«El placebo no ha encontrado nada, así que la teoría queda demostrada». Descarta una explicación rival; puede haber más.

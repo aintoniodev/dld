@@ -1,0 +1,33 @@
+---
+short: Elige como número de grupos el mayor cuyos grupos vuelven a salir en datos que el agrupamiento no había visto.
+replaces:
+  - "saquemos su estilo (o varios si detectamos varios)"
+  - "cuántos tipos hay de verdad"
+  - "¿esos grupos existen o me los invento?"
+  - "¿es uno o son varios?"
+---
+
+La prediction strength (cuánto se repite un agrupamiento en datos nuevos) mide si unos grupos volverían a salir con otros datos. Se parten los datos en dos mitades y cada una se agrupa por su cuenta en el mismo número de grupos. Después se asigna cada punto de la segunda mitad al centro más cercano de la primera y se mira cada pareja que la segunda mitad había puesto junta: ¿qué parte de esas parejas mantiene juntas también la primera? La nota es esa parte en el peor de los grupos, promediada sobre varias particiones al azar.
+
+Con un solo grupo la nota siempre es uno, porque todas las parejas coinciden. Los grupos reales la mantienen alta, y partir en dos un grupo verdadero la hunde, porque el corte cae cada vez en un sitio distinto. Tibshirani y Walther proponen quedarse con el mayor número de grupos cuya nota pase de 0,8 o 0,9. Sirve con cualquier forma de agrupar, incluida [[k-medoids|k-medoids]].
+
+Puede contestar «uno», algo que otros criterios, como la silhouette (medida de lo separados que quedan los grupos), no saben decir. Importa cuando alguien quiere tipos: los clientes, los pacientes o los estilos de edición a menudo varían de forma continua, y cualquier algoritmo corta un continuo en tantos trozos como le pidas. Si los datos vienen en grupos, parte por grupos enteros, como en la [[leave-one-group-out-cross-validation|leave-one-group-out cross-validation]]; si no, las casi copias a ambos lados hacen que cualquier agrupamiento parezca estable.
+
+## Intuition
+
+Dos bibliotecarios que ordenan media biblioteca cada uno sin hablar entre ellos. Si los estantes coinciden, las categorías estaban en los libros; si no, se las ha inventado cada uno.
+
+## Heard in the wild
+
+— A: He agrupado sus ediciones y salen cinco estilos.
+— B: Le has pedido cinco. ¿Cuántos aguantan en la otra mitad de las sesiones?
+— A: Con dos, la prediction strength ya baja de 0,8.
+— B: Pues los datos enseñan un estilo que varía, no cinco.
+
+## Check
+
+Dibuja la nota desde un grupo hasta el máximo que aceptarías, partiendo por grupos enteros y con su dispersión al repetir las particiones. Quédate con el mayor número que supere el umbral fijado antes. Con datos simulados sin grupos, tiene que salir uno.
+
+## Avoid
+
+Confundirla con lo bien que acierta una predicción. Mide cuánto se repite un agrupamiento y no dice nada de si los grupos sirven para algo.

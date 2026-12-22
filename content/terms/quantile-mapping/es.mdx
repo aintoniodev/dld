@@ -1,0 +1,29 @@
+---
+short: Corrige valores llevando cada cuantil de una distribución al mismo cuantil de otra, en vez de mover solo la media.
+replaces:
+  - "las sombras están bien y las luces no"
+  - "la media cuadra, pero los extremos no"
+  - "no basta con subir el brillo"
+  - "que cuadre toda la curva"
+---
+
+El quantile mapping (corregir cada zona de la distribución por separado) ajusta un conjunto de valores para que toda su distribución coincida con una de referencia. De cada valor mira el puesto que ocupa en su propia distribución, por ejemplo el percentil 90, y lo cambia por el valor que ocupa ese mismo puesto en la referencia. Los valores bajos, medios y altos reciben cada uno su corrección, y el orden se mantiene: lo que era más oscuro o más seco lo sigue siendo.
+
+En climatología se usa para arreglar la salida de los modelos. Una simulación en la que llueve demasiado a menudo y demasiado flojo se lleva a los registros de las estaciones, y así se corrigen a la vez los días secos y las tormentas. En tratamiento de imagen, la misma operación se llama histogram matching (igualar histogramas) y se aplica al brillo o al color. En la práctica bastan unos pocos cuantiles unidos por rectas. Esa versión reducida también se puede predecir: cinco números por foto dicen cómo se mueven las sombras, los medios y las luces. La [[median-regression|median regression]] y sus parientes aprenden esos cuantiles directamente.
+
+Mover la media trata igual a todos los valores, así que la media puede salir perfecta con los extremos mal. El quantile mapping quita ese error, con dos riesgos. Puede deformar las tendencias, porque los valores que se salen del rango de referencia no tienen cuantil que tomar prestado. Y copia la referencia a ciegas: si todos los casos se llevan a la misma distribución, se borran las diferencias entre ellos, así que el objetivo hay que predecirlo para cada caso.
+
+## Intuition
+
+Convertir notas entre dos institutos según el puesto en clase. El décimo de cien aquí recibe la nota del décimo de allí, por duro que sea cada profesor.
+
+## Heard in the wild
+
+— A: El brillo medio clava el suyo y la foto sigue quedando mal.
+— B: Mira los cuantiles. Tienes las sombras diez puntos claras y las luces diez oscuras.
+— A: Y en la media se anulan.
+— B: Eso es. Mueve cinco cuantiles, no una media.
+
+## Check
+
+En casos reservados, compara varios cuantiles de la distribución corregida y de la de referencia, extremos incluidos. Cada diferencia tiene que encoger, y el error final debe ganar al que da mover solo la media. Comprueba también que el orden de los valores nunca se invierte.

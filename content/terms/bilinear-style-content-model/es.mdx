@@ -1,0 +1,33 @@
+---
+short: Representa un estilo como una operación que se aplica al contenido, y así el mismo estilo da un resultado distinto en cada caso.
+replaces:
+  - "no un simple preset"
+  - "que se adapte a cada foto sin perder el estilo"
+  - "separar el estilo de lo que sale en la foto"
+  - "que parezca suyo sea cual sea la foto"
+---
+
+Un bilinear style-content model (modelo que multiplica estilo por contenido) explica cada observación como el producto de dos factores ocultos: uno para el estilo y otro para el contenido. Cada estilo tiene su vector, cada contenido tiene el suyo, y una tabla de pesos compartida dice cómo se combina cada pareja de valores. Si se fija el contenido, la salida es lineal en el estilo; si se fija el estilo, es lineal en el contenido. Tenenbaum y Freeman lo presentaron en 2000 con ejemplos como letras en distintas tipografías y caras con distinta iluminación.
+
+Para ajustarlo hacen falta ejemplos en los que estilos y contenidos se crucen: varios contenidos en el mismo estilo y varios estilos sobre el mismo contenido. Una vez entrenado, reconoce un contenido conocido en un estilo nuevo, o dibuja un contenido conocido en un estilo que solo había visto en otros ejemplos. El estilo actúa como una operación y no como una lista de valores que se pega, así que entre los dos factores hay un [[interaction-effect|interaction effect]] que un modelo aditivo no puede expresar.
+
+La idea recorre el trabajo posterior sobre transferencia de estilo y sobre representaciones que mantienen los factores separados. Falla cuando hay poco cruce. Si cada estilo aparece con un solo tipo de contenido, muchos repartos entre estilo y contenido encajan igual de bien, un caso de [[non-identifiability|non-identifiability]]. Además es lineal en cada factor, así que un estilo que reacciona de golpe al contenido necesita una operación más rica.
+
+## Intuition
+
+La letra de alguien en una palabra que nunca había escrito. La inclinación y los rabillos caen distinto en cada letra, pero quien lo conoce reconoce su mano.
+
+## Heard in the wild
+
+— A: He promediado sus ajustes en un preset y destroza las fotos de noche.
+— B: Un preset suma lo mismo en todas. Su estilo depende de a qué se lo apliques.
+— A: Vale, entonces estilo por contenido, no estilo más contenido.
+— B: Eso, y pruébalo en fotos que ese estilo no haya tocado nunca.
+
+## Check
+
+Aplica un estilo aprendido a dos entradas muy distintas: los cambios que hace tienen que ser distintos. Después, en contenido que nunca se vio con ese estilo, su error debe ser menor que el del mismo estilo aplicado como valores fijos.
+
+## Avoid
+
+«Sumamos un vector de estilo al contenido, así que es bilineal». Sumar mueve todos los contenidos lo mismo; lo bilineal es el producto.

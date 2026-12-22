@@ -1,0 +1,33 @@
+---
+short: Fallo en el que un modelo predice la media de varias respuestas válidas, que puede ser una respuesta que nadie daría.
+replaces:
+  - "evitemos simplemente caer en un mean"
+  - "todo sale igual"
+  - "se queda en un término medio"
+  - "las predicciones salen apagadas"
+---
+
+La mode averaging (quedarse en la media de varias respuestas válidas) es lo que hace un modelo cuando una misma entrada tiene varias respuestas correctas y el objetivo de entrenamiento premia un único punto intermedio. Un modelo entrenado con error cuadrático aprende la media de las respuestas vistas en entradas parecidas. Si la mitad de los expertos esquiva un obstáculo por la izquierda y la otra mitad por la derecha, la media va derecha contra él. La media de respuestas válidas no tiene por qué ser válida.
+
+La causa es juntar una salida de una sola respuesta con una pérdida que reparte la apuesta, así que no se arregla con más datos ni con una red mayor. Lo que hay que cambiar es la salida. Una mixture density network (red que predice una distribución con varios picos) describe todas las respuestas a la vez; un modelo de varias hipótesis devuelve unas cuantas y solo entrena la más cercana; un modelo generativo saca una muestra. Después algo tiene que elegir entre las candidatas, y el [[virtual-best-solver|virtual best solver]] dice cuánto vale elegir bien. El problema abunda en el [[learning-from-demonstrations|learning from demonstrations]], porque cada persona resuelve la misma tarea a su manera.
+
+En los artículos tiene muchas caras: imágenes borrosas, colores apagados al colorear fotos, voces sintéticas planas. La señal es siempre la misma: las predicciones varían mucho menos que los valores reales y, aun así, el error parece razonable. La [[kling-gupta-efficiency|Kling-Gupta efficiency]] mide ese encogimiento. Un error medio más bajo puede esconder un modelo que nunca se moja. La [[median-regression|median regression]] comparte la debilidad, porque también devuelve un solo valor central.
+
+## Intuition
+
+Preguntar a dos amigos por dónde rodear una fuente: uno dice que por la izquierda y otro que por la derecha. Si haces la media, acabas dentro del agua.
+
+## Heard in the wild
+
+— A: La loss baja y baja, pero todas las ediciones salen con el mismo tono beige.
+— B: Mode averaging de libro. Esa escena la edita de tres maneras y tú predices la del medio.
+— A: ¿Y con una red más grande?
+— B: Igual. Que proponga tres y que se quede con una.
+
+## Check
+
+En entradas con varias respuestas válidas conocidas, compara la salida del modelo con cada respuesta y con la media de todas. Tiene que quedar más cerca de una de ellas que de la media. Informa también de cuánto varían las predicciones junto a cuánto varían los valores reales.
+
+## Avoid
+
+«Mode collapse». Es el fallo contrario: un generador que repite una respuesta válida e ignora las demás, mientras que la mode averaging las mezcla todas en una que quizá no exista.

@@ -1,0 +1,33 @@
+---
+short: A failure where a model predicts the average of several valid answers, which may itself be an answer nobody would give.
+replaces:
+  - "everything comes out the same"
+  - "it settles for the safe middle"
+  - "the predictions look washed out"
+  - "it always plays it safe"
+---
+
+Mode averaging is what a model does when one input has several correct answers and the training objective rewards a single compromise between them. A model trained with squared error learns the mean of the answers seen for similar inputs. If half the experts steer left around an obstacle and half steer right, the mean drives straight into it. The average of valid targets need not be a valid target.
+
+The cause is a one-answer output paired with a loss that spreads its bets, so more data or a bigger network does not cure it. The cure is to change the output. A mixture density network predicts a whole distribution with several peaks; a multiple-hypothesis model returns several guesses and trains only the closest one; a generative model draws one sample. Something must then choose among the candidates, and the [[virtual-best-solver|virtual best solver]] tells how much a good choice is worth. The problem is common in [[learning-from-demonstrations|learning from demonstrations]], because people solve the same task in different ways.
+
+In papers it has many faces: blurry images, muted colours in colourised photos, flat synthetic speech. The sign is always the same: predictions vary far less than the real targets, while the error looks respectable. The [[kling-gupta-efficiency|Kling-Gupta efficiency]] measures that shrinkage. A lower average error can hide a model that never commits to anything. [[median-regression|Median regression]] shares the weakness, since it also returns one central value.
+
+## Intuition
+
+Asking two friends which way to walk around a fountain: one says left, the other says right. Splitting the difference puts you in the water.
+
+## Heard in the wild
+
+— A: The loss keeps dropping, but every edit comes out in the same beige compromise.
+— B: That's mode averaging. They edit that scene in three ways and you're predicting the middle.
+— A: So a bigger network won't fix it?
+— B: No. Let it propose three edits and pick one.
+
+## Check
+
+For inputs with several known valid answers, compare the model's output with each answer and with their average. It must land closer to one of them than to the average. Report the spread of the predictions next to the spread of the real targets.
+
+## Avoid
+
+“Mode collapse.” That is the opposite failure: a generator that keeps repeating one valid answer and ignores the rest, while mode averaging blends them all into one that may not exist.

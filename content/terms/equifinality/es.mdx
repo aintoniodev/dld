@@ -1,0 +1,33 @@
+---
+short: Situación en la que muchos ajustes distintos llevan al mismo resultado, y el resultado no permite saber cuál se usó.
+replaces:
+  - "varios caminos llevan a la misma solución"
+  - "con otros ajustes queda igual"
+  - "nunca lo hace dos veces de la misma manera"
+  - "los números no coinciden, pero la foto sí"
+---
+
+La equifinality (llegar a lo mismo por caminos distintos) significa que muchos conjuntos de parámetros o de ajustes alcanzan el mismo resultado aceptable. La palabra viene de la teoría de sistemas, y Keith Beven la puso en el centro de la hidrología: miles de conjuntos de parámetros de un modelo de río pueden reproducir igual de bien el caudal medido sin parecerse apenas entre sí. Buscar el único correcto es entonces hacerse la pregunta equivocada.
+
+La respuesta práctica es juzgar a los candidatos por lo que producen. GLUE, el método de Beven y Freer, prueba muchos conjuntos de parámetros, descarta los que se salen de unos límites fijados antes y se queda con todos los demás, con más peso cuanto mejor lo hicieron. Las predicciones salen del grupo entero, que enseña además la incertidumbre que un único ajuste escondería. Para comparar dos recetas vale la misma regla: se aplican las dos a las mismas entradas y se mide la distancia entre los resultados, nunca entre los ajustes.
+
+Se parece a la [[non-identifiability|non-identifiability]], que es una propiedad de un modelo y de sus datos y que a menudo se demuestra sobre el papel. La equifinality es la observación práctica y más amplia, y abarca recetas que cambian un poco el resultado pero se dan todas por buenas. Un [[sloppy-model|sloppy model]] explica una causa habitual: solo importan unas pocas combinaciones de parámetros. Al aprender de personas tiene una consecuencia directa: el mismo experto, en dos días distintos, puede usar ajustes muy diferentes para el mismo aspecto, así que una pérdida calculada sobre los ajustes castiga respuestas correctas.
+
+## Intuition
+
+Llegar al mismo pueblo por la costa, por la autovía o por el puerto. En la foto de la llegada nadie distingue por dónde has venido.
+
+## Heard in the wild
+
+— A: El modelo falla sus sliders en casi todas las fotos.
+— B: Revela las dos. ¿Se ven distintas?
+— A: Casi nada. Él tiró de sombras y nosotros de exposición.
+— B: Equifinality. Puntúa la foto y deja de corregirle los sliders.
+
+## Check
+
+Aplica los candidatos a un mismo conjunto fijo de entradas y haz una tabla con la distancia entre cada par de resultados. Los que queden más cerca que una tolerancia fijada antes cuentan como iguales, por distintos que sean sus ajustes. El entrenamiento y la evaluación deben usar esa distancia entre resultados.
+
+## Avoid
+
+«Entonces vale cualquier ajuste». Solo son equivalentes los que dejan el resultado dentro de la tolerancia, y solo en las entradas donde lo has probado.

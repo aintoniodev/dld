@@ -1,0 +1,27 @@
+---
+short: Solapamiento entre un conjunto de prueba y los datos de entrenamiento de un modelo, que convierte la prueba en un test de memoria.
+replaces:
+  - seguro que el modelo ya ha visto estas preguntas
+  - el benchmark se ha colado en el entrenamiento
+  - puntúa sospechosamente bien en las tareas antiguas
+---
+
+La data contamination (presencia de los datos de prueba en el entrenamiento) es la presencia de ítems de prueba, o de variantes cercanas, en los datos con los que se entrenó un modelo. Un modelo contaminado puede responder de memoria, así que su puntuación mide el recuerdo de la prueba y no la capacidad que la prueba quería medir. Los benchmarks (conjuntos de pruebas de referencia) públicos están especialmente expuestos, porque sus preguntas y respuestas circulan por la web con la que se entrenan los modelos posteriores. White y sus colegas construyeron LiveBench en 2024 en torno a este riesgo: sus preguntas se renuevan con regularidad a partir de fuentes recientes, de modo que son posteriores a la fecha de corte del entrenamiento de los modelos evaluados.
+
+Esa idea, un temporal holdout (conjunto de prueba posterior a la fecha de corte), sirve para cualquier benchmark propio. Anota la fecha en que apareció el material de origen de cada tarea y compara los resultados en las tareas anteriores y posteriores a la fecha de corte del modelo. Una diferencia entre los dos grupos sugiere que las antiguas están memorizadas en parte. La contaminación también influye en un [[knowledge-conflict|knowledge conflict]]: un modelo que memorizó una respuesta tiende más a mantenerla cuando su contexto dice otra cosa. Se distingue de la fuga contra la que protege un [[reusable-holdout|reusable holdout]], que viene de que el investigador reutilice un conjunto de prueba; la contaminación viene de los propios datos de entrenamiento del modelo, casi siempre fuera de la vista del investigador.
+
+Importa porque infla las puntuaciones sin avisar, y en distinta medida según el modelo, lo que hace poco fiables las comparaciones entre ellos.
+
+## Intuition
+
+Preparar un concurso de preguntas en un bar con las del libro de preguntas del año pasado. Los habituales que lo leyeron aciertan mucho, y eso dice más de su lectura que de su cultura general.
+
+## Heard in the wild
+
+— A: El modelo clava las tareas de 2019 y se atasca con las nuevas.
+— B: Contaminación de libro. Las antiguas están por todo el corpus de entrenamiento.
+— A: Pues en el titular solo va el corte posterior.
+
+## Check
+
+Anota la fecha de publicación de la fuente de cada tarea y separa los resultados en tareas anteriores y posteriores a la fecha de corte del entrenamiento del modelo. Da los dos grupos y marca como posible contaminación una puntuación claramente más alta en las anteriores.

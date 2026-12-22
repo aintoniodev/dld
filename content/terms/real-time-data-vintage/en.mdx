@@ -1,0 +1,26 @@
+---
+short: The version of a data series as it stood on a given date, before later revisions or late publications changed it.
+replaces:
+  - is the backtest using data we did not have yet
+  - which version of the data was live that day
+---
+
+A real-time data vintage is a snapshot of a data series as it was available on one particular date. Many series are not final when first released: statistical offices revise them, sensors are recalibrated and late records arrive days afterwards. The same date in the series therefore holds different values in different vintages. Stacking the snapshots gives a table with one row per reference date and one column per release date, which shows how each value changed over time.
+
+Croushore and Stark built a public real-time data set for United States macroeconomic series in 2001, after showing that conclusions drawn from today's revised numbers could differ from those a forecaster would have reached at the time. For a forecasting model, the vintage is what separates a fair backtest from an optimistic one. Training and scoring on the latest version of a series feeds the model corrections it would not have had on the day. That is a form of [[leakage|leakage]], and [[nowcasting|nowcasting]] depends on avoiding it.
+
+Many sources keep only their latest version. When no vintages exist, there are two honest options: start logging a snapshot now and judge the source only on the days collected live, or approximate the past with the source's published delay and label the result as an approximation.
+
+## Intuition
+
+Reading this morning's printed newspaper instead of today's corrected website. The paper is what you could actually have read at breakfast, mistakes included, and a decision made then has to be judged against it.
+
+## Heard in the wild
+
+— A: The new weather feed adds two points of skill in the backtest.
+— B: Is that the file as first released, or the cleaned archive? The live feed arrives with holes.
+— A: The archive. I'll start logging the live one tonight.
+
+## Check
+
+Read every backtest input from the vintage dated at or before the forecast's issue time, and show the publication timestamp beside each value. Log a source with no stored vintages from today and test it only on live days.

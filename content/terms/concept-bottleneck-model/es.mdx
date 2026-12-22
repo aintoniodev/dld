@@ -1,0 +1,33 @@
+---
+short: Modelo que primero predice conceptos que una persona puede leer y corregir, y saca la respuesta solo de esos conceptos.
+replaces:
+  - "entendamos cada foto y sesión y sus contextos"
+  - "que me diga por qué lo ha hecho"
+  - "que entienda lo que hay en la foto"
+  - "quiero poder corregirlo"
+---
+
+Un concept bottleneck model (modelo que pasa por conceptos con nombre) divide la predicción en dos pasos con conceptos en medio. La primera parte lee la entrada en bruto y puntúa cada concepto de una lista fija, como «contraluz», «luz cálida de interior» o «cara en sombra». La segunda parte solo ve esas puntuaciones y con ellas da la respuesta. Todo lo que usa el modelo tiene que pasar por la lista; de ahí lo de cuello de botella.
+
+Las dos partes se pueden entrenar por separado, una detrás de otra o a la vez, con un peso que marca cuánto importan los conceptos. Hacen falta etiquetas de los conceptos además de las respuestas finales, y pueden ponerlas personas o un vision-language model (modelo que responde preguntas sobre una imagen). No es lo mismo que un [[linear-probe|linear probe]], que busca conceptos dentro de una red ya entrenada sin obligarla a usarlos. La lista también sirve como entrada compacta cuando hay pocos datos.
+
+Lo que se gana es control. Una persona puede leer por qué ha salido esa respuesta, arreglar un concepto equivocado y ver cómo cambia el resultado; el artículo original lo llama intervention (corregir un concepto a mano). El precio es la cobertura: lo que no está en la lista se pierde, así que el acierto puede quedar por debajo del de un modelo directo. Otro riesgo es el leakage (información que se cuela), que aparece cuando las puntuaciones llevan datos que su nombre no describe.
+
+## Intuition
+
+Un médico que apunta los síntomas en la ficha antes de decir la enfermedad. Un compañero puede corregir un síntoma, y el diagnóstico tiene que seguir lo que ahora pone la ficha.
+
+## Heard in the wild
+
+— A: Ha calentado una foto que ya era cálida. Ni idea de por qué.
+— B: Mira los conceptos. Le ha puesto un 0,9 a «luz fría».
+— A: ¿Y si lo pongo a cero?
+— B: La edición cambia al momento. Para eso está el bottleneck.
+
+## Check
+
+Mide cuántas veces acierta cada concepto en una muestra etiquetada. Corrige uno a mano y comprueba que la respuesta se mueve hacia donde esperas. Después compara el error en grupos reservados con los conceptos, sin ellos y con un modelo directo.
+
+## Avoid
+
+«Le hemos añadido una descripción de la foto, así que ya tiene concept bottleneck». Si la respuesta puede seguir leyendo la entrada en bruto, nada la obliga a pasar por los conceptos.

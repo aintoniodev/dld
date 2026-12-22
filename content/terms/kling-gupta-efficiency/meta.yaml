@@ -1,0 +1,4 @@
+name: Kling-Gupta efficiency
+section: evaluation
+papers: [decomposition-of-the-mean-squared-error-and-nse-performance-criteria, inherent-benchmark-or-not]
+formula: '\mathrm{KGE} = 1 - \sqrt{(r - 1)^2 + (\alpha - 1)^2 + (\beta - 1)^2}'

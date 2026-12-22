@@ -1,0 +1,3 @@
+name: Placebo test
+section: statistics-inference
+papers: [placebo-tests-for-causal-inference, negative-controls]

@@ -1,0 +1,33 @@
+---
+short: Puntúa un resultado por los mínimos cambios que necesita una persona para darlo por bueno, frente a su versión corregida.
+replaces:
+  - "cuánto tengo que retocar"
+  - "le falta poco para estar bien"
+  - "cuánto trabajo me ahorra"
+  - "¿esto ya se puede usar?"
+---
+
+La human-targeted translation edit rate, o HTER (cuánto hay que corregir un resultado), mide el trabajo que le queda a una salida. Una persona coge la traducción del sistema y la cambia lo menos posible hasta que suena bien y dice lo mismo que el original. La nota es el número de cambios entre la versión del sistema y esa versión corregida, dividido entre la longitud de la referencia. Insertar, borrar o sustituir una palabra y mover una frase cuentan como un cambio cada uno.
+
+La palabra importante es targeted (hecha a partir de esa salida). Las notas automáticas corrientes comparan la salida con una referencia escrita por separado, así que castigan cualquier decisión válida que el autor de la referencia no tomó. Aquí la referencia parte de la propia salida y solo cuentan los fallos de verdad. Snover y sus colegas vieron en 2006 que seguía el juicio de las personas más de cerca que BLEU (la nota automática habitual en traducción). La receta sirve para otros oficios en los que hay varias versiones buenas, como el código, los resúmenes o la edición de fotos, que es un caso de [[equifinality|equifinality]].
+
+Cuesta el tiempo de una persona por cada salida puntuada, así que se usa en muestras, para decidir si una nota automática más barata es de fiar. El resultado depende de quién corrige y de su paciencia, y eso marca un [[noise-ceiling|noise ceiling]]. A cambio contesta una pregunta práctica que las distancias no contestan: cuánto esfuerzo ahorra el sistema frente a empezar de cero.
+
+## Intuition
+
+Juzgar a un cocinero por la sal y la pimienta que añades antes de servir, y no por lo que se parece el plato a la receta de tu abuela.
+
+## Heard in the wild
+
+— A: La métrica dice que estamos lejos de su versión.
+— B: ¿De cuál? Esa foto la podía haber dejado de cuatro maneras.
+— A: ¿Le damos la nuestra y contamos lo que cambia?
+— B: Eso. Si mueve un slider y para, estábamos casi.
+
+## Check
+
+Da a una persona una muestra de resultados y pídele el cambio más pequeño que haga aceptable cada uno. Informa del tamaño de esos cambios junto a la distancia habitual a una referencia independiente. Un sistema mejor debe necesitar menos cambios, según la misma persona y sin que sepa qué sistema lo hizo.
+
+## Avoid
+
+«Lo comparamos con la versión humana, así que es human-targeted». La referencia tiene que ser una corrección de esta salida, no una versión hecha aparte.
