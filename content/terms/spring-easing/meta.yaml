@@ -1,0 +1,5 @@
+name: Spring easing
+section: visualization-interaction
+sources:
+  - title: "Chrome for Developers: Create complex animation curves in CSS with the linear() easing function"
+    url: https://developer.chrome.com/docs/css-ui/css-linear-easing-function

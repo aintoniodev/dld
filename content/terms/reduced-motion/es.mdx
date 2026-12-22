@@ -1,0 +1,25 @@
+---
+short: Ajuste del sistema que pide quitar el movimiento no esencial, y la versión tranquila que ve quien lo activa.
+replaces: ["mete animaciones cool chupiways", "que no maree", "demasiado movimiento"]
+---
+
+El reduced motion es un ajuste del sistema operativo con el que una persona pide menos movimiento, y también la versión de la interfaz que lo respeta. Una página web puede leer el ajuste y elegir otros estilos o saltarse un script. El contenido y su orden no cambian. Cambia la forma de llegar: los desplazamientos, los zooms, los giros y los fondos que van a otra velocidad dejan paso a una página quieta, o a fundidos breves en los que nada cambia de sitio ni de tamaño.
+
+El ajuste existe porque un movimiento grande en pantalla puede marear a personas con trastornos vestibulares, que afectan al equilibrio. El movimiento ligado al scroll es un desencadenante conocido, así que toda [[scroll-driven-animation|scroll-driven animation]] necesita esta alternativa, igual que la respuesta exagerada del [[juice|juice]]. Las pautas de accesibilidad piden que el movimiento provocado por una interacción se pueda desactivar, salvo que sea esencial para la función o la información. Un indicador de progreso puede serlo; una foto que se desliza hasta su sitio, no.
+
+El reduced motion importa porque separa dos preguntas: si la página funciona y si se mueve. Construir primero la versión quieta responde a la primera y deja algo completo para los navegadores antiguos. Un error frecuente es apagar la animación y dejar los elementos en su estado inicial oculto, de modo que quien pidió calma recibe una página vacía.
+
+## Intuition
+
+Pedir la mesa de dentro en vez de la de cubierta, que se balancea. La carta y la cocina son las mismas; solo deja de moverse el suelo.
+
+## Heard in the wild
+
+— A: Con el reduced motion activado faltan la mitad de los titulares.
+— B: Has quitado la animación, pero siguen empezando ocultos.
+— A: O sea, que por defecto tienen que verse.
+— B: Siempre. La animación esconde; nunca es la que enseña.
+
+## Check
+
+Activa el ajuste en el sistema y recorre la página entera. Todo el contenido debe verse y, en cualquier posición del scroll, nada puede deslizarse, escalar ni girar; como mucho, puede cambiar la opacidad.

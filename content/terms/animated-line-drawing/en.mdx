@@ -1,0 +1,25 @@
+---
+short: A vector path revealed from one end to the other, as if a pen were drawing it on the page.
+replaces: ["the line should draw itself", "show the route on the map", "trace the path"]
+---
+
+An animated line drawing is a vector path that appears progressively from its start to its end, as if someone were drawing it. The usual technique relies on dashes. The path is given a dash exactly as long as itself, followed by an equally long gap, and the pattern is shifted so that only the gap is visible. Sliding the pattern back to zero uncovers the line from one end to the other. Nothing is really drawn over time: a finished line is being uncovered.
+
+Declaring the path's length as one unit saves measuring it, because the dash, the gap and the shift can then all be written as fractions. The effect needs a stroke, so filled shapes and most lettering have to be converted into centre lines first. It combines well with a [[scroll-driven-animation|scroll-driven animation]], where the reader's own movement pulls the pen along, and several lines can leave one after another through [[overlapping-action|overlapping action]].
+
+Animated line drawings matter because direction and order carry information. A finished map with five routes shows five connections; the same routes drawn in sequence say where the journey began and which place comes last. The motion earns its place when that order means something. Without an order to tell, it only delays a picture that could have been there from the start.
+
+## Intuition
+
+Pulling a sheet of paper slowly off a drawing that is already finished. To anyone watching, the line seems to grow from under the edge.
+
+## Heard in the wild
+
+— A: On tablets the route shows a tiny dot before it starts.
+— B: Round line caps. A zero-length dash still paints its cap.
+— A: So hide it until the drawing begins?
+— B: Or use flat caps on that path.
+
+## Check
+
+Pause at the halfway point: about half of the line must be visible, starting from the correct end. At the end, the line must reach its destination with no gap, and any label that depends on arrival must appear only then.

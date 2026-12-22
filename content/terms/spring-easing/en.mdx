@@ -1,0 +1,24 @@
+---
+short: A timing curve shaped like a spring, which passes its target, swings back and settles, giving weight to the motion.
+replaces: ["it should bounce a little", "give it some bounce", "the movement feels robotic"]
+---
+
+A spring easing is a timing curve that moves an element the way a spring with friction would. The element speeds up towards its target, goes slightly past it, comes back and settles. Ordinary easing curves only decide how fast something travels between two values, and most of them never leave that interval. A spring curve does leave it for a moment, and that small excess is what the eye reads as weight and elasticity.
+
+One quantity shapes the result: how much friction there is compared with the spring's stiffness. With little friction the element swings several times; with more it overshoots once; at the boundary where it no longer overshoots it becomes a [[critically-damped-spring|critically damped spring]]. On the web, the curve can be sampled into a list of points and handed to the browser as an easing, so no script has to run a simulation. The price is that a sampled curve has a fixed length and cannot pick up the speed of a gesture halfway through.
+
+Spring easings matter because they set the character of a movement with one number. A few per cent of overshoot looks polished, around ten looks playful, and far more looks like a toy. They suit entrances and the feedback of [[juice|juice]]. They suit poorly anything that must not pass its limit, such as a progress bar, or text that has to be read while it still moves.
+
+## Intuition
+
+Dropping your bag on the seat of a car with soft suspension. The seat sinks a little too far, comes back up and stays put, and you can tell the bag was heavy.
+
+## Heard in the wild
+
+— A: The spring easing works on the card, but the volume bar goes past a hundred.
+— B: That's the overshoot. Use it for position, never for a value people read.
+— A: A plain ease-out for the bar, then.
+
+## Check
+
+Sample the position on every frame and plot it: the curve must pass the target once, by the percentage you chose, and end exactly on it. Nothing may be cut off or overlap its neighbours at the furthest point.

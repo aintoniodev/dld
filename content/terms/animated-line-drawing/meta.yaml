@@ -1,0 +1,7 @@
+name: Animated line drawing
+section: visualization-interaction
+sources:
+  - title: "Jake Archibald: Animated line drawing in SVG"
+    url: https://jakearchibald.com/2013/animated-line-drawing-svg/
+  - title: "CSS-Tricks: How SVG Line Animation Works"
+    url: https://css-tricks.com/svg-line-animation-works/
