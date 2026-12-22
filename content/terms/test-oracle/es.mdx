@@ -4,6 +4,7 @@ replaces:
   - montar benchmarks
   - ¿quién decide si la respuesta está bien?
   - corregir a ojo no escala
+  - "seguramente estemos parseando mal y/o tirando cosas y/o asumiendo cosas que no son así"
 ---
 
 Un test oracle (mecanismo automático que da el veredicto de una prueba) es la parte de una prueba que decide si la salida observada es correcta. Ejecutar un programa con una entrada es solo media prueba; el oracle da el veredicto, pasa o falla. Los hay de varios tipos: un valor esperado escrito de antemano, una propiedad que debe cumplir toda salida correcta, una segunda implementación con la que comparar o una comprobación implícita, como que el programa no se cuelgue. Barr, Harman, McMinn, Shahbaz y Yoo los revisaron en 2015 y llamaron oracle problem a la dificultad de construir uno.

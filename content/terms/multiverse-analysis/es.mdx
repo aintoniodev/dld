@@ -1,0 +1,32 @@
+---
+short: Repite un análisis con cada forma razonable de preparar los datos, para ver qué conclusiones dependen de una decisión arbitraria.
+replaces:
+  - "estamos dando demasiadas cosas por sentado"
+  - ¿saldría lo mismo si hubiéramos filtrado de otra manera?
+  - eso lo decidimos al principio y nadie lo ha vuelto a mirar
+---
+
+Un multiverse analysis (el mismo análisis con todas las preparaciones razonables de los datos) ejecuta un análisis sobre cada versión de los datos que alguien sensato podría haber preparado. Los datos en bruto casi nunca se analizan tal cual. Alguien decide qué casos excluir, cómo codificar una variable, dónde poner un umbral y qué promediar. Cada decisión tiene varias opciones defendibles, y cada combinación da un conjunto de datos distinto. Se analizan todos, y lo que se publica es el abanico completo de resultados en lugar de uno solo.
+
+Lo propusieron Steegen, Tuerlinckx, Gelman y Vanpaemel en 2016, al reanalizar hallazgos publicados que cambiaban según cómo se procesaran los datos. Complementa la [[pre-registration|pre-registration]]: registrar un plan impide elegir después de ver los resultados, pero el camino registrado puede seguir siendo arbitrario. El multiverse enseña cuánto pesaba ese camino y qué bifurcación mueve más el resultado.
+
+Importa cuando un proyecto se apoya en sus propias conclusiones anteriores. «Esta señal no sirve» quizá solo sea cierto con un recorte, un filtro o una forma de promediar, y la idea se queda cerrada sin un buen motivo. Una conclusión que aguanta todas las bifurcaciones razonables merece más confianza; una que se da la vuelta hay que reabrirla. El porcentaje de versiones que coinciden no es una probabilidad, porque todas usan los mismos datos y no son igual de sensatas. Una opción claramente errónea, o que responde a otra pregunta, se deja fuera; no se cuenta.
+
+## Intuition
+
+Saber si una receta funciona haciéndola con todos los hornos, moldes y harinas razonables que hay en casa. Si el bizcocho solo sube con un molde concreto, lo que has aprendido es cosa del molde.
+
+## Heard in the wild
+
+— A: Esa feature la descartamos en primavera. No hacía nada.
+— B: ¿Con qué filtro? ¿Y promediando por caso o por grupo?
+— A: Con lo que hiciera el script. Si promedio por grupo, sí que ayuda.
+— B: Pues pasa el multiverse antes de que alguien la vuelva a dar por muerta.
+
+## Check
+
+Haz la lista de bifurcaciones y opciones antes de ejecutar nada, y después prueba todas las combinaciones. De cada conclusión, indica en qué porcentaje de versiones se cumple y qué bifurcación la mueve más. La que cambie con una opción defendible vuelve a quedar abierta.
+
+## Avoid
+
+«Se cumple en el 80 % de las versiones, así que es cierta con un 80 % de probabilidad». Las versiones comparten datos y no son igual de plausibles; ese porcentaje mide lo frágil que es la conclusión, no su probabilidad.

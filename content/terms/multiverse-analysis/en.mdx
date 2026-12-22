@@ -1,0 +1,32 @@
+---
+short: Repeats one analysis over every reasonable way of preparing the data, to see which conclusions depend on an arbitrary choice.
+replaces:
+  - we're taking too much for granted
+  - would it still hold if we had filtered differently
+  - we decided that early on and never checked it
+---
+
+A multiverse analysis runs the same analysis on every version of the data that a reasonable person could have prepared. Raw data are rarely analysed as they come. Someone decides which cases to exclude, how to code a variable, where to put a threshold and what to average. Each decision has several defensible options, and each combination of options gives a different dataset. The analysis is run on all of them, and the report shows the whole spread of results instead of one.
+
+Steegen, Tuerlinckx, Gelman and Vanpaemel proposed it in 2016, reanalysing published findings that changed with the processing choices. It complements [[pre-registration|pre-registration]]: registering a plan stops people from choosing after they have seen the results, but the registered path may still be arbitrary. The multiverse shows how much that path mattered, and which fork moved the result most.
+
+It matters when a project builds on its own earlier conclusions. "This signal is useless" may be true only for one crop, one filter or one way of averaging, and the idea stays closed for no good reason. A conclusion that survives every reasonable fork can be trusted further; one that flips has to be reopened. The share of versions that agree is not a probability, since the versions reuse the same data and are not equally sensible. A fork that is plainly wrong, or that answers another question, should be left out rather than counted.
+
+## Intuition
+
+Asking whether a recipe works by cooking it in every reasonable oven, tin and flour in the house. If the cake rises only in one particular tin, you have learned about the tin.
+
+## Heard in the wild
+
+— A: We ruled that feature out in spring. No effect.
+— B: With which filter, and averaged per item or per group?
+— A: Whatever the script did. If I average per group, it helps.
+— B: Then run the multiverse before anyone calls it dead again.
+
+## Check
+
+List the forks and their options before running anything, then run every combination. For each conclusion, report the share of versions where it holds and the fork that moves it most. Any conclusion that flips under a defensible option goes back to open.
+
+## Avoid
+
+"It holds in 80% of the versions, so it is 80% likely." The versions share the same data and are not equally plausible, so the share describes fragility, not probability.

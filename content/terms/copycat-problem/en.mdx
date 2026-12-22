@@ -1,0 +1,32 @@
+---
+short: A failure where an imitator repeats the expert's previous action instead of learning what in the situation caused the next one.
+replaces:
+  - it only repeats what was there before
+  - it looks accurate until something changes
+  - it copies the last one instead of deciding
+---
+
+The copycat problem appears when a model trained to imitate an expert learns to repeat the expert's previous action. Experts often do the same thing many times in a row, so the last action is an excellent guess for the next. If the input lets the model recover that last action, copying it gives a low training loss, and the model has little reason to learn what the expert was reacting to.
+
+Wen and colleagues named it in 2020 while studying [[learning-from-demonstrations|learning from demonstrations]] with a history of past observations as input. Their example is a car at a red light. A policy that repeats the last action is right at every instant except the one when the light turns green, and it would never drive off. They trace the problem to two conditions: actions strongly correlated over time, and a past action that is easy to read from the history. Their remedy trains the features to hide the previous action while keeping what predicts the next one.
+
+It matters because held-out error does not reveal it. The test demonstrations have the same long runs of repeated actions, so a copycat scores well there too. The same pattern can appear wherever experts start from an earlier state, such as a preset or a form filled in last time: most values are inherited, and only a few were decided. An inherited value is not worthless, since leaving it alone may have been a choice.
+
+## Intuition
+
+A pupil who copies the answers of the classmate in front. The marks are excellent for weeks, until the day the classmate is absent and the page stays blank.
+
+## Heard in the wild
+
+— A: Ninety-five percent accuracy on the expert's settings!
+— B: How much does "same as the previous item" get?
+— A: Ninety-four.
+— B: So it's a copycat. Score it only where the expert changed something.
+
+## Check
+
+Split the held-out cases into those where the expert kept the previous action and those where they changed it, and report the error on each. On the changed cases, the model must beat a baseline that always repeats the previous action.
+
+## Avoid
+
+"Adding more history can only help." If the history reveals the previous action, extra history can make the imitator worse once it acts on its own.

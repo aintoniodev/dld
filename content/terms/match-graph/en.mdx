@@ -1,0 +1,28 @@
+---
+short: A graph whose nodes are photos and whose edges join photos that show the same content, recording which regions correspond.
+replaces:
+  - compare the same thing across photos
+  - the dress is a different colour in every shot
+  - make the whole set look consistent
+---
+
+A match graph represents a photo collection by what its photos have in common. Each photo is a node. An edge joins two photos that show the same content, such as a face, a dress or a wall, and stores which regions of one correspond to which regions of the other. The edge also carries a weight, larger when the shared region is large and the match is reliable. Building it means searching for correspondences between pairs, which is slow, so most pairs are discarded by a cheap test first.
+
+HaCohen and colleagues used one in 2013 to edit albums. Their method finds a colour adjustment for every photo at once, minimizing the colour differences between matched regions across the whole graph. An edit made by the user is held fixed, and its effect travels along the edges, even to photos that share nothing directly with the edited one. Match graphs also appear in 3D reconstruction and in photo navigation.
+
+It matters because statistics of a whole photo mix two things: what is in the frame and how it was lit or processed. Matched regions hold the content nearly constant, so the remaining difference says more about exposure, white balance or editing. They can also show whether an editor treats the colour of a surface as a [[controlled-variable|controlled variable]], kept steady from shot to shot. The matches are imperfect evidence: the light on a face changes with its pose, and photos without shared content stay unconnected.
+
+## Intuition
+
+Tuning an orchestra by having neighbours listen to each other on a note they share. Fix one violin to the right pitch and the correction travels from chair to chair, even to players who cannot hear that violin.
+
+## Heard in the wild
+
+— A: Average brightness jumps between these two shots. Did they change the edit?
+— B: One's half window. Build the match graph and compare only the jacket in both.
+— A: The jacket is identical after editing.
+— B: So they kept the jacket steady, and the average fooled us.
+
+## Check
+
+Inspect a sample of edges by eye; the matched regions must show the same surface. Then measure how much each surface varies across photos before and after the expert's edit. Impose consistency only if that variation clearly shrinks on most held-out groups.

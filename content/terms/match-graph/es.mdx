@@ -1,0 +1,28 @@
+---
+short: Grafo cuyos nodos son fotos y cuyas aristas unen las que muestran el mismo contenido, con las zonas que se corresponden.
+replaces:
+  - "medir individualmente los píxeles dentro de la sesión"
+  - comparar lo mismo en varias fotos
+  - el vestido sale de un color distinto en cada foto
+---
+
+Un match graph (grafo que une las fotos con contenido en común) describe una colección por lo que comparten sus fotos. Cada foto es un nodo. Una arista une dos fotos en las que sale lo mismo, ya sea una cara, un vestido o una pared, y guarda qué zonas de una se corresponden con qué zonas de la otra. Lleva además un peso, mayor cuanto más grande es la zona común y más fiable la coincidencia. Construirlo obliga a buscar correspondencias entre pares de fotos, que es lento, así que antes una prueba barata descarta la mayoría de los pares.
+
+HaCohen y sus coautores lo usaron en 2013 para editar álbumes. Su método busca a la vez un ajuste de color para cada foto, de modo que las zonas emparejadas se diferencien lo menos posible en todo el grafo. Lo que edita el usuario queda fijo, y su efecto se propaga por las aristas hasta fotos que no comparten nada directamente con la editada. También se usan match graphs en reconstrucción 3D y para navegar entre fotos.
+
+Importa porque las estadísticas de una foto entera mezclan dos cosas: lo que hay en el encuadre y cómo se iluminó o se procesó. En las zonas emparejadas el contenido casi no cambia, así que la diferencia que queda habla más de la exposición, del balance de blancos o de la edición. Sirven también para ver si quien edita trata el color de una superficie como una [[controlled-variable|controlled variable]], algo que mantiene estable de una foto a otra. No son una prueba perfecta: la luz de una cara cambia con la postura, y las fotos sin nada en común se quedan sueltas.
+
+## Intuition
+
+Afinar una orquesta haciendo que cada músico escuche a su vecino en una nota que comparten. Si pones un violín en su tono, la corrección pasa de silla en silla y llega incluso a quien no oye ese violín.
+
+## Heard in the wild
+
+— A: El brillo medio pega un salto entre estas dos fotos. ¿Cambió la edición?
+— B: Es que en una sale media ventana. Monta el match graph y compara solo la chaqueta.
+— A: Pues la chaqueta queda idéntica después de editar.
+— B: O sea, que mantuvo fija la chaqueta y la media nos estaba engañando.
+
+## Check
+
+Revisa a ojo una muestra de aristas: las zonas emparejadas deben ser la misma superficie. Mide después cuánto varía cada superficie entre fotos, antes y después de la edición del experto. Impón la coherencia solo si esa variación se reduce con claridad en la mayoría de los grupos reservados.
