@@ -1,0 +1,32 @@
+---
+short: Ajusta una corrección estadística con las previsiones archivadas de un simulador, una por antelación, para saber cuánto fiarse.
+replaces:
+  - pues tendría que verlo!!! estamos construyendo el puto mejor de la historia joder
+  - lo entrenamos con datos reales y luego le llegan previsiones
+  - cuánto me fío de la previsión del viernes que viene
+---
+
+Las model output statistics, o MOS, son una manera de convertir la previsión en bruto de un simulador en la magnitud que hace falta. Se reúne un archivo de previsiones pasadas, se empareja cada una con lo que se observó después y se ajusta una regresión de lo primero a lo segundo. Hay una regresión distinta para cada antelación (cuánto falta para lo previsto), y las previsiones nuevas pasan por la que les corresponde.
+
+Glahn y Lowry las describieron en 1972 para la previsión del tiempo. El método anterior, el perfect prog (suponer que la previsión es perfecta), ajustaba la regresión con el tiempo observado y luego le daba previsiones. Las MOS entrenan con el mismo tipo de entrada que recibirán en uso, así que quitan el sesgo sistemático del simulador. También rebajan el peso de una entrada que pierde fiabilidad a lo lejos: el viento previsto para mañana conserva un coeficiente grande, y el de la semana que viene se acerca a la media.
+
+Importan mucho más allá del tiempo. Un modelo cuyas entradas son a su vez previsiones puede entrenarse por error con los valores reales, salir estupendo en las pruebas y después fiarse demasiado de sus entradas en producción. El coste es el archivo: hacen falta previsiones antiguas guardadas tal como se emitieron, y hay que repetir el ajuste cuando el simulador cambia de versión.
+
+## Intuition
+
+Aprender en qué acaban las promesas de un amigo. «Llego en cinco minutos» son diez, y «el mes que viene me paso» es un quizá. Corriges cada promesa según lo lejos que quede.
+
+## Heard in the wild
+
+— A: Con el tiempo del año pasado el modelo va de lujo, y en producción, fatal.
+— B: ¿Lo entrenaste con el viento observado o con el previsto?
+— A: Con el observado.
+— B: Ahí lo tienes. Reajusta por antelación con las previsiones archivadas.
+
+## Check
+
+Ajusta una corrección por antelación con previsiones archivadas a esa misma antelación. El peso de la entrada incierta debe bajar cuanto más lejos se mira, y el error en fechas posteriores debe mejorar el de la versión entrenada con observaciones.
+
+## Avoid
+
+Entrenar con «el tiempo histórico» y llamarlo MOS. Si las entradas son observaciones o un reanálisis posterior, el modelo no ve nunca el error de previsión y no puede aprender a descontarlo.

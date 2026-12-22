@@ -1,0 +1,17 @@
+name: Cut the weather error a price forecaster inherits
+problem:
+  en: A week-ahead electricity price forecaster has stopped improving with new market data because most of its large misses come from the single weather forecast it reads; measure how much a better one could give, then build it without tuning on the test period.
+  es: Un sistema que prevé el precio de la electricidad a una semana ha dejado de mejorar con datos de mercado nuevos porque casi todos sus fallos grandes vienen de la única previsión del tiempo que lee; hay que medir cuánto daría una mejor y construirla sin ajustar nada con el periodo de prueba.
+vague:
+  - sé que aún puedes mejorarlo
+  - lo que tú digas, pero sé extremadamente ambicioso
+  - pues tendría que verlo!!! estamos construyendo el puto mejor de la historia joder
+terms:
+  - observing-system-simulation-experiment
+  - multi-model-ensemble
+  - model-output-statistics
+  - residual-load
+  - ladder-mechanism
+alsoConsidered:
+  - forecast-encompassing
+cast: 2026-12-22

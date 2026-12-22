@@ -1,0 +1,32 @@
+---
+short: Junta previsiones de un mismo suceso hechas por modelos independientes, para que los fallos que no comparten se compensen en parte.
+replaces:
+  - sé que aún puedes mejorarlo
+  - solo miramos una previsión del tiempo
+  - la previsión que nos llega falla mucho
+---
+
+Un multi-model ensemble junta previsiones de la misma magnitud hechas por modelos que equipos distintos han construido por separado. Cada modelo tiene sus ecuaciones, sus datos de partida y su manera de equivocarse. Sus previsiones para el mismo lugar y la misma hora se promedian, a veces tras corregir el sesgo habitual de cada una, y lo que discrepan entre sí indica cuánta incertidumbre hay.
+
+La idea es corriente en la previsión del tiempo, donde cada centro nacional ejecuta un modelo global y publica el resultado. Ebert la estudió en 2001 con la lluvia en Australia y con su apodo, el poor man's ensemble (el conjunto de los pobres): las previsiones ya existen, así que nadie paga por ejecutar un modelo enorme muchas veces desde puntos de partida algo distintos. Es una [[forecast-combination|forecast combination]] cuyos miembros tienen autores distintos. Los [[deep-ensembles|deep ensembles]] entrenan varias veces una sola arquitectura, de modo que sus miembros suelen compartir los mismos puntos ciegos.
+
+Importa cuando una previsión es la entrada de otro modelo. Un sistema que lee un único modelo del tiempo hereda todos sus fallos, por bien que aprenda lo demás. Añadir modelos independientes baja ese error heredado sin tocar el resto. La ganancia depende de lo distintos que sean los errores, algo que la [[ambiguity-decomposition|ambiguity decomposition]] expresa de forma exacta, y los modelos que comparten datos o código aportan menos de lo que su número sugiere.
+
+## Intuition
+
+Preguntar por un ruido del coche a cuatro mecánicos de talleres distintos. Cada uno tiene su error favorito, pero no es el mismo, así que aquello en lo que coinciden es más fiable que cualquier opinión suelta.
+
+## Heard in the wild
+
+— A: El modelo de precios va bien. Se hunde cuando falla la previsión de viento.
+— B: ¿Cuántos modelos del tiempo lee?
+— A: Uno.
+— B: Pues te comes todos sus fallos. Mete otros dos en la media antes de tocar la red.
+
+## Check
+
+Puntúa cada miembro y la media en las mismas fechas, por separado para cada antelación. La media debe ganar al miembro que se usa hoy en las antelaciones que importan, y el error del sistema final también debe bajar.
+
+## Avoid
+
+Llamar «multi-model ensemble» a varias ejecuciones de un mismo modelo. Comparten ecuaciones y sesgo, así que al promediarlas ese sesgo sigue ahí.
