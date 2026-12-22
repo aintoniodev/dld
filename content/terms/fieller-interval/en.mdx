@@ -1,0 +1,28 @@
+---
+short: A confidence set for a ratio of two estimates that stays honest when the denominator is uncertain, even if it ends up unbounded.
+replaces:
+  - error bars for a ratio of two estimates
+  - how sure are we about where the two lines cross
+  - the interval blows up when we divide
+---
+
+A Fieller interval is a confidence set for the ratio of two estimated quantities, following a theorem Fieller published in the 1940s. Ratios appear more often than expected: a relative change, a cost per unit, or the point where two fitted lines cross. Instead of putting a symmetric error bar on the ratio, the method asks which values of the ratio are compatible with the data about the numerator and the denominator, taking their variances and covariance into account.
+
+The shape of the answer depends on how clearly the denominator differs from zero. When it does, the result is an ordinary bounded interval, usually not centred on the estimate. When it does not, the set can be everything outside a middle stretch, or the whole number line. That looks odd, but it is the correct report that the data hardly locate the ratio.
+
+Franz compared methods by simulation and found that the common shortcuts, such as averaging one ratio per observation, can give intervals that are far too narrow. A crossover point between two cost curves divides by a difference in slopes, so nearly parallel curves give exactly this situation.
+
+## Intuition
+
+Estimating when a slow walker ahead will be caught: if you can barely tell whether you walk faster than them, the honest answer covers almost any time, or never.
+
+## Heard in the wild
+
+— A: The lines cross at 40,000 files, plus or minus 5,000.
+— B: The slopes are barely different. Did you compute a Fieller interval?
+— A: It came out unbounded.
+— B: Then we don't know where they cross. Say that.
+
+## Check
+
+Report the Fieller limits next to any ratio or crossover point, and check whether they are bounded. An unbounded set must be published as such, never replaced by a narrower symmetric error bar.

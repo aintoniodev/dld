@@ -1,0 +1,28 @@
+---
+short: Compares every unit in the group it was assigned to, whether or not it actually received or used the treatment.
+replaces:
+  - should we drop the runs where it was never used
+  - count them all, even if they ignored it
+  - compare with and without, as assigned
+---
+
+Intention-to-treat analysis keeps every participant in the group to which random assignment sent them and includes all of them, whatever happened afterwards. A patient who stopped the pills still counts in the pill arm. An agent session offered a tool that never called it still counts in the tool arm. The CONSORT guideline for reporting randomised trials asks authors to say exactly who is in each analysis, and treats this approach as the widely recommended primary one.
+
+The reason is that randomisation makes the groups comparable only as a whole. Removing those who did not comply leaves a self-selected subset, which may differ in difficulty, motivation or luck. The result then answers what offering the treatment does, which is the question behind a decision to install or adopt something. How often it was used, which [[treatment-fidelity|treatment fidelity]] records, is reported separately, and the [[complier-average-causal-effect|complier average causal effect]] estimates the effect among those who used it.
+
+Missing outcomes make a strict version hard. Papers may then report a modified intention-to-treat analysis, which drops some units, so the rule used must be read closely. Sessions that crashed for reasons unrelated to the condition need an exclusion rule fixed in advance.
+
+## Intuition
+
+Judging a gym's free-month offer by everyone who got the voucher, including those who never went, because handing out the voucher is what the gym actually does.
+
+## Heard in the wild
+
+— A: In a third of the runs the agent never touched the tool. I'll filter those out.
+— B: Don't. Intention-to-treat: they were assigned to it.
+— A: That shrinks the effect a lot.
+— B: That is what installing it gives. Show usage next to it.
+
+## Check
+
+Count the sessions assigned to each condition and the sessions analysed. Every valid session must appear under its assigned condition, used or not; usage rates are reported apart, and every exclusion matches a rule written beforehand.

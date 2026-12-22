@@ -1,0 +1,32 @@
+---
+short: The fraction of all records that satisfy a query's condition, which decides whether using an index beats reading everything.
+replaces:
+  - it depends on how much of the data the query touches
+  - is an index worth it for this kind of question
+  - narrow lookups versus questions about everything
+---
+
+Selectivity is the fraction of the records in a collection that satisfy the condition of a query. Looking up one customer by an identifier matches a tiny fraction of a table; asking for everyone who has ever placed an order may match most of it. In their 1979 paper on the System R database, Selinger and colleagues gave each condition a selectivity factor, an estimate of that fraction, and used it to predict the cost of each way of fetching the rows.
+
+The fraction drives the choice between two access paths. An index jumps to the matching records, paying extra for each one. A scan reads every record in order, at a cost that hardly depends on how many match. When few match, the index wins; when many match, the scan does. Kester and colleagues showed in 2017 that the crossing point is not fixed: it also moves with the hardware, the data layout and how many queries run at once.
+
+The same reasoning applies to any search aid, such as a code index for an agent. A result measured on narrow lookups says little about broad questions that need most of the files, so an average over both can hide opposite effects.
+
+## Intuition
+
+Finding one recipe in a cookbook through the index at the back, against copying every recipe with eggs: for the second, you may as well leaf through the whole book.
+
+## Heard in the wild
+
+— A: The index is faster on our benchmark, so let's always use it.
+— B: Check the selectivity: your benchmark is all single-row lookups. There, sure.
+— A: And the monthly report that reads half the table?
+— B: There a scan wins. Split the numbers.
+
+## Check
+
+Before running, label each query with the share of records or files its correct answer needs. Report cost separately for the narrow and the broad group; a single average over both fails.
+
+## Avoid
+
+"High selectivity" is used both ways: many matching records in some texts, few in others. State the fraction instead. It is also not the share of returned results that are relevant, which is precision.

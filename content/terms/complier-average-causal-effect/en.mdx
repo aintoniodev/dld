@@ -6,7 +6,7 @@ replaces:
   - drop the runs where it was ignored
 ---
 
-The complier average causal effect (CACE) is the effect of a treatment on compliers: the units that take the treatment when assigned to it and do not take it otherwise. Its contrast is the intention-to-treat effect, which compares the groups as randomised, whatever each unit then did. The CACE is the intention-to-treat effect on the outcome divided by the difference in uptake between the groups. Random assignment works as an instrument: it shifts uptake, and it reaches the outcome only through uptake.
+The complier average causal effect (CACE) is the effect of a treatment on compliers: the units that take the treatment when assigned to it and do not take it otherwise. Its contrast is the [[intention-to-treat-analysis|intention-to-treat]] effect, which compares the groups as randomised, whatever each unit then did. The CACE is the intention-to-treat effect on the outcome divided by the difference in uptake between the groups. Random assignment works as an instrument: it shifts uptake, and it reaches the outcome only through uptake.
 
 Angrist, Imbens and Rubin set out in 1996 the assumptions behind this ratio. Assignment must be random, it must change uptake, it must affect the outcome only through the treatment, and no unit may do the opposite of what it was assigned. In an agent experiment the treatment is a skill installed as it would be in production, and uptake is whether the agent loaded it in a given run, which [[treatment-fidelity|treatment fidelity]] records.
 
