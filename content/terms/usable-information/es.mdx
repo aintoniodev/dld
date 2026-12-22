@@ -6,6 +6,7 @@ replaces:
   - añadir más señales
   - la señal está ahí en algún sitio
   - "entendamos cada foto y sesión y sus contextos"
+  - "no estamos sacando toda la info que podemos de las imágenes"
 ---
 
 La usable information (información que una familia de modelos puede aprovechar) mide cuánto ayuda una entrada a predecir un objetivo cuando el predictor tiene que salir de una familia fija de modelos, como los modelos lineales o las [[neural-network|neural networks]] de cierto tamaño. Xu y sus coautores la formalizaron en 2020 con el nombre de predictive V-information. Primero se toma el mejor modelo de la familia que solo conoce la distribución general del objetivo y se anota su log loss (pérdida logarítmica) esperada. Después se toma el mejor modelo de la familia que además ve la entrada. Lo que baja la pérdida es la usable information que la entrada aporta sobre el objetivo, para esa familia.

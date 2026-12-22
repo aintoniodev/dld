@@ -1,0 +1,32 @@
+---
+short: Regla que dice cómo debe cambiar la salida de un programa al cambiar su entrada, para probarlo sin conocer la respuesta correcta.
+replaces:
+  - "seguramente estemos parseando mal y/o tirando cosas y/o asumiendo cosas que no son así"
+  - no sabemos cuál es la salida buena
+  - se pierde algo por el camino y no nos enteramos
+---
+
+Una metamorphic relation (regla que liga el cambio de la entrada con el de la salida) establece cómo tiene que responder un programa a un cambio conocido en su entrada. Se ejecuta dos veces, una con la entrada original y otra con la modificada, y se comparan las salidas. Si giras una foto, la máscara dibujada encima tiene que girar con ella. Si barajas las filas de una tabla, el total no puede moverse. Si guardas un fichero ya leído y lo vuelves a leer, deben salir los mismos valores. Cuando la relación se rompe hay un fallo, aunque nadie supiera cuál era la salida correcta en ninguno de los dos casos.
+
+Probar programas así se llama metamorphic testing (pruebas basadas en estas relaciones). La revisión de Kanewala y Bieman sobre software científico lo presenta como una forma de probar programas que no tienen [[test-oracle|test oracle]], la parte de la prueba que sabe la respuesta. Les pasa a menudo a los simuladores, al procesado de imagen y al código de machine learning. Las relaciones las tiene que encontrar a mano alguien que entienda el programa y, si hay cálculo numérico, hace falta además una tolerancia para el redondeo.
+
+Importa porque un lector de ficheros o un renderizador que funciona mal rara vez se cuelga. Devuelve números creíbles, y todo modelo entrenado con ellos hereda el fallo. Una relación puede destapar por muy poco un campo perdido o un signo cambiado. Pero pasarlas tiene un límite: demuestra que las salidas son coherentes entre sí, no que coincidan con la realidad. Un programa que falla igual las dos veces también pasa, así que hacen falta unos cuantos ejemplos fiables como anclaje.
+
+## Intuition
+
+Comprobar una báscula de cocina sin saber cuánto pesa nada. Pones un paquete de arroz y luego dos iguales. Si el número no se dobla, la báscula está mal, pese lo que pese el arroz.
+
+## Heard in the wild
+
+— A: ¿Y cómo probamos el parser? No tenemos una salida de referencia para estos ficheros.
+— B: Con metamorphic relations. Borras un campo del fichero y algo tiene que cambiar en lo que lees.
+— A: Lo he hecho con doce campos y en tres no cambia nada.
+— B: Pues esos tres los estábamos tirando a la basura.
+
+## Check
+
+Escribe las relaciones, cada una con su tolerancia, y pásalas por todos los ficheros reales, no por una muestra. Tienen que cumplirse todas o quedar en una lista los ficheros que fallan. Antes, vuelve a meter en el código un error antiguo conocido: al menos una relación tiene que cazarlo.
+
+## Avoid
+
+«Se cumplen todas las relaciones, así que el programa es correcto». Demuestran que las salidas son coherentes entre sí; que sean correctas solo lo demuestra compararlas con una salida fiable.

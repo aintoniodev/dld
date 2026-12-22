@@ -1,0 +1,4 @@
+name: Perception-distortion tradeoff
+section: vision-imaging
+papers: [the-perception-distortion-tradeoff]
+formula: 'P(D) = \min_{p(\hat{y} \mid x)} d(p_y, p_{\hat{y}}) \quad \text{s.t.} \quad \mathbb{E}[\Delta(y, \hat{y})] \le D'

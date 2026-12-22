@@ -1,0 +1,32 @@
+---
+short: The systematic gap between reality and a simulator's output that remains even when the simulator runs with its best parameters.
+replaces:
+  - we trust the simulator too much
+  - it worked in the simulation and not in the real thing
+  - the fitted values make no sense but the fit is good
+---
+
+Model discrepancy is the difference between what a simulator outputs and what reality does. Every simulator leaves something out, so a gap remains even with the best possible parameters. It is not measurement noise: noise changes from one repeat to the next, while discrepancy is systematic and comes back in the same conditions. Statisticians write an observation as the simulator's output plus the discrepancy plus noise, and estimate the discrepancy as an unknown function of the inputs.
+
+The term belongs to calibration, the fitting of a simulator's parameters to real observations. Brynjarsdottir and O'Hagan showed in 2014 what happens when the discrepancy is ignored: the parameters bend to cover the gap, and come out biased and overconfident. Adding the term does not solve everything. Parameters and discrepancy can explain the same data, a case of [[non-identifiability|non-identifiability]], and only real prior knowledge about the gap separates them. [[model-output-statistics|Model output statistics]] takes a more modest route in forecasting and learns a correction from the simulator's past errors.
+
+It matters whenever a cheap stand-in replaces the real system, such as an approximate renderer used in training. A gain smaller than the discrepancy may exist only inside the simulator, and an optimizer will seek out the regions where the simulator is wrong in its favour. The reverse also happens: an idea can be rejected for a flaw of the simulator. Comparing two options on the same inputs helps, because shared errors partly cancel.
+
+## Intuition
+
+Tailoring a suit on a mannequin with narrower shoulders than the customer. Pin it until it fits the mannequin perfectly and it will pull on the person. Measure the difference in shoulders first, and the mannequin becomes useful again.
+
+## Heard in the wild
+
+— A: The new settings win by half a point in the simulator.
+— B: How far is the simulator from the real renderer?
+— A: About two points on average.
+— B: Then half a point proves nothing yet. Run both versions through the real one.
+
+## Check
+
+Run the simulator and the real system on the same held-out inputs, and map the signed gap by region of the settings. Any gain claimed from the simulator must exceed the spread of that gap, or be confirmed on the real system.
+
+## Avoid
+
+"With enough data, calibration fixes the simulator." More data makes the wrong parameters look more certain if the gap is left out of the model.

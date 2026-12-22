@@ -1,0 +1,32 @@
+---
+short: Fallo en el que un imitador repite la acción anterior del experto en vez de aprender qué parte de la situación causó la siguiente.
+replaces:
+  - "estamos dando demasiadas cosas por sentado"
+  - solo repite lo que ya había
+  - acierta hasta que algo cambia
+---
+
+El copycat problem (imitar repitiendo lo último que hizo el experto) aparece cuando un modelo entrenado para imitar a un experto aprende a repetir su acción anterior. Los expertos suelen hacer lo mismo muchas veces seguidas, así que la última acción es una apuesta excelente para la siguiente. Si la entrada permite deducirla, copiarla da una pérdida de entrenamiento baja, y el modelo tiene pocos motivos para aprender a qué estaba reaccionando el experto.
+
+Wen y sus coautores le pusieron nombre en 2020, al estudiar el [[learning-from-demonstrations|learning from demonstrations]] con un historial de observaciones como entrada. Su ejemplo es un coche parado en un semáforo en rojo. Una regla que repita la última acción acierta en todos los instantes menos en uno, cuando se pone en verde, y el coche no arrancaría nunca. Atribuyen el problema a dos condiciones: que las acciones estén muy correlacionadas en el tiempo y que la anterior se lea con facilidad en el historial. Su remedio entrena las características para que oculten la acción anterior y conserven lo que predice la siguiente.
+
+Importa porque el error con datos reservados no lo delata. En las demostraciones de prueba hay las mismas rachas de acciones repetidas, así que quien copia también saca buena nota ahí. El mismo patrón puede darse siempre que el experto parte de un estado previo, como un preset o un formulario que ya venía relleno: casi todos los valores son heredados y solo unos pocos se decidieron. Un valor heredado tampoco es inútil, porque dejarlo como estaba puede haber sido una decisión.
+
+## Intuition
+
+Un alumno que copia las respuestas del compañero de delante. Saca notazas durante semanas, hasta el día en que el compañero falta y él entrega la hoja en blanco.
+
+## Heard in the wild
+
+— A: ¡Un noventa y cinco por ciento de acierto en los ajustes del experto!
+— B: ¿Y cuánto saca «lo mismo que en el caso anterior»?
+— A: Un noventa y cuatro.
+— B: Pues es un copycat. Evalúalo solo donde el experto cambió algo.
+
+## Check
+
+Separa los casos reservados en los que el experto mantuvo la acción anterior de aquellos en los que la cambió, y da el error de cada grupo. En los casos con cambio, el modelo tiene que ganar a una referencia que siempre repite la acción anterior.
+
+## Avoid
+
+«Añadir más historial solo puede ayudar». Si el historial delata la acción anterior, darle más puede empeorar al imitador en cuanto actúe por su cuenta.

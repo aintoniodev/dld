@@ -1,0 +1,32 @@
+---
+short: A rule saying how a program's output must change when its input changes in a known way, used to test it without a right answer.
+replaces:
+  - we're probably reading the files wrong
+  - nobody knows what the right output is
+  - something gets dropped along the way and we don't notice
+---
+
+A metamorphic relation states how the output of a program must respond to a known change in its input. The tester runs the program twice, once on the original input and once on the changed one, and compares the two outputs. Rotating a photo must rotate the mask drawn on it. Shuffling the rows of a table must leave its total unchanged. Writing a parsed file back to disk and parsing it again must give the same values. If the relation breaks, the program has a fault, even though nobody knew the correct output for either run.
+
+Testing with these relations is called metamorphic testing. Kanewala and Bieman's review of scientific software describes it as a way to test programs that lack a [[test-oracle|test oracle]], the part of a test that knows the right answer. Simulators, image pipelines and machine learning code often lack one. Someone who understands the program has to find the relations by hand, and numerical code also needs a tolerance for rounding.
+
+It matters because a wrong reader or renderer rarely crashes. It returns plausible numbers, and every model trained on them inherits the fault. A relation can expose a dropped field or a flipped sign cheaply. Passing has a limit: it shows that the outputs agree with each other, not with reality. A program that is wrong in the same way on both runs still passes, so a few trusted examples are needed as anchors.
+
+## Intuition
+
+Checking a kitchen scale without knowing what anything weighs. Put a bag of rice on it, then two identical bags. If the number does not double, the scale is wrong, whatever the rice weighs.
+
+## Heard in the wild
+
+— A: How do we test the parser? We have no reference output for these files.
+— B: Metamorphic relations. Delete one field from the file and something in the parsed result has to change.
+— A: I tried it on twelve fields. Three of them change nothing.
+— B: Then we've been throwing those three away.
+
+## Check
+
+Write the relations with a tolerance for each, then run them over every real file, not a sample. All must pass, or the failing files must be listed. Put a known past bug back into the code first; at least one relation must catch it.
+
+## Avoid
+
+"All the relations pass, so the parser is correct." They show the outputs are consistent with each other; only a comparison with a trusted output shows they are right.
