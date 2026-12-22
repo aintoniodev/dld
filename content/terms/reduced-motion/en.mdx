@@ -1,0 +1,25 @@
+---
+short: A system preference asking apps to drop non-essential movement, and the calmer version shown to people who set it.
+replaces: ["it makes me dizzy", "too much movement", "without making anyone sick"]
+---
+
+Reduced motion is a setting in the operating system by which a person asks for less movement, together with the version of an interface that respects it. A web page can read the setting and choose different styles or skip a script. The content and its order stay the same. What changes is how things arrive: sliding, zooming, spinning and background layers moving at different speeds give way to a still page, or to short fades in which nothing changes place or size.
+
+The setting exists because large movement on a screen can make people with vestibular disorders, which affect balance, feel dizzy or sick. Movement tied to scrolling is a known trigger, so any [[scroll-driven-animation|scroll-driven animation]] needs this alternative, and so does the exaggerated feedback of [[juice|juice]]. Accessibility guidelines ask that motion set off by an interaction can be turned off unless it is essential to the function or the information. A progress indicator may be essential; a photo that glides into place is not.
+
+Reduced motion matters because it separates two questions: whether the page works, and whether it moves. Building the still version first answers the first one and gives old browsers something complete. A common mistake is to switch off the animation while leaving elements in their hidden starting state, so people who asked for calm receive an empty page.
+
+## Intuition
+
+Asking for the table by the wall instead of the one on the swaying deck. The menu and the kitchen are the same; only the floor stops moving.
+
+## Heard in the wild
+
+— A: With reduced motion on, half the headings are missing.
+— B: You removed the animation, but they still start hidden.
+— A: So the visible state has to be the default?
+— B: Always. The animation adds the hiding, never the showing.
+
+## Check
+
+Turn the setting on in the system and go through the whole page. All content must be visible, and at every scroll position nothing may slide, scale or rotate; at most, opacity may change.

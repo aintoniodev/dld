@@ -1,0 +1,7 @@
+name: Scroll-driven animation
+section: visualization-interaction
+sources:
+  - title: "W3C: Scroll-driven Animations Module Level 1"
+    url: https://drafts.csswg.org/scroll-animations-1/
+  - title: "MDN: CSS scroll-driven animations"
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_scroll-driven_animations

@@ -1,0 +1,7 @@
+name: Reduced motion
+section: visualization-interaction
+sources:
+  - title: "MDN: prefers-reduced-motion"
+    url: https://developer.mozilla.org/en-US/docs/Web/CSS/@media/prefers-reduced-motion
+  - title: "WCAG 2.1: Understanding Animation from Interactions"
+    url: https://www.w3.org/WAI/WCAG21/Understanding/animation-from-interactions.html

@@ -1,0 +1,24 @@
+---
+short: Curva de tiempo con forma de muelle, que se pasa del destino, vuelve y se asienta, y da peso al movimiento.
+replaces: ["mete animaciones cool chupiways", "chupiways", "que rebote un poco", "el movimiento queda robótico"]
+---
+
+Un spring easing es una curva de tiempo que mueve un elemento como lo haría un muelle con rozamiento. El elemento acelera hacia su destino, se pasa un poco, vuelve y se asienta. Las curvas normales solo deciden a qué velocidad se viaja entre dos valores, y casi ninguna sale de ese intervalo. La del muelle sale un instante, y ese pequeño exceso es lo que el ojo interpreta como peso y elasticidad.
+
+Una sola cantidad da forma al resultado: cuánto rozamiento hay frente a la rigidez del muelle. Con poco, el elemento oscila varias veces; con más, se pasa una sola vez; en el límite en que ya no se pasa, se convierte en un [[critically-damped-spring|critically damped spring]]. En la web, la curva se puede convertir en una lista de puntos y dársela al navegador, sin que ningún script tenga que simular nada. A cambio, una curva así tiene una duración fija y no puede heredar la velocidad de un gesto a medio camino.
+
+Los spring easings importan porque fijan el carácter de un movimiento con un solo número. Pasarse un pequeño tanto por ciento queda fino, en torno al diez queda divertido y mucho más parece un juguete. Van bien en las entradas y en la respuesta del [[juice|juice]]. Van mal en lo que no debe rebasar su límite, como una barra de progreso, o en un texto que hay que leer mientras aún se mueve.
+
+## Intuition
+
+Dejar caer la mochila en el asiento de un coche con la suspensión blanda. El asiento se hunde un poco de más, sube y se queda quieto, y se nota que la mochila pesaba.
+
+## Heard in the wild
+
+— A: El spring easing va genial en la tarjeta, pero la barra de volumen pasa de cien.
+— B: Es que se pasa de largo. Úsalo en la posición, nunca en un valor que la gente lee.
+— A: Vale, a la barra le pongo una curva normal.
+
+## Check
+
+Mide la posición en cada fotograma y dibújala: la curva debe pasarse del destino una sola vez, en el porcentaje elegido, y acabar justo en él. En el punto más alejado, nada debe quedar cortado ni pisar a sus vecinos.

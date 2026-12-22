@@ -1,0 +1,29 @@
+---
+short: Animación que avanza con la posición del scroll y no con el tiempo, así que se para y retrocede con quien lee.
+replaces: ["mete animaciones cool chupiways", "que se mueva al bajar", "que pasen cosas al hacer scroll"]
+---
+
+Una scroll-driven animation es una animación cuyo reloj es la barra de desplazamiento. Los fotogramas clave son los de siempre, pero el avance entre ellos sale de una posición y no de los segundos transcurridos: cuánto se ha desplazado un contenedor, o qué parte de la zona visible ha recorrido ya un elemento. Si dejas de desplazarte, la animación se queda quieta. Si vuelves atrás, va al revés.
+
+La plataforma web define dos tipos de línea de tiempo. Una sigue el contenedor entero y va bien para una barra de lectura. La otra sigue a un elemento desde que entra en pantalla hasta que sale, y va bien para imágenes o titulares que se montan al llegar. Un rango indica qué tramo de ese recorrido ocupan los fotogramas clave. El navegador puede ejecutar estas animaciones aparte del script principal, lo que ayuda a respetar el [[frame-budget|frame budget]], sobre todo si solo mueven o funden elementos.
+
+Las scroll-driven animations importan porque el ritmo lo marca quien lee: nada se reproduce sin que lo vea ni le hace esperar. No son lo mismo que las animaciones que el scroll solo dispara, que luego siguen su propio reloj. Los fallos típicos son un rango que acaba más allá del final de la página, con contenido a medio montar abajo del todo, y textos largos que solo se leen en una posición exacta.
+
+## Intuition
+
+Un taco de hojas dibujadas que pasas con el pulgar. Si avanzas, el muñeco camina; si paras, se congela; si sueltas las hojas hacia atrás, camina de espaldas.
+
+## Heard in the wild
+
+— A: El último titular se queda siempre a medias.
+— B: Claro, la scroll-driven animation acaba a media pantalla y la página se termina antes.
+— A: ¿Cuento el rango desde abajo?
+— B: En la última sección, sí.
+
+## Check
+
+Desplázate hasta la mitad del efecto y para: debe quedarse quieto. Vuelve a la misma posición desde el otro lado y compara las capturas, que deben coincidir. Al final de la página, todo debe haber llegado a su estado definitivo.
+
+## Avoid
+
+Llamar «scroll-driven» a cualquier entrada que ocurre al bajar. Si sigue moviéndose cuando paras, el scroll solo la ha disparado.

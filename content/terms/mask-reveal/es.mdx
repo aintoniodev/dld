@@ -1,0 +1,25 @@
+---
+short: Entrada en la que el contenido asoma desde detrás de un borde invisible en lugar de aparecer con un fundido.
+replaces: ["mete animaciones cool chupiways", "que el texto salga de la nada", "que la foto se vaya destapando"]
+---
+
+Un mask reveal es una entrada en la que un texto o una imagen asoma desde detrás del borde de una ventana invisible. La ventana está fija donde acabará el contenido y recorta todo lo que queda fuera. El contenido empieza justo al otro lado de uno de los bordes, opaco del todo, y se mueve hacia la abertura. En una variante cercana el contenido no se mueve y lo que avanza es el borde, de modo que una foto se destapa como al subir una persiana.
+
+En los titulares, cada línea, palabra o letra suele tener su propia ventana, y por eso las herramientas que parten textos ofrecen la máscara como opción. La ventana necesita margen para las tildes, para los rabos de las letras y para lo que se pase de largo con un [[spring-easing|spring easing]]; sin él, el texto final parece afeitado. Cuando muchas piezas entran por sus ventanas con un pequeño desfase, el efecto se apoya en la [[overlapping-action|overlapping action]], y mover el contenido en lugar de la ventana suele salir más barato dentro del [[frame-budget|frame budget]].
+
+Los mask reveals importan porque le dan a cada elemento un sitio del que salir. Un fundido cambia cuánto se ve algo; un mask reveal sugiere una ranura o una superficie, y la página parece hecha de capas físicas. Ese es también su límite: si no hay un borde con sentido en la composición, como una línea de texto o el marco de una foto, el corte parece un error de dibujo.
+
+## Intuition
+
+Una tostada que sube de la tostadora. Nunca fue transparente: la tapaba la ranura, y va asomando por arriba a medida que sale.
+
+## Heard in the wild
+
+— A: El mask reveal queda precioso, pero la Ó ha perdido la tilde.
+— B: La máscara mide lo mismo que la línea. Dale aire por arriba.
+— A: ¿Y por abajo, para la p?
+— B: También, más o menos un cuarto del tamaño de la letra.
+
+## Check
+
+Captura un fotograma a mitad de la entrada: la parte visible debe ser opaca del todo y estar cortada por un borde recto, sin nada fuera de la ventana. En el último fotograma, tildes, rabos y contornos deben verse completos.

@@ -1,0 +1,25 @@
+---
+short: Trazo vectorial que se descubre de una punta a la otra, como si un bolígrafo lo dibujara sobre la página.
+replaces: ["mete animaciones cool chupiways", "que la línea se dibuje sola", "que se vea el recorrido en el mapa"]
+---
+
+Un animated line drawing es un trazo vectorial que aparece poco a poco, de principio a fin, como si alguien lo estuviera dibujando. La técnica habitual se apoya en las líneas discontinuas. Al trazo se le pone un guion tan largo como él mismo, seguido de un hueco igual de largo, y el patrón se desplaza para que solo se vea el hueco. Al devolverlo a cero, la línea se destapa de un extremo al otro. En realidad no se dibuja nada: se descubre una línea ya terminada.
+
+Si se declara que el trazo mide una unidad no hace falta medirlo, porque guion, hueco y desplazamiento se escriben como fracciones. El efecto necesita un trazo, así que las formas rellenas y casi todas las letras hay que convertirlas antes en líneas centrales. Combina bien con una [[scroll-driven-animation|scroll-driven animation]], en la que el movimiento de quien lee tira del bolígrafo, y varias líneas pueden salir una tras otra con [[overlapping-action|overlapping action]].
+
+Los animated line drawings importan porque la dirección y el orden también informan. Un mapa acabado con cinco rutas enseña cinco conexiones; esas rutas dibujadas en secuencia dicen dónde empezó el viaje y qué sitio va el último. El movimiento se justifica cuando ese orden significa algo. Si no hay un orden que contar, solo retrasa una imagen que podía estar ahí desde el principio.
+
+## Intuition
+
+Apartar despacio un folio que tapa un dibujo ya terminado. Quien mira ve crecer la línea desde el borde del papel.
+
+## Heard in the wild
+
+— A: En la tablet se ve un puntito antes de que arranque la ruta.
+— B: Son los extremos redondos: un guion de longitud cero pinta el remate igual.
+— A: ¿La escondo hasta que empiece?
+— B: O le pones extremos rectos a ese trazo.
+
+## Check
+
+Para la animación a la mitad: debe verse más o menos medio trazo, y desde el extremo correcto. Al terminar, la línea debe llegar a su destino sin huecos, y cualquier etiqueta que dependa de la llegada debe aparecer solo entonces.

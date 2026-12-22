@@ -1,0 +1,5 @@
+name: Mask reveal
+section: visualization-interaction
+sources:
+  - title: "GSAP documentation: SplitText (mask)"
+    url: https://gsap.com/docs/v3/Plugins/SplitText/

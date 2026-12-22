@@ -1,0 +1,11 @@
+name: Make a static portfolio feel alive
+problem:
+  en: A one-page portfolio built from large type and photos is still, and needs motion that feels playful and tells its story without getting in the way of reading.
+  es: Un portfolio de una página, hecho de letras grandes y fotos, está quieto y necesita un movimiento divertido que cuente su historia sin estorbar la lectura.
+vague:
+  - mete animaciones cool chupiways
+  - cool
+  - chupiways
+terms: [scroll-driven-animation, animated-line-drawing, kinetic-typography, reduced-motion, mask-reveal, overlapping-action, spring-easing, juice]
+alsoConsidered: [frame-budget]
+cast: 2026-12-22

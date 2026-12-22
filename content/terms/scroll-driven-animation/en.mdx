@@ -1,0 +1,29 @@
+---
+short: An animation that advances with scroll position instead of time, so it pauses and reverses with the reader.
+replaces: ["animate it as I scroll", "things should move while scrolling", "make scrolling feel alive"]
+---
+
+A scroll-driven animation is an animation whose clock is the scroll bar. Its keyframes are ordinary ones, but the progress between them comes from a position instead of elapsed seconds: how far a container has been scrolled, or how far one element has travelled through the visible area. Stop scrolling and the animation holds. Scroll back and it runs in reverse.
+
+The web platform describes two kinds of timeline. A scroll progress timeline follows a whole container and suits a reading bar. A view progress timeline follows one element from the moment it enters the screen until it leaves, and suits images or headings that assemble on arrival. A range says which stretch of that journey the keyframes occupy. Browsers can run these animations away from the main script, which helps them stay inside the [[frame-budget|frame budget]], especially when they only move or fade elements.
+
+Scroll-driven animations matter because the reader sets the pace, so nothing plays unseen or holds them up. They differ from animations that scrolling merely triggers, which then run on their own clock. The common failures are a range that ends after the page does, leaving content half assembled at the bottom, and long text that can only be read at one exact position.
+
+## Intuition
+
+A flip book under your thumb. Press on and the figure walks, hold still and it freezes, let the pages fall back and it walks backwards.
+
+## Heard in the wild
+
+— A: The last heading never finishes assembling.
+— B: Its scroll-driven animation ends at mid-screen, and the page runs out before that.
+— A: So I count the range back from the bottom?
+— B: For the last section, yes.
+
+## Check
+
+Scroll to the middle of the effect and stop: it must hold still. Return to the same position from the other direction and compare screenshots, which must match. At the very end of the page, everything must have reached its final state.
+
+## Avoid
+
+Calling every entrance on scroll "scroll-driven". If it keeps playing after the scroll stops, it was only triggered by the scroll.
