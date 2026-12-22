@@ -10,7 +10,7 @@ test.describe("/llms.txt", () => {
     expect(response.status()).toBe(200);
     expect(response.headers()["content-type"]).toContain("text/plain");
     const text = await response.text();
-    expect(text.startsWith("# Deep Learning Dictionary\n\n> ")).toBe(true);
+    expect(text.startsWith("# Words for the Singularity\n\n> ")).toBe(true);
     expect(text).toContain("## Evaluation");
     expect(text).toMatch(/- \[Perplexity\]\(https:\/\/aintonio\.dev\/deeplearningdictionary\/en\/terms\/perplexity\/\): Measures how surprised/);
     expect(text).toContain("  Vague words: how well it predicts text; is the model surprised");

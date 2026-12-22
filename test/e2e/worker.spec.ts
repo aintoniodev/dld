@@ -101,7 +101,7 @@ test.describe("routing under the base path", () => {
     const response = await page.goto(`${BASE}/nope/`);
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Página no encontrada");
-    await expect(page.getByRole("link", { name: "Diccionario de Deep Learning" }).first()).toHaveAttribute("href", `${BASE}/`);
+    await expect(page.getByRole("link", { name: "Words for the Singularity" }).first()).toHaveAttribute("href", `${BASE}/`);
   });
 
   test("answers outside the base path with a 404, except the bare root", async ({ request }) => {

@@ -3,9 +3,12 @@ import type { Lang } from "../content/index.ts";
 export const LANGUAGE_STORAGE_KEY = "dld-language";
 
 export interface UiStrings {
+  /** The site's name: in English on both languages, like every other name (ADR 0008). */
   siteTitle: string;
   /** The part of `siteTitle` set in the accent face in headings. */
   siteTitleAccent: string;
+  /** The line that goes with the name. */
+  tagline: string;
   /** The aintonio.dev mark in the header, which links to the main site. */
   homeLink: string;
   description: string;
@@ -34,6 +37,8 @@ export interface UiStrings {
   themeLight: string;
   themeDark: string;
   about: string;
+  /** The idea behind the name, above the introduction. */
+  aboutIdea: string;
   aboutIntro: string;
   aboutHow: string;
   /** Contains `{link}`, where the link to the AI Coding Dictionary goes. */
@@ -90,10 +95,11 @@ export interface UiStrings {
 
 export const UI: Record<Lang, UiStrings> = {
   es: {
-    siteTitle: "Diccionario de Deep Learning",
-    siteTitleAccent: "Deep Learning",
+    siteTitle: "Words for the Singularity",
+    siteTitleAccent: "Singularity",
+    tagline: "La singularidad empieza por saber nombrarla",
     homeLink: "aintonio.dev",
-    description: "Vocabulario de deep learning explicado en lenguaje claro, término a término.",
+    description: "La singularidad empieza por saber nombrarla. Los términos exactos de la IA y de lo que se construye con ella, explicados en lenguaje claro.",
     languageLabel: "Idioma",
     formula: "Fórmula",
     skipToContent: "Saltar al contenido",
@@ -118,8 +124,9 @@ export const UI: Record<Lang, UiStrings> = {
     themeLight: "Claro",
     themeDark: "Oscuro",
     about: "Acerca de",
+    aboutIdea: "No puedes pedir lo que no puedes imaginar, y cuesta imaginar algo para lo que no tienes palabra.",
     aboutIntro:
-      "Un diccionario personal de vocabulario de deep learning, escrito mientras leo artículos. Los nombres de los términos y de las secciones van siempre en inglés; cada definición se explica en español y en inglés. El grafo muestra cómo se relacionan los términos: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
+      "Un diccionario personal de los términos exactos que dan a una persona, o a un agente, la palabra para lo que antes describía de forma vaga. Nació del deep learning y ya abarca estadística, decisión, imagen e interacción. Los nombres de los términos y de las secciones van siempre en inglés; cada definición se explica en español y en inglés. El grafo muestra cómo se relacionan los términos: dos términos están conectados cuando el texto en inglés de uno enlaza con el otro.",
     aboutHow: "Los agentes redactan borradores, pero solo entra en el diccionario lo que reviso y acepto.",
     aboutInspiration: "El diseño está copiado, con crédito, de {link}, de Matt Pocock / AI Hero. Los textos son del propio autor.",
     share: "Compartir",
@@ -160,10 +167,11 @@ export const UI: Record<Lang, UiStrings> = {
     loading: "Cargando",
   },
   en: {
-    siteTitle: "Deep Learning Dictionary",
-    siteTitleAccent: "Deep Learning",
+    siteTitle: "Words for the Singularity",
+    siteTitleAccent: "Singularity",
+    tagline: "The singularity starts with naming it",
     homeLink: "aintonio.dev",
-    description: "Deep learning vocabulary explained in plain language, one term at a time.",
+    description: "The singularity starts with naming it. The exact terms of AI, and of what gets built with it, explained in plain language.",
     languageLabel: "Language",
     formula: "Formula",
     skipToContent: "Skip to content",
@@ -188,8 +196,9 @@ export const UI: Record<Lang, UiStrings> = {
     themeLight: "Light",
     themeDark: "Dark",
     about: "About",
+    aboutIdea: "You cannot ask for what you cannot imagine, and it is hard to imagine what you have no word for.",
     aboutIntro:
-      "A personal dictionary of deep learning vocabulary, written while reading papers. Terms and Sections are named in English on both sites; every definition is written in Spanish and English. The graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
+      "A personal dictionary of the exact terms that give a person, or an agent, the word for what they used to describe vaguely. It began with deep learning and now covers statistics, decisions, imaging and interaction. Terms and Sections are named in English on both sites; every definition is written in Spanish and English. The graph shows how Terms relate: two Terms are connected when one's English text links to the other.",
     aboutHow: "Agents draft Terms, but only what I review and accept goes into the dictionary.",
     aboutInspiration: "The design is a credited copy of {link}, by Matt Pocock / AI Hero. The texts are the author's own.",
     share: "Share",

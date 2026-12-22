@@ -107,7 +107,7 @@ describe("/llms.txt", () => {
   it("follows llmstxt.org: an H1, a blockquote summary, then H2 sections of links", async () => {
     const text = buildLlmsTxt(await load(), ctx);
     const lines = text.split("\n");
-    expect(lines[0]).toBe("# Deep Learning Dictionary");
+    expect(lines[0]).toBe("# Words for the Singularity");
     expect(lines[2]).toMatch(/^> /);
     expect(lines.filter((line) => line.startsWith("## "))).toEqual(["## Fundamentals", "## Regularization", "## Attention & Transformers", "## Spells", "## Optional"]);
   });

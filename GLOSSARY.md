@@ -1,6 +1,6 @@
-# Deep Learning Dictionary
+# Words for the Singularity
 
-A personal dictionary of deep learning vocabulary, built while reading papers, and of the terms of art that give the Editor's coding agents a precise word for what used to be vague. It is modelled on the AI Coding Dictionary.
+A personal dictionary of terms of art, which began as deep learning vocabulary gathered while reading papers. Its terms give the Editor's coding agents a precise word for what used to be vague. It was called the Deep Learning Dictionary until ADR 0008. It is modelled on the AI Coding Dictionary.
 
 ## Language
 

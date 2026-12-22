@@ -1,8 +1,10 @@
 <img src="assets/icon.svg" width="64" height="64" alt="">
 
-# DLD
+# Words for the Singularity
 
-A bilingual (Spanish/English) Deep Learning Dictionary, served at `aintonio.dev/deeplearningdictionary`.
+*The singularity starts with naming it.*
+
+A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/deeplearningdictionary`. It began as the Deep Learning Dictionary (`dld`), which the repo, the URL and the Worker are still named after (ADR 0008).
 See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it. The origin of the interface sounds is in `docs/sounds.md`.
 
 Created in [T3 Code](https://t3.codes).
