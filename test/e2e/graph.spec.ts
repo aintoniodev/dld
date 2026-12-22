@@ -27,12 +27,12 @@ test.describe("graph", () => {
 
   test.describe("corner mark", () => {
     const LANGS = [
-      { path: "", name: "Diccionario de Deep Learning" },
-      { path: "/en", name: "Deep Learning Dictionary" },
+      { path: "", name: "Words for the Singularity" },
+      { path: "/en", name: "Words for the Singularity" },
     ] as const;
 
     for (const lang of LANGS) {
-      test(`shows the brand mark and "${lang.name}" in the graph's bottom-left corner on a wide screen`, async ({ page }) => {
+      test(`${lang.path || "/"}: shows the brand mark and "${lang.name}" in the graph's bottom-left corner on a wide screen`, async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 720 });
         await page.goto(`${BASE}${lang.path}/`);
         await expect(canvas(page)).toBeVisible();
@@ -53,10 +53,10 @@ test.describe("graph", () => {
       await page.setViewportSize({ width: 799, height: 720 });
       await page.goto(`${BASE}/`);
       await expect(canvas(page)).toBeVisible();
-      await expect(page.getByText("Diccionario de Deep Learning", { exact: true }).last()).toBeHidden();
+      await expect(page.getByText("Words for the Singularity", { exact: true }).last()).toBeHidden();
 
       await page.setViewportSize({ width: 375, height: 667 });
-      await expect(page.getByText("Diccionario de Deep Learning", { exact: true }).last()).toBeHidden();
+      await expect(page.getByText("Words for the Singularity", { exact: true }).last()).toBeHidden();
     });
   });
 

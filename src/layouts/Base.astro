@@ -36,7 +36,7 @@ const defaultLang = LANGS[0];
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title ? `${title} · ${ui.siteTitle}` : ui.siteTitle}</title>
+    <title>{title ? `${title} · ${ui.siteTitle}` : `${ui.siteTitle} · ${ui.tagline}`}</title>
     <meta name="description" content={description ?? ui.description} />
     <!-- The saved theme, applied before first paint. External and blocking: the CSP allows no inline scripts. -->
     <script is:inline src={`${import.meta.env.BASE_URL}theme.js`}></script>

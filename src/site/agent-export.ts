@@ -124,7 +124,7 @@ export function buildTermsExport(dictionary: Dictionary, embeddings: Embeddings 
 
 /** `/llms.txt`: llmstxt.org format. Terms by Section (empty Sections left out), then the Spells. Links go to the English pages. */
 export function buildLlmsTxt(dictionary: Dictionary, ctx: ExportContext): string {
-  const lines = ["# Deep Learning Dictionary", "", `> ${SUMMARY}`, ""];
+  const lines = ["# Words for the Singularity", "", `> ${SUMMARY}`, ""];
   lines.push(
     "Term names are English. Each entry gives the short definition; the lines under it list the vague words the Term replaces, as people actually say them, and the Papers and other sources it rests on. Full definitions and the Check of each Term are in the JSON linked at the end.",
     "",

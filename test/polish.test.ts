@@ -305,7 +305,7 @@ const attention: MarkdownTerm = {
   papers: [{ title: "Attention Is All You Need", year: 2017, url: "https://arxiv.org/abs/1706.03762" }],
   sources: [{ title: "The Illustrated Transformer", url: "https://jalammar.github.io/illustrated-transformer/" }],
 };
-const labels = { intuition: "Intuition", formula: "Formula", heardInTheWild: "Heard in the wild", check: "Check", avoid: "Avoid", connectsTo: "Connects to", papers: "Papers", sources: "Sources", siteTitle: "Deep Learning Dictionary" };
+const labels = { intuition: "Intuition", formula: "Formula", heardInTheWild: "Heard in the wild", check: "Check", avoid: "Avoid", connectsTo: "Connects to", papers: "Papers", sources: "Sources", siteTitle: "Words for the Singularity" };
 
 describe("Term as Markdown", () => {
   const markdown = termToMarkdown(attention, labels);
@@ -329,7 +329,7 @@ describe("Term as Markdown", () => {
   });
 
   it("links the Term to its own page in the dictionary", () => {
-    expect(markdown).toContain("[[attention|Deep Learning Dictionary]]");
+    expect(markdown).toContain("[[attention|Words for the Singularity]]");
   });
 
   it("lists connections as Term links and papers as links to their source", () => {

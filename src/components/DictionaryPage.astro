@@ -28,7 +28,7 @@ const groups = sections
 ---
 
 <Base lang={lang} graph>
-  <h1 class="page-title">{titleBefore}<em>{ui.siteTitleAccent}</em>{titleAfter}</h1>
+  <h1 class="page-title" lang="en">{titleBefore}<em>{ui.siteTitleAccent}</em>{titleAfter}</h1>
   <SearchBox lang={lang} />
   <div class="explorer-stage">
     <div
@@ -42,6 +42,7 @@ const groups = sections
           <><span class="loading-word" style={`--word: ${index}`}>{word}</span>{" "}</>
         ))}
       </p>
+      <p class="loading-tagline" aria-hidden="true">{ui.tagline}</p>
       <progress class="loading-bar" max="1" value="0" aria-label={ui.loading}></progress>
     </div>
     <p class="corner-mark"><BrandMark />{ui.siteTitle}</p>

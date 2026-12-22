@@ -5,8 +5,8 @@ import { BASE } from "./helpers.ts";
 // The loading screen covers the page until the graph is ready. To see it, hold the graph data back, then let it through.
 
 const LANGUAGES = [
-  { code: "es", path: "", words: ["Diccionario", "de", "Deep", "Learning"], loading: "Cargando" },
-  { code: "en", path: "/en", words: ["Deep", "Learning", "Dictionary"], loading: "Loading" },
+  { code: "es", path: "", words: ["Words", "for", "the", "Singularity"], tagline: "La singularidad empieza por saber nombrarla", loading: "Cargando" },
+  { code: "en", path: "/en", words: ["Words", "for", "the", "Singularity"], tagline: "The singularity starts with naming it", loading: "Loading" },
 ] as const;
 
 async function holdGraphData(page: Page, code: string) {
@@ -30,6 +30,7 @@ for (const lang of LANGUAGES) {
       const loading = screen(page, lang.loading);
       await expect(loading).toBeVisible();
       for (const word of lang.words) await expect(loading.getByText(word, { exact: true })).toBeVisible();
+      await expect(loading.getByText(lang.tagline)).toBeVisible();
       const bar = loading.getByRole("progressbar");
       await expect(bar).toBeVisible();
       const before = await bar.evaluate((el) => (el as HTMLProgressElement).value);
