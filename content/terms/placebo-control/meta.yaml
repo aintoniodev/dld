@@ -1,0 +1,5 @@
+name: Placebo control
+section: statistics-inference
+sources:
+  - title: "ICH E10: Choice of Control Group and Related Issues in Clinical Trials"
+    url: https://database.ich.org/sites/default/files/E10_Guideline.pdf

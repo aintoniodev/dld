@@ -1,0 +1,27 @@
+---
+short: A control arm given an existing effective alternative instead of nothing, so the comparison asks whether the new treatment beats it.
+replaces:
+  - why not just give it the book
+  - is it better than plain web search
+  - compared to what people already use
+---
+
+An active control is a control arm that receives an established, effective treatment rather than nothing or an inert one. The ICH E10 guideline on control groups lists the active concurrent control among its main designs. It answers a different question from a placebo comparison: not whether the new treatment works at all, but how it compares with what is already available. Such trials aim to show either that the new treatment is better or that it is not unacceptably worse, and the second needs a [[non-inferiority-margin|non-inferiority margin]] fixed in advance.
+
+For a skill distilled from a book, the natural active controls are what an agent would otherwise have: the raw book in its context, or ordinary web search. If the distilled skill beats no skill but not the raw source, the distilling added nothing. Next to a [[placebo-control|placebo control]] it completes the picture: the placebo isolates the content, the active control weighs it against the plainest existing way to supply that content, and [[cost-per-resolved-task|cost per resolved task]] shows whether a shorter skill pays off even at equal success.
+
+It matters because beating nothing is a low bar. A result that does not say what else was available leaves open whether anyone should adopt the treatment.
+
+## Intuition
+
+Timing a new route to work against the one you already take, not against staying at home. Beating staying at home says nothing about whether you should change routes.
+
+## Heard in the wild
+
+— A: The distilled skill beats the bare agent by nine points.
+— B: And against just pasting the book into the context?
+— A: One point, at a third of the tokens. So it earns its keep on cost.
+
+## Check
+
+Add an arm in which the agent gets the existing alternative, such as the raw source text or web search, under the same budget. Report the new treatment's effect against that arm as well as against no treatment.

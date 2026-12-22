@@ -1,0 +1,27 @@
+---
+short: Choque entre lo que un modelo de lenguaje recuerda del entrenamiento y lo que dice su contexto, que muestra a cuál de los dos hace caso.
+replaces:
+  - conocimiento frontera
+  - el modelo ya cree que lo sabe
+  - ¿lee la documentación o contesta de memoria?
+---
+
+Un knowledge conflict (choque entre la memoria del modelo y su contexto) surge cuando lo que un modelo de lenguaje guardó en sus pesos durante el entrenamiento no coincide con la información que recibe al usarlo, como un pasaje recuperado, un documento o una skill (conjunto de instrucciones que el agente puede cargar) en su contexto. La respuesta revela entonces de qué fuente se fio. Longpre y sus colegas lo estudiaron en 2021 editando pasajes de conjuntos de datos de preguntas y respuestas para que contradijeran la respuesta que el modelo había memorizado; a menudo los modelos devolvían igualmente la memorizada. La revisión de Xu y sus colegas de 2024 llama a este caso context-memory conflict (choque entre contexto y memoria) y lo separa de los choques dentro del contexto y dentro de la memoria del modelo.
+
+En un experimento sobre dar conocimiento experto a un agente, los knowledge conflicts señalan dónde ese conocimiento puede importar más. Si el modelo ya sabe la respuesta, el contexto añadido aporta poco. Si no la sabe, el contexto ayuda en cuanto lo lee. Si la sabe mal, solo ayuda cuando el modelo se fía más de él que de su memoria. Las tareas en las que la creencia común contradice la fuente primaria son, por tanto, las que ponen a prueba el conocimiento con más dureza. Se solapan con la [[data-contamination|data contamination]]: una respuesta memorizada de los datos de entrenamiento puede imponerse al contexto de la misma manera.
+
+Importa porque una media sobre tareas que el modelo ya sabe esconde el efecto, y las tareas en las que la memoria se equivoca pueden mostrarlo.
+
+## Intuition
+
+Darle un plano nuevo a un turista que estuvo en la ciudad hace años. En las calles que no conoce sigue el plano; en las que recuerda, puede tirar por el camino de siempre aunque el plano diga que está cortado.
+
+## Heard in the wild
+
+— A: La skill apenas mueve el acierto en total.
+— B: Sepáralo por la prueba a libro cerrado. En las que el modelo sabe mal puede que esté haciendo todo el trabajo.
+— A: O que ahí la ignore y tire de memoria. Lo veremos en cualquier caso.
+
+## Check
+
+Antes de las ejecuciones, prueba el modelo a libro cerrado, sin conocimiento añadido ni herramientas, y clasifica cada tarea en «lo sabe», «no lo sabe» o «lo sabe mal». Da el efecto del conocimiento añadido por separado en cada grupo.

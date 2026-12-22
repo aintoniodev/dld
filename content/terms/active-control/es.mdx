@@ -1,0 +1,27 @@
+---
+short: Brazo de control que recibe una alternativa eficaz ya existente en vez de nada, para ver si el nuevo tratamiento la supera.
+replaces:
+  - ¿y si le pasamos el libro tal cual?
+  - ¿es mejor que buscar en la web?
+  - comparado con lo que ya usa la gente
+---
+
+Un active control (brazo de control con una alternativa eficaz ya existente) es un brazo de control que recibe un tratamiento establecido y eficaz, en lugar de nada o de algo inerte. La guía ICH E10 sobre grupos de control incluye el control concurrente activo entre sus diseños principales. Responde a otra pregunta que la comparación con placebo: no si el tratamiento nuevo funciona, sino cómo queda frente a lo que ya hay. Estos ensayos buscan demostrar que el tratamiento nuevo es mejor o que no es inaceptablemente peor, y lo segundo exige un [[non-inferiority-margin|non-inferiority margin]] fijado de antemano.
+
+Para una skill (conjunto de instrucciones que el agente puede cargar) destilada de un libro, los active controls naturales son lo que el agente tendría de todos modos: el libro sin procesar en su contexto o una búsqueda web normal. Si la skill destilada supera a no tener nada pero no a la fuente sin procesar, destilar no aportó nada. Junto a un [[placebo-control|placebo control]] completa el cuadro: el placebo aísla el contenido, el active control lo compara con la forma más sencilla que ya existe de aportar ese contenido y el [[cost-per-resolved-task|cost per resolved task]] muestra si una skill más corta compensa aunque el éxito sea el mismo.
+
+Importa porque ganar a nada es poco. Un resultado que no dice qué otras opciones había deja sin responder si alguien debería adoptar el tratamiento.
+
+## Intuition
+
+Cronometrar una ruta nueva al trabajo frente a la que ya tomas, no frente a quedarte en casa. Ganarle a quedarte en casa no dice nada sobre si te conviene cambiar de ruta.
+
+## Heard in the wild
+
+— A: La skill destilada le saca nueve puntos al agente pelado.
+— B: ¿Y si le pegas el libro entero en el contexto?
+— A: Un punto, con un tercio de los tokens. O sea, que compensa por coste.
+
+## Check
+
+Añade un brazo en el que el agente recibe la alternativa existente, como el texto original de la fuente o la búsqueda web, con el mismo presupuesto. Da el efecto del tratamiento nuevo frente a ese brazo además de frente a no tener nada.

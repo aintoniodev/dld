@@ -1,0 +1,27 @@
+---
+short: Mecanismo que decide, sin juicio humano, si la salida o el comportamiento observados en una prueba son correctos.
+replaces:
+  - montar benchmarks
+  - ¿quién decide si la respuesta está bien?
+  - corregir a ojo no escala
+---
+
+Un test oracle (mecanismo automático que da el veredicto de una prueba) es la parte de una prueba que decide si la salida observada es correcta. Ejecutar un programa con una entrada es solo media prueba; el oracle da el veredicto, pasa o falla. Los hay de varios tipos: un valor esperado escrito de antemano, una propiedad que debe cumplir toda salida correcta, una segunda implementación con la que comparar o una comprobación implícita, como que el programa no se cuelgue. Barr, Harman, McMinn, Shahbaz y Yoo los revisaron en 2015 y llamaron oracle problem a la dificultad de construir uno.
+
+En los benchmarks (conjuntos de pruebas de referencia) de modelos y agentes, el oracle es lo que hace objetiva una puntuación. Las tareas de código usan tests ocultos y herramientas que detectan cuelgues o comportamiento indefinido, como el [[fail-to-pass-pass-to-pass-oracle|FAIL_TO_PASS / PASS_TO_PASS oracle]]. Las numéricas comparan con un valor exacto dentro de una tolerancia declarada. Las factuales comparan una respuesta cerrada con su fuente primaria. Una persona o un modelo que hace de juez puede ocupar el lugar del oracle, pero su veredicto puede moverse con la condición que se prueba.
+
+Importa porque un benchmark vale lo que vale su oracle. Uno que acepta respuestas erróneas infla todos los brazos, y uno que rechaza las correctas esconde mejoras reales. Validarlo antes de las ejecuciones, con una respuesta que se sabe errónea y otra que se sabe correcta, detecta los dos problemas.
+
+## Intuition
+
+Una máquina que clasifica monedas y deja caer cada una en su ranura según su tamaño y su peso. Nadie tiene que mirarlas, pero una ranura mal cortada mete las falsas en el montón equivocado.
+
+## Heard in the wild
+
+— A: ¿Corregimos las tareas numéricas con un modelo de juez?
+— B: No hace falta. Cada una tiene una respuesta exacta; compara dentro de la tolerancia y ya tienes el oracle.
+— A: Vale, pero antes comprueba que rechaza la respuesta mala de toda la vida.
+
+## Check
+
+Antes de cualquier ejecución, demuestra que el oracle de cada tarea suspende la respuesta ingenua o errónea y aprueba la de referencia, y guarda esa validación con la tarea. Todo veredicto de los resultados debe salir del oracle, no de una persona ni de un modelo que lea la salida.

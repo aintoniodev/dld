@@ -1,0 +1,27 @@
+---
+short: Sesgo de una medida de resultado construida sabiendo cuál es el tratamiento, que premia sus huellas en lugar del resultado real.
+replaces:
+  - demostrando así, o no, el hecho de que los agentes funcionan mejor cuando tienen este conocimiento frontera
+  - la rúbrica sale de los mismos apuntes que la skill
+  - claro que puntúa bien, el examen habla su idioma
+---
+
+La criterion contamination (contaminación de la medida con la que se juzga el resultado) se da cuando esa medida se construye sabiendo cuál es el tratamiento, de modo que la puntuación recoge el propio tratamiento y no el resultado que debía producir. El criterio es la vara con la que se juzga una prueba o un programa. Brogden y Taylor pusieron nombre a este sesgo en 1950, dentro de una clasificación de las formas en que un criterio puede estar sesgado. El caso clásico viene de la selección de personal: si un supervisor que conoce la nota de un candidato en un test valora también su rendimiento posterior en el puesto, la valoración repite en parte la nota que debería validar.
+
+En un benchmark (conjunto de pruebas de referencia) de un agente con y sin una skill (conjunto de instrucciones que el agente puede cargar), la contaminación entra cuando las tareas, las respuestas de referencia o la rúbrica salen del mismo material del que se destiló la skill. El agente tratado repite el vocabulario y el enfoque que busca la rúbrica, y puntúa bien acierte o no. Es un fallo concreto de la [[construct-validity|construct validity]]: la puntuación sigue la exposición al material, no el éxito en la tarea. El remedio es que escriba las tareas alguien que no haya leído la skill ni su fuente, y corregirlas con un [[test-oracle|test oracle]] o contra una fuente primaria.
+
+Importa porque el sesgo siempre favorece al tratamiento. Un benchmark contaminado puede mostrar que un tratamiento funciona, pero nunca que falla.
+
+## Intuition
+
+Poner a la autora de un libro de cocina de jurado en un concurso en el que la mitad de los cocineros siguió su libro. Reconocerá y premiará los platos hechos a su manera, sepan mejor o no.
+
+## Heard in the wild
+
+— A: El brazo con la skill saca 30 puntos más en la rúbrica.
+— B: ¿Quién ha escrito la rúbrica? Si sale del mismo libro, solo premia su jerga.
+— A: Del mismo libro. Volvemos a corregir contra las fuentes primarias.
+
+## Check
+
+Cada tarea debe llevar una nota de procedencia que diga de qué fuente primaria o comprobación ejecutable sale su respuesta, escrita por alguien que no haya leído la skill. Una búsqueda en tareas y rúbricas no debe encontrar ninguna cita del material del que sale la skill.

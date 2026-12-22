@@ -6,7 +6,7 @@ replaces:
   - el agente dice que está hecho, pero ¿lo está?
 ---
 
-Un FAIL_TO_PASS / PASS_TO_PASS oracle (juez automático basado en dos grupos de tests ocultos) decide si un cambio de código resuelve una tarea ejecutando dos grupos de tests que el agente nunca ve. Los tests FAIL_TO_PASS fallan con el código original y tienen que pasar después del cambio: muestran que el comportamiento pedido ya existe. Los tests PASS_TO_PASS pasan con el código original y tienen que seguir pasando: muestran que no se ha roto nada más. Una tarea cuenta como resuelta solo si pasan todos los FAIL_TO_PASS y no empeora ningún PASS_TO_PASS.
+Un FAIL_TO_PASS / PASS_TO_PASS oracle, un [[test-oracle|test oracle]] basado en dos grupos de tests ocultos, decide si un cambio de código resuelve una tarea ejecutando dos grupos de tests que el agente nunca ve. Los tests FAIL_TO_PASS fallan con el código original y tienen que pasar después del cambio: muestran que el comportamiento pedido ya existe. Los tests PASS_TO_PASS pasan con el código original y tienen que seguir pasando: muestran que no se ha roto nada más. Una tarea cuenta como resuelta solo si pasan todos los FAIL_TO_PASS y no empeora ningún PASS_TO_PASS.
 
 Los nombres vienen de SWE-bench, el benchmark (conjunto de pruebas de referencia) que Jimenez y sus colegas construyeron a partir de issues y pull requests reales de repositorios de Python y presentaron en ICLR 2024. Cada tarea une un issue con los tests que añadió o cambió el arreglo humano. El oráculo se ejecuta en un contenedor fijo, así que funciona mejor dentro de un [[hermetic-environment|hermetic environment]], y su veredicto es el denominador del [[cost-per-resolved-task|cost per resolved task]].
 

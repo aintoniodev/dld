@@ -1,0 +1,31 @@
+---
+short: Brazo de control que recibe una intervención inerte con la misma forma que la real, para aislar el efecto de su contenido.
+replaces:
+  - funciona mejor con ellos
+  - ¿es el conocimiento o solo tener instrucciones?
+  - compararlo con una skill de pega
+---
+
+Un placebo control (brazo de control con una intervención inerte) es un brazo de control que recibe una intervención igual a la real en la forma pero sin su principio activo. En un ensayo de un fármaco es una pastilla con el mismo aspecto, el mismo sabor y la misma pauta que el medicamento. La guía ICH E10 sobre grupos de control incluye el control concurrente con placebo entre sus diseños principales, que suele ir acompañado de aleatorización y enmascaramiento. El efecto del tratamiento es la diferencia entre el brazo tratado y el de placebo, no entre el tratado y la ausencia de intervención.
+
+Para un agente al que se le da una skill (conjunto de instrucciones que el agente puede cargar), la versión inerte es una skill con la misma longitud, estructura y tono que no contiene nada útil para la tarea. Una forma de construirla es coger la skill escrita para otro dominio y cambiar su descripción para que se active con las mismas tareas. Tres brazos separan entonces dos efectos. Sin skill frente a placebo mide lo que hace tener una skill cualquiera, por un contexto más largo, un recordatorio de planificar o un cambio de tono. Placebo frente a la skill real mide el contenido. Un [[active-control|active control]] responde a otra pregunta: si la skill supera a la mejor alternativa que ya existe.
+
+Importa porque un bloque extra de instrucciones puede cambiar el comportamiento de un agente diga lo que diga. Sin un brazo de placebo, ese efecto general se le atribuye al conocimiento.
+
+## Intuition
+
+Comprobar si un amuleto ayuda en los exámenes dando a otro grupo de estudiantes un llavero normal del mismo tamaño y peso. La mejora que compartan los dos grupos viene de llevar algo encima, no del amuleto.
+
+## Heard in the wild
+
+— A: Con la skill, los agentes resuelven un 12 % más de tareas que sin nada.
+— B: ¿Y con la skill placebo? La última vez, un playbook irrelevante de la misma longitud sumó un 8 %.
+— A: O sea, que el contenido vale unos cuatro puntos.
+
+## Check
+
+Ejecuta tres brazos en cada tarea: sin skill, con una skill placebo igualada en longitud, estructura y tono, y con la skill real. El efecto principal debe ser la skill real menos el placebo, con el placebo menos la ausencia de skill al lado.
+
+## Avoid
+
+Usar como «placebo» un prompt (instrucción que recibe el modelo) vacío o de una línea. Si no se parece a la intervención real en longitud y forma, la comparación sigue mezclando el contenido con el mero hecho de tener instrucciones.
