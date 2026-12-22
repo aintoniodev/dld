@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-const BASE = "/deeplearningdictionary";
+const BASE = "/singularity";
 
 test.describe("dictionary page", () => {
   test("lists every Term under its Section, in Spanish by default", async ({ page }) => {

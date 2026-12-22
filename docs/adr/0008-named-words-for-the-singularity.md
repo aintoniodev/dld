@@ -12,4 +12,4 @@ The name stays in English on the Spanish site, as Term and Section names do (ADR
 
 ## Consequences
 
-The URL (`/deeplearningdictionary`), the Worker and the repo (`dld`) keep their names for now, because changing them needs redirects and a change in `aintonio.dev`'s proxy. The browser storage keys (`dld-*`) stay for good: renaming them would lose every reader's theme and language.
+The site moves from `/deeplearningdictionary` to `/singularity`. `aintonio.dev` forwards both paths, and this Worker redirects the former one for good, so old links keep working. `aintonio.dev` has to forward the new path before this Worker starts redirecting to it. The Worker keeps its name, which `aintonio.dev`'s service binding points at, and so does the repo (`dld`). The browser storage keys (`dld-*`) stay for good: renaming them would lose every reader's theme and language.

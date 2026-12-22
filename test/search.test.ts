@@ -185,11 +185,11 @@ describe("buildSearchIndex", () => {
 
 describe("language links", () => {
   it("carries the open Term and the query into the other language's link", () => {
-    expect(carryParams("/deeplearningdictionary/en/", "?q=drop&term=softmax")).toBe("/deeplearningdictionary/en/?q=drop&term=softmax");
+    expect(carryParams("/singularity/en/", "?q=drop&term=softmax")).toBe("/singularity/en/?q=drop&term=softmax");
   });
 
   it("drops a carried parameter that is no longer in the URL", () => {
-    expect(carryParams("/deeplearningdictionary/en/?q=old&term=x", "?term=softmax")).toBe("/deeplearningdictionary/en/?term=softmax");
-    expect(carryParams("/deeplearningdictionary/en/", "")).toBe("/deeplearningdictionary/en/");
+    expect(carryParams("/singularity/en/?q=old&term=x", "?term=softmax")).toBe("/singularity/en/?term=softmax");
+    expect(carryParams("/singularity/en/", "")).toBe("/singularity/en/");
   });
 });

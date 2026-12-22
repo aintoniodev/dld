@@ -12,17 +12,17 @@ test.describe("/llms.txt", () => {
     const text = await response.text();
     expect(text.startsWith("# Words for the Singularity\n\n> ")).toBe(true);
     expect(text).toContain("## Evaluation");
-    expect(text).toMatch(/- \[Perplexity\]\(https:\/\/aintonio\.dev\/deeplearningdictionary\/en\/terms\/perplexity\/\): Measures how surprised/);
+    expect(text).toMatch(/- \[Perplexity\]\(https:\/\/aintonio\.dev\/singularity\/en\/terms\/perplexity\/\): Measures how surprised/);
     expect(text).toContain("  Vague words: how well it predicts text; is the model surprised");
     expect(text).toContain("  Sources: Attention Is All You Need (2017) <https://arxiv.org/abs/1706.03762>; The Illustrated Transformer <https://jalammar.github.io/illustrated-transformer/>");
     expect(text).toContain("## Spells");
     expect(text).toContain("- Compare two language models: Two language models need a fair, repeatable comparison. -> [Perplexity]");
-    expect(text).toContain("(https://aintonio.dev/deeplearningdictionary/data/terms.json)");
+    expect(text).toContain("(https://aintonio.dev/singularity/data/terms.json)");
   });
 
   test("links to Term pages that exist", async ({ request }) => {
     const text = await (await request.get(`${BASE}/llms.txt`)).text();
-    const link = text.match(/\]\(https:\/\/aintonio\.dev(\/deeplearningdictionary\/en\/terms\/perplexity\/)\)/)!;
+    const link = text.match(/\]\(https:\/\/aintonio\.dev(\/singularity\/en\/terms\/perplexity\/)\)/)!;
     expect((await request.get(link[1]!, { maxRedirects: 0 })).status()).toBe(200);
   });
 });

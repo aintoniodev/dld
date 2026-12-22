@@ -221,11 +221,11 @@ describe("sounds", () => {
 
 describe("share", () => {
   it("builds the Term page's address from the page's own origin, dropping other state", () => {
-    expect(termPageUrl("https://aintonio.dev/deeplearningdictionary/en/?q=soft&term=dropout#x", "/deeplearningdictionary/en/terms/attention/")).toBe(
-      "https://aintonio.dev/deeplearningdictionary/en/terms/attention/",
+    expect(termPageUrl("https://aintonio.dev/singularity/en/?q=soft&term=dropout#x", "/singularity/en/terms/attention/")).toBe(
+      "https://aintonio.dev/singularity/en/terms/attention/",
     );
-    expect(termPageUrl("http://127.0.0.1:4395/deeplearningdictionary/", "/deeplearningdictionary/terms/softmax/")).toBe(
-      "http://127.0.0.1:4395/deeplearningdictionary/terms/softmax/",
+    expect(termPageUrl("http://127.0.0.1:4395/singularity/", "/singularity/terms/softmax/")).toBe(
+      "http://127.0.0.1:4395/singularity/terms/softmax/",
     );
   });
 

@@ -28,6 +28,15 @@ jobs:
       - run: pnpm test
       - run: pnpm validate
       - run: pnpm build
+      # The former path redirects to /singularity, so deploying before aintonio.dev forwards that path would take the site
+      # down. Only this Worker's CSP allows inline styles
+      # (for KaTeX), so finding that on the response, even on a 404, shows that the path reaches it.
+      - name: Check that aintonio.dev forwards /singularity
+        run: |
+          if ! curl -sS --retry 3 -o /dev/null -D - https://aintonio.dev/singularity/ | grep -qi "^content-security-policy:.*style-src 'self' 'unsafe-inline'"; then
+            echo "::error::aintonio.dev does not forward /singularity to this Worker yet. Deploy aintonio.dev first, then re-run this job."
+            exit 1
+          fi
       # Uploads dist/ and worker/index.ts as the `deeplearningdictionary` Worker.
       - run: pnpm exec wrangler deploy
         env:

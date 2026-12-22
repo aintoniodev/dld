@@ -5,7 +5,7 @@ import type { AddressInfo } from "node:net";
 import { extname, join, resolve } from "node:path";
 import { promisify } from "node:util";
 
-export const BASE = "/deeplearningdictionary";
+export const BASE = "/singularity";
 export const FIXTURE = join(import.meta.dirname, "..", "fixtures", "valid");
 
 /** A fresh scratch directory inside the repo (gitignored), because Astro can't move its build output across devices. */
