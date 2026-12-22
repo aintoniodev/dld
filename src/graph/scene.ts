@@ -40,6 +40,7 @@ import {
 } from "./camera3d.ts";
 import { browserAdaptiveSettings, type AdaptiveSettings } from "./adaptive.ts";
 import type { GraphLayout, Vec3 } from "./layout3d.ts";
+import { mostConnected, placeLabels, type LabelItem, type LabelSide } from "./labels.ts";
 import { emphasis, connectionId } from "./model.ts";
 import {
   CAMERA_OMEGA,
@@ -94,7 +95,6 @@ const AUTO_ROTATE_SPEED = 0.07; // radians per second
 const IDLE_BEFORE_ROTATING = 2500; // ms after the last touch or selection
 const DRAG_THRESHOLD = 4; // px before a press becomes a rotation instead of a click
 const LIT_LINE_WIDTH = 2.25; // px, the Connections of the Term in focus
-const ALWAYS_NAMED = 6; // the most connected Terms keep their name on a small screen, where the rest are too small for one
 const RING_SCALE = 3.35; // ring plane size relative to the node's radius
 
 const mix = (a: RGB, b: RGB, amount: number): RGB => [a[0] + (b[0] - a[0]) * amount, a[1] + (b[1] - a[1]) * amount, a[2] + (b[2] - a[2]) * amount];
@@ -271,6 +271,8 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       label,
       width: 0,
       height: 0,
+      /** Where the name was last drawn. */
+      side: undefined as LabelSide | undefined,
       // Current animated values and their targets, updated by `applyColours` and stepped each frame.
       base: [0.5, 0.5, 0.5] as RGB,
       glow: 0,
@@ -635,11 +637,11 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   // desktop reader could see is hidden by the 28px rule.
   const coarsePointer = matchMedia("(pointer: coarse)");
 
-  const alwaysNamed = new Set([...layout.nodes].sort((a, b) => b.degree - a.degree || (a.slug < b.slug ? -1 : 1)).slice(0, ALWAYS_NAMED).map((node) => node.slug));
+  // The biggest Terms are named on every screen, and even in a crowd: they are the graph's landmarks.
+  const alwaysNamed = mostConnected(layout.nodes);
 
-  /** Keep the strongest label when two would collide; while a Term is open or a search is on, only the Terms it lights up keep theirs, until the reader zooms in to look around. */
+  /** Names the Terms there is room to name; while a Term is open or a search is on, only the ones it lights up, until the reader zooms in to look around. */
   function drawLabels() {
-    const placed: { left: number; right: number; top: number; bottom: number }[] = [];
     const home = framedDistance(layout.extent, viewport);
     // The threshold scales with the zoom: at the framed view a node must span 28px; zoomed 4x in it
     // need only span 7px (its diameter has quadrupled too), and zoomed out it must span more.
@@ -648,47 +650,40 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const lookingAround = userHasZoomed && pose.distance < home * 0.6;
     const focused = (state.selected !== null || state.highlight !== null) && !lookingAround;
     const ordered = [...nodes].sort((a, b) => labelPriority(b) - labelPriority(a) || b.node.radius - a.node.radius);
+    const items: LabelItem[] = [];
+    const discs: { slug: string; x: number; y: number; radius: number }[] = [];
+    const discOf = new Map<string, { x: number; y: number; radius: number }>();
     for (const entry of ordered) {
       const { node, mesh, label, width, height } = entry;
       const screen = project(node.position, pose, viewport);
-      if (!screen) {
+      if (!screen) continue;
+      const disc = { slug: node.slug, x: screen.x, y: screen.y, radius: mesh.scale.x * screen.scale };
+      discOf.set(node.slug, disc);
+      const dim = focused && label.classList.contains("is-dim");
+      if (!dim) discs.push(disc); // a dimmed node is only backdrop: names may cross it
+      // Semantic zoom: zooming reveals labels, so a label appears only once its node spans the (zoom-scaled) threshold
+      // on screen. The Terms in focus, their neighbours and the biggest Terms are exempt.
+      const lit = labelPriority(entry) > 1;
+      const insist = lit || alwaysNamed.has(node.slug);
+      if (dim || (!insist && projectedDiameter(mesh.scale.x, screen.scale) < minDiameter)) continue;
+      items.push({ ...disc, width, height, insist, side: entry.side });
+    }
+    const placed = placeLabels(items, discs, viewport);
+    for (const entry of nodes) {
+      const { node, label, width } = entry;
+      const spot = placed.get(node.slug);
+      entry.side = spot?.side;
+      if (!spot) {
         label.style.opacity = "0";
+        // A hidden name still follows its node, so it never reappears from an old place.
+        const disc = discOf.get(node.slug);
+        if (disc) label.style.transform = `translate(${disc.x.toFixed(1)}px, ${(disc.y + disc.radius).toFixed(1)}px) translateX(-50%)`;
         continue;
       }
-      let top = screen.y + mesh.scale.x * screen.scale + 5;
-      const left = screen.x - width / 2;
-      const right = left + width;
-      const fits = (y: number) =>
-        left >= 0 &&
-        right <= viewport.width &&
-        y >= 0 &&
-        y + height <= viewport.height &&
-        !placed.some((box) => left < box.right + 5 && right + 5 > box.left && y < box.bottom + 3 && y + height + 3 > box.top);
-      let clear = fits(top);
-      // A lit Term with no room for its name below gets it above.
-      const above = screen.y - mesh.scale.x * screen.scale - 5 - height;
-      if (!clear && labelPriority(entry) > 1 && fits(above)) {
-        top = above;
-        clear = true;
-      }
-      const bottom = top + height;
-      const isFocus = label.classList.contains("is-focus");
-      // Semantic zoom: zooming reveals labels, so a label appears only once its node spans the
-      // (zoom-scaled) threshold on screen. The focused Term (selected, hovered or a search match)
-      // and its neighbours are exempt, so an open Term's context keeps its names at the framed view.
-      // Overlap culling above still applies.
-      const tooSmall =
-        !isFocus &&
-        !alwaysNamed.has(node.slug) &&
-        !label.classList.contains("is-near") &&
-        projectedDiameter(mesh.scale.x, screen.scale) < minDiameter;
-      const shown = clear && !tooSmall && !(focused && label.classList.contains("is-dim"));
       // Hovering and zooming in keep dimmed labels (quieter), so names don't come and go under a passing pointer.
-      const opacity = shown ? (isFocus ? 1 : 1 - 0.34 * entry.dim - 0.06 * (1 - entry.near)) : 0;
-      label.style.opacity = opacity.toFixed(3);
-      if (shown) placed.push({ left, right, top, bottom });
+      label.style.opacity = (label.classList.contains("is-focus") ? 1 : 1 - 0.34 * entry.dim - 0.06 * (1 - entry.near)).toFixed(3);
       const scale = 1 + 0.13 * entry.glow + 0.05 * entry.selectedMix;
-      label.style.transform = `translate(${screen.x.toFixed(1)}px, ${top.toFixed(1)}px) translateX(-50%) scale(${scale.toFixed(3)})`;
+      label.style.transform = `translate(${(spot.left + width / 2).toFixed(1)}px, ${spot.top.toFixed(1)}px) translateX(-50%) scale(${scale.toFixed(3)})`;
     }
   }
 

@@ -1,5 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 import { homePose, project } from "../../src/graph/camera3d.ts";
+import { mostConnected, placeLabels } from "../../src/graph/labels.ts";
 import { layoutGraph } from "../../src/graph/layout3d.ts";
 import { canvas, clickNode, graphData, listedSlugs, nodePosition, panel } from "./graph-helpers.ts";
 import { BASE } from "./helpers.ts";
@@ -175,43 +176,31 @@ test.describe("graph touch gestures", () => {
 test.describe("desktop labels (no semantic-zoom regression)", () => {
   test.use({ viewport: { width: 1440, height: 900 }, hasTouch: false, isMobile: false, reducedMotion: "reduce" });
 
-  test("the home view shows exactly the labels overlap culling alone allows", async ({ page }) => {
+  test("the home view names every Term there is a clean spot for", async ({ page }) => {
     await page.goto(`${BASE}/`);
     await expect(canvas(page)).toBeVisible();
     await waitForLabelPass(page);
 
-    // Replay drawLabels' placement with no selection/hover/highlight: order by radius, reject
-    // off-screen and overlapping boxes. On a desktop pointer the 28px semantic rule must not apply.
+    // Place the names as the scene does, with no selection, hover or highlight: biggest Terms first. On a desktop
+    // pointer the 28px semantic rule must not hide any of them.
     const data = await graphData(page, "es");
     const layout = layoutGraph(data.nodes, data.connections, data.sections);
     const box = (await canvas(page).boundingBox())!;
     const viewport = { width: box.width, height: box.height };
     const pose = homePose(layout.extent, viewport);
-    const sizes = await page.locator(".graph-label").evaluateAll((els) => els.map((el) => ({ w: (el as HTMLElement).offsetWidth, h: (el as HTMLElement).offsetHeight })));
+    const sizes = await page.locator(".graph-label").evaluateAll((els) => els.map((el) => ({ width: (el as HTMLElement).offsetWidth, height: (el as HTMLElement).offsetHeight })));
     expect(sizes).toHaveLength(layout.nodes.length);
+    const always = mostConnected(layout.nodes);
+    const items = layout.nodes
+      .map((node, index) => {
+        const screen = project(node.position, pose, viewport)!;
+        return { slug: node.slug, x: screen.x, y: screen.y, radius: node.radius * screen.scale, ...sizes[index]!, insist: always.has(node.slug) };
+      })
+      .sort((a, b) => layout.nodes.find((n) => n.slug === b.slug)!.radius - layout.nodes.find((n) => n.slug === a.slug)!.radius);
+    const placed = placeLabels(items, items, viewport);
 
-    const placed: { left: number; right: number; top: number; bottom: number }[] = [];
-    const ordered = layout.nodes
-      .map((node, index) => ({ node, size: sizes[index]! }))
-      .sort((a, b) => b.node.radius - a.node.radius);
-    for (const { node, size } of ordered) {
-      const screen = project(node.position, pose, viewport);
-      if (!screen) continue;
-      const top = screen.y + node.radius * screen.scale + 5;
-      const left = screen.x - size.w / 2;
-      const right = left + size.w;
-      const bottom = top + size.h;
-      const clear =
-        left >= 0 &&
-        right <= viewport.width &&
-        top >= 0 &&
-        bottom <= viewport.height &&
-        !placed.some((b) => left < b.right + 5 && right + 5 > b.left && top < b.bottom + 3 && bottom + 3 > b.top);
-      if (clear) placed.push({ left, right, top, bottom });
-    }
-
-    expect(await visibleLabels(page)).toBe(placed.length);
-    expect(placed.length).toBeGreaterThan(5);
+    expect(await visibleLabels(page)).toBe(placed.size);
+    expect(placed.size).toBeGreaterThan(5);
   });
 });
 
