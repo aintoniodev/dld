@@ -55,6 +55,12 @@ async function setting(page: Page, lang: { settings: string }, name: string) {
   return page.getByRole("group", { name: lang.settings, exact: true }).getByRole("button", { name, exact: true });
 }
 
+/** Closes the settings menu, which would otherwise sit over the panel's close button. */
+async function closeSettings(page: Page, lang: { settings: string }) {
+  const trigger = page.getByRole("button", { name: lang.settings, exact: true });
+  if ((await trigger.getAttribute("aria-expanded")) === "true") await trigger.click();
+}
+
 /** Counts every oscillator the page starts, so a test can tell whether a sound played. */
 async function listenForSounds(page: Page) {
   await page.addInitScript(() => {
@@ -127,6 +133,7 @@ for (const lang of LANGUAGES) {
       await (await setting(page, lang, lang.mute)).click();
       await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       const heard = await tones(page);
+      await closeSettings(page, lang);
       await clickNode(page, "softmax");
       await expect(panel(page).getByRole("heading", { level: 2, name: "Softmax" })).toBeVisible();
       await (await setting(page, lang, lang.colour)).click();
@@ -135,11 +142,13 @@ for (const lang of LANGUAGES) {
       await page.reload();
       await expect(await setting(page, lang, lang.mute)).toHaveAttribute("aria-pressed", "true");
       const afterReload = await tones(page);
+      await closeSettings(page, lang);
       await clickNode(page, "diffusion-model");
       await expect(panel(page)).toBeVisible();
       expect(await tones(page)).toBe(afterReload);
 
       await (await setting(page, lang, lang.mute)).click();
+      await closeSettings(page, lang);
       await clickNode(page, "attention");
       await expect(panel(page).getByRole("heading", { level: 2, name: "Attention" })).toBeVisible();
       expect(await tones(page)).toBeGreaterThan(afterReload);

@@ -4,6 +4,8 @@ import {
   cameraPosition,
   clampZoomDistance,
   doubleTapDistance,
+  focusDistance,
+  framedDistance,
   homePose,
   LABEL_MIN_DIAMETER_PX,
   pickNearestNode,
@@ -189,5 +191,22 @@ describe("semantic zoom", () => {
     expect(projectedDiameter(28 / scale / 2, scale)).toBeCloseTo(28, 5);
     expect(projectedDiameter(1, scale)).toBeLessThan(LABEL_MIN_DIAMETER_PX);
     expect(projectedDiameter(10, scale)).toBeGreaterThan(LABEL_MIN_DIAMETER_PX);
+  });
+});
+
+describe("an open Term beside its panel", () => {
+  const wide = { width: 1440, height: 850 };
+
+  it("lands in the middle of what the panel leaves uncovered", () => {
+    const pose = homePose(100, wide);
+    expect(project(pose.target, pose, { ...wide, coveredRight: 480 })!.x).toBeCloseTo(480);
+  });
+
+  it("comes closer for near neighbours, but never too close or farther than the whole graph", () => {
+    const home = framedDistance(100, wide);
+    expect(focusDistance(60, wide, home)).toBeLessThan(home);
+    expect(focusDistance(60, { ...wide, coveredRight: 900 }, home)).toBeGreaterThan(focusDistance(60, wide, home));
+    expect(focusDistance(0, wide, home)).toBeCloseTo(home * 0.4);
+    expect(focusDistance(500, wide, home)).toBe(home);
   });
 });

@@ -213,6 +213,7 @@ test.describe("motion", () => {
       await page.goto(`${BASE}/?term=attention`);
       const entry = panel(page);
       await expect(entry).toBeVisible();
+      await expect(entry.getByRole("heading", { name: "Intuición" })).toBeVisible(); // the blocks arrive after the panel
       // Read from the styles, which stay put once the animations have run their course.
       const { slide, delays } = await entry.evaluate((el) => {
         const delaysOf = (nodes: Element[]) => nodes.map((node) => getComputedStyle(node).animationDelay);

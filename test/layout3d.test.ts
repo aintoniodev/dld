@@ -144,6 +144,18 @@ describe("twelve Sections, some of them empty", () => {
     }
   });
 
+  it("packs them into a ball centred on the origin, without a big hole in the middle", () => {
+    const sizes = [6, 7, 4, 2, 6, 35, 35, 17, 2, 34];
+    const nodes = sizes.flatMap((size, s) => Array.from({ length: size }, (_, i) => ({ slug: `t-${s}-${i}`, section: `s-${s}`, degree: i % 5 })));
+    const layout = layoutGraph(nodes, [], sizes.map((_, s) => `s-${s}`));
+    const biggest = Math.max(...layout.clusters.map((cluster) => cluster.radius));
+    expect(layout.extent).toBeLessThan(biggest * 2.6);
+    for (let axis = 0; axis < 3; axis++) {
+      const along = layout.nodes.map((node) => node.position[axis]!);
+      expect(Math.abs(Math.max(...along) + Math.min(...along)) / 2).toBeLessThan(layout.extent * 0.35);
+    }
+  });
+
   it("skips the empty ones and keeps the order of the rest", () => {
     const populated = spread.filter((_, i) => i % 3 === 0);
     const layout = layoutGraph(populated, [], twelve);

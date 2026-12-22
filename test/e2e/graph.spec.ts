@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { BASE } from "./helpers.ts";
 
-import { canvas, clickNode, listedHeadings, listedSlugs, panel } from "./graph-helpers.ts";
+import { canvas, clickNode, listedHeadings, listedSlugs, panel, picture } from "./graph-helpers.ts";
 
 // Reduced motion keeps the graph from turning, so a node stays where the layout puts it while Playwright clicks it.
 test.use({ reducedMotion: "reduce" });
@@ -83,6 +83,31 @@ test.describe("graph", () => {
     await page.mouse.click(box.x + 8, box.y + 8);
 
     await expect(panel(page)).toHaveCount(0);
+  });
+});
+
+test.describe("moving around the graph", () => {
+  test("the zoom buttons bring the graph closer and put it back", async ({ page }) => {
+    await page.goto(`${BASE}/`);
+    await expect(page.getByRole("group", { name: /^(Cargando|Loading)$/ })).toHaveCount(0);
+    const opening = await picture(page);
+
+    await page.getByRole("button", { name: "Acercar" }).click();
+    await expect.poll(async () => (await picture(page)).equals(opening)).toBe(false);
+
+    await page.getByRole("button", { name: "Restablecer la vista" }).click();
+    await expect.poll(async () => (await picture(page)).equals(opening)).toBe(true);
+  });
+
+  test("clicking empty space closes the open Term", async ({ page }) => {
+    await page.goto(`${BASE}/?term=attention`);
+    await expect(panel(page)).toBeVisible();
+    const box = (await canvas(page).boundingBox())!;
+
+    await page.mouse.click(box.x + 8, box.y + box.height / 2);
+
+    await expect(panel(page)).toHaveCount(0);
+    await expect(page).toHaveURL(`${BASE}/`);
   });
 });
 

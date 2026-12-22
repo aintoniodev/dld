@@ -28,7 +28,6 @@
 
   /* Names the rest of the styles already use */
   --rule: var(--line);
-  --connection: var(--line-strong);
 
   /* Section colours, in Section order: the seven copied ones, our 8th (orange) and four more for the agent Sections. Theme-independent. */
   --section-0-bg: #4500b3;

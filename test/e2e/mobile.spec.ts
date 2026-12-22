@@ -119,19 +119,21 @@ test.describe("graph touch gestures", () => {
         return original(...args);
       };
     });
+    // A small tablet: still the sheet layout, with the graph big enough for a node to show above the sheet.
+    await page.setViewportSize({ width: 780, height: 900 });
     await page.goto(`${BASE}/`);
     await expect(canvas(page)).toBeVisible();
     await waitForLabelPass(page);
 
-    // A node sitting in the upper strip of the graph, where the phone sheet (which opens on the
-    // first tap) does not cover the canvas for the second.
-    const box = (await canvas(page).boundingBox())!;
+    // A node in the upper strip of the graph, where the sheet (64% of the screen, which opens on the first tap)
+    // does not cover the canvas for the second. Taps land by its top edge, well within a finger's reach.
+    const sheetTop = 900 * 0.36;
     let target: { slug: string; x: number; y: number } | undefined;
     for (const slug of await listedSlugs(page)) {
       try {
         const at = await nodePosition(page, slug);
-        if (at.y < box.y + box.height * 0.35) {
-          target = { slug, ...at };
+        if (at.y - 24 < sheetTop - 10) {
+          target = { slug, x: at.x, y: at.y - 24 };
           break;
         }
       } catch {
@@ -140,16 +142,30 @@ test.describe("graph touch gestures", () => {
     }
     expect(target, "a tappable node in the upper graph").toBeDefined();
 
-    const tap = async (x: number, y: number) => touchGesture(page, [[{ x, y }]]);
-    const labelsBefore = await visibleLabels(page);
+    // How far apart two Terms' names sit on screen: zooming in spreads them, whatever ends up in view.
+    const spread = () =>
+      page.evaluate(() => {
+        const [a, b] = ["Attention", "Dropout"].map((name) => {
+          const label = [...document.querySelectorAll<HTMLElement>(".graph-label")].find((el) => el.textContent === name)!;
+          return new DOMMatrix(getComputedStyle(label).transform);
+        });
+        return Math.hypot(a!.e - b!.e, a!.f - b!.f);
+      });
+    const before = await spread();
 
-    // Both taps back to back (no assertions between: the double-tap window is 300ms and polling
-    // would outlast it). The first selects; the second must only zoom.
-    await tap(target!.x, target!.y);
-    await tap(target!.x, target!.y);
+    // Two taps stamped 120ms apart, whatever the machine's load (the double-tap window is 300ms).
+    // The first selects; the second must only zoom.
+    const session = await page.context().newCDPSession(page);
+    const start = Date.now() / 1000;
+    for (const at of [0, 0.12]) {
+      const touchPoints = [{ x: target!.x, y: target!.y, id: 1 }];
+      await session.send("Input.dispatchTouchEvent", { type: "touchStart", touchPoints, timestamp: start + at });
+      await session.send("Input.dispatchTouchEvent", { type: "touchEnd", touchPoints: [], timestamp: start + at + 0.04 });
+    }
+    await session.detach();
 
     await expect(page).toHaveURL(`${BASE}/?term=${target!.slug}`);
-    await expect.poll(async () => visibleLabels(page), { message: "the double-tap should zoom in" }).toBeGreaterThan(labelsBefore);
+    await expect.poll(spread, { message: "the double-tap should zoom in" }).toBeGreaterThan(before * 2);
     await page.waitForTimeout(400);
     expect(await page.evaluate(() => (window as unknown as { __pushes: number }).__pushes)).toBe(1);
     await expect(page).toHaveURL(`${BASE}/?term=${target!.slug}`);

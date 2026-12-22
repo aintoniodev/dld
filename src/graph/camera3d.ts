@@ -15,6 +15,8 @@ export interface Pose {
 export interface Viewport {
   width: number;
   height: number;
+  /** Pixels on the right hidden under something else (the Term panel): the view is centred in what is left. */
+  coveredRight?: number;
 }
 
 /** Vertical field of view in degrees. */
@@ -53,7 +55,7 @@ export function project(point: Vec3, pose: Pose, viewport: Viewport): { x: numbe
   // Pixels per scene unit at this depth.
   const scale = viewport.height / 2 / tanHalfFov / depth;
   return {
-    x: viewport.width / 2 + dot(offset, right) * scale,
+    x: (viewport.width - (viewport.coveredRight ?? 0)) / 2 + dot(offset, right) * scale,
     y: viewport.height / 2 - dot(offset, up) * scale,
     depth,
     scale,
@@ -103,6 +105,12 @@ export function framedDistance(extent: number, viewport: Viewport): number {
   const tanHalfWidth = tanHalfFov * (viewport.width / viewport.height);
   const half = Math.atan(Math.min(tanHalfFov, tanHalfWidth));
   return (extent / Math.sin(half)) * 1.08;
+}
+
+/** How far back to put the camera for an open Term, so everything within `reach` of it shows in the uncovered part of the view. Never farther than the whole graph's `home`, nor uncomfortably close. */
+export function focusDistance(reach: number, viewport: Viewport, home: number): number {
+  const visible = { width: Math.max(1, viewport.width - (viewport.coveredRight ?? 0)), height: viewport.height };
+  return Math.min(home, Math.max(home * 0.4, framedDistance(reach, visible)));
 }
 
 /** The camera the home graph opens with: slightly above and to the side, whole graph in view. */
