@@ -1,0 +1,26 @@
+---
+short: Estima el estado actual de una magnitud con indicadores que se publican con retrasos distintos, así que las últimas filas están a medias.
+replaces:
+  - Si lo que nos falta. Son datos.
+  - Exhaustivamente buscar información y añadirla al modelo
+---
+
+El nowcasting (estimar el presente de algo que se mide tarde) calcula el valor actual de una magnitud que se mide con retraso. La producción económica de un país, por ejemplo, se publica semanas después de acabar el trimestre, pero los indicadores relacionados llegan antes y a distinta velocidad. Combinarlos da una estimación del valor actual antes de que exista la cifra oficial, y la estimación se actualiza con cada indicador nuevo.
+
+En una fecha dada, el panel de datos tiene el borde irregular. Las filas antiguas están completas, mientras que las más recientes tienen valores para los indicadores rápidos y huecos para los lentos. Giannone, Reichlin y Small lo llamaron el «jagged edge» (borde dentado) en 2008. Mostraron cómo un dynamic factor model (modelo que resume un panel grande en unos pocos factores comunes) extrae esos factores y aun así aprovecha todas las filas, por incompletas que sean. Trabajos posteriores usan regresiones sobre el mismo panel irregular, modelos de frecuencias mixtas como la [[midas-regression|MIDAS regression]] y machine learning.
+
+Un nowcast solo es honesto si el panel se reconstruye tal como estaba en cada fecha de previsión, con el retraso real de cada indicador y su [[real-time-data-vintage|real-time data vintage]]. Si no, el backtest (prueba del modelo con datos pasados) le da a la estimación valores aún no publicados, lo cual es [[leakage|leakage]], y la precisión aparente no sobrevive al uso en vivo.
+
+## Intuition
+
+Calcular cuánta gente hay en un restaurante mirando el aparcamiento, la cola de la puerta y unas cuantas opiniones recientes. Ninguna de las tres cosas es el número final de comensales, cada una llega en un momento distinto y la estimación mejora con cada una que añades.
+
+## Heard in the wild
+
+— A: El nowcast luce genial en el backtest, pero el índice de comercio llega con tres semanas de retraso.
+— B: ¿Le has puesto ese retraso? Reconstruye el panel como estaba cada mañana.
+— A: No, usé la tabla ya terminada. Lo rehago ahora.
+
+## Check
+
+Reconstruye el panel de datos tal como estaba en cada momento de previsión, dando a cada indicador su retraso real de publicación, y puntúa la estimación solo con ese panel.

@@ -1,0 +1,26 @@
+---
+short: Usar para predecir información que no estaría disponible al predecir, lo que hace que la prueba con datos pasados supere al uso real.
+replaces:
+  - Exhaustivamente buscar información y añadirla al modelo
+  - Si lo que nos falta. Son datos.
+---
+
+El leakage (fuga de información del futuro) es usar, al entrenar o puntuar un modelo, información que no existirá en el momento en que el modelo tenga que predecir. El modelo recibe un premio por algo que no tendrá en el uso real, así que el backtest (prueba del modelo con datos pasados) sale mejor de lo que saldrá el rendimiento en vivo. Adopta muchas formas: una variable construida con un periodo posterior, un valor revisado después de la fecha de la previsión, una columna derivada del objetivo o una partición de los datos que deja filas vecinas de una misma serie a los dos lados.
+
+Kaufman, Rosset, Perlich y Stitelman formalizaron la idea en 2012. La ligan a lo que la versión de congreso de 2011 en KDD llamaba el «no-time-machine requirement» (exigencia de que no haya máquina del tiempo): un predictor solo puede usar lo que alguien habría podido saber cuando se hizo la predicción. También explican cómo detectarlo, por ejemplo mirando las entradas que predicen el objetivo con una precisión sospechosa, y cómo evitarlo, cortando los datos según el momento en que cada valor estuvo disponible y no por filas.
+
+En previsión, una fuente frecuente es la [[real-time-data-vintage|real-time data vintage]]: leer la serie corregida de hoy para una fecha pasada filtra las revisiones. El leakage es difícil de ver porque nada falla. Se nota en un resultado demasiado bueno, y una mejora sorprendentemente grande al añadir una entrada nueva es el momento de sospechar.
+
+## Intuition
+
+Hacer un examen con la hoja de soluciones en la mesa de al lado. La nota es real, pero no dice nada de lo que harás cuando no esté la hoja, y nadie mira esa mesa hasta que las notas parecen demasiado altas.
+
+## Heard in the wild
+
+— A: Con el calendario de festivos el error baja un tercio. Sácalo ya.
+— B: ¿Incluye festivos anunciados después de nuestra hora de emisión? Quita todo lo posterior y repite.
+— A: Vale. Si el número se mueve, había fuga.
+
+## Check
+
+Corrompe cada entrada fechada después del momento de emisión de la previsión, por ejemplo con valores aleatorios, y comprueba que la previsión no cambia. Cualquier cambio indica que el modelo lee información que no habría tenido.

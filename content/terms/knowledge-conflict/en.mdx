@@ -1,0 +1,27 @@
+---
+short: A clash between what a language model recalls from training and what its context says, which shows which of the two it follows.
+replaces:
+  - the model already thinks it knows this
+  - does it read the docs or answer from memory
+  - the common answer is wrong and the model repeats it
+---
+
+A knowledge conflict arises when what a language model stored in its weights during training disagrees with the information it receives at inference time, such as a retrieved passage, a document or a skill in its context. The answer then reveals which source the model relied on. Longpre and colleagues studied it in 2021 by editing passages in question-answering datasets so that the passage contradicted the answer the model had memorised; models often returned the memorised answer anyway. The 2024 survey by Xu and colleagues calls this case context-memory conflict and separates it from conflicts within the context and within the model's memory.
+
+In an experiment on giving an agent expert knowledge, knowledge conflicts mark where that knowledge can matter most. If the model already knows the answer, extra context adds little. If it does not know, context helps once it is read. If it knows the answer wrong, context helps only when the model trusts it over memory. Tasks where common belief contradicts the primary source therefore test the knowledge most sharply. They overlap with [[data-contamination|data contamination]]: an answer memorised from training data can override the context in the same way.
+
+It matters because an average over tasks the model already knows hides the effect, and tasks where memory is wrong can show it.
+
+## Intuition
+
+Handing a new map to a tourist who visited the town years ago. On streets they never saw, they follow the map; on streets they remember, they may take the old route even after the map shows it closed.
+
+## Heard in the wild
+
+— A: The skill barely moves accuracy overall.
+— B: Split by the closed-book probe. On the knows-it-wrong tasks it might be doing all the work.
+— A: Or the model ignores it there and trusts its memory. Either way we'll see.
+
+## Check
+
+Before the runs, probe the model closed-book, with no added knowledge and no tools, and sort each task into knows, does not know, or knows it wrong. Report the effect of the added knowledge separately for each group.

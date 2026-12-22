@@ -1,0 +1,26 @@
+name: Run a data acquisition campaign for a forecaster
+problem:
+  en: An error budget shows that a day-ahead demand forecaster already sits at the floor of what its inputs allow, so the remaining error can only fall with new information; search external data sources exhaustively and add them to the existing model with no new architectures, without admitting sources that were not published at forecast time or that look useful only because hundreds were tried.
+  es: Un presupuesto de error muestra que un sistema de previsión de demanda a un día ya está en el suelo de lo que permiten sus entradas, así que el error restante solo puede bajar con información nueva; hay que buscar fuentes de datos externas de forma exhaustiva y añadirlas al modelo existente sin arquitecturas nuevas, sin admitir fuentes que no se habían publicado en el momento de la previsión ni otras que solo parecen útiles porque se probaron cientos.
+vague:
+  - Si lo que nos falta. Son datos.
+  - hagamos una campaña
+  - Exhaustivamente buscar información y añadirla al modelo
+  - no hacer nuevos modelos a nivel de arquitectura
+terms:
+  - real-time-data-vintage
+  - false-discovery-rate
+  - leakage
+  - sure-independence-screening
+  - nowcasting
+  - proxy-variable
+  - datasheets-for-datasets
+  - leave-one-covariate-out
+  - midas-regression
+  - observing-system-simulation-experiment
+  - successive-halving
+alsoConsidered:
+  - value-of-information
+  - pre-registration
+  - mincer-zarnowitz-regression
+cast: 2026-12-21

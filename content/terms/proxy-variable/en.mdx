@@ -1,0 +1,30 @@
+---
+short: An observed variable used in place of a driver that matters but cannot be observed directly.
+replaces:
+  - we can't measure it directly, so what stands in for it
+  - a stand-in column for something we can't observe
+---
+
+A proxy variable is an observed quantity used in place of a driver that matters but cannot be measured. A study of wages wants a person's ability, which nobody observes, and uses a test score instead. A demand forecaster wants the number of people at home, and uses temperature or a mobility index. Leaving the driver out biases the model, because its effect leaks into the other predictors. Including a good proxy removes most of that distortion.
+
+Wooldridge's econometrics textbook sets out the conditions in its section on proxy variables for unobserved explanatory variables. The proxy has to be related to the missing driver, and once the proxy is in the model, the missing driver must be unrelated to the other predictors. If that second condition fails, the other coefficients still absorb part of the driver's effect. A proxy also changes what a coefficient means: the estimate belongs to the proxy, not to the driver, and it cannot be read as the driver's own effect.
+
+When a model lacks information and the missing piece cannot be bought, proxies are the usual workaround. The work lies in showing that the stand-in is a good one. A column that merely correlates with the outcome is not evidence that it tracks the driver.
+
+## Intuition
+
+Judging how hard it rained overnight by the depth of the puddles in the yard. You never saw the rain, but the puddles rose and fell with it, and you can check that by comparing them on nights when a gauge was out.
+
+## Heard in the wild
+
+— A: We can't observe how many people are home, so I'll add the mobility index.
+— B: Does it track occupancy on the days we have a survey?
+— A: Not checked yet. I'll compare them on the survey days first.
+
+## Check
+
+For each unobserved driver named, list its candidate proxies and show that each proxy moves with the driver on the occasions when the driver is known.
+
+## Avoid
+
+Reading a proxy's coefficient as the driver's effect. The coefficient belongs to the proxy, which only tracks the driver more or less closely.

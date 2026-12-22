@@ -1,0 +1,26 @@
+---
+short: Using information to predict that would not legitimately be available at prediction time, which makes a backtest beat live use.
+replaces:
+  - the backtest is too good to be true
+  - is it using information from the future
+---
+
+Leakage is the use, while training or scoring a model, of information that will not exist at the moment the model has to predict. The model is rewarded for something it will not have in real use, so the backtest looks better than live performance will. It takes many forms: a feature built from a later period, a value revised after the forecast date, a column derived from the target, or a data split that puts neighbouring rows of one series on both sides.
+
+Kaufman, Rosset, Perlich and Stitelman formalised the idea in 2012. They tie it to what the 2011 KDD conference version of their paper called the "no-time-machine requirement": a predictor may use only what a practitioner could have known when the prediction was made. They also describe how to detect it, for example by looking at inputs that predict the target suspiciously well, and how to avoid it, by cutting the data according to when each value became available rather than by row.
+
+In forecasting, a frequent source is the [[real-time-data-vintage|real-time data vintage]]: reading today's corrected series for a past date leaks the revisions. Leakage is hard to see because nothing crashes. It shows up as a result that is too good, and a surprisingly large gain from a newly added input is the moment to suspect it.
+
+## Intuition
+
+Sitting an exam with the answer key on the next desk. The score is real, but it says nothing about what you will do when the key is gone, and nobody checks the desk until the marks look too high.
+
+## Heard in the wild
+
+— A: Adding the holiday calendar cut the error by a third. Ship it.
+— B: Does it include holidays announced after our issue time? Cut anything dated later and rerun.
+— A: Fair. If the number moves, it was leaking.
+
+## Check
+
+Corrupt every input dated after the forecast's issue time, for example with random values, and confirm the forecast does not change. Any change shows the model reads information it would not have had.

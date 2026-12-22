@@ -1,0 +1,30 @@
+---
+short: Measures a variable's importance as the rise in prediction error when the model is refit without that variable.
+replaces:
+  - does this new input really lower the error
+  - what happens if we drop this source
+---
+
+Leave-one-covariate-out, or LOCO, measures how much a variable matters by removing it and fitting again. Fit the full model and record its error on held-out data. Then refit the same model on every variable except one and record the error again. The rise in error is the importance of the variable left out, and repeating this for each variable ranks them in units of prediction error.
+
+Lei, G'Sell, Rinaldo, Tibshirani and Wasserman defined it in 2018, as part of their work on distribution-free predictive inference. They also gave it an interval. The error change is taken per held-out example, and the spread of those changes yields a confidence interval for the importance, without assuming that the model is correct. A change whose interval includes zero has not shown that the variable adds anything. A [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] can serve the same purpose.
+
+It differs from [[permutation-feature-importance|permutation feature importance]], which shuffles a column in a model that stays fixed. Correlated variables distort the two in different ways. Shuffling creates unrealistic rows, which [[conditional-permutation-importance|conditional permutation importance]] repairs, whereas refitting lets a correlated twin cover for the missing variable, so a duplicated signal makes both copies look unimportant. The price is one refit per variable, which is cheap for small models and costly for large ones. When the question is whether an added data source earns its place, it answers it directly.
+
+## Intuition
+
+Taking one player out of a football team and playing the same match again. The score drop is what that player was worth. If a substitute covers the position perfectly, the drop is small and the player looks unimportant.
+
+## Heard in the wild
+
+— A: Which of the six new feeds are worth keeping?
+— B: Refit without each one and compare the held-out error, with intervals.
+— A: Two of them move it by less than the interval. I'll drop those.
+
+## Check
+
+Refit the full model without each added source and report the change in held-out error with its interval. A source whose interval includes zero has not shown that it helps.
+
+## Avoid
+
+Mixing it up with "leave-one-out cross-validation". That scheme leaves out rows to test on; leave-one-covariate-out leaves out a column and keeps the same test rows.

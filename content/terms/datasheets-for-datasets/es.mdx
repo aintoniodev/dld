@@ -1,0 +1,26 @@
+---
+short: Un documento estándar que acompaña a un conjunto de datos y recoge su motivación, procedencia, recogida, actualización y mantenimiento.
+replaces:
+  - hagamos una campaña
+  - Exhaustivamente buscar información y añadirla al modelo
+---
+
+Las datasheets for datasets (fichas técnicas de conjuntos de datos) son un documento estándar que viaja con un conjunto de datos y responde a las preguntas que su usuario tendría que adivinar. La idea viene de la electrónica, donde cada componente se entrega con una hoja de sus características de funcionamiento. Gebru y sus coautores propusieron en 2021 una lista de preguntas agrupadas por la vida del conjunto: por qué se creó, qué contiene, cómo se recogió, cómo se procesó, para qué está pensado, cómo se distribuye y cómo se mantiene.
+
+La ficha la rellenan los creadores. Su valor viene de que las preguntas son fijas, así que una omisión se ve en vez de pasar en silencio. Para un conjunto que se usa como entrada de un modelo, importan sobre todo las preguntas prácticas: quién recogió los valores, con qué instrumento o proceso, cuándo se publica cada valor, si se corrige después y con qué calendario llegan datos nuevos. Una fuente cuyo momento de publicación y política de revisión se desconocen no puede colocarse bien en un backtest (prueba del modelo con datos pasados), como explican las entradas sobre la [[real-time-data-vintage|real-time data vintage]] y el [[leakage|leakage]].
+
+Los artículos usan también la ficha para dejar constancia de los límites, como quién o qué falta en los datos y qué usos desaconsejan los creadores. Se escribe una vez por conjunto y se actualiza cuando cambia, así que funciona como una puerta: una fuente sin ficha espera.
+
+## Intuition
+
+La etiqueta de la caja de un medicamento. No hace mejor la medicina, pero te dice qué lleva, quién la fabrica, cuándo caduca y con qué no mezclarla antes de tragártela.
+
+## Heard in the wild
+
+— A: Hay un índice de precios gratuito que podríamos añadir mañana.
+— B: ¿Tiene ficha? Necesito saber cuándo sale cada valor y si luego lo revisan.
+— A: No la tiene. Primero la escribo con la documentación del proveedor.
+
+## Check
+
+Ninguna fuente entra en un modelo sin una ficha rellena que diga cuándo se publica cada valor y si se revisa después.

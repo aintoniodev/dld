@@ -1,0 +1,31 @@
+---
+short: Acercamiento a la media de las unidades elegidas por una primera puntuación extrema cuando se vuelven a medir, sin intervención alguna.
+replaces:
+  - demostrando así, o no, el hecho de que los agentes funcionan mejor cuando tienen este conocimiento frontera
+  - las tareas que fallaba mejoraron solas
+  - elegimos las difíciles y mejoraron
+---
+
+La regression to the mean (vuelta hacia la media en una segunda medición) es la tendencia de las unidades elegidas por un valor extremo en una medición ruidosa a quedar más cerca de la media cuando se vuelven a medir. Cada puntuación mezcla una parte estable con azar. Las unidades elegidas por ser extremas tuvieron también, en promedio, buena o mala suerte, y la suerte no se repite. Barnett, van der Pols y Dobson lo explicaron para epidemiólogos en 2005, con el caso de pacientes incluidos en un estudio por una lectura alta cuya siguiente lectura baja sin ningún tratamiento.
+
+En un benchmark (conjunto de pruebas de referencia) de agentes aparece cuando las tareas se eligen a partir de una ejecución piloto. Las que el sistema de referencia falló una vez parecen más fáciles la segunda en todos los brazos, porque parte de esos fallos fue mala suerte. Una mejora medida con las mismas ejecuciones que sirvieron para elegir es entonces artificial en parte o del todo. Los remedios son separar las ejecuciones de selección de las de medición, medir los dos brazos con ejecuciones nuevas y comparar con un control simultáneo, como hace un [[randomized-complete-block-design|randomized complete block design]], porque el control regresa lo mismo. La [[seed-variance|seed variance]] marca lo grande que puede ser el efecto: cuanto más ruidosa es una ejecución, más fuerte es la vuelta.
+
+Importa porque una comparación de antes y después en tareas elegidas por sus malas puntuaciones muestra progreso con cualquier intervención, incluso con ninguna.
+
+## Intuition
+
+Dar entrenamiento extra a los futbolistas que jugaron su peor partido el fin de semana y verlos jugar mejor en el siguiente. La mayoría se habría recuperado igual, porque un partido horrible es en parte mala suerte.
+
+## Heard in the wild
+
+— A: El prompt nuevo arregla el 70 % de las tareas que el baseline falló en el piloto.
+— B: Vuelve a pasar el baseline por esas mismas tareas. Seguro que arregla la mitad él solito.
+— A: Ya, regression to the mean. Ejecuciones nuevas para los dos brazos, entonces.
+
+## Check
+
+Marca cada ejecución del registro como de selección o de medición, y analiza solo las de medición. Los dos brazos deben medirse con ejecuciones nuevas, nunca con las que sirvieron para elegir o calibrar las tareas.
+
+## Avoid
+
+Leer «los peores casos son los que más mejoraron» como prueba de que un arreglo funciona. Sin un control medido igual, ese patrón es justo lo que produce el azar.

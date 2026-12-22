@@ -1,0 +1,14 @@
+name: Test whether a book-distilled skill makes a coding agent better
+problem:
+  en: Find out whether a skill distilled from a book helps a coding agent solve real tasks better than the same agent without it, with answers judged independently of the book, and whether an extra prompt-rewriting step adds anything on top.
+  es: Averiguar si una skill destilada de un libro ayuda a un agente de programación a resolver tareas reales mejor que el mismo agente sin ella, con respuestas juzgadas sin depender del libro, y si un paso extra que reescribe el prompt añade algo encima.
+vague:
+  - funciona mejor con ellos
+  - conocimiento frontera
+  - demostrando así, o no, el hecho de que los agentes funcionan mejor cuando tienen este conocimiento frontera
+  - montar benchmarks
+  - estaría bien testear en combinación y sin ella
+  - convirtiéndolo en playbooks y/o skills para agentes
+terms: [complier-average-causal-effect, criterion-contamination, test-oracle, knowledge-conflict, placebo-control, far-transfer, regression-to-the-mean, language-as-fixed-effect-fallacy]
+alsoConsidered: [2x2-full-factorial-design, hermetic-environment, pre-registration, a-priori-power-analysis, treatment-fidelity, randomized-complete-block-design, cost-per-resolved-task, paired-bootstrap-confidence-interval, negative-control-outcome, active-control, data-contamination]
+cast: 2026-12-21
