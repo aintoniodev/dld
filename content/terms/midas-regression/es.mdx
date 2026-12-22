@@ -1,0 +1,27 @@
+---
+short: Una regresión que usa predictores muestreados con otra frecuencia que el objetivo, ponderando sus muchos retardos con pocos parámetros.
+replaces:
+  - no hacer nuevos modelos a nivel de arquitectura
+  - Exhaustivamente buscar información y añadirla al modelo
+---
+
+Una MIDAS regression, de mixed-data sampling (muestreo de datos mixtos), predice una magnitud medida con una frecuencia a partir de predictores medidos con más frecuencia, como una cifra trimestral a partir de series diarias. Dar a cada retardo diario su propio coeficiente exigiría muchísimos más parámetros de los que permiten los datos disponibles. La MIDAS los sustituye por una función de ponderación del retardo, controlada por dos o tres parámetros que se estiman junto con el resto de la regresión. Los pesos pueden decaer suavemente, tener un máximo en algún retardo o ser planos.
+
+Ghysels, Sinko y Valkanov estudiaron el método y sus extensiones en 2007, incluidas distintas formas para los pesos. Las alternativas son promediar la serie rápida hasta la frecuencia lenta antes de regresar, lo que tira la información sobre el momento, o usar un modelo de factores como en el [[nowcasting|nowcasting]]. La MIDAS conviene cuando importa el momento de la información, por ejemplo si una lectura de finales del periodo debe contar más que una de principios.
+
+Una ponderación flexible puede sobreajustar una muestra corta, y a menudo una regla sencilla es difícil de superar. La prueba honesta es compararla, con los mismos datos y las mismas particiones, con la alternativa simple de repetir el último valor de baja frecuencia. Un esquema de ponderación que no gana a esa referencia añade complejidad sin información.
+
+## Intuition
+
+Juzgar el trimestre de un alumno por las notas diarias de deberes, pero dando más peso a los últimos días que a las primeras semanas. En vez de un peso para cada uno de noventa días, eliges una sola curva, empinada o suave, que los fija todos a la vez.
+
+## Heard in the wild
+
+— A: El objetivo es mensual y tengo treinta lecturas diarias por mes. Treinta coeficientes es una locura.
+— B: Tira de MIDAS con una curva de pesos decreciente. Dos parámetros en vez de treinta.
+— A: ¿Y la referencia?
+— B: Repite el valor del mes pasado, con las mismas particiones.
+
+## Check
+
+Compárala, con los mismos datos y las mismas particiones, con la alternativa simple de repetir el último valor de baja frecuencia. Quédate con la versión ponderada solo si puntúa mejor.

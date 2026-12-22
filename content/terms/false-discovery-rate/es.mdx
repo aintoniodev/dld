@@ -1,0 +1,26 @@
+---
+short: La proporción esperada de falsos positivos entre los hallazgos declarados significativos cuando se contrastan muchas hipótesis a la vez.
+replaces:
+  - Exhaustivamente buscar información y añadirla al modelo
+  - hagamos una campaña
+---
+
+La false discovery rate, o FDR (tasa de falsos descubrimientos), es la proporción esperada de falsos positivos entre todos los resultados que se declaran significativos. Imagina que un equipo contrasta cientos de señales candidatas y se queda con las que parecen útiles. Cada contraste tiene una pequeña probabilidad de pasar por pura suerte, así que algunas ganadoras son casualidades, y cuantas más candidatas se prueban, mayor es la proporción de casualidades entre ellas. La FDR pone cifra a esa proporción. Controlarla al diez por ciento significa que, de media, no más de uno de cada diez descubrimientos declarados es falso.
+
+Benjamini y Hochberg la introdujeron en 1995, con un procedimiento escalonado. Se ordenan los p-valores (probabilidad de ver un resultado así por azar) de menor a mayor, se busca el mayor que queda por debajo de su posición dividida entre el número de contrastes, multiplicada por la tasa elegida, y se declara significativo ese y todos los menores. Es menos estricto que correcciones como la de Bonferroni, que se protegen incluso de un solo falso positivo, así que conserva más potencia cuando hay muchos contrastes. El [[superior-predictive-ability-test|Superior Predictive Ability test]] trata los contrastes múltiples para un grupo de modelos de previsión; la FDR sirve para listas largas de candidatas donde se tolera algún error.
+
+El procedimiento es tan honesto como su recuento. Hay que informar de todas las candidatas examinadas, también de las que fallaron, porque una ganadora entre diez intentos y una ganadora entre diez mil no significan lo mismo.
+
+## Intuition
+
+Buscar oro en un río con una criba que deja pasar algunas piedrecitas. Con diez paladas, una piedra en la criba sorprende. Con diez mil, siempre hay alguna, y la pregunta es qué parte de lo que brilla es oro de verdad.
+
+## Heard in the wild
+
+— A: De las trescientas fuentes de datos, cuarenta salen significativas al cinco por ciento.
+— B: Trescientos intentos al cinco por ciento son quince casualidades antes de que haya señal real.
+— A: Pues paso Benjamini–Hochberg al diez por ciento y cuento las trescientas.
+
+## Check
+
+Aplica el procedimiento de Benjamini–Hochberg a todas las fuentes examinadas, con una tasa declarada. Informa de cuántas fuentes se contrastaron en total, no solo de las que pasaron.

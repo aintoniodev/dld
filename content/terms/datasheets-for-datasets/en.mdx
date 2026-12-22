@@ -1,0 +1,26 @@
+---
+short: A standard document that travels with a dataset and records its motivation, provenance, collection, update schedule and maintenance.
+replaces:
+  - who published this and when does it change
+  - what do we know about this data before using it
+---
+
+Datasheets for datasets are a standard document that travels with a dataset and answers the questions its user would otherwise have to guess. The idea is borrowed from electronics, where every component ships with a sheet of its operating characteristics. Gebru and colleagues proposed in 2021 a list of questions grouped by the life of a dataset: why it was created, what it contains, how it was collected, how it was processed, what it is meant for, how it is distributed and how it is maintained.
+
+The creators fill in the sheet. Its value comes from the questions being fixed, so an omission is visible instead of silent. For a dataset used as a model input, the practical questions matter most: who collected the values, with what instrument or process, when each value is published, whether it is corrected later and on what schedule new data arrive. A source whose publication time and revision policy are unknown cannot be placed correctly in a backtest, as the entries on [[real-time-data-vintage|real-time data vintage]] and [[leakage|leakage]] explain.
+
+Papers also use the sheet to record limits, such as who or what is missing from the data and which uses the creators advise against. A sheet is written once per dataset and updated when the dataset changes, so it works as a gate: a source without one waits.
+
+## Intuition
+
+The label on a medicine box. It does not make the medicine better, but it tells you what is in it, who made it, when it expires and what not to mix it with, before you swallow it.
+
+## Heard in the wild
+
+— A: There is a free price index we could add tomorrow.
+— B: Is there a sheet? I need to know when each value is published and whether it gets revised.
+— A: No sheet. I'll write one from the provider's documentation first.
+
+## Check
+
+No source enters a model without a filled sheet that states when each value is published and whether it is revised afterwards.
