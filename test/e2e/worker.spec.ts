@@ -115,6 +115,25 @@ test.describe("routing under the base path", () => {
     expect(root.headers()["location"]).toBe(`${BASE}/`);
   });
 
+  test("redirects the former path to the same page, in one step and with its query", async ({ page, request }) => {
+    for (const [from, to] of [
+      ["", "/"],
+      ["/", "/"],
+      ["/?term=attention", "/?term=attention"],
+      ["/en/terms/attention", "/en/terms/attention/"],
+      ["/data/terms.json", "/data/terms.json"],
+    ] as const) {
+      const response = await request.get(`/deeplearningdictionary${from}`, { maxRedirects: 0 });
+      expect(response.status(), from).toBe(308);
+      expect(response.headers()["location"], from).toBe(`${BASE}${to}`);
+      expectSecurityHeaders(response);
+    }
+
+    await page.goto("/deeplearningdictionary/en/terms/attention/");
+    await expect(page).toHaveURL(`${BASE}/en/terms/attention/`);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Attention");
+  });
+
   test("redirects a missing trailing slash and keeps the base path and query in the Location", async ({ request }) => {
     for (const [from, to] of [
       [BASE, `${BASE}/`],

@@ -34,7 +34,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec playwright install --with-deps chromium
-      # Builds the site, serves it under /deeplearningdictionary and runs the smoke tests.
+      # Builds the site, serves it under /singularity and runs the smoke tests.
       - run: pnpm test:e2e
       - uses: actions/upload-artifact@v4
         if: failure()

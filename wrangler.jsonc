@@ -1,7 +1,8 @@
 {
   // The dictionary is its own Worker (ADR 0002). The aintonio.dev Worker proxies
-  // /deeplearningdictionary and /deeplearningdictionary/* to it through a service binding, so this
-  // Worker sees the full path, base included.
+  // /singularity and /deeplearningdictionary (the former path, which redirects) to it through a service
+  // binding, so this Worker sees the full path, base included. The Worker keeps its first name because
+  // that binding points at it.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "deeplearningdictionary",
   "main": "worker/index.ts",

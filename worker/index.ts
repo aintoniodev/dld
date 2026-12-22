@@ -1,7 +1,10 @@
-// The dictionary's Worker: serves the Astro build under /deeplearningdictionary and sets every
+// The dictionary's Worker: serves the Astro build under /singularity and sets every
 // security header itself, because responses proxied through aintonio.dev don't get its `_headers`.
 
-const BASE_PATH = "/deeplearningdictionary";
+const BASE_PATH = "/singularity";
+
+/** Where the site lived until ADR 0008. Its links stay good: each one redirects to the same page under `BASE_PATH`. */
+const FORMER_BASE_PATH = "/deeplearningdictionary";
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -53,6 +56,11 @@ async function notFound(request: Request, env: Env): Promise<Response> {
   return new Response(page.body, { status: 404, headers: page.headers });
 }
 
+const isUnder = (base: string, pathname: string) => pathname === base || pathname.startsWith(`${base}/`);
+
+/** The path with the trailing slash every page has; files are left alone. */
+const withTrailingSlash = (pathname: string) => (pathname.endsWith("/") || ASSET_EXTENSION.test(pathname) ? pathname : `${pathname}/`);
+
 async function route(request: Request, env: Env): Promise<Response> {
   const url = new URL(request.url);
   const { pathname } = url;
@@ -62,11 +70,15 @@ async function route(request: Request, env: Env): Promise<Response> {
   }
 
   if (pathname === "/") return redirect(`${BASE_PATH}/${url.search}`);
-  if (pathname !== BASE_PATH && !pathname.startsWith(`${BASE_PATH}/`)) return notFound(request, env);
+  if (isUnder(FORMER_BASE_PATH, pathname)) {
+    return redirect(`${withTrailingSlash(BASE_PATH + pathname.slice(FORMER_BASE_PATH.length))}${url.search}`);
+  }
+  if (!isUnder(BASE_PATH, pathname)) return notFound(request, env);
 
-  // `/deeplearningdictionary/en` -> `/deeplearningdictionary/en/`. Done here, not by the assets layer,
+  // `/singularity/en` -> `/singularity/en/`. Done here, not by the assets layer,
   // because it only knows the path with the base stripped and its redirects would lose the base.
-  if (!pathname.endsWith("/") && !ASSET_EXTENSION.test(pathname)) return redirect(`${pathname}/${url.search}`);
+  const page = withTrailingSlash(pathname);
+  if (page !== pathname) return redirect(`${page}${url.search}`);
 
   const assetUrl = new URL(url);
   assetUrl.pathname = pathname.slice(BASE_PATH.length) || "/";

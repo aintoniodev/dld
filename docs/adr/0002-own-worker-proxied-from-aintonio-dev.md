@@ -1,5 +1,7 @@
 # Serve the dictionary from its own Worker, proxied by aintonio.dev
 
+> The path is `/singularity` since ADR 0008; `/deeplearningdictionary` redirects to it.
+
 The site lives at `aintonio.dev/deeplearningdictionary`, but it builds and deploys as its own Cloudflare Worker from this repo. The `aintonio-dev` Worker adds `/deeplearningdictionary*` to `run_worker_first` and forwards those requests through a service binding. This follows the same pattern that `aintonio.dev` already uses for `/recursos`. It keeps both repos and their deploys independent. It also lets the dictionary send its own CSP. The static-asset CSP in `aintonio.dev` (`style-src 'self'`) would block the inline `style=` attributes that KaTeX emits.
 
 ## Considered Options

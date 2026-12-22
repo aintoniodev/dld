@@ -3,7 +3,7 @@ import { EMBEDDING_MODEL, type Embeddings } from "../src/content/embeddings.ts";
 import { loadDictionary, type Dictionary } from "../src/content/index.ts";
 import { buildLlmsTxt, buildTermsExport, type ExportContext } from "../src/site/agent-export.ts";
 
-const BASE = "https://aintonio.dev/deeplearningdictionary";
+const BASE = "https://aintonio.dev/singularity";
 const ctx: ExportContext = {
   termUrl: (lang, slug) => `${BASE}${lang === "en" ? "/en" : ""}/terms/${slug}/`,
   dataUrl: `${BASE}/data/terms.json`,

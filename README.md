@@ -4,7 +4,7 @@
 
 *The singularity starts with naming it.*
 
-A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/deeplearningdictionary`. It began as the Deep Learning Dictionary (`dld`), which the repo, the URL and the Worker are still named after (ADR 0008).
+A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/singularity`. It began as the Deep Learning Dictionary (`dld`), which the repo and the Worker are still named after (ADR 0008).
 See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it. The origin of the interface sounds is in `docs/sounds.md`.
 
 Created in [T3 Code](https://t3.codes).
@@ -13,7 +13,7 @@ Created in [T3 Code](https://t3.codes).
 
 | Command          | What it does                                                                                   |
 | ---------------- | ---------------------------------------------------------------------------------------------- |
-| `pnpm dev`       | Astro dev server (under `/deeplearningdictionary`)                                             |
+| `pnpm dev`       | Astro dev server (under `/singularity`)                                             |
 | `pnpm build`     | Builds the static site into `dist/`. Fails if the content has validation errors.               |
 | `pnpm preview`   | Serves `dist/` with the real Worker (`wrangler dev`), like the deployed site. Run `pnpm build` first |
 | `pnpm validate`  | Validates `content/` and prints every error                                                    |
@@ -44,9 +44,10 @@ Created in [T3 Code](https://t3.codes).
 
 ## Hosting and deploy
 
-The dictionary is its own Cloudflare Worker, named `deeplearningdictionary` (ADR 0002). The `aintonio-dev` Worker forwards `/deeplearningdictionary` and `/deeplearningdictionary/*` to it through a service binding, path included, so this Worker sees the full path.
+The dictionary is its own Cloudflare Worker, named `deeplearningdictionary` (ADR 0002). The `aintonio-dev` Worker forwards `/singularity` and `/deeplearningdictionary`, with their subpaths, to it through a service binding, path included, so this Worker sees the full path.
 
-- **Base path.** Astro builds with `base: "/deeplearningdictionary"`, so every link and asset URL carries the base, but the files in `dist/` sit at its root. `worker/index.ts` strips the base from the request path and looks the file up in the static assets. It also adds the missing trailing slash (a `308` that keeps the base and the query) and answers `/` with a redirect to the base. Anything else outside the base is a 404.
+- **Base path.** Astro builds with `base: "/singularity"`, so every link and asset URL carries the base, but the files in `dist/` sit at its root. `worker/index.ts` strips the base from the request path and looks the file up in the static assets. It also adds the missing trailing slash (a `308` that keeps the base and the query) and answers `/` with a redirect to the base. Anything else outside the base is a 404.
+- **Former path.** The site lived at `/deeplearningdictionary` until ADR 0008. The Worker answers every path under it with a `308` to the same page under `/singularity`, query included.
 - **404.** Unknown paths get `src/pages/404.astro`, with a `404` status.
 - **Security headers.** Proxied responses don't get `aintonio.dev`'s `_headers`, so the Worker sets its own on every response (`SECURITY_HEADERS` in `worker/index.ts`): a CSP with `default-src 'none'`, scripts only from `'self'`, `style-src 'self' 'unsafe-inline'` (KaTeX writes inline `style=` attributes) and `frame-ancestors 'none'`, plus HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and COOP. `test/e2e/worker.spec.ts` asserts them against the running Worker. If the site ever needs another origin or an inline script, change the CSP there on purpose.
 - **Deploy.** `.github/workflows/deploy.yml` runs on every push to `main`: install, typecheck, test, validate, build, then `wrangler deploy`. The Worker has no public URL of its own: it is reached only through aintonio.dev (ADR 0002).
