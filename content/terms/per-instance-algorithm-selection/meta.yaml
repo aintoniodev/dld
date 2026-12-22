@@ -1,0 +1,4 @@
+name: Per-instance algorithm selection
+section: decision-search
+papers: [the-algorithm-selection-problem, automated-algorithm-selection, the-algorithm-selection-competitions-2015-and-2017]
+formula: '\min_{s:\, \mathcal{I} \to \mathcal{A}} \ \sum_{i \in I} m(s(i), i)'

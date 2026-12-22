@@ -1,0 +1,33 @@
+---
+short: Puntuación que junta correlación, variación y sesgo, para que un modelo no parezca bueno por variar demasiado poco.
+replaces:
+  - "evitemos simplemente caer en un mean"
+  - "las predicciones casi no se mueven"
+  - "siempre se queda cerca, pero nunca acierta"
+  - "reacciona demasiado poco"
+---
+
+La Kling-Gupta efficiency (nota que separa correlación, variación y sesgo) compara una serie de predicciones con los valores reales en tres partes. La primera es la correlación: si las predicciones suben y bajan cuando lo hace la realidad. La segunda es la proporción de variación: cuánto se dispersan las predicciones dividido entre cuánto se dispersan los valores reales. La tercera es la proporción de sesgo: la media predicha dividida entre la media real. Cada parte vale uno cuando es perfecta, y la nota es uno menos la distancia a ese punto ideal.
+
+Se propuso en 2009 para modelos de caudal de ríos, desmontando el error cuadrático medio. Sus autores demostraron que un modelo ajustado para minimizar ese error acaba con una proporción de variación igual a su correlación, así que cualquier modelo imperfecto tiende a variar menos que la realidad. Ese mismo encogimiento es la huella visible de la [[mode-averaging|mode averaging]]. Un [[skill-score|skill score]] basado en el error cuadrático mezcla las tres partes y no deja ver cuál ha fallado.
+
+Dar las partes por separado suele ser más útil que la nota única, porque cada una pide un arreglo distinto: si falla la correlación, hacen falta mejores entradas; si falla la variación, otro objetivo; si hay sesgo, recalibrar. Cuando los datos vienen en grupos, calcúlalas dentro de los grupos y entre ellos, porque un modelo puede seguir lo uno y perderse lo otro. Si la media real está cerca de cero, la proporción de sesgo se dispara y es más seguro usar la diferencia de medias.
+
+## Intuition
+
+Una aplicación del tiempo que dice 18 grados todos los días del año. De media falla por poco, pero nunca te avisa ni del calor ni de la helada.
+
+## Heard in the wild
+
+— A: El error ha vuelto a bajar. ¿Lo subimos?
+— B: La proporción de variación es 0,3. Ha aprendido a predecir la media para no meterse en líos.
+— A: ¿Entonces la bajada es mentira?
+— B: Es verdad, pero viene de moverse menos, no de saber más.
+
+## Check
+
+Informa por separado de la correlación, la proporción de variación y el sesgo, dentro de los grupos y entre ellos, junto al error habitual. La proporción de variación debe acercarse a uno mientras sube la correlación y no sube el error. Si crece la dispersión sin crecer la correlación, el modelo está añadiendo ruido.
+
+## Avoid
+
+Leer un cero como «igual que predecir la media». Esa referencia es de la Nash-Sutcliffe efficiency (nota clásica basada en el error cuadrático); aquí, predecir la media da alrededor de −0,41.

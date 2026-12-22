@@ -1,0 +1,3 @@
+name: Mode averaging
+section: training-optimization
+papers: [mixture-density-networks, learning-in-an-uncertain-world, information-maximizing-curriculum]

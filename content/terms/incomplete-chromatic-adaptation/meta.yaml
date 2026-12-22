@@ -1,0 +1,7 @@
+name: Incomplete chromatic adaptation
+section: vision-imaging
+papers: [formulation-and-testing-of-an-incomplete-chromatic-adaptation-model, time-course-of-chromatic-adaptation-for-color-appearance-judgments, learning-camera-agnostic-white-balance-preferences, time-aware-auto-white-balance-in-mobile-photography]
+sources:
+  - title: CIECAM02
+    url: https://en.wikipedia.org/wiki/CIECAM02
+formula: 'D = F \left[ 1 - \frac{1}{3.6} \, e^{-(L_A + 42)/92} \right]'

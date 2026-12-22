@@ -1,0 +1,33 @@
+---
+short: The eye's habit of discounting only part of a light's colour, so a scene under warm light still looks a little warm.
+replaces:
+  - "neutral looks wrong"
+  - "keep some of the warmth"
+  - "it looks too corrected"
+  - "don't kill the mood of the light"
+---
+
+Incomplete chromatic adaptation is the part of a light's colour that the visual system fails to cancel. In a room lit by candles, your eyes adjust to the light and white paper begins to look white, but not fully: a trace of orange remains. The degree of adaptation, usually written D, goes from zero, no adjustment, to one, where the light's colour is discounted completely.
+
+The degree rises with the brightness of the light and falls as its colour gets stronger. CIECAM02, a standard model of colour appearance, estimates it from the brightness of the scene and its surroundings, with values between about 0.65 and one in practice. It also takes time. In one experiment most of the change came within a few seconds and the rest over about a minute, when adaptation had reached 90%.
+
+For photography this explains why a technically neutral white balance often looks cold or lifeless. The viewer expects some of the sunset or the lamp to stay. Recent white balance systems therefore learn the preferred correction instead of the neutral one, and an expert's choice can be written as one number per photo: the share of the cast removed. That number depends on the light, so it has to be predicted from it. [[inverse-rendering|Inverse rendering]] tackles the other half of the problem, working out what the light was.
+
+## Intuition
+
+Getting used to the smell of a bakery. After a minute you hardly notice it, but a hint of bread is still there, and a room with no smell at all would feel odd.
+
+## Heard in the wild
+
+— A: I neutralised the tungsten and now the dinner looks like an office.
+— B: Nobody at that table saw it neutral. Leave some of the orange in.
+— A: How much?
+— B: Learn it from their edits. Indoors they kept about 30% of it.
+
+## Check
+
+For each photo, divide the colour cast the expert removed by the cast the light produced. The predicted share must follow the expert's across scenes with different lights, and beat both full neutralisation and one fixed share on held-out groups.
+
+## Avoid
+
+Treating neutral as the right answer and everything else as an error. Neutral is the full correction; what people see and prefer usually stops short of it.

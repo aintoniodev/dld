@@ -1,0 +1,33 @@
+---
+short: Reruns an analysis with the supposed cause swapped for one that should do nothing, to see whether the result still appears.
+replaces:
+  - "prove it isn't luck"
+  - "does it really understand the context"
+  - "maybe anything would have improved it"
+  - "is that what's doing the work"
+---
+
+A placebo test repeats an analysis after replacing the supposed cause with something that should have no effect. If the result shows up again, the cause was not doing the work, and the analysis is picking up something else: a trend, a leak or a flaw in the method. If the result disappears, that rival explanation loses ground.
+
+The fake ingredient can go in three places. A placebo treatment swaps the cause, such as a law dated two years too early or the context of another session. A placebo outcome keeps the cause and looks at something it cannot change. A placebo population applies the method to a group the cause never reached. Epidemiologists call the same tool a negative control. In machine learning the usual version feeds the model an input taken from another example, close to how [[permutation-feature-importance|permutation feature importance]] shuffles one variable. How you swap matters: exchanging contexts between groups and exchanging them inside one group, as in [[multi-level-block-permutation|multi-level block permutation]], answer different questions.
+
+The test is worth most when a method comes with a story about why it works. A model may improve because it reads the scene, or because any correction of that size would have helped; only a placebo tells the two apart. It has limits. A placebo that accidentally carries part of the real cause will seem to work, and a very noisy one proves little when it finds nothing.
+
+## Intuition
+
+Giving half the patients a sugar pill that looks like the medicine. If they recover just as fast, the medicine was not what cured them.
+
+## Heard in the wild
+
+— A: Conditioning on the scene cut the error by half a point. It understands context!
+— B: Feed it the scene from another photo and run it again.
+— A: It still drops a quarter of a point.
+— B: Then half of your gain has nothing to do with context.
+
+## Check
+
+Run the same pipeline with the real input, with the input of another group, with that of another member of the same group, and with one fixed value. The real input must beat every placebo by a margin set beforehand, on whole groups held out.
+
+## Avoid
+
+“The placebo found nothing, so the theory is proven.” It rules out one rival explanation; others may remain.

@@ -1,0 +1,4 @@
+name: Concept bottleneck model
+section: architectures
+papers: [concept-bottleneck-models]
+formula: '\hat{y} = f(g(x))'

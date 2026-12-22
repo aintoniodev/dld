@@ -1,0 +1,33 @@
+---
+short: A score that combines correlation, variability ratio and bias, so a model cannot look good by varying too little.
+replaces:
+  - "the predictions barely move"
+  - "it's always close but never right"
+  - "it doesn't react enough"
+  - "the error is fine but everything looks flat"
+---
+
+Kling-Gupta efficiency scores a series of predictions against observations with three separate parts. The first is the correlation, which asks whether predictions rise and fall with the real values. The second is the variability ratio, the spread of the predictions divided by the spread of the observations. The third is the bias ratio, the mean prediction divided by the mean observation. Each part is ideal at one, and the score is one minus the distance from that ideal point.
+
+It was proposed in 2009 for river flow models, by taking the mean squared error apart. Its authors showed that a model tuned to minimise squared error ends up with a variability ratio equal to its correlation, so any imperfect model is pushed to vary less than reality. The same shrinkage is the visible trace of [[mode-averaging|mode averaging]]. A [[skill-score|skill score]] based on squared error mixes the three parts and hides which one failed.
+
+Reporting the parts is often more useful than the single number, because each asks for a different repair: low correlation needs better inputs, low variability needs a different objective, and bias needs recalibration. When data comes in groups, compute them within groups and between groups, since a model can follow one and miss the other. When the observed mean is near zero the bias ratio explodes, and the plain difference between means is safer.
+
+## Intuition
+
+A weather app that says 18 degrees every day of the year. Its average miss is small, yet it never warns you about the heat or the frost.
+
+## Heard in the wild
+
+— A: Error went down again. Ship it?
+— B: The variability ratio is 0.3. It has learned to predict the average and stay out of trouble.
+— A: So the drop is fake?
+— B: It's real, but it comes from moving less, not from knowing more.
+
+## Check
+
+Report correlation, variability ratio and bias separately, within groups and between groups, beside the usual error. The variability ratio must move towards one while correlation rises and the error does not. If spread grows without correlation, the model is adding noise.
+
+## Avoid
+
+Reading a score of zero as “no better than predicting the mean”. That benchmark belongs to the Nash-Sutcliffe efficiency; here, predicting the mean scores about −0.41.

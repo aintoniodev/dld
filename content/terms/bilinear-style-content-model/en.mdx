@@ -1,0 +1,33 @@
+---
+short: Represents a style as an operator applied to content, so one style gives a different result on each piece of content.
+replaces:
+  - "not just a preset"
+  - "the same look but adapted to each photo"
+  - "separate the style from what's in it"
+  - "make it look like theirs, whatever the photo"
+---
+
+A bilinear style-content model explains every observation as the product of two hidden factors: one for the style and one for the content. Each style has its own vector, each content has its own vector, and a shared table of weights says how every pair of their entries combines. Hold the content fixed and the output is linear in the style; hold the style fixed and it is linear in the content. Tenenbaum and Freeman introduced it in 2000 with examples such as letters in different fonts and faces under different lighting.
+
+Fitting needs examples where styles and contents cross: several contents seen in the same style, and several styles applied to the same content. Once trained, the model can recognise known content in a new style, or draw known content in a style it has seen only on other items. The style acts as an operator, not as a list of values to paste, so the two factors have an [[interaction-effect|interaction effect]] that an additive model cannot express.
+
+The idea runs through later work on style transfer and on representations that keep factors apart. It breaks when the crossing is poor. If each style appears with only one kind of content, many splits between style and content fit equally well, which is a case of [[non-identifiability|non-identifiability]]. It is also linear in each factor, so a style that reacts abruptly to content needs a richer operator.
+
+## Intuition
+
+Someone's handwriting on a word they have never written. The slant and the loops land differently on each letter, yet anyone who knows them recognises the hand.
+
+## Heard in the wild
+
+— A: I averaged the settings into a preset and it wrecks the night shots.
+— B: A preset adds the same amount everywhere. The style depends on what it's applied to.
+— A: So style times content, not style plus content.
+— B: Right, and check it on photos that style has never touched.
+
+## Check
+
+Apply one learned style to two very different inputs: the changes it makes must differ. Then, on content never seen in that style, its error must be lower than that of the same style applied as fixed values.
+
+## Avoid
+
+“We add a style vector to the content, so it is bilinear.” Adding shifts every content by the same amount; the bilinear part is the product.
