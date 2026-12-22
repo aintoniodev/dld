@@ -302,3 +302,26 @@ test("opening a Term makes no failed or off-base requests", async ({ page }) => 
   expect(bad).toEqual([]);
   expect(await page.locator("script:not([src])").count()).toBe(0);
 });
+
+test.describe("sharpness", () => {
+  test.use({ deviceScaleFactor: 2 });
+
+  // Brave reports a made-up `deviceMemory`, often 4 on a machine with far more.
+  test("draws at the screen's resolution whatever memory is reported, and follows the window to another screen", { tag: "@webgl" }, async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, "deviceMemory", { get: () => 4, configurable: true }));
+    await page.goto(`${BASE}/`);
+    await expect(canvas(page)).toBeVisible();
+    const drawing = () =>
+      canvas(page).evaluate((node: HTMLCanvasElement) => ({
+        scale: Math.round((node.width / node.clientWidth) * 10) / 10,
+        antialias: node.getContext("webgl2")!.getContextAttributes()!.antialias,
+      }));
+    await expect.poll(drawing).toEqual({ scale: 2, antialias: true });
+
+    const { width, height } = page.viewportSize()!;
+    const session = await page.context().newCDPSession(page);
+    // Emulated Chromium only reports the new pixel ratio when the size changes too.
+    await session.send("Emulation.setDeviceMetricsOverride", { width: width - 1, height, deviceScaleFactor: 1, mobile: false });
+    await expect.poll(drawing).toEqual({ scale: 1, antialias: true });
+  });
+});

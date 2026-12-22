@@ -1,31 +1,26 @@
 import { describe, expect, it } from "vitest";
-import { adaptiveSettings } from "../src/graph/adaptive.ts";
+import { adaptiveSettings, sharpPixelRatio } from "../src/graph/adaptive.ts";
 
-const full = { reducedMotion: false, devicePixelRatio: 3 };
+const capable = { reducedMotion: false, deviceMemory: 8 };
 
 describe("adaptive settings", () => {
-  it("gives a capable device the full rendering: capped pixel ratio, MSAA, auto-rotate", () => {
-    expect(adaptiveSettings({ ...full, deviceMemory: 8 })).toEqual({ lowPower: false, pixelRatio: 2, antialias: true, autoRotate: true });
-    expect(adaptiveSettings(full)).toEqual({ lowPower: false, pixelRatio: 2, antialias: true, autoRotate: true });
-    expect(adaptiveSettings({ ...full, devicePixelRatio: 1 })).toMatchObject({ pixelRatio: 1, lowPower: false });
+  it("turns when idle on a capable device, or one that reports nothing", () => {
+    expect(adaptiveSettings(capable)).toEqual({ autoRotate: true });
+    expect(adaptiveSettings({ ...capable, deviceMemory: 5 })).toEqual({ autoRotate: true });
+    expect(adaptiveSettings({ reducedMotion: false })).toEqual({ autoRotate: true });
   });
 
-  it("cuts rendering down when the device reports at most 4 GiB of memory", () => {
-    expect(adaptiveSettings({ ...full, deviceMemory: 4 })).toEqual({ lowPower: true, pixelRatio: 1, antialias: false, autoRotate: false });
-    expect(adaptiveSettings({ ...full, deviceMemory: 2 })).toMatchObject({ lowPower: true, pixelRatio: 1, antialias: false });
-    expect(adaptiveSettings({ ...full, deviceMemory: 5 })).toMatchObject({ lowPower: false });
+  it.each([
+    ["at most 4 GiB of memory", { deviceMemory: 4 }],
+    ["Save-Data", { saveData: true }],
+    ["reduced motion", { reducedMotion: true }],
+  ])("stops the idle turn under %s", (_, signals) => {
+    expect(adaptiveSettings({ ...capable, ...signals })).toEqual({ autoRotate: false });
   });
+});
 
-  it("cuts rendering down under Save-Data", () => {
-    expect(adaptiveSettings({ ...full, saveData: true, deviceMemory: 8 })).toMatchObject({ lowPower: true, pixelRatio: 1, antialias: false, autoRotate: false });
-  });
-
-  it("keeps the picture sharp under prefers-reduced-motion, without the idle turn", () => {
-    expect(adaptiveSettings({ reducedMotion: true, devicePixelRatio: 3, deviceMemory: 8 })).toMatchObject({
-      lowPower: false,
-      pixelRatio: 2,
-      antialias: true,
-      autoRotate: false,
-    });
+describe("pixel ratio", () => {
+  it("is the screen's own, up to 2", () => {
+    expect([1, 1.5, 2, 3].map(sharpPixelRatio)).toEqual([1, 1.5, 2, 2]);
   });
 });

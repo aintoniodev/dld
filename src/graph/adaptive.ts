@@ -1,5 +1,6 @@
-// Adaptive loading (Osmani, web.dev 2019): a reader on a constrained device or connection gets the cheap
-// rendering — no MSAA, no upscaled pixel ratio, no idle auto-rotate — while everyone else keeps the full one.
+// Adaptive loading (Osmani, web.dev 2019): a reader on a constrained device or connection is spared the graph's idle
+// turn, the one thing here that keeps the GPU busy without them asking for it. The picture itself is never cut down: the
+// signals are not reliable enough for that (Brave reports a made-up `deviceMemory`), and a jagged graph looks broken.
 
 export interface AdaptiveInput {
   /** `navigator.deviceMemory` in GiB, when the browser reports it (Chromium only). */
@@ -7,31 +8,26 @@ export interface AdaptiveInput {
   /** `navigator.connection.saveData`, when reported. */
   saveData?: boolean;
   reducedMotion: boolean;
-  devicePixelRatio: number;
 }
 
 export interface AdaptiveSettings {
-  /** True when rendering should be cut down for a constrained device/connection. */
-  lowPower: boolean;
-  pixelRatio: number;
-  antialias: boolean;
   autoRotate: boolean;
 }
 
-/**
- * The cheap settings when memory is at most ~4 GiB or Save-Data is on. Reduced motion only stops the idle turn: it is
- * a preference about movement, not a sign of a slow device, so the picture stays as sharp as for anyone else.
- */
+/** The idle turn stops at ~4 GiB of memory or less, under Save-Data and under reduced motion. */
 export function adaptiveSettings(input: AdaptiveInput): AdaptiveSettings {
-  const lowPower = (input.deviceMemory !== undefined && input.deviceMemory <= 4) || input.saveData === true;
-  if (lowPower) return { lowPower: true, pixelRatio: 1, antialias: false, autoRotate: false };
-  return { lowPower: false, pixelRatio: Math.min(input.devicePixelRatio || 1, 2), antialias: true, autoRotate: !input.reducedMotion };
+  const constrained = (input.deviceMemory !== undefined && input.deviceMemory <= 4) || input.saveData === true;
+  return { autoRotate: !constrained && !input.reducedMotion };
+}
+
+/** The screen's own pixel ratio, up to 2: beyond that the extra pixels cost more than they show. */
+export function sharpPixelRatio(devicePixelRatio: number): number {
+  return Math.min(devicePixelRatio || 1, 2);
 }
 
 /**
- * Reads the current browser's signals. This is a snapshot taken when a scene is built: a later
- * change (e.g. toggling reduced motion in OS settings) does not re-tune the pixel ratio or MSAA
- * mid-session — only the idle auto-rotate follows it, via the scene's own media query.
+ * Reads the current browser's signals. This is a snapshot taken when a scene is built: afterwards the scene itself
+ * follows reduced motion.
  */
 export function browserAdaptiveSettings(): AdaptiveSettings {
   const nav = navigator as Navigator & { deviceMemory?: number; connection?: { saveData?: boolean } };
@@ -39,7 +35,6 @@ export function browserAdaptiveSettings(): AdaptiveSettings {
     deviceMemory: nav.deviceMemory,
     saveData: nav.connection?.saveData,
     reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
-    devicePixelRatio: window.devicePixelRatio || 1,
   });
 }
 

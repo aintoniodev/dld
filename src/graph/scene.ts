@@ -38,7 +38,7 @@ import {
   type Pose,
   type Viewport,
 } from "./camera3d.ts";
-import { browserAdaptiveSettings, type AdaptiveSettings } from "./adaptive.ts";
+import { browserAdaptiveSettings, sharpPixelRatio, type AdaptiveSettings } from "./adaptive.ts";
 import type { GraphLayout, Vec3 } from "./layout3d.ts";
 import { mostConnected, placeLabels, type LabelItem, type LabelSide } from "./labels.ts";
 import { emphasis, connectionId } from "./model.ts";
@@ -193,8 +193,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   canvas.className = "graph-canvas";
   // Throws when WebGL is unavailable: the caller falls back to the text list.
   const adaptive = options.adaptive ?? browserAdaptiveSettings();
-  const renderer = new WebGLRenderer({ canvas, antialias: adaptive.antialias, alpha: true });
-  renderer.setPixelRatio(adaptive.pixelRatio);
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   container.append(canvas);
 
@@ -747,6 +746,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
     const height = container.clientHeight;
     if (width === 0 || height === 0) return;
     viewport = { ...viewport, width, height };
+    renderer.setPixelRatio(sharpPixelRatio(window.devicePixelRatio));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     if (!userHasZoomed) setDistance(restingDistance());
@@ -754,6 +754,18 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
   };
   const observer = new ResizeObserver(resize);
   observer.observe(container);
+  // Moving the window to another screen changes the pixel ratio without resizing the container. The query only matches
+  // the ratio it was made for, so each change needs a new one.
+  let ratioQuery: MediaQueryList;
+  const watchPixelRatio = () => {
+    ratioQuery = matchMedia(`(resolution: ${window.devicePixelRatio}dppx)`);
+    ratioQuery.addEventListener("change", onPixelRatioChange, { once: true });
+  };
+  const onPixelRatioChange = () => {
+    resize();
+    watchPixelRatio();
+  };
+  watchPixelRatio();
   const visibility = new IntersectionObserver((entries) => {
     onScreen = entries.at(-1)?.isIntersecting ?? true;
     if (onScreen) invalidate();
@@ -1066,6 +1078,7 @@ export function createScene(container: HTMLElement, options: SceneOptions): Grap
       clearTimeout(idleTimer);
       labelSize.disconnect();
       observer.disconnect();
+      ratioQuery.removeEventListener("change", onPixelRatioChange);
       visibility.disconnect();
       themeObserver.disconnect();
       reducedMotion.removeEventListener("change", invalidate);
