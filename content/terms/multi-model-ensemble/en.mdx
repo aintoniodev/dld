@@ -1,0 +1,32 @@
+---
+short: Pools forecasts of the same event from independently built models, so that the mistakes they do not share partly cancel.
+replaces:
+  - our forecast is only as good as the one weather feed we use
+  - should we check a second provider
+  - the input forecast is often wrong
+---
+
+A multi-model ensemble pools forecasts of the same quantity made by models that different teams built separately. Each model has its own equations, its own starting data and its own habits of error. Their forecasts for the same place and time are averaged, sometimes after correcting each one's usual bias, and the spread between them shows how uncertain the forecast is.
+
+The idea is common in weather forecasting, where national centres each run a global model and publish the result. Ebert studied it in 2001 with rainfall over Australia under its nickname, the poor man's ensemble: the forecasts already exist, so nobody pays to run one large model many times from slightly altered starting points. It is a [[forecast-combination|forecast combination]] whose members come from different builders. [[deep-ensembles|Deep ensembles]] differ in that they train one architecture several times, so their members tend to share the same blind spots.
+
+It matters when a forecast is the input of another model. A system that reads a single weather model inherits all of its mistakes, however good its own learning is. Adding independent models lowers that inherited error without touching the rest of the system. The gain depends on how different the errors are, which the [[ambiguity-decomposition|ambiguity decomposition]] makes exact, and models that share data or code bring less than their number suggests.
+
+## Intuition
+
+Asking four mechanics from different garages about a noise in your car. Each has a favourite wrong guess, but the guesses differ, so what they agree on is safer than any single opinion.
+
+## Heard in the wild
+
+— A: Our price model is fine. It falls apart when the wind forecast is wrong.
+— B: How many weather models does it read?
+— A: One.
+— B: Then you own all its mistakes. Average in two more before touching the network.
+
+## Check
+
+Score every member and the average on the same dates, separately for each lead time. The average must beat the member used today at the lead times that matter, and the final system's error must fall too.
+
+## Avoid
+
+Counting several runs of one model as a multi-model ensemble. They share its equations and its bias, so averaging them leaves that bias in place.

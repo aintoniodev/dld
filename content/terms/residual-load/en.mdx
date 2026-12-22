@@ -1,0 +1,32 @@
+---
+short: Electricity demand minus wind and solar output, the part that plants with a fuel or water cost must cover and that sets the price.
+replaces:
+  - the model has wind and demand but doesn't connect them
+  - why does the price collapse on windy days
+  - give the model the thing that actually drives the price
+---
+
+Residual load is what remains of electricity demand after subtracting the output of wind and solar plants. Those plants produce at almost no running cost, so they sell first. Everything left has to come from plants that pay for fuel, or that hold water they could keep for later. The market calls them from cheapest to dearest, and the last one needed sets the price for all.
+
+It is used as an input of price models and as the base of structural ones. Wagner's 2014 model, for instance, describes demand, wind and sun separately and prices what is left. The effect is not a straight line. When residual load is low, a large change barely moves the price, or pushes it to zero. When it is high, a small change can bring in a very expensive plant. Models that can bend, such as trees, gain the most from it.
+
+It is a good example of putting known structure into an input. A model given wind, sun and demand apart must discover their subtraction from limited data; given the difference, it can spend that data on the shape of the price curve. It also shows where errors come from, because a mistake in any of the three forecasts passes straight into it.
+
+## Intuition
+
+Paying for a dinner after the guests have left what they could. The size of the bill matters less than what is still missing, because that is what decides whether you use coins or a loan.
+
+## Heard in the wild
+
+— A: I feed the model wind, sun and demand. It still misses the evening spikes.
+— B: Feed it the residual load by hour too.
+— A: Isn't that the same information?
+— B: Yes, but now it needn't learn the subtraction, only the curve.
+
+## Check
+
+Add forecast residual load by hour and compare errors on the windiest tenth of days and on the tightest hours. Both must fall. Plot price against residual load; the curve must rise and steepen.
+
+## Avoid
+
+Building the input with realized wind and demand. At forecast time only their forecasts exist, so the test score would be better than anything reachable in use.

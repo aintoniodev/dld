@@ -1,0 +1,32 @@
+---
+short: La demanda eléctrica menos lo que producen el viento y el sol; la parte que cubren las centrales con coste y que fija el precio.
+replaces:
+  - el modelo no ve el viento de los días pasados
+  - por qué se hunde el precio cuando sopla
+  - dale al modelo lo que de verdad mueve el precio
+---
+
+La residual load es lo que queda de la demanda eléctrica al restarle la producción eólica y solar. Esas plantas producen casi sin coste de funcionamiento, así que venden primero. El resto tiene que salir de centrales que pagan combustible o que guardan agua que podrían reservar para más tarde. El mercado las llama de la más barata a la más cara, y la última que hace falta fija el precio de todas.
+
+Se usa como entrada de los modelos de precio y como base de los estructurales. El modelo de Wagner de 2014, por ejemplo, describe por separado la demanda, el viento y el sol, y pone precio a lo que sobra. El efecto no es una línea recta. Con una residual load baja, un cambio grande apenas mueve el precio o lo lleva a cero; con una alta, un cambio pequeño puede hacer entrar una central carísima. Los modelos capaces de curvarse, como los árboles, son los que más partido le sacan.
+
+Es un buen ejemplo de meter en una entrada una estructura ya conocida. Un modelo que recibe viento, sol y demanda por separado tiene que descubrir la resta con pocos datos; si recibe la diferencia, puede gastar esos datos en la forma de la curva de precios. También enseña de dónde vienen los fallos, porque un error en cualquiera de las tres previsiones pasa directamente a ella.
+
+## Intuition
+
+Pagar una cena cuando los invitados ya han puesto lo que podían. Más que el total de la cuenta importa lo que falta, porque eso decide si basta con unas monedas o hay que pedir un préstamo.
+
+## Heard in the wild
+
+— A: Le doy viento, sol y demanda, y se sigue comiendo los picos de la tarde.
+— B: Dale también la residual load por horas.
+— A: ¿No es la misma información?
+— B: Sí, pero ya no tiene que aprender la resta, solo la curva.
+
+## Check
+
+Añade la residual load prevista por horas y compara el error en el diez por ciento de días con más viento y en las horas más ajustadas. Los dos deben bajar. Dibuja el precio frente a ella: la curva debe subir y empinarse.
+
+## Avoid
+
+Construir la entrada con el viento y la demanda reales. Al hacer la previsión solo existen sus previsiones, así que la prueba daría un resultado inalcanzable en la práctica.

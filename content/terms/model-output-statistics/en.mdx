@@ -1,0 +1,32 @@
+---
+short: Fits a statistical correction on a simulator's own archived forecasts, one per lead time, so it learns how far to trust each.
+replaces:
+  - it was trained on real data but in production it gets forecasts
+  - how much should we trust the forecast for next Friday
+  - the forecast is always a bit off in the same direction
+---
+
+Model output statistics, or MOS, is a way to turn a simulator's raw forecast into the quantity you need. It gathers an archive of past forecasts, pairs each one with what was later observed, and fits a regression from the first to the second. A separate regression is fitted for every lead time (how far ahead the forecast looks), and new forecasts then pass through the matching one.
+
+Glahn and Lowry described it in 1972 for weather forecasting. The method it replaced, called perfect prog, fitted the regression on observed weather and then fed it forecasts, as if the forecasts were perfect. MOS trains on the same kind of input it will meet in use, so it removes the simulator's systematic bias. It also shrinks the weight of an input that becomes unreliable further ahead: the wind forecast for tomorrow keeps a large coefficient, and the one for next week drifts towards the average.
+
+It matters far beyond weather. Any model whose inputs are themselves forecasts can be trained on the clean, realized values by mistake, look excellent in tests, and then trust its inputs too much in production. The cost is the archive. The correction needs old forecasts stored as they were issued, and it has to be fitted again when the simulator is upgraded.
+
+## Intuition
+
+Learning how a friend's promises turn out. "I'll be there in five minutes" means ten, and "I'll come next month" means perhaps. You correct each promise by how far away it is.
+
+## Heard in the wild
+
+— A: The model is great on last year's weather and poor in production.
+— B: Did you train it on observed wind or on the wind forecast?
+— A: Observed.
+— B: That's your gap. Refit per lead time on archived forecasts.
+
+## Check
+
+Fit one correction per lead time on forecasts archived at that same lead time. The weight of the uncertain input must shrink as the lead time grows, and the error on later dates must fall against the version trained on observations.
+
+## Avoid
+
+Training on "historical weather" and calling it MOS. If the inputs are observations or a later reanalysis, the model never sees forecast error and cannot learn to discount it.
