@@ -1,6 +1,8 @@
 ---
+import "../styles/text-list.css";
 import type { Lang } from "../content/index.ts";
 import { titleWords } from "../graph/loading.ts";
+import { PALETTE_SIZE } from "../graph/sections.ts";
 import Base from "../layouts/Base.astro";
 import { loadSiteDictionary } from "../site/dictionary.ts";
 import { UI } from "../site/i18n.ts";
@@ -19,6 +21,10 @@ const ui = UI[lang];
 const [titleBefore = "", titleAfter = ""] = ui.siteTitle.split(ui.siteTitleAccent);
 const termsBySlug = new Map(terms.map((term) => [term.slug, term]));
 const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
+// The Sections that have Terms, each with its palette slot (the same one the graph gives it).
+const groups = sections
+  .map((section, index) => ({ section, colour: index % PALETTE_SIZE, terms: terms.filter((term) => term.section === section.slug) }))
+  .filter((group) => group.terms.length > 0);
 ---
 
 <Base lang={lang} graph>
@@ -41,24 +47,41 @@ const papersBySlug = new Map(papers.map((paper) => [paper.slug, paper]));
     <p class="corner-mark"><BrandMark />{ui.siteTitle}</p>
   </div>
   <div class="text-list">
-  <p class="text-list-label">{UI[lang].allTerms}</p>
-  {
-    sections.map((section) => {
-      const sectionTerms = terms.filter((term) => term.section === section.slug);
-      return (
-        sectionTerms.length > 0 && (
-          <section aria-labelledby={`section-${section.slug}`}>
-            <h2 id={`section-${section.slug}`}>{section.name}</h2>
+    <nav class="section-nav" aria-labelledby="text-list-label" data-section-nav>
+      <p class="text-list-label" id="text-list-label">{ui.allTerms}</p>
+      <ul>
+        {
+          groups.map(({ section, colour, terms: sectionTerms }) => (
+            <li>
+              <a href={`#section-${section.slug}`} data-tone={colour}>
+                <span class="section-dot" aria-hidden="true"></span>
+                <span class="section-nav-name">{section.name}</span>
+                <span class="section-nav-count" aria-hidden="true">{sectionTerms.length}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="text-list-body">
+      {
+        groups.map(({ section, colour, terms: sectionTerms }) => (
+          <section class="term-section" id={`section-${section.slug}`} data-tone={colour} aria-labelledby={`section-${section.slug}-name`}>
+            <div class="term-section-head">
+              <span class="section-dot" aria-hidden="true"></span>
+              <h2 id={`section-${section.slug}-name`}>{section.name}</h2>
+              <span class="section-count">{sectionTerms.length} <span class="visually-hidden">{ui.terms}</span></span>
+            </div>
             {sectionTerms.map((term) => (
               <Term term={term} termsBySlug={termsBySlug} papersBySlug={papersBySlug} lang={lang} />
             ))}
           </section>
-        )
-      );
-    })
-  }
+        ))
+      }
+    </div>
   </div>
   <script>
     import "../scripts/explorer.ts";
+    import "../scripts/section-nav.ts";
   </script>
 </Base>
