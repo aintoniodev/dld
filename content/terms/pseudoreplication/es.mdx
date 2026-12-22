@@ -1,0 +1,28 @@
+---
+short: Contar mediciones repetidas o dependientes como réplicas independientes, y así un estudio aparenta mucha más evidencia de la que tiene.
+replaces:
+  - lo hemos lanzado cientos de veces, así que es sólido
+  - muchas ejecuciones pero solo un par de proyectos
+  - ¿qué cuenta aquí como una muestra?
+---
+
+La pseudoreplication (contar como réplicas lo que no es independiente) es aplicar un contraste estadístico a datos cuyas observaciones no son réplicas independientes de aquello que se está probando. Hurlbert le puso nombre en 1984 tras revisar experimentos de campo en ecología: muchos aplicaban un tratamiento a una charca o una parcela, tomaban muchas muestras de ella y las analizaban como si cada una hubiera recibido el tratamiento por su cuenta. Las muestras describen bien esa charca, pero no dicen nada de cuánto difieren las charcas entre sí.
+
+La unidad de replicación es lo más pequeño que podría haber recibido otra condición de forma independiente, o aquello sobre lo que se quiere generalizar la conclusión. En un experimento sobre qué repositorios sacan partido a una herramienta, es el repositorio. Cincuenta sesiones en un repositorio son cincuenta mediciones de una sola unidad. El [[intraclass-correlation-coefficient|intraclass correlation coefficient]] dice cuánto se parecen las mediciones dentro de una unidad y, por tanto, qué poco añade cada una más. Es un error de la misma familia que la [[language-as-fixed-effect-fallacy|language-as-fixed-effect fallacy]], referida a los ítems de una prueba.
+
+Los remedios son promediar dentro de cada unidad antes del contraste, usar un modelo con un término para la unidad o remuestrear unidades enteras. Lo habitual es acabar con intervalos más anchos y un recuento menor, pero honrado.
+
+## Intuition
+
+Preguntar cien veces lo mismo a una sola familia durante la cena y anunciar que has encuestado cien hogares sobre lo que opina el pueblo.
+
+## Heard in the wild
+
+— A: Tenemos 600 sesiones, la diferencia es muy significativa.
+— B: ¿Sobre cuántos repos?
+— A: Tres.
+— B: Pues para esa afirmación tu n es tres. Lo demás es pseudoreplication.
+
+## Check
+
+Escribe cuál es la unidad de replicación y da el recuento en esa unidad. Recalcula el intervalo promediando dentro de cada unidad o remuestreando unidades enteras; ninguna afirmación puede apoyarse en el número de ejecuciones repetidas.

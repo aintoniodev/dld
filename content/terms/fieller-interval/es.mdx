@@ -1,0 +1,28 @@
+---
+short: Conjunto de confianza para un cociente de dos estimaciones, fiable aunque el denominador sea incierto y el resultado quede sin acotar.
+replaces:
+  - barras de error para un cociente de dos estimaciones
+  - cómo de seguros estamos de dónde se cruzan las rectas
+  - el intervalo se dispara al dividir
+---
+
+Un Fieller interval (intervalo de confianza para un cociente) es un conjunto de confianza para el cociente de dos cantidades estimadas, basado en un teorema que Fieller publicó en los años cuarenta. Los cocientes aparecen más de lo que parece: un cambio relativo, un coste por unidad o el punto en el que se cruzan dos rectas ajustadas. En lugar de poner una barra de error simétrica al cociente, el método pregunta qué valores de este son compatibles con los datos sobre el numerador y el denominador, teniendo en cuenta sus varianzas y su covarianza.
+
+La forma de la respuesta depende de lo claro que sea que el denominador no es cero. Si lo es, sale un intervalo acotado corriente, normalmente no centrado en la estimación. Si no, el conjunto puede ser todo lo que queda fuera de un tramo central, o la recta entera. Parece raro, pero es la forma correcta de decir que los datos apenas sitúan el cociente.
+
+Franz comparó métodos mediante simulaciones y vio que los atajos habituales, como promediar un cociente por observación, pueden dar intervalos demasiado estrechos. El cruce entre dos curvas de coste divide por una diferencia de pendientes, así que dos curvas casi paralelas producen justo esta situación.
+
+## Intuition
+
+Calcular cuándo alcanzarás a alguien que camina despacio por delante: si apenas sabes si vas más rápido, la respuesta honrada abarca casi cualquier momento, o nunca.
+
+## Heard in the wild
+
+— A: Las rectas se cruzan en 40 000 ficheros, más o menos 5000.
+— B: Las pendientes casi no se distinguen. ¿Has calculado el Fieller interval?
+— A: Sale sin acotar.
+— B: Pues no sabemos dónde se cruzan. Dilo así.
+
+## Check
+
+Da los límites de Fieller junto a cualquier cociente o punto de cruce y comprueba si están acotados. Un conjunto sin acotar se publica como tal, nunca sustituido por una barra de error simétrica más estrecha.
