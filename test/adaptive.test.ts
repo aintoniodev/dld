@@ -20,11 +20,11 @@ describe("adaptive settings", () => {
     expect(adaptiveSettings({ ...full, saveData: true, deviceMemory: 8 })).toMatchObject({ lowPower: true, pixelRatio: 1, antialias: false, autoRotate: false });
   });
 
-  it("cuts rendering down under prefers-reduced-motion", () => {
+  it("keeps the picture sharp under prefers-reduced-motion, without the idle turn", () => {
     expect(adaptiveSettings({ reducedMotion: true, devicePixelRatio: 3, deviceMemory: 8 })).toMatchObject({
-      lowPower: true,
-      pixelRatio: 1,
-      antialias: false,
+      lowPower: false,
+      pixelRatio: 2,
+      antialias: true,
       autoRotate: false,
     });
   });

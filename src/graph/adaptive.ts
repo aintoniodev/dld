@@ -18,12 +18,14 @@ export interface AdaptiveSettings {
   autoRotate: boolean;
 }
 
-/** The cheap settings when memory is at most ~4 GiB, Save-Data is on, or reduced motion is preferred. */
+/**
+ * The cheap settings when memory is at most ~4 GiB or Save-Data is on. Reduced motion only stops the idle turn: it is
+ * a preference about movement, not a sign of a slow device, so the picture stays as sharp as for anyone else.
+ */
 export function adaptiveSettings(input: AdaptiveInput): AdaptiveSettings {
-  const lowPower =
-    (input.deviceMemory !== undefined && input.deviceMemory <= 4) || input.saveData === true || input.reducedMotion;
+  const lowPower = (input.deviceMemory !== undefined && input.deviceMemory <= 4) || input.saveData === true;
   if (lowPower) return { lowPower: true, pixelRatio: 1, antialias: false, autoRotate: false };
-  return { lowPower: false, pixelRatio: Math.min(input.devicePixelRatio || 1, 2), antialias: true, autoRotate: true };
+  return { lowPower: false, pixelRatio: Math.min(input.devicePixelRatio || 1, 2), antialias: true, autoRotate: !input.reducedMotion };
 }
 
 /**
