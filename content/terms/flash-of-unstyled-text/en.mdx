@@ -1,0 +1,32 @@
+---
+short: "Text that is painted in a fallback font first and changes shape when the web font finishes loading."
+replaces:
+  - "the letters change when the page opens"
+  - "the text seems to load twice"
+  - "the headline jumps right after it appears"
+---
+
+Flash of unstyled text, or FOUT, is what a reader sees when a page paints its words before its own font is ready. The browser draws the text in a font the device already has. When the web font arrives, it draws the text again, and the letters change shape, weight and width in front of the reader.
+
+The font-display setting in CSS decides what happens during the wait. It defines a block period, in which the text stays invisible, and then a swap period, in which a fallback is shown and can still be replaced. A long block period trades the flash for a blank. Making the font arrive sooner attacks the cause: keep only the characters in use, request the file early, or place a small font inside the page itself. Another route is a fallback adjusted to the same proportions, so the change moves nothing.
+
+It matters because the flash happens in the first second, when a visitor is judging the page, and it often comes from a race. On a fast connection the font wins and nobody on the team sees the problem; on a slower one the text paints first. If the new letters are wider, lines also break in other places and the content below moves.
+
+## Intuition
+
+An actor who walks on in street clothes and changes into costume in front of the audience. The play is the same, but everyone saw the change.
+
+## Heard in the wild
+
+— A: A client says the headline "reloads" when the site opens. I can't reproduce it.
+— B: Throttle the network. Your font wins the race on office wifi.
+— A: There it is. Arial for a moment, then ours.
+— B: Classic FOUT. That font is 15 kB, so inline it.
+
+## Check
+
+Record the opening on a throttled connection and step through it frame by frame. From the first frame that shows a word, its letters must keep the same shape and position in every later frame.
+
+## Avoid
+
+"The font loads fast on my machine, so there is no flash." The result depends on which arrives first, so test it on a slow connection.

@@ -1,0 +1,32 @@
+---
+short: "Texto que se pinta primero con una tipografía de reserva y cambia de forma cuando termina de cargar la de la web."
+replaces:
+  - "parece como que se recarga de nuevo las letras o cambia la definición"
+  - "las letras cambian al abrir la página"
+  - "el titular pega un salto nada más salir"
+---
+
+El flash of unstyled text (destello de texto sin su tipografía), o FOUT, es lo que se ve cuando una página pinta sus palabras antes de tener lista su propia tipografía. El navegador dibuja el texto con una que ya está en el dispositivo. Cuando llega la de la web, lo dibuja otra vez, y las letras cambian de forma, de grosor y de anchura delante de quien lee.
+
+El ajuste font-display de CSS decide qué pasa durante la espera. Define un block period (tramo en que el texto es invisible) y después un swap period (tramo en que se ve la reserva y aún se puede cambiar). Alargar el primero cambia el destello por un hueco. Conseguir que la tipografía llegue antes ataca la causa: dejar solo los caracteres que se usan, pedir el archivo pronto o meter una tipografía pequeña dentro de la propia página. Otra vía es ajustar la reserva a las mismas proporciones, para que el cambio no mueva nada.
+
+Importa porque ocurre en el primer segundo, cuando la visita está juzgando la página, y muchas veces depende de una carrera. Con una conexión rápida gana la tipografía y nadie del equipo ve el problema; con una más lenta, el texto se pinta antes. Si las letras nuevas son más anchas, las líneas también se cortan por otro sitio y se mueve lo que hay debajo.
+
+## Intuition
+
+Un actor que sale a escena con ropa de calle y se pone el vestuario delante del público. La obra es la misma, pero todos han visto el cambio.
+
+## Heard in the wild
+
+— A: Una clienta dice que el titular «se recarga» al abrir la web. A mí no me pasa.
+— B: Limita la red. En la wifi de la oficina la fuente gana la carrera.
+— A: Ahí está. Un momento en Arial y luego la nuestra.
+— B: FOUT de manual. Esa fuente pesa 15 kB, métela inline.
+
+## Check
+
+Graba la apertura con la conexión limitada y pásala fotograma a fotograma. Desde el primero en el que se ve una palabra, sus letras deben conservar la misma forma y posición en todos los siguientes.
+
+## Avoid
+
+«En mi equipo la fuente carga rápido, así que no hay destello». Depende de qué llega antes, así que pruébalo con una conexión lenta.

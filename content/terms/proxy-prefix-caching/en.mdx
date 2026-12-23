@@ -1,0 +1,32 @@
+---
+short: "Keeping the first seconds of a video close to the viewer so playback starts at once while the rest streams in."
+replaces:
+  - "the video takes a while to start"
+  - "I press play and nothing happens"
+  - "the clip starts late but then runs fine"
+---
+
+Proxy prefix caching stores the opening of a media file near the viewer and leaves the rest on the distant server. When someone presses play, the stored opening is shown at once. While it plays, the remainder is requested from the origin, so the slow part of the trip happens behind seconds the viewer is already watching.
+
+Sen, Rexford and Towsley proposed it in 1999 for proxies, the shared machines that sit between many viewers and a server. Whole videos would fill such a cache quickly, so it keeps only a prefix of each popular one. Its length is the setting that matters: it has to cover the delay of the path to the server. The same idea carries over to the browser itself, which can load a second or two of a clip before anyone presses play. The index of the file has to be at its start, or the browser must read to the end before it can show a frame.
+
+It matters because most of a video's [[video-startup-delay|startup delay]] is spent waiting for the first bytes, while most of its size comes later. Preloading a small prefix removes nearly all of that wait for a small part of the data, and a viewer who never presses play costs little. If the prefix is too short, playback starts quickly and then stalls.
+
+## Intuition
+
+A restaurant that brings bread the moment you sit down. The kitchen needs its usual time for the main dish, but you are already eating.
+
+## Heard in the wild
+
+— A: Three clips on the page, two of them take over two seconds to start.
+— B: Do you preload them whole?
+— A: No, that's thirteen megabytes for something most people skip.
+— B: Preload two seconds of each. Half a megabyte in all, and the click feels instant.
+
+## Check
+
+On a throttled connection, log the seconds buffered before the click, the time to the first moving frame and every stall after it. The first frame must appear in under a second, with no stall when playback passes the end of the prefix.
+
+## Avoid
+
+"Prefix caching" also names a trick for serving language models, which reuses the work done on the shared start of several prompts. The two share only the idea of storing a beginning.
