@@ -1,0 +1,32 @@
+---
+short: "The share of requests answered from a nearby stored copy instead of travelling back to the origin server."
+replaces:
+  - "the site is fast here and slow for everyone else"
+  - "every file comes from my own computer"
+  - "the server is too far from the visitors"
+---
+
+Cache hit ratio is the proportion of requests that a cache can answer by itself. When a request finds a stored copy, it is a hit. When it does not, it is a miss: the cache asks the origin server, passes the answer on and may keep a copy for next time. Dividing the hits by all the requests gives the ratio.
+
+In a content delivery network the caches sit in many cities, so a hit is served from a place near the visitor and a miss pays for the full trip. The ratio depends on what may be stored and for how long. Files whose name changes with their content can be kept for a year. Pages built for one person usually cannot be stored at all. Needless differences between addresses, such as tracking parameters, split one file into many copies and lower the ratio.
+
+It matters because it tells whether distance and origin speed still count. A site served from a small machine can feel fast to the whole world when almost everything is a hit, and no amount of file compression makes up for requests that all return to a slow origin. Averages can mislead: a high ratio by number of requests may hide large videos that always miss, so it helps to look at the ratio by bytes too.
+
+## Intuition
+
+A corner shop that stocks what the neighbourhood buys. Most trips end there. Only the odd request means a drive to the warehouse outside town.
+
+## Heard in the wild
+
+— A: The images are tiny now and people abroad still say it's slow.
+— B: What's the hit ratio on those images?
+— A: Zero. Everything comes from the box under my desk.
+— B: Then stop compressing and put them on a CDN.
+
+## Check
+
+Request every file of the page twice from the same region and read the cache status header on the second pass. All static files must report a hit, and the time to first byte must not depend on the distance to the origin.
+
+## Avoid
+
+"It's behind a CDN, so it's cached." Many networks pass requests through until the file type and headers allow storing them, so read the status header.

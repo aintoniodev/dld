@@ -1,0 +1,32 @@
+---
+short: "Hacer el trabajo aplazado cuando no hay nada más en marcha, o en el acto si alguien lo necesita antes."
+replaces:
+  - "que cargue lo demás sin frenar el principio"
+  - "no empieza a cargar hasta que llego"
+  - "ni todo de golpe ni esperar cada vez"
+---
+
+El idle until urgent (en los ratos libres, salvo que corra prisa) es un patrón para organizar el trabajo que hará falta pronto, pero no ahora. El trabajo se deja en cola para cuando el programa no tenga nada mejor que hacer. Si alguien pide el resultado antes de ese rato tranquilo, se hace de inmediato. Quien lo pide no necesita saber cuál de las dos cosas ha pasado.
+
+Philip Walton lo describió para el JavaScript de las páginas web, como punto medio entre dos opciones habituales. Hacerlo todo al principio retrasa la primera respuesta a la visita. Hacerlo todo cuando se pide traslada el mismo retraso al momento del clic. El patrón sirve también para las descargas: las imágenes que quedan por debajo de la primera pantalla se cargan cuando la apertura ha terminado, y el navegador adelanta las que se acercan antes de tiempo. Junto al [[adaptive-loading|adaptive loading]], la parte de los ratos libres se salta para quien está ahorrando datos.
+
+Importa porque en el peor caso no es peor que hacer el trabajo cuando se pide, y en el mejor la espera desaparece. Por eso es una buena opción por defecto para todo lo que probablemente se va a usar. El coste es el trabajo inútil cuando la visita se marcha pronto. Además, las tareas grandes hay que trocearlas, porque una larga que empieza en un rato tranquilo también bloquea el siguiente toque.
+
+## Intuition
+
+Fregar mientras hierve la pasta. Los platos se hacen en un rato que ya estaba libre. Si un invitado pide un vaso limpio, friegas ese en el momento.
+
+## Heard in the wild
+
+— A: Si cargo la galería al principio, empeora el primer pintado. Si no, sale en blanco al llegar.
+— B: Cárgala cuando la página esté en idle.
+— A: ¿Y si bajan del tirón?
+— B: Entonces es urgente y el navegador pide esas primero. Tienes las dos cosas.
+
+## Check
+
+Compara dos visitas. En una, quédate en la primera pantalla: todo lo de abajo debe terminar de cargar sin retrasar el primer pintado. En la otra, salta directamente al final: lo que se ve allí debe cargar antes que el resto.
+
+## Avoid
+
+«Aplázalo hasta que haga falta» es solo la mitad del patrón. Sin la parte de los ratos libres, la espera sigue ahí, trasladada al momento de usarlo.

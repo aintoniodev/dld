@@ -1,0 +1,32 @@
+---
+short: "The time between asking a video to play and seeing its first moving frame."
+replaces:
+  - "the video takes a while to start"
+  - "people leave before the clip plays"
+  - "I click and stare at a still picture"
+---
+
+Video startup delay is the wait between the press on play and the first moving frame. It adds up several steps: reaching the server, reading the index of the file, downloading enough video to begin and decoding it. A still cover can hide the wait from a screenshot but not from the person who pressed the button.
+
+It is one of the basic measures of streaming quality, next to the time spent stalled once playback is running. The two pull against each other, because a player that collects more video before starting begins later and stalls less. Moving the index to the front of the file, lowering the bitrate of the opening and [[proxy-prefix-caching|keeping the first seconds nearby]] all shorten the delay without giving up that reserve.
+
+It matters because viewers act on it. In a study of a large streaming network, Krishnan and Sitaraman found that people started to leave once the delay passed two seconds, and that each further second raised the abandonment rate by 5.8%. They used pairs of similar viewers with different delays, so the result says more than that slow videos and impatient people go together. People were less patient with short clips than with long films, and clips are what most web pages carry.
+
+## Intuition
+
+Turning the key in a car. A second of cranking feels normal. After three, you wonder whether it is broken, however smoothly it drives once it starts.
+
+## Heard in the wild
+
+— A: The clip is only six megabytes, why does it feel slow?
+— B: Size isn't what they feel. How long from click to first frame?
+— A: 2.7 seconds.
+— B: That's past the point where people leave. Get it under one, then worry about megabytes.
+
+## Check
+
+Time the gap from the click to the first new frame on screen, for every video, on a throttled connection. The slowest must stay under two seconds; aim for under one on short clips.
+
+## Avoid
+
+"The play event fired, so it started." That event can come before any picture changes. Measure the first frame that is shown.

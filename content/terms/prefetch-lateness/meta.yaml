@@ -1,0 +1,6 @@
+name: Prefetch lateness
+section: visualization-interaction
+papers: [feedback-directed-prefetching]
+sources:
+  - title: "web.dev: Browser-level image lazy loading for the web"
+    url: https://web.dev/articles/browser-level-image-lazy-loading

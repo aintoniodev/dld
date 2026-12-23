@@ -1,0 +1,28 @@
+---
+short: "A tiny, blurry version of an image that fills its box until the full image has loaded."
+replaces:
+  - "there is a blank box for a second"
+  - "the images pop in from nothing"
+  - "the page looks broken while it loads"
+---
+
+Low-quality image placeholder, or LQIP, shows a rough version of a picture in the place where the real one will go. The rough version is made in advance, from a few pixels per side up to a heavily compressed copy. It weighs so little that it can travel inside the page itself, so it is there from the first paint. When the full image arrives, it covers the placeholder.
+
+Guy Podjarny described the technique in 2013. Since then the placeholders have shrunk: some are a dozen pixels stretched until they blur, and formats such as BlurHash pack one into a short string that code turns back into colour. It works alongside whatever decides when to load the real file. Fetching early lowers the [[prefetch-lateness|prefetch lateness]], and the placeholder covers the cases that are late anyway.
+
+It matters because the same wait feels different with something to look at. An empty box reads as an error, while a blur says what is coming and keeps the layout filled. The technique does not make anything arrive sooner, and each placeholder adds a little weight to the page, so it is worth it for photographs and pointless for icons. Images with transparent areas need care, because the placeholder would show through behind the finished picture.
+
+## Intuition
+
+A painter who blocks in the big patches of colour before any detail. You already know it is a harbour at sunset, long before you can count the boats.
+
+## Heard in the wild
+
+— A: On hotel wifi the gallery is a grid of white boxes.
+— B: Add an LQIP. Sixteen pixels wide, inline, about two hundred bytes each.
+— A: Won't that look awful?
+— B: It's on screen for half a second, and it looks like the photo, not like a bug.
+
+## Check
+
+Block every full-size image and scroll through the page. No photo's box may be empty, each blur must match the colours and crop of its picture, and nothing may move when the images are allowed again.
