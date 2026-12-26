@@ -1,0 +1,27 @@
+---
+short: Checks on many generated inputs that writing a value and reading it back returns the same value, with no expected outputs by hand.
+replaces:
+  - does it survive saving and loading
+  - what we write isn't what we read back
+  - we only tested it with three files
+---
+
+Round-trip property testing checks a writer and a reader together by asserting one rule: write any value, read the result, and you must get the value you started with. The rule is tried on many generated values instead of a few chosen by hand. No expected output is needed, because the input is its own answer, which makes the round trip a cheap [[test-oracle|test oracle]].
+
+The generating half comes from property-based testing, popularised by QuickCheck, the Haskell tool Claessen and Hughes presented in 2000. The programmer states a property that must hold for every input, and the tool looks for a counterexample at random. One of their first examples has the same shape: reversing a list twice gives back the list. The authors of Hypothesis, a Python library, recommend pairs that encode and decode as one of the simplest properties to start with. The quality of the generator decides what is found, so it has to produce awkward values: negative numbers, empty text, repeated and missing fields.
+
+The test has a blind spot. If the reader and the writer share the same mistake, such as both swapping two fields, the round trip still closes. It shows that nothing is lost between them, not that the values mean what the format says. An independent reader, compared through [[differential-testing|differential testing]], covers that gap.
+
+## Intuition
+
+Packing a suitcase, unpacking it at the hotel and ticking off the same list. If something is missing, the journey lost it, and you did not need to know in advance which item it would be.
+
+## Heard in the wild
+
+— A: Round-trip tests pass on ten thousand generated files. Parser's done.
+— B: Reader and writer are both ours. If we swapped highlights and shadows twice, it'd still pass.
+— A: Fair. I'll add files saved by the original editor.
+
+## Check
+
+Generate at least a thousand varied values, write and re-read each one, and compare every field: there must be no mismatch. Then break the reader on purpose by dropping one field; the test must fail.

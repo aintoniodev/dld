@@ -1,0 +1,27 @@
+---
+short: Los campos, tipos o valores admitidos de una fuente de datos cambian con el tiempo y el código que la lee sigue esperando los antiguos.
+replaces:
+  - entender rigurosamente los xmp y archivos relevantes
+  - ver si nos dejamos parámetros
+  - la versión nueva del programa guarda campos distintos
+---
+
+El schema drift (cambio de estructura en una fuente de datos) es el desfase que aparece cuando una fuente cambia de forma y quien la lee no. Un esquema es la descripción de los datos: qué campos hay, de qué tipo son, cuáles son obligatorios y qué valores se admiten. Las fuentes lo cambian sin preguntar. Una actualización del programa añade un ajuste, cambia el nombre de otro o convierte un entero en decimal, y el lector antiguo pasa por alto el campo nuevo o interpreta mal el que ha cambiado.
+
+Breck, Polyzotis, Roy, Whang y Zinkevich contaron en 2019 cómo trata estos cambios la plataforma de aprendizaje automático de Google. El esquema es un archivo con control de versiones, y cada lote nuevo de datos se compara con él. Entre las anomalías más comunes que vieron estaban las columnas que aparecen y las que faltan. Cada una obliga a decidir: corregir los datos o actualizar el esquema porque el cambio es legítimo. Herramientas de datos como Azure Data Factory llaman schema drift a estos cambios en el origen.
+
+Importa porque el código de entrenamiento casi nunca protesta. Una columna ausente rellenada con un valor por defecto entrena igual, y la pérdida de calidad se nota semanas después. No es lo mismo que un cambio en los valores, donde la estructura se mantiene y lo que se mueve son los números. Anotar qué versión del programa escribió cada archivo, en la línea de lo que las [[datasheets-for-datasets|datasheets for datasets]] piden sobre la procedencia, permite ver cuándo cambió la estructura.
+
+## Intuition
+
+Un supermercado que cambia los pasillos de noche mientras tú compras con el plano del año pasado. Vuelves a casa con la bolsa llena, solo que con sal donde antes estaba el azúcar.
+
+## Heard in the wild
+
+— A: Desde marzo no hay ni una máscara en el dataset.
+— B: ¿Han dejado de usarlas o se actualizó el editor y le cambió el nombre al campo?
+— A: Le cambió el nombre. Schema drift, y tres meses de máscaras perdidos sin un solo aviso.
+
+## Check
+
+Compara los campos, tipos y valores de cada lote nuevo con un esquema con control de versiones y lista lo que sea nuevo, falte o haya cambiado. Añadir un campo inventado a un archivo tiene que hacer saltar un aviso, y el lote espera hasta que alguien lo acepte o lo rechace.

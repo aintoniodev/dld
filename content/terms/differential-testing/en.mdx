@@ -1,0 +1,27 @@
+---
+short: Feeds the same inputs to two or more comparable programs and treats every difference between their outputs as a possible bug.
+replaces:
+  - compare it with what the other tool reads
+  - we have no ground truth but we have two implementations
+  - run both and see where they disagree
+---
+
+Differential testing gives the same input to several programs that should behave alike and looks for differences between their outputs. Nobody has to know the right answer beforehand. Agreement passes without comment, and a disagreement is a candidate bug that a person then examines, so the other program plays the part of the [[test-oracle|test oracle]].
+
+McKeeman described the method in 1998 from experience with C compilers: generate huge numbers of test programs, compile each with several compilers and study the few that behave differently. Two practical points come with it. Inputs must be good enough to get past the surface, since random characters exercise little more than the error messages. And some differences are legitimate, because a specification may leave a behaviour open, so those cases have to be filtered out.
+
+For file formats, the comparison is between two readers of the same real files, for example a research parser and a production parser, or either one and an established tool. Each differing field exposes a [[parser-differential|parser differential]]. The method cannot see a mistake that all the programs share, which is common when one was copied from another; the more independent the implementations, the more an agreement means. When only one implementation exists, [[metamorphic-testing|metamorphic testing]] can compare the program with itself.
+
+## Intuition
+
+Asking two accountants who have never met to add up the same box of receipts. If the totals match you move on, and if they do not you open the box, without having known the total yourself.
+
+## Heard in the wild
+
+— A: How do we test the parser? Nobody has labelled these files.
+— B: Differential testing. Run it against the reference tool on the whole archive and diff the fields.
+— A: Forty mismatches, and in three of them the reference tool is the one that's wrong.
+
+## Check
+
+Run every implementation on the same set of real files and report the number of differing fields. Each difference must end as a fixed bug or a documented exception, and an error planted in one implementation must appear in the report.

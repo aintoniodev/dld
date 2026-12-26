@@ -1,0 +1,3 @@
+name: Bidirectional lens
+section: evaluation
+papers: [combinators-for-bidirectional-tree-transformations]

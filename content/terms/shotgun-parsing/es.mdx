@@ -1,0 +1,27 @@
+---
+short: Mal patrón en el que las comprobaciones de la entrada están repartidas por el código que la usa y los errores se detectan tarde.
+replaces:
+  - no sólo esto, sino todo este tipo de cosas
+  - hay comprobaciones por todas partes
+  - cada script lee el archivo a su manera
+---
+
+El shotgun parsing (comprobar la entrada a perdigonadas, por todo el código) es un mal patrón en el que el código que interpreta y revisa una entrada se mezcla con el que la usa. No hay un punto concreto a partir del cual la entrada sea de fiar. Una función mira si existe un campo, otra quita una unidad, otra atrapa un valor raro, y se confía en que entre todas cubran los casos malos.
+
+Momot, Bratus, Hallberg y Patterson lo describieron en 2016 como uno de los errores que se repiten al procesar entradas. Su principal objeción es el momento: cuando un problema se descubre tarde, parte de la entrada ya se ha procesado y cuesta saber en qué estado queda el programa. Al revisar 47 vulnerabilidades de la biblioteca OpenSSL, atribuyeron 13 sobre todo a este patrón. El remedio es separar las etapas: primero se reconoce la entrada completa y después el resto del código trabaja solo con lo que ha pasado. [[parse-dont-validate|Parse, don't validate]] convierte ese remedio en una costumbre al diseñar código.
+
+En los procesos de datos aparece lo mismo sin que haya ningún atacante. Cada cuaderno y cada script lee los metadatos con sus propios arreglos, así que un campo puede tratarse bien en un sitio y perderse en otro. Ninguna comprobación está mal por separado, pero nadie sabe decir qué entradas se aceptan, y un parche más no lo cambia.
+
+## Intuition
+
+Pedir las entradas de un concierto en puntos sueltos de la sala, y no en la puerta. A algunos los pillan en la barra, a otros nunca, y para entonces ya han estado en primera fila.
+
+## Heard in the wild
+
+— A: Ya he arreglado lo de la exposición que falta en el entrenamiento.
+— B: ¿Y en el exportador? ¿Y en la vista previa? Hay un «si falta» en nueve archivos.
+— A: Shotgun parsing total. Un solo loader y un solo sitio que diga que no.
+
+## Check
+
+Busca en el código todos los sitios que leen o comprueban un campo de la entrada en bruto. Todos tienen que estar en un único módulo de lectura, y una entrada estropeada en su último campo tiene que rechazarse antes de que se genere ninguna salida, registro o efecto.

@@ -1,0 +1,27 @@
+---
+short: Guardar, junto al valor de un campo, si alguien lo fijó, para no confundir un campo ausente con uno puesto a cero o vacío.
+replaces:
+  - si nos los intentamos
+  - ¿es un cero o es que no estaba?
+  - rellena valores que nadie ha puesto
+---
+
+La explicit field presence (constancia de si un campo se fijó o no) es una regla para estructuras de datos: cada campo anota si alguien le dio valor, además del valor en sí. Así quien lee distingue tres situaciones que un número a secas mezcla: el campo no está, el campo se puso a cero o el campo se puso a otra cosa. Sin ella, la ausencia se rellena con un valor por defecto que parece una decisión.
+
+Protocol Buffers, un formato para intercambiar datos estructurados, documenta las dos opciones con nombre propio. Con la implicit presence (solo se guarda el valor), un campo que contiene su valor por defecto ni siquiera se escribe, y quien lo lee después no puede saber si alguien lo fijó. Con la explicit presence, el programa guarda también ese estado y permite consultarlo. Muchos lenguajes logran lo mismo con un tipo opcional o un valor nulo, siempre que nadie lo cambie por un cero en el camino.
+
+Importa cuando los valores acaban siendo datos de entrenamiento. Si el archivo de edición de una foto no dice nada del contraste, apuntar un contraste de cero inventa una decisión que el fotógrafo nunca tomó, y un modelo aprende de ella. Un campo ausente debe seguir ausente hasta que se aplique a propósito un valor por defecto documentado, en un único sitio y dejando constancia. El [[strict-refusal|strict refusal]] cubre el caso contrario: el campo está, pero no se entiende.
+
+## Intuition
+
+Una encuesta en papel donde dejar una casilla en blanco y escribir un cero son respuestas distintas. Quien la pasa al ordenador y pone un cero en cada hueco está contestando por gente que no contestó.
+
+## Heard in the wild
+
+— A: Oye, a la mitad de los fotógrafos les encanta el contraste a cero clavado.
+— B: O el campo no viene en el archivo y el loader mete un cero. ¿Guardamos si estaba?
+— A: Pues no. Media columna nos la hemos inventado.
+
+## Check
+
+Pasa tres archivos: uno sin el campo, otro con el campo en su valor por defecto y otro con un valor distinto. Las tres salidas tienen que poder distinguirse, y al volver a escribirlas el primer archivo no puede ganar el campo.

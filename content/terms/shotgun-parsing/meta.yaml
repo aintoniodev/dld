@@ -1,0 +1,6 @@
+name: Shotgun parsing
+section: evaluation
+papers: [the-seven-turrets-of-babel]
+sources:
+  - title: "Parse, don't validate (Alexis King, 2019)"
+    url: https://lexi-lambda.github.io/blog/2019/11/05/parse-don-t-validate/
