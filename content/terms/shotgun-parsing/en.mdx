@@ -1,0 +1,27 @@
+---
+short: An antipattern where input checks are scattered through the code that uses the data, so bad input is half processed before it is caught.
+replaces:
+  - there are checks all over the place
+  - every script reads the file its own way
+  - we keep patching the same kind of bug
+---
+
+Shotgun parsing is an antipattern in which the code that interprets and checks an input is mixed into the code that acts on it. There is no single point where the input becomes trusted. One function tests that a field exists, another strips a unit, a third catches an odd value, and the hope is that between them the bad cases are covered.
+
+Momot, Bratus, Hallberg and Patterson described it in 2016 as one of the recurring errors in input handling. Their main objection is timing: when a problem is noticed late, part of the input has already been processed, and the state of the program is hard to predict. Reviewing 47 vulnerabilities in the OpenSSL library, they attributed 13 mainly to this pattern. The remedy is to separate the stages, so that the whole input is recognised first and application code runs only on what passed. [[parse-dont-validate|Parse, don't validate]] turns that remedy into a habit of code design.
+
+Data pipelines collect the same pattern without any attacker. Each notebook and script reads the metadata with its own small fixes, so a field can be handled in one place and dropped in another. No single check is wrong, yet nobody can say which inputs are accepted, and one more patch does not change that.
+
+## Intuition
+
+Checking tickets at random spots inside a concert hall instead of at the door. Some people without one get caught at the bar, others never, and by then they have already been in the front row.
+
+## Heard in the wild
+
+— A: I fixed the missing exposure value in the trainer.
+— B: And in the exporter? The preview? There's an "if missing" in nine files.
+— A: That's shotgun parsing. One loader, one place that says no.
+
+## Check
+
+Search the code for every place that reads or tests a raw input field. All of them must sit in one parsing module, and an input broken in its last field must be rejected before any output, record or side effect is produced.

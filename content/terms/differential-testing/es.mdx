@@ -1,0 +1,27 @@
+---
+short: Da las mismas entradas a dos o más programas comparables y trata cada diferencia entre sus salidas como un posible fallo.
+replaces:
+  - si los estamos parseando mal
+  - entender rigurosamente los xmp y archivos relevantes
+  - compararlo con lo que lee la otra herramienta
+---
+
+El differential testing (comparar programas que deberían comportarse igual) da la misma entrada a varios programas equivalentes y busca diferencias entre sus salidas. Nadie tiene que saber de antemano la respuesta correcta. Si coinciden, se sigue adelante; si no, hay un posible fallo que revisa una persona, de modo que el otro programa hace de [[test-oracle|test oracle]].
+
+McKeeman describió el método en 1998 a partir de su experiencia con compiladores de C: generar una cantidad enorme de programas de prueba, compilar cada uno con varios compiladores y estudiar los pocos que se comportan de otra manera. Trae dos cuestiones prácticas. Las entradas tienen que pasar de la superficie, porque unos caracteres al azar apenas ponen a prueba los mensajes de error. Y hay diferencias legítimas, ya que una especificación puede dejar abierto un comportamiento, así que esos casos se filtran.
+
+Con formatos de archivo, se comparan dos lectores de los mismos archivos reales: por ejemplo, un parser (programa que lee un formato) de investigación y otro de producción, o cualquiera de ellos y una herramienta consolidada. Cada campo distinto saca a la luz un [[parser-differential|parser differential]]. El método no ve un error que compartan todos los programas, algo habitual cuando uno se copió de otro: cuanto más independientes son, más vale que coincidan. Si solo hay una implementación, el [[metamorphic-testing|metamorphic testing]] permite comparar el programa consigo mismo.
+
+## Intuition
+
+Pedir a dos contables que no se conocen que sumen la misma caja de tiques. Si les sale lo mismo, a otra cosa; si no, abres la caja, y todo sin saber tú cuánto sumaba.
+
+## Heard in the wild
+
+— A: ¿Y cómo probamos el parser, si nadie ha etiquetado estos archivos?
+— B: Differential testing. Lo pasas contra la herramienta de referencia con todo el archivo histórico y haces un diff de los campos.
+— A: Salen cuarenta diferencias, y en tres la que se equivoca es la de referencia.
+
+## Check
+
+Ejecuta todas las implementaciones con el mismo conjunto de archivos reales e informa de cuántos campos difieren. Cada diferencia tiene que acabar en un fallo corregido o en una excepción documentada, y un error metido a propósito en una de ellas tiene que salir en el informe.

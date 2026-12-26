@@ -1,0 +1,31 @@
+---
+short: Turn raw input once, at the boundary, into a type that can hold only correct values, instead of checking it and passing it on raw.
+replaces:
+  - we check it but then it breaks later anyway
+  - everyone checks the same thing again
+  - it's just a dictionary of strings
+---
+
+Parse, don't validate is a design rule for the point where data enters a program. A validator looks at the input, says yes or no and throws away what it learned; the rest of the code still holds the same loose text or dictionary. A parser does the same checks but returns a new, more precise value. A list that has been checked for emptiness becomes a non-empty list type, and no later code has to wonder.
+
+Alexis King gave the rule its name in a 2019 article written around Haskell, although it works in any language with types or well-guarded classes. King describes a parser broadly, as a function that takes less structured input and gives back more structured output, or fails. Two habits follow: choose types in which a wrong state cannot be written down, and push the conversion as close to the boundary as possible. The article presents it as the way out of [[shotgun-parsing|shotgun parsing]].
+
+It matters in data work because metadata tends to travel as strings. If a temperature is parsed into a number with its unit at load time, a mix-up fails there, with the file at hand. If it stays text, the mix-up surfaces much later as a strange feature in a [[neural-network|neural network]]. When conversion is impossible, [[strict-refusal|strict refusal]] says what to do next.
+
+## Intuition
+
+Changing your money at the border instead of proving at every shop that your foreign notes are genuine. After one exchange you carry local currency, and no shopkeeper needs to ask again.
+
+## Heard in the wild
+
+— A: Why is there a null check here? The loader already validates.
+— B: It validates and then returns the same dict, so nobody trusts it.
+— A: Then have it return a typed edit object and delete the checks.
+
+## Check
+
+Look at what the loading function returns: it must be a type that cannot represent an invalid record. Code past that point must contain no repeated checks of the same fields, and trying to build the type from a bad value must fail.
+
+## Avoid
+
+"Don't validate means skip the checks." The checks all still happen; the difference is that their result is kept in the type of the value.

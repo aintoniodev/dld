@@ -1,0 +1,26 @@
+---
+short: Dos programas leen la misma entrada y entienden cosas distintas, así que lo que comprueba uno no garantiza nada sobre el otro.
+replaces:
+  - si los estamos parseando mal
+  - el mismo archivo da valores distintos según quién lo lea
+---
+
+Un parser differential (desacuerdo entre dos lectores de una misma entrada) se da cuando dos parsers (programas que convierten bytes en valores con estructura) leen lo mismo y no coinciden en lo que dice. Uno se queda con la primera copia de un campo repetido y el otro con la última; uno se salta una unidad desconocida y el otro la adivina. No hace falta que ninguno falle. Los dos devuelven un resultado creíble, y la diferencia solo se ve al ponerlos uno junto al otro.
+
+La idea viene de la seguridad. Momot, Bratus, Hallberg y Patterson la tratan en su taxonomía de 2016 sobre errores al procesar entradas, y la atribuyen a un trabajo anterior sobre los certificados que identifican a las webs: la autoridad leía un nombre en la solicitud, un navegador con otra biblioteca leía otro, y una web maliciosa se ganaba la confianza. El [[shotgun-parsing|shotgun parsing]] lo hace más probable, porque las reglas que aplica cada programa no están escritas en ningún sitio.
+
+En aprendizaje automático, la pareja habitual es un parser de investigación que prepara los datos de entrenamiento y otro de producción que alimenta el modelo desplegado. Si difieren, el modelo recibe entradas que no se parecen a las del entrenamiento: falla la [[dev-prod-parity|dev/prod parity]] dentro de los propios datos. El [[differential-testing|differential testing]] encuentra los desacuerdos pasando los mismos archivos por los dos; compartir un único parser los elimina.
+
+## Intuition
+
+Dos personas que leen la misma receta escrita a mano y una entiende una cucharadita de sal y la otra una cucharada. Las dos cocinan sin dudar, y nadie se da cuenta hasta que se prueban los dos platos a la vez.
+
+## Heard in the wild
+
+— A: En local el modelo va de lujo y en la app falla, y es la misma foto.
+— B: La misma foto, pero dos parsers. Saca lo que lee cada uno de ese sidecar.
+— A: Vale, el de investigación lee el ángulo de recorte y el de producción se lo come. Parser differential de manual.
+
+## Check
+
+Pasa los mismos archivos reales por los dos parsers y compáralos campo a campo. Ningún campo puede diferir ni aparecer en un solo lado, salvo que la diferencia esté apuntada junto con cuál de los dos acierta.
