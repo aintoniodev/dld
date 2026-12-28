@@ -1,0 +1,31 @@
+---
+short: Fija un límite en un criterio a partir del cual un buen resultado en todos los demás ya no puede compensarlo.
+replaces:
+  - que una cosa muy mala lo hunda
+  - la media tapa lo malo
+  - hay cosas que no se compensan
+---
+
+El veto threshold (límite que ningún otro criterio compensa) da a un solo criterio el poder de bloquear una conclusión. Procede de los métodos ELECTRE, una familia de procedimientos de decisión que comparan las opciones de dos en dos. En ellos, una opción se considera al menos tan buena como otra cuando la apoyan bastantes criterios y ninguno se opone con demasiada fuerza. El umbral define ese «demasiada»: si la opción queda por detrás en un criterio por más de esa cantidad, la afirmación se rechaza, digan lo que digan los demás.
+
+La idea sirve también para una nota combinada. Una [[weighted-power-mean|weighted power mean]] siempre deja que una nota alta tape en parte una baja, y tocar los pesos solo cambia el precio del intercambio. El veto queda fuera de la media: cuando el criterio crítico pasa su límite, el total tiene un tope o la opción se descarta. Esta versión prestada usa un límite absoluto, mientras que ELECTRE usa la diferencia entre dos opciones.
+
+Importa en las evaluaciones donde hay fallos que no se negocian. Un modelo que filtra datos privados no pasa a ser aceptable por escribir mejor, y una media puede esconder justo eso. El umbral debe salir de casos que la gente considera inaceptables, porque un veto que salta con el ruido anula todas las demás medidas. Una versión gradual, que aprieta el tope poco a poco, evita los saltos bruscos cerca del límite.
+
+## Intuition
+
+Comprar un piso con buena cocina, terraza y precio, pero con aluminosis en las vigas. Por muchas habitaciones bonitas que tenga, ese informe lo tumba.
+
+## Heard in the wild
+
+— A: La conversación con insultos ha sacado buena nota.
+— B: Claro, la profundidad y la energía lo han pagado. Ponle un veto a la hostilidad.
+— A: Pero pruébalo con debates acalorados y amistosos, que igual los capa también.
+
+## Check
+
+Toma casos con un fallo inaceptable y sube al máximo las demás notas. El resultado debe quedarse en el tope o por debajo. Después comprueba que los casos aceptables cercanos al límite no lo activan.
+
+## Avoid
+
+«Le subes el peso y ya funciona como veto». Un peso sigue dejando que los demás criterios compensen; un veto, no.

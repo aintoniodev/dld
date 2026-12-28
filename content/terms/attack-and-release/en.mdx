@@ -1,0 +1,26 @@
+---
+short: Smooths a changing signal with two separate reaction times, one for when it starts to act and one for when it lets go.
+replaces:
+  - the needle is too jumpy
+  - it reacts to every little thing
+---
+
+Attack and release are the two reaction times of an audio compressor, the device that turns loud sounds down. Attack sets how quickly it starts to act once the sound gets loud. Release sets how quickly it lets go when the sound falls back. Each time becomes a smoothing factor: at every step the output moves part of the way towards the new value, and the part depends on the direction of the change.
+
+An ordinary moving average has a single reaction time, so it must choose between being calm and being prompt. Splitting it in two allows a system to respond quickly in one direction and slowly in the other. The same trick works for any display or control driven by a noisy measurement, such as a level meter or an indicator fed by a model. As in [[frame-rate-independent-damping|frame-rate independent damping]], the factor has to be computed from the elapsed time, or the behaviour changes with the update rate.
+
+It matters because the asymmetry is a decision about what the system forgives. Fast attack and slow release keep a brief event visible after it ends; the reverse ignores isolated spikes. The two times also shift the average level of the output, since a signal that rises quickly and falls slowly spends more time high, so thresholds must be tuned after the smoothing.
+
+## Intuition
+
+Welcoming a cat onto your lap. It takes a moment to settle and much longer to leave, so one small noise does not end the visit.
+
+## Heard in the wild
+
+— A: One laugh sends the indicator to the top and then it drops straight back.
+— B: Slow the attack a little and stretch the release. It should follow the mood, not the laugh.
+— A: Then recheck the threshold, because the average just went up.
+
+## Check
+
+Feed a step up, a step down and one short spike. The output must cover about two thirds of each step in its set time, barely move for the spike, and behave the same at two different update rates.

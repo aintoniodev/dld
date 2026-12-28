@@ -1,0 +1,27 @@
+---
+short: Promedia varias puntuaciones con pesos y un exponente que decide cuánto manda la más alta o la más baja en el resultado.
+replaces:
+  - fórmula ponderada compleja
+  - todo eso
+  - que destacar en una cosa cuente
+---
+
+La weighted power mean (media con pesos y un exponente) reúne varias puntuaciones positivas en una sola. Eleva cada puntuación a un exponente, calcula la media ponderada de lo que sale y al final deshace el exponente. Si el exponente es uno, queda la media ponderada de siempre. Los exponentes mayores acercan el resultado a la puntuación más alta y, en el límite, lo convierten en el máximo. Los menores que uno lo acercan a la más baja: en cero está la media geométrica y, en el extremo negativo, el mínimo.
+
+Los pesos y el exponente responden a preguntas distintas. Los pesos dicen cuánto importa cada puntuación. El exponente dice hasta qué punto una buena puede tapar una mala, algo que en análisis de decisiones se llama compensación. La media corriente esconde esa segunda elección, porque fija el exponente en uno sin avisar. Si una puntuación pésima debe bloquear el resultado digan lo que digan las demás, conviene añadir un [[veto-threshold|veto threshold]] en vez de forzar el exponente.
+
+Importa siempre que un sistema da una única nota de calidad hecha de varias partes, como una evaluación con notas separadas de acierto, tono y seguridad. Dos equipos con los mismos pesos y distinto exponente pueden ordenar los mismos modelos al revés. Las puntuaciones tienen que compartir escala antes de juntarse, y el exponente debería publicarse junto a los pesos.
+
+## Intuition
+
+Puntuar un concurso de cocina con una rueda que marca su espíritu. Hacia un lado, gana quien borda un solo plato; hacia el otro, un plato quemado te deja fuera.
+
+## Heard in the wild
+
+— A: Esta respuesta es buenísima en profundidad y normalita en lo demás. ¿Por qué saca tan poco?
+— B: Porque usamos la media a secas. Sube el exponente y destacar en algo pesará más.
+— A: Vale, pero ponlo en el informe, que cambia el ranking.
+
+## Check
+
+Puntúa un caso que destaca en un solo criterio y otro bueno en todos por igual. El orden entre ambos debe coincidir con lo que prefiere la gente y cambiar en el sentido previsto al mover el exponente.

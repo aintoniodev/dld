@@ -1,0 +1,26 @@
+---
+short: Rescales voice measurements against each speaker's own usual level, so differences between people do not pass for changes in mood.
+replaces:
+  - quiet people always score low
+  - it thinks a flat voice means bored
+---
+
+Speaker normalization expresses each measurement of a voice relative to the person speaking. Pitch, loudness and speaking rate differ far more between two people than between one person's calm and excited speech. The usual recipe estimates the average and the spread of each measurement for one speaker, then subtracts the first and divides by the second. A value of zero then means "normal for this person".
+
+The step sits between measuring the audio and feeding the numbers to a model. It is a close relative of [[within-group-centering|within-group centering]], with the speaker as the group and the spread corrected as well. The hard part is choosing the reference. If the baseline comes from a stretch where someone was already excited, excitement becomes their normal. Busso and colleagues address this by detecting neutral speech first, computing the baseline from it, and repeating until the selection settles.
+
+It matters because a model without it can appear to read emotion while it mostly recognizes who is talking. Quiet people get scored as bored and expressive people as thrilled. The price is a waiting period, since a new voice needs some speech before its baseline is reliable, and the system must know which speaker each fragment belongs to. Errors in separating voices therefore contaminate every baseline.
+
+## Intuition
+
+Learning a friend's handwriting before deciding that a note was written in a hurry. What looks rushed from one person is another person's best effort.
+
+## Heard in the wild
+
+— A: She scores as bored in every recording.
+— B: Her voice is just low and even. Are you comparing her with everyone else?
+— A: With the global mean, yes. I will use her own first minutes as the baseline.
+
+## Check
+
+Compare neutral speech from an expressive and a quiet speaker. After normalization both must score close to neutral. A classifier should also find it harder to guess the speaker from the normalized measurements.

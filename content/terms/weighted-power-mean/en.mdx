@@ -1,0 +1,26 @@
+---
+short: Averages several scores with weights and an exponent that sets how far the highest or the lowest one dominates the result.
+replaces:
+  - one number out of several scores
+  - being great at one thing should count
+---
+
+A weighted power mean combines several positive scores into one. It raises each score to an exponent, takes the weighted average of the results and undoes the exponent at the end. With an exponent of one it is the ordinary weighted average. Larger exponents pull the result towards the highest score, and in the limit it becomes the maximum. Exponents below one pull it towards the lowest score, with the geometric mean at zero and the minimum at the far negative end.
+
+The weights and the exponent answer different questions. The weights say how much each score matters. The exponent says how freely a good score can make up for a bad one, which decision analysts call compensation. A plain average hides that second choice, because it silently fixes the exponent at one. When one very bad score must block the result whatever the others say, add a [[veto-threshold|veto threshold]] instead of bending the exponent.
+
+It matters whenever a system reports one quality score built from several parts, such as an evaluation with separate marks for accuracy, tone and safety. Two teams with the same weights and different exponents can rank the same models in opposite orders. The scores must share a scale before they are combined, and the exponent should be reported next to the weights.
+
+## Intuition
+
+Judging a decathlon where a dial decides the spirit of the contest. Turn it one way and a single brilliant event wins the medal; turn it the other way and one poor event loses it.
+
+## Heard in the wild
+
+— A: This answer is brilliant on depth and average on the rest. Why does it score so low?
+— B: We use a plain mean. Raise the exponent and one standout counts for more.
+— A: Fine, but write the exponent in the report. It changes the ranking.
+
+## Check
+
+Score one item that excels on a single criterion and another that is evenly good. The order between them must match what people prefer, and must change in the expected direction when the exponent moves.

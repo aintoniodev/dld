@@ -1,0 +1,26 @@
+---
+short: Turns many "this one is better than that one" judgements into a single score for each item.
+replaces:
+  - people's ratings are all over the place
+  - is this one better than that one
+---
+
+The Bradley–Terry model recovers a hidden strength for each item from the results of comparisons in pairs. It assumes that the chance of one item beating another depends only on the gap between their strengths: equal strengths give an even chance, and a wide gap makes the result nearly certain. Fitting it means finding the strengths that make the observed wins and losses most likely.
+
+Bradley and Terry published it in 1952. Not every pair has to be judged, but the comparisons must connect all the items, or groups that never meet cannot be placed on one scale. The strengths can also be written as a weighted sum of measured features, in which case the fit returns the weights. Elo ratings in chess rest on the same idea, and rankings of chat assistants from human votes often use it.
+
+It matters because people compare more easily than they grade. One person's seven is another person's five, while both may agree on which of two answers is better. The model also underlies reward models trained on human preferences. Its main weakness is the assumption of a single scale. When preferences run in a circle, or different judges value different things, one number per item hides the disagreement. Ties and the order of presentation need separate handling.
+
+## Intuition
+
+Ranking the players of a tennis club from its match results alone. Nobody grades anyone, yet who beat whom is enough to order people who never played each other.
+
+## Heard in the wild
+
+— A: Half the raters never go above six, and one gives everything a nine.
+— B: Stop asking for grades. Show two clips, ask which is better, and fit Bradley–Terry.
+— A: And randomise which one plays first, or we will be measuring that.
+
+## Check
+
+Hold out some judged pairs before fitting. The fitted scores must predict their winners clearly above half, with an interval that excludes chance. Compare the accuracy with how often two people agree on the same pairs.
