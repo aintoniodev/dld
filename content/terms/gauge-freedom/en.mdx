@@ -1,0 +1,31 @@
+---
+short: The freedom to shift a whole solution to another reference frame without changing anything the measurements can see.
+replaces:
+  - they agree with each other but the whole set is off
+  - everything drifts together
+  - it depends on which other items are in the batch
+---
+
+Gauge freedom is the part of a solution that relative measurements leave open: the choice of reference frame. When every measurement compares one unknown with another, moving all the unknowns together changes none of the comparisons. Heights known only through their differences can all rise by a metre, and a 3D scene rebuilt from photos alone can be moved, rotated or rescaled as a whole. A gauge is one particular choice of frame, and fixing the gauge means making that choice.
+
+The word comes from physics and became standard in 3D reconstruction, where Triggs and colleagues treat it at length. It is a structured case of [[non-identifiability|non-identifiability]]: the undetermined directions are known in advance, because they come from a symmetry of the problem. In a solver it appears as a singular matrix. The usual fixes are to hold some unknowns at known values, add a constraint such as a zero mean, or add a weak prior. A [[graph-laplacian|graph Laplacian]] has the same freedom, one constant for each connected component.
+
+It explains why a collection can be internally consistent and still wrong. Matching photos only to each other settles their relative brightness, but not how bright the set should be, and one reference photo settles that. It also affects reported uncertainty: Kanatani and Morris show that error estimates depend on the gauge, so two papers can report different covariances for the same reconstruction.
+
+## Intuition
+
+Friends who only know how much taller each is than the next. They can line up perfectly by height, yet nobody can say how tall anyone is until one of them stands against a tape measure.
+
+## Heard in the wild
+
+— A: The set matches beautifully, but add ten dark photos and everything gets darker.
+— B: That's gauge freedom. You only constrained differences, so the batch average picks the level.
+— A: So I pin one approved photo and solve the rest around it.
+
+## Check
+
+Apply the suspected shift to a full solution and recompute the objective; an unchanged value confirms the freedom. After fixing the gauge, the solver's matrix must be invertible and results must not move when unrelated items join the batch.
+
+## Avoid
+
+Treating it as "noise that more data will fix". More relative measurements never remove it; only an absolute reference, a constraint or a prior does.

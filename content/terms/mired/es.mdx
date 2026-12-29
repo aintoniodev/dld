@@ -1,0 +1,27 @@
+---
+short: Unidad de temperatura de color, un millón entre los kelvins, en la que pasos iguales se ven más o menos igual de grandes.
+replaces:
+  - el mismo cambio se nota muchísimo en una foto y nada en otra
+  - 200 kelvin en interior es un mundo y en la calle no es nada
+  - los errores de temperatura no se pueden comparar
+---
+
+El mired (un millón dividido entre los kelvins) es una unidad de temperatura de color. Una bombilla de tungsteno a 2.500 K son 400 mireds, y la luz de día a 5.000 K, 200. La escala va al revés que los kelvins: cuanto más cálida y anaranjada es la luz, mayor es el número. El nombre abrevia «micro reciprocal degree».
+
+La unidad existe porque los kelvins no son uniformes para el ojo. Pasar de 2.500 K a 2.600 K cambia la luz unos 15 mireds, y se nota enseguida; pasar de 9.000 K a 9.100 K la cambia más o menos uno. Irwin Priest observó en 1932 que la menor diferencia visible entre dos luces depende de la diferencia entre los inversos de sus temperaturas. Los filtros de corrección de fotografía se gradúan en mireds por un motivo parecido: un filtro desplaza luces distintas casi el mismo número de mireds, pero un número de kelvins muy diferente.
+
+En un modelo que predice el balance de blancos, la unidad decide qué le importa a la pérdida. En un error medido en kelvins mandan las escenas frías, de temperatura alta, donde un número grande significa poco, y quedan ocultos los fallos visibles bajo luces cálidas. Entrenar y puntuar en mireds reparte mejor la atención, y también se comportan mejor las medias y las interpolaciones entre dos luces. La unidad solo cubre el eje de cálido a frío; el matiz de verde a magenta necesita su propio número. Cuánta calidez conviene dejar es otra pregunta, y de ella se ocupa la [[incomplete-chromatic-adaptation|incomplete chromatic adaptation]].
+
+## Intuition
+
+Medir un viaje en minutos y no en velocidad. Pasar de 20 a 30 kilómetros por hora ahorra mucho más tiempo que pasar de 120 a 130, así que los minutos cuentan lo que notas y la velocidad no.
+
+## Heard in the wild
+
+— A: Nuestro error de balance de blancos es de 400 kelvin de media. ¿Es mucho?
+— B: Ni idea. A 2.800 es un desastre y a 9.000 no lo ve nadie. Dámelo en mireds.
+— A: Dieciocho con tungsteno y cuatro a la sombra.
+
+## Check
+
+Pasa predicciones y objetivos a mireds antes de calcular el error, y da el resultado por separado en escenas cálidas y frías. Un mismo error en mireds debe verse parecido en las dos al renderizarlo.

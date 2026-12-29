@@ -1,0 +1,3 @@
+name: Evoformer
+section: attention-transformers
+papers: [highly-accurate-protein-structure-prediction-with-alphafold]

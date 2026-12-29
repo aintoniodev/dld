@@ -1,0 +1,31 @@
+---
+short: Extiende unas pocas etiquetas conocidas por un grafo de similitud hasta que cada nodo sin etiqueta concuerda con sus vecinos.
+replaces:
+  - que lo poco que sabemos se extienda al resto
+  - corrijo unas pocas a mano y que las demás sigan
+  - aprovechar las que no tienen etiqueta para conectar las que sí
+---
+
+La label propagation (difusión de etiquetas por un grafo) etiqueta ejemplos sin etiquetar dejando que las etiquetas conocidas circulen por las aristas. Cada ejemplo es un nodo, y el peso de una arista dice cuánto se parecen dos ejemplos. En cada paso, un nodo toma la media ponderada de las etiquetas de sus vecinos, y después los nodos etiquetados recuperan su valor conocido. El proceso se estabiliza cuando cada nodo sin etiqueta es igual a la media de sus vecinos.
+
+Zhu y Ghahramani la describieron en 2002. Un año después, junto con Lafferty, mostraron que el estado final tiene forma cerrada: es la asignación más suave que respeta las etiquetas conocidas, medida con el [[graph-laplacian|graph Laplacian]]. Es un caso de [[transductive-learning|transductive learning]], porque los ejemplos sin etiquetar están en el grafo desde el principio. No hay pesos que entrenar. Lo que se decide es cómo ponderar las aristas y si las etiquetas conocidas quedan fijas o pueden moverse un poco, como en la variante label spreading (difusión con etiquetas flexibles). El mismo mecanismo transporta números, por ejemplo los errores de un modelo base en unos pocos puntos medidos.
+
+Ayuda cuando hay pocas etiquetas y los ejemplos parecidos de verdad las comparten. Los ejemplos sin etiquetar hacen de pasarela entre uno etiquetado y otros que quedan lejos. Falla cuando falla ese supuesto: una arista fuerte entre dos grupos distintos deja pasar etiquetas de uno a otro, y una componente sin ningún nodo etiquetado no recibe nada.
+
+## Intuition
+
+Un rumor que recorre un pueblo donde unos pocos saben la verdad y nunca cambian su versión. Los demás repiten una mezcla de lo que cuentan sus amigos más cercanos, hasta que nadie tiene motivo para corregirla.
+
+## Heard in the wild
+
+— A: La label propagation me ha puesto la etiqueta de interior en todas las de la calle.
+— B: Busca un puente. Con una arista entre dos fotos parecidas en la puerta, ya se cuela.
+— A: Ahí estaba. Corto las aristas donde la luz cambia de golpe.
+
+## Check
+
+Oculta algunas etiquetas conocidas, propaga desde las demás y puntúa las ocultas. El resultado debe superar al mismo modelo sin grafo. Cuenta también los nodos sin camino hasta uno etiquetado: necesitan una alternativa.
+
+## Avoid
+
+Confundirla con el algoritmo de detección de comunidades del mismo nombre, que empieza con una etiqueta distinta en cada nodo y no usa ninguna conocida. Aquí se dan unas pocas etiquetas verdaderas y se extienden.

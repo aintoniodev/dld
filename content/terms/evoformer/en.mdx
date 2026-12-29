@@ -1,0 +1,31 @@
+---
+short: The AlphaFold 2 block that refines a table of related sequences and a table of residue pairs, each informing the other.
+replaces:
+  - it should reason about pairs, not only the sequence
+  - items far apart in the list can still be neighbours
+---
+
+The Evoformer is the repeated block at the core of AlphaFold 2, the system that predicts a protein's 3D structure from its amino acid sequence. It keeps two tables. The first holds a multiple sequence alignment: the target protein lined up with related proteins, one per row. The second holds a vector for every pair of residues, the protein's amino acids, describing how the two relate in space. Each block updates both and passes them on, and AlphaFold 2 stacks 48 blocks.
+
+Information flows both ways. The alignment is processed with attention along its rows and its columns, and the pair table biases the row attention. In return, positions that vary together across related proteins update the pair table. That table is also refined through triangles: the entry for residues i and j is updated from the entries that join each of them to a third residue. The design reflects the fact that distances in one real structure must obey the triangle inequality, a constraint in the same family as [[cycle-consistency|cycle consistency]]. A separate structure module then turns the result into 3D coordinates.
+
+Papers cite it as an example of building the shape of a problem into a [[neural-network|neural network]]. A protein is written as a chain, but the block treats folding as inference on a graph, where residues far apart in the chain can touch. Borrowing it takes care: AlphaFold learned from a very large collection of structures, and the pair table grows with the square of the length.
+
+## Intuition
+
+Drawing a seating plan with two notebooks: one with stories from similar parties, another with a page for every pair of guests. Each story updates some pages, and if Ana sits near Luis and Luis near Eva, the Ana and Eva page changes too.
+
+## Heard in the wild
+
+— A: We have ordered events with long-range links. Should we build an Evoformer?
+— B: How many sequences do you have?
+— A: About forty.
+— B: Then keep the graph idea and drop the 48 blocks. It would memorise all of them.
+
+## Check
+
+Remove the triangle updates, then the pair table, retraining each time at a similar parameter count. If held-out accuracy does not fall, the pairwise structure is not earning its quadratic memory cost.
+
+## Avoid
+
+Calling it "a transformer over the amino acid sequence". It attends over an alignment of many sequences and over a table of residue pairs, and the pair table is what carries the geometry.

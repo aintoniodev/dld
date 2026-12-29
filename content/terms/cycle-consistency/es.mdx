@@ -1,0 +1,31 @@
+---
+short: Exigencia de que, al encadenar transformaciones en un bucle cerrado, se vuelva exactamente al punto de partida.
+replaces:
+  - ir y volver tendría que dar lo mismo
+  - las correcciones por parejas se contradicen
+  - A cuadra con B y B con C, pero A no cuadra con C
+---
+
+La cycle consistency (coherencia al cerrar un bucle) exige que una cadena de transformaciones que vuelve a su origen no cambie nada. Si llevas un elemento de A a B, de B a C y de C otra vez a A, debes recuperar el original. La distancia entre lo que vuelve y lo que salió es un error que se puede medir sin conocer la respuesta correcta de ninguna transformación suelta.
+
+La idea se usa de dos maneras. Como prueba, encuentra enlaces malos: Zach y sus coautores encadenan en bucles las transformaciones estimadas entre parejas de fotos, y con los bucles que no cierran deducen qué parejas estaban mal emparejadas. Como señal de entrenamiento, da supervisión donde no hay ejemplos emparejados. CycleGAN entrena una [[neural-network|neural network]] que convierte caballos en cebras y otra que deshace el cambio, y añade una pérdida por la diferencia entre cada foto y su viaje de ida y vuelta. Con tres elementos, la regla es la transitividad: el cambio de A a C debe ser igual al de A a B seguido del de B a C.
+
+Importa porque las estimaciones hechas por parejas y por separado casi nunca concuerdan, y ese desacuerdo se ve como deriva o parpadeo. Su límite es que un bucle cerrado no demuestra que los pasos sean correctos. Dos transformaciones pueden fallar de forma que se compensen, y las que no hacen nada aprueban siempre, así que los artículos la combinan con otra pérdida o con referencias conocidas.
+
+## Intuition
+
+Cambiar euros a dólares, luego a yenes y otra vez a euros. Con tipos de cambio correctos y sin comisiones, acabas con lo que tenías. Si falta dinero, algún tipo está mal, aunque la diferencia no te diga cuál.
+
+## Heard in the wild
+
+— A: La cycle consistency loss está casi a cero, pero las imágenes salen igual que entraron.
+— B: Claro, no hacer nada cierra el ciclo perfecto. ¿Qué las empuja hacia el otro dominio?
+— A: La adversarial, y le había puesto un peso ridículo.
+
+## Check
+
+Encadena las transformaciones en muchos bucles cerrados y dibuja la distribución del error que queda; debe concentrarse cerca de cero. Añade una segunda medida con parejas conocidas, porque una transformación que no hace nada supera esta prueba.
+
+## Avoid
+
+Decir «cierra el ciclo, luego es correcto». La coherencia es necesaria para que un conjunto de transformaciones sea correcto, pero no suficiente: los errores que se compensan en el bucle no se ven.

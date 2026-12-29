@@ -1,0 +1,31 @@
+---
+short: Matriz hecha con los pesos de las aristas de un grafo que mide cuánto cambia un valor entre nodos conectados.
+replaces:
+  - que los vecinos salgan parecidos
+  - suavizar, pero solo entre cosas que van juntas
+  - parpadea entre fotos casi iguales
+---
+
+El graph Laplacian (matriz de diferencias entre nodos vecinos) describe un grafo a través de lo que cambia entre sus nodos conectados. Se obtiene restando la matriz de pesos de las aristas a la matriz de grados, que lleva en la diagonal el peso total de las aristas de cada nodo. Si asignas un número a cada nodo, el Laplacian convierte esos números en una sola medida de rugosidad: la diferencia al cuadrado en cada arista, multiplicada por su peso, y todo sumado. Vale cero cuando cada grupo de nodos conectados comparte un único valor.
+
+Muchos métodos añaden esa medida a su objetivo como penalización, y la [[label-propagation|label propagation]] la minimiza dejando fijos algunos nodos. El número de autovalores nulos coincide con el de componentes conexas, y el spectral clustering (agrupar con los autovectores de un grafo) usa los autovectores siguientes para encontrar grupos. Hay dos versiones normalizadas que compensan los nodos con muchas aristas. La random-walk (de paseo aleatorio) compara cada nodo con la media ponderada de sus vecinos, así que una señal constante sigue sin costar nada. La simétrica reescala por la raíz cuadrada del grado y penaliza una señal constante en cuanto los grados difieren.
+
+Esa diferencia importa cuando los valores son cantidades y no grupos. Suavizar la salida de una regresión con la versión simétrica puede separar a dos vecinos iguales solo porque uno tiene más aristas. Los artículos suelen escribir «the normalised Laplacian» sin más, así que conviene mirar a cuál se refieren. Las aristas pesan lo mismo: una mal puesta suaviza por encima de una frontera que debía quedar nítida.
+
+## Intuition
+
+Casas unidas por muelles más o menos duros. Si dos vecinas están a la misma altura, el muelle descansa; si una es alta y la otra baja, se estira. La tensión total dice lo desigual que es la calle.
+
+## Heard in the wild
+
+— A: He subido el suavizado y los fotogramas seguidos parpadean más, no menos.
+— B: ¿Qué Laplacian usas? El simétrico tira hacia la raíz del grado, no hacia una constante.
+— A: El simétrico. Me paso al random-walk.
+
+## Check
+
+Multiplica la matriz por un vector de unos: la versión sin normalizar y la random-walk deben devolver ceros. Después cuenta los autovalores nulos; deben ser tantos como componentes conexas tenga el grafo.
+
+## Avoid
+
+Decir «el Laplacian normalizado» como si solo hubiera uno. El simétrico y el random-walk comparten autovalores, pero no autovectores, y solo el segundo deja intacta una señal constante en cualquier grafo.
