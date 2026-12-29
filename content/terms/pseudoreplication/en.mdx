@@ -1,0 +1,28 @@
+---
+short: Counting repeated or dependent measurements as independent replicates, so a study seems to have far more evidence than it does.
+replaces:
+  - we ran it hundreds of times, so it must be solid
+  - lots of runs but only a couple of projects
+  - what exactly counts as one sample here
+---
+
+Pseudoreplication is the use of a statistical test on data whose observations are not independent replicates of the thing being tested. Hurlbert named it in 1984 after reviewing ecology field experiments: many applied a treatment to one pond or one plot, took many samples from it, and analysed the samples as if each had received the treatment on its own. The samples describe that one pond well, but say nothing about how ponds differ.
+
+The unit of replication is the smallest thing that could independently have received a different condition, or the thing the conclusion is meant to generalise over. In an experiment about which codebases benefit from a tool, that is the codebase. Fifty sessions on one codebase are fifty measurements of one unit. The [[intraclass-correlation-coefficient|intraclass correlation coefficient]] says how alike measurements within a unit are, and so how little each extra one adds. It is the same family of error as the [[language-as-fixed-effect-fallacy|language-as-fixed-effect fallacy]], applied to test items.
+
+The remedies are to average within each unit before testing, to use a model with a term for the unit, or to resample whole units. The usual result is wider intervals and a smaller, honest count.
+
+## Intuition
+
+Asking one family the same question at dinner a hundred times and announcing that you have surveyed a hundred households about what people in town think.
+
+## Heard in the wild
+
+— A: We have 600 sessions, the difference is very significant.
+— B: Across how many repositories?
+— A: Three.
+— B: Then your n for that claim is three. The rest is pseudoreplication.
+
+## Check
+
+Name the unit of replication in writing and report the count in that unit. Recompute the interval after averaging within each unit, or resampling whole units; no claim may rest on the count of repeated runs.

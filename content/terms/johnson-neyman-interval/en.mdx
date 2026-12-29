@@ -1,0 +1,28 @@
+---
+short: The values of a continuous moderator where another variable's effect can be told apart from zero, or from a chosen threshold.
+replaces:
+  - how big does it need to be before this pays off
+  - from what size upwards does it help
+  - where is the breakeven point
+---
+
+The Johnson-Neyman interval is the range of a continuous moderator over which the effect of another variable is statistically distinguishable from zero. A moderator is a variable that changes how strong an effect is, such as the size of a codebase changing what a tool saves. The method starts from a regression with an [[interaction-effect|interaction effect]] between the treatment and the moderator. It computes the treatment's estimated effect and its uncertainty at every value of the moderator, then solves for the points where the confidence limit crosses zero. To ask about a practical bar instead, the same crossing is solved against that bar, for example the [[smallest-effect-size-of-interest|smallest effect size of interest]].
+
+The alternative is to test the effect at a few hand-picked values, such as small and large. Those choices are arbitrary and can hide where the change happens. Bauer and Curran extended the technique in 2005 to multilevel models, where observations are nested in groups.
+
+The result is only meaningful inside the values actually observed. It may be one-sided, two separate regions, or empty, and a boundary near the edge of the data is weakly supported. A boundary also differs from the crossover itself, the value where the estimated effect equals the bar, whose uncertainty a [[fieller-interval|Fieller interval]] describes.
+
+## Intuition
+
+Marking on a tide chart the hours when the water is clearly deep enough for your boat, safety margin included, instead of checking only at noon and at midnight.
+
+## Heard in the wild
+
+— A: So the tool pays off on big repositories?
+— B: The Johnson-Neyman interval starts around the second largest one. Below that, we can't tell.
+— A: And for something ten times bigger than any we measured?
+— B: No claim. That is outside the data.
+
+## Check
+
+Plot the estimated effect with its 95% band against the moderator, over measured values only. Report the values where the whole band clears the threshold, or state that none do; never extend the line beyond the data.

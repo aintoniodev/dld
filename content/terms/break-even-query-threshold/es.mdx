@@ -1,0 +1,28 @@
+---
+short: Número de consultas a partir del cual lo ahorrado en cada una ha pagado el coste inicial de construir un índice.
+replaces:
+  - cuántas preguntas hacen falta para amortizar el indexado
+  - ¿merece la pena indexar para usarlo una vez?
+  - cuándo recuperamos el coste de montarlo
+---
+
+El break-even query threshold (número de consultas que amortiza el índice) indica cuántas consultas tiene que responder un índice para que construirlo haya compensado. Es el coste del preprocesado dividido entre el ahorro por consulta, es decir, lo que cuesta responder sin índice menos lo que cuesta con él. Por debajo de ese número sale más barato buscar desde cero en cada consulta; por encima, el índice.
+
+Özaslan y Özaslan lo usan para juzgar un índice de alcanzabilidad sobre mapas en cuadrícula, en el que el tiempo de construcción se reparte entre las consultas posteriores. Sus resultados muestran cuánto se mueve: de decenas a cientos de consultas en una configuración, decenas de miles en otra, y ningún valor finito cuando la consulta con índice no es más rápida que la búsqueda normal. Ese último caso importa, porque ningún volumen de uso amortiza un índice cuyas consultas cuestan lo mismo que la alternativa.
+
+La unidad puede ser tiempo, tokens (trozos de texto que procesa el modelo) o dinero, pero tiene que ser la misma al construir y al consultar. Reconstruir cuando cambian los datos reinicia la cuenta, así que lo relevante son las consultas entre reconstrucciones. La [[selectivity|selectivity]] decide cuánto se ahorra en cada consulta, por lo que un umbral por tipo de consulta dice más que uno global.
+
+## Intuition
+
+Calcular cuántos cafés en casa hacen falta para amortizar la cafetera, algo que solo ocurre si cada taza sale más barata que la del bar.
+
+## Heard in the wild
+
+— A: Con el índice las consultas van cinco veces más rápido. Lo subimos.
+— B: Tarda una hora en construirse. ¿Cuál es el break-even?
+— A: Unas 300 consultas.
+— B: Entre reindexados hacemos 20. Salimos perdiendo.
+
+## Check
+
+Mide en la misma unidad el coste de construcción y el de cada consulta con y sin índice. Da el coste de construcción dividido entre el ahorro por consulta, junto a las consultas esperadas entre reconstrucciones; sin ahorro, di que nunca se amortiza.

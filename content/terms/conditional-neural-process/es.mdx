@@ -1,0 +1,32 @@
+---
+short: Red que lee un conjunto de ejemplos de una tarea, en cualquier orden, y predice puntos nuevos de esa tarea con su incertidumbre.
+replaces:
+  - "el preset no entiende la imagen ni la sesión que está editando"
+  - trata cada caso como si estuviera solo
+  - que con unos pocos ejemplos se adapte
+---
+
+Un conditional neural process (red que se adapta a una tarea leyendo ejemplos suyos) es una [[neural-network|neural network]] que recibe como entrada un conjunto entero de ejemplos y predice puntos nuevos de la misma tarea. Los ejemplos ya conocidos forman el context set (lo que el modelo puede mirar) y los puntos por predecir, el target set (lo que tiene que adivinar). Un codificador convierte cada ejemplo conocido en un vector, y la media de todos queda como resumen de la tarea. Después, un decodificador combina ese resumen con cada entrada nueva y devuelve una media y una varianza.
+
+Lo presentaron Garnelo y sus coautores en 2018. Hacer la media tiene dos consecuencias: el orden de los ejemplos da igual y puede haber los que sean. El entrenamiento repite el mismo juego con muchas tareas: se tapa una parte, se enseña el resto y hay que predecir lo tapado. Ante una tarea nueva, el modelo se adapta leyendo sus ejemplos, sin tocar los pesos. La intención recuerda al [[partial-pooling|partial pooling]]: cuando una tarea nueva trae pocos ejemplos, lo aprendido con las demás cubre el hueco.
+
+Importa cuando los datos vienen en grupos y lo que significa un caso depende del grupo. Eso sí, hay que demostrar que el contexto sirve de algo, por ejemplo con un [[placebo-test|placebo test]] que le dé el contexto de otro grupo. La versión básica tiene dos puntos débiles conocidos. Una sola media puede borrar los detalles, y por eso algunas variantes posteriores atienden a cada ejemplo por separado. Además, predice cada punto por su cuenta, así que las predicciones no tienen por qué encajar entre sí.
+
+## Intuition
+
+Un profesor sustituto que hojea unos cuantos exámenes ya corregidos antes de ponerse con el resto. Da igual el orden del montón, y con cada examen que mira tiene más claro el criterio del titular.
+
+## Heard in the wild
+
+— A: Predice cada foto por su cuenta y pasa de las otras doscientas de ese día.
+— B: Pues que la unidad de entrenamiento sea el día. Un conditional neural process lee el conjunto y luego predice cada una.
+— A: ¿Y si todavía no hay ninguna editada?
+— B: Entrénalo sorteando cuántos ejemplos ve, y que a veces le toquen cero.
+
+## Check
+
+En grupos reservados, barajar el contexto no debe cambiar las predicciones, y poner el de otro grupo tiene que empeorar el error. El error debería bajar al añadir ejemplos, y los intervalos predichos deben contener el valor real más o menos tantas veces como prometen.
+
+## Avoid
+
+«Hace fine-tuning (reajuste de los pesos) con los ejemplos nuevos». Los pesos no cambian al usarlo; los ejemplos entran como datos de entrada.

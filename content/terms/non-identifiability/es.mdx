@@ -4,6 +4,7 @@ replaces:
   - los parámetros salen distintos cada vez
   - mismo resultado con ajustes distintos
   - el modelo no aprende el objetivo
+  - si los estamos parseando mal
 ---
 
 La non-identifiability (imposibilidad de recuperar los parámetros a partir de los datos) es la propiedad de un modelo en la que dos o más valores distintos de sus parámetros generan exactamente la misma distribución de datos observables. Al ajustar ese modelo, los datos no pueden elegir entre esos valores: la verosimilitud, que mide lo bien que unos parámetros explican los datos, es plana en alguna dirección, y la estimación cae en cualquier punto de ese tramo plano. El caso de manual es un modelo que solo usa el producto de dos parámetros: si duplicas uno y divides el otro entre dos, nada observable cambia.

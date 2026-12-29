@@ -1,0 +1,27 @@
+---
+short: Lectura y escritura emparejadas para que editar una vista reducida actualice el original sin perder lo que la vista no muestra.
+replaces:
+  - ver si nos dejamos parámetros
+  - al guardar se pierden los ajustes que no enseñamos
+  - que respete lo que no entiende
+---
+
+Una bidirectional lens (lectura y escritura que encajan entre sí) es un par de funciones que une un documento completo con una vista más pequeña de él. La primera, get (sacar la vista), extrae la vista. La segunda, putback (devolver la vista al original), recibe la vista editada y también el documento original, y devuelve el documento actualizado. Necesita el original porque con la vista no basta: lo que get dejó fuera tiene que salir de algún sitio.
+
+Foster, Greenwald, Moore, Pierce y Schmitt desarrollaron en 2007 las lenses para datos en forma de árbol, con piezas pequeñas que se combinan en otras mayores. Dos leyes definen el buen comportamiento. Si se devuelve una vista que nadie ha tocado, tiene que salir el documento original, idéntico. Si se saca la vista de un documento recién actualizado, tiene que salir la vista que se metió. La primera prohíbe alterar datos ocultos; la segunda, ignorar una edición. El [[round-trip-property-testing|round-trip property testing]] es la forma práctica de comprobar las dos en una implementación real.
+
+La idea encaja en programas que editan archivos que solo entienden en parte. Una herramienta puede enseñar diez ajustes de un archivo de edición fotográfica que guarda doscientos. Si funciona como una lens, cambia los ajustes editados y deja los demás campos como estaban, incluidos los desconocidos. Si el lector y el escritor van cada uno por su lado, lo normal es que guarde solo lo que conocía y que el resto desaparezca sin avisar.
+
+## Intuition
+
+Restaurar una esquina de un cuadro grande a través de un marco recortado. Solo ves y retocas lo que deja ver el marco, y al quitarlo el resto del lienzo tiene que seguir exactamente igual.
+
+## Heard in the wild
+
+— A: Se quejan de que al exportar les borramos las correcciones de objetivo.
+— B: Claro, leemos doce campos y escribimos doce campos. Lo demás muere al guardar.
+— A: Pues que sea una lens: escribimos encima del original, no desde cero.
+
+## Check
+
+Abre cada archivo real, no cambies nada y guarda: el documento debe conservar todos los campos y valores, también los que la vista no enseña. Después cambia un campo, guarda y vuelve a leer: tiene que salir el valor nuevo y no puede moverse ningún otro.

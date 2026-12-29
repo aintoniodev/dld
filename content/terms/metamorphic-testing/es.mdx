@@ -1,0 +1,27 @@
+---
+short: Prueba un programa sin saber la respuesta correcta, cambiando la entrada de forma controlada y mirando si la salida responde bien.
+replaces:
+  - no sólo esto, sino todo este tipo de cosas
+  - no sabemos cuál es la respuesta buena, así que cómo lo probamos
+  - pasa las pruebas, pero no me fío
+---
+
+El metamorphic testing (relacionar entre sí varias ejecuciones de un programa) parte de una entrada ya probada y de su salida, cambia la entrada de una forma conocida y deduce qué relación debe guardar la nueva salida con la primera. Si un programa busca la ruta más corta entre dos pueblos, al pedirle la vuelta por carreteras de doble sentido tiene que dar la misma distancia. Nadie necesita saber cuál es: que no coincida basta para demostrar un error.
+
+Chen, Cheung y Yiu lo propusieron en un informe de 1998 para los muchos casos en los que no hay [[test-oracle|test oracle]] o sale demasiado caro. También señalaron que una prueba superada sigue conteniendo información, porque de ella se pueden sacar otras. La conexión esperada entre ejecuciones se llama metamorphic relation (regla que une las salidas de dos entradas emparentadas), y dar con las buenas exige conocer el problema. Es solo una condición necesaria: cumplirla no demuestra que las salidas sean correctas.
+
+Un lector de archivos da mucho juego. Cambiar el orden de campos independientes no puede alterar el resultado, añadir un campo desconocido tiene que dejar en paz los conocidos, y modificar un valor debe cambiar ese valor y nada más. Cada relación apunta a una familia entera de fallos, no a uno que alguien haya visto. Complementa al [[differential-testing|differential testing]], que necesita un segundo programa; aquí basta con el que se está probando.
+
+## Intuition
+
+Comprobar una báscula de cocina sin tener pesas. Pesas una manzana, pesas una pera y luego las dos juntas: no sabrás cuánto pesan de verdad, pero si la suma no cuadra, la báscula está mal.
+
+## Heard in the wild
+
+— A: No hay ground truth de estos archivos. ¿Qué compruebo?
+— B: Relaciones. Baraja los atributos y la edición que lees tiene que salir idéntica.
+— A: Pues no sale. Con duplicados gana el último, así que el orden importa.
+
+## Check
+
+Escribe al menos tres relaciones y aplica cada una a todos los archivos reales, no solo a los hechos a mano. No puede haber ningún incumplimiento, y un fallo metido a propósito en el programa tiene que romper al menos una relación.

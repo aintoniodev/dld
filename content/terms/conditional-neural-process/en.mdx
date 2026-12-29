@@ -1,0 +1,32 @@
+---
+short: A network that reads a set of known examples from one task, in any order, and predicts new points of that task with uncertainty.
+replaces:
+  - it treats every item as if it were alone
+  - it doesn't look at the rest of the group
+  - give it a few examples and let it adapt
+---
+
+A conditional neural process is a [[neural-network|neural network]] that takes a whole set of examples as its input and predicts new points of the same task. The examples already known form the context set, and the points to predict form the target set. An encoder turns each context example into a vector, and the vectors are averaged into one summary of the task. A decoder then combines that summary with each target input and returns a mean and a variance.
+
+Garnelo and colleagues introduced it in 2018. Averaging has two consequences: the order of the examples does not matter, and the set can be of any size. Training repeats one game over many tasks: hide part of a task, show the rest and predict what is hidden. At test time the model adapts to a new task by reading its examples, with no weight updates. The aim resembles [[partial-pooling|partial pooling]], since what was learned across tasks fills in when a new task has few examples.
+
+It matters when the data come in groups and the meaning of one item depends on its group. The context then has to be shown to work, for instance with a [[placebo-test|placebo test]] that feeds in the context of another group. The basic version has two known weaknesses. A single average can wash out detail, so later variants attend to individual examples instead. It also predicts each target separately, so its predictions need not fit together as one coherent whole.
+
+## Intuition
+
+A substitute teacher who glances through a few marked exams before grading the rest. The order of the pile does not matter, and each extra exam makes the usual teacher's standard clearer.
+
+## Heard in the wild
+
+— A: It predicts each photo on its own and ignores the other two hundred from that day.
+— B: Make the day the training unit. A conditional neural process reads the set and then predicts each one.
+— A: And with no edited examples yet?
+— B: Train with the number of examples drawn at random, zero included.
+
+## Check
+
+On held-out groups, shuffling the context must leave predictions unchanged, and swapping in another group's context must raise the error. Error should fall as examples are added, and the predicted intervals must contain the truth about as often as they claim.
+
+## Avoid
+
+"It fine-tunes on the new examples." Its weights stay fixed at test time; the examples enter as input.

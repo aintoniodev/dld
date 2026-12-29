@@ -1,0 +1,16 @@
+name: Reopen a plateaued imitation model from its raw evidence
+problem:
+  en: A model that imitates an expert's edits has stopped improving, so before more modelling the team must check how the expert's files are read, find which conclusions rest on faulty readings, and train on the finished result with the whole group as context.
+  es: Un modelo que imita las ediciones de un experto ha dejado de mejorar, así que antes de seguir modelando hay que comprobar cómo se leen los ficheros del experto, averiguar qué conclusiones se apoyan en lecturas erróneas y entrenar con el resultado final y todo el grupo como contexto.
+vague:
+  - "seguramente estemos parseando mal y/o tirando cosas y/o asumiendo cosas que no son así"
+  - "No somos capaces de seguir mejorando las métricas"
+  - "no se parece realmente la foto que generamos y la del fotógrafo"
+  - "medir individualmente los píxeles dentro de la sesión"
+  - "no estamos sacando toda la info que podemos de las imágenes"
+  - "estamos dando demasiadas cosas por sentado"
+  - "el preset no entiende la imagen ni la sesión que está editando"
+  - "Es una media"
+terms: [metamorphic-relation, test-oracle, multiverse-analysis, model-discrepancy, copycat-problem, conditional-neural-process, match-graph, perception-distortion-tradeoff, decision-focused-learning, mode-averaging, usable-information, noise-ceiling, placebo-test, a-priori-power-analysis]
+alsoConsidered: [sloppy-model, equifinality]
+cast: 2026-12-22

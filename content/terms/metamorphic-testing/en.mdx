@@ -1,0 +1,27 @@
+---
+short: Tests a program with no known right answers by changing an input in a controlled way and checking how the output should respond.
+replaces:
+  - we can't know the right answer, so how do we test it
+  - find the other bugs of this kind too
+  - it passes the tests but I still don't trust it
+---
+
+Metamorphic testing checks a program by relating several of its own runs. It starts from an input already tried and its output, changes the input in a known way and works out how the new output must relate to the first. If a program finds the shortest route from one town to another, asking for the way back on two-way roads must give the same distance. Nobody needs to know that distance; a mismatch is enough to prove an error.
+
+Chen, Cheung and Yiu proposed it in a 1998 report for the many cases where a [[test-oracle|test oracle]] is missing or too costly. They also pointed out that a test that passes still carries information, since it can be turned into further tests. The expected connection between runs is called a metamorphic relation, and finding good ones takes knowledge of the problem. A relation is a necessary condition only: satisfying it does not prove the outputs correct.
+
+A file reader offers plenty. Reordering independent fields must not change the result, adding an unknown field must leave the known ones alone, and changing one value must alter that value and nothing else. Each relation targets a whole family of faults instead of one reported bug. It complements [[differential-testing|differential testing]], which needs a second program, whereas this needs only the one under test.
+
+## Intuition
+
+Checking a kitchen scale without any reference weights. Weigh an apple, weigh a pear, then weigh both together: you never learn the true weight, but if the sums disagree the scale is broken.
+
+## Heard in the wild
+
+— A: There's no ground truth for these files. What do I assert?
+— B: Relations. Shuffle the attributes and the parsed edit should be identical.
+— A: It isn't. The last duplicate wins, so order matters.
+
+## Check
+
+Write down at least three relations and apply each to every real file, not only to handmade ones. The number of violations must be zero, and a fault planted in the program must break at least one relation.

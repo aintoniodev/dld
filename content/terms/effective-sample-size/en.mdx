@@ -9,7 +9,7 @@ Effective sample size says how many independent observations your data are worth
 
 If items in a group are unrelated, nothing is lost. If they are identical, only the number of groups counts. Groups of unequal size lose more, because the largest dominates: squaring the total and dividing by the sum of the squared group sizes gives the number of equal groups that the collection is worth. The size also depends on the question. Data that say little about differences between groups can still say a lot about what happens inside them. The same name is used for weighted samples and for simulation chains, where other formulas apply.
 
-It matters because intervals and tests that count rows come out far too confident when rows are related. It also guides collection: a new group usually adds more than extra items from an old one. Resampling whole groups in a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] respects the same fact.
+It matters because intervals and tests that count rows come out far too confident when rows are related, a mistake called [[pseudoreplication|pseudoreplication]]. It also guides collection: a new group usually adds more than extra items from an old one. Resampling whole groups in a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] respects the same fact.
 
 ## Intuition
 

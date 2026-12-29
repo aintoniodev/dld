@@ -1,0 +1,28 @@
+---
+short: Compara cada unidad en el grupo al que se asignó, haya recibido o usado de verdad el tratamiento o no.
+replaces:
+  - ¿quitamos las ejecuciones en las que no se usó?
+  - cuéntalas todas, aunque la ignorasen
+  - comparar con y sin, según lo asignado
+---
+
+El intention-to-treat analysis (análisis por lo asignado, no por lo recibido) mantiene a cada participante en el grupo al que lo mandó el sorteo y los incluye a todos, pasara lo que pasara después. Un paciente que dejó las pastillas sigue contando en el brazo de las pastillas. Una sesión de agente a la que se ofreció una herramienta y nunca la llamó sigue contando en el brazo de la herramienta. La guía CONSORT para publicar ensayos aleatorizados pide decir exactamente quién entra en cada análisis y presenta este enfoque como el principal más recomendado.
+
+El motivo es que el reparto aleatorio solo hace comparables los grupos enteros. Quitar a quienes no cumplieron deja un subconjunto que se ha seleccionado solo, quizá distinto en dificultad, motivación o suerte. El resultado responde entonces a qué consigue ofrecer el tratamiento, que es la pregunta detrás de decidir si instalar o adoptar algo. Cuánto se usó, que registra la [[treatment-fidelity|treatment fidelity]], se publica aparte, y el [[complier-average-causal-effect|complier average causal effect]] estima el efecto en quienes lo usaron.
+
+Los resultados que faltan complican la versión estricta. Algunos artículos dan entonces un análisis por intention-to-treat modificado, que descarta unidades, así que conviene leer qué regla aplicaron. Las sesiones que fallaron por causas ajenas a la condición necesitan una regla de exclusión fijada de antemano.
+
+## Intuition
+
+Juzgar la oferta del mes gratis de un gimnasio contando a todos los que recibieron el vale, también a quienes no fueron, porque repartir el vale es lo que el gimnasio hace.
+
+## Heard in the wild
+
+— A: En un tercio de las ejecuciones el agente ni tocó la herramienta. Las filtro.
+— B: No. Intention-to-treat: estaban asignadas a ella.
+— A: Eso encoge mucho el efecto.
+— B: Es lo que da instalarla. Pon el uso al lado.
+
+## Check
+
+Cuenta las sesiones asignadas a cada condición y las analizadas. Toda sesión válida debe aparecer en su condición asignada, se usara o no; las tasas de uso van aparte y cada exclusión responde a una regla escrita de antemano.

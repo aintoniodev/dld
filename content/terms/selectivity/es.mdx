@@ -1,0 +1,32 @@
+---
+short: Fracción de todos los registros que cumplen la condición de una consulta; decide si compensa usar un índice o leerlo todo.
+replaces:
+  - depende de cuántos datos toque la consulta
+  - ¿merece la pena un índice para este tipo de preguntas?
+  - búsquedas concretas frente a preguntas sobre todo
+---
+
+La selectivity (proporción de registros que cumplen la condición) es la fracción de los registros de una colección que satisfacen la condición de una consulta. Buscar un cliente por su identificador casa con una fracción diminuta de una tabla; pedir todos los que han hecho algún pedido puede casar con casi toda. En su artículo de 1979 sobre la base de datos System R, Selinger y sus coautores asignaron a cada condición una estimación de esa fracción, y con él predijeron cuánto costaba cada forma de traer las filas.
+
+La fracción decide entre dos access paths (caminos de acceso a los datos). Un índice salta a los registros que casan y paga un extra por cada uno. Un scan (recorrido completo) los lee todos en orden, con un coste que apenas depende de cuántos casen. Si casan pocos, gana el índice; si casan muchos, gana el scan. Kester y sus coautores mostraron en 2017 que el punto de cruce no es fijo: también se mueve con el hardware, la disposición de los datos y el número de consultas simultáneas.
+
+El mismo razonamiento vale para cualquier ayuda de búsqueda, como un índice de código para un agente. Un resultado medido con búsquedas concretas dice poco sobre preguntas amplias que necesitan casi todos los ficheros, así que una media de ambas puede esconder efectos opuestos.
+
+## Intuition
+
+Buscar una receta en el índice de un libro de cocina frente a copiar todas las que llevan huevo: para lo segundo, casi mejor pasar el libro entero página a página.
+
+## Heard in the wild
+
+— A: El índice gana en nuestro benchmark, así que lo usamos siempre.
+— B: Mira la selectivity: tu benchmark son todo búsquedas de una fila. Así, claro.
+— A: ¿Y el informe mensual que lee media tabla?
+— B: Ahí gana el full scan. Separa los números.
+
+## Check
+
+Antes de ejecutar, etiqueta cada consulta con la proporción de registros o ficheros que necesita su respuesta correcta. Da el coste por separado para el grupo concreto y el amplio; una sola media de ambos no vale.
+
+## Avoid
+
+«High selectivity» se usa en los dos sentidos: muchos registros que casan en unos textos, pocos en otros. Di la fracción. Tampoco es la proporción de resultados devueltos que son relevantes, que es la precisión.
