@@ -1,0 +1,32 @@
+---
+short: Diferencia sistemática entre la realidad y la salida de un simulador, que persiste aunque este use sus mejores parámetros.
+replaces:
+  - "estamos dando demasiadas cosas por sentado"
+  - nos fiamos demasiado del simulador
+  - en la simulación funcionaba y en la realidad no
+---
+
+La model discrepancy (lo que el simulador hace distinto de la realidad) es la diferencia entre lo que da un simulador y lo que ocurre de verdad. Todo simulador deja algo fuera, así que queda un hueco incluso con los mejores parámetros posibles. No es ruido de medida: el ruido cambia en cada repetición, mientras que esta diferencia es sistemática y reaparece en las mismas condiciones. En estadística, cada observación se escribe como la salida del simulador más la discrepancia más el ruido, y la discrepancia se estima como una función desconocida de las entradas.
+
+El término viene de la calibración, es decir, de ajustar los parámetros de un simulador a observaciones reales. Brynjarsdottir y O'Hagan mostraron en 2014 qué pasa si se ignora: los parámetros se deforman para tapar el hueco, y salen sesgados y con demasiada seguridad. Añadir el término no lo arregla todo. Los parámetros y la discrepancia pueden explicar los mismos datos, un caso de [[non-identifiability|non-identifiability]], y solo se separan si se sabe de antemano algo real sobre ese hueco. En predicción, las [[model-output-statistics|model output statistics]] van por un camino más modesto y aprenden una corrección a partir de los errores pasados del simulador.
+
+Importa siempre que un sustituto barato ocupa el lugar del sistema real, como un renderizador aproximado durante el entrenamiento. Una mejora menor que la discrepancia puede existir solo dentro del simulador, y un optimizador se irá justo a las zonas donde el simulador se equivoca a su favor. También ocurre al revés: se descarta una idea por un defecto del simulador. Comparar dos opciones con las mismas entradas ayuda, porque los errores comunes se anulan en parte.
+
+## Intuition
+
+Hacer un traje a medida sobre un maniquí más estrecho de hombros que el cliente. Si lo ajustas hasta que le quede perfecto al maniquí, a la persona le tirará. Mide antes la diferencia de hombros y el maniquí vuelve a servir.
+
+## Heard in the wild
+
+— A: Los ajustes nuevos ganan por medio punto en el simulador.
+— B: ¿Y cuánto se aleja el simulador del renderizador de verdad?
+— A: Unos dos puntos de media.
+— B: Entonces medio punto aún no demuestra nada. Pasa las dos versiones por el de verdad.
+
+## Check
+
+Ejecuta el simulador y el sistema real con las mismas entradas reservadas y haz un mapa de la diferencia, con su signo, por zonas de los ajustes. Toda mejora vista en el simulador debe superar la dispersión de esa diferencia o confirmarse en el sistema real.
+
+## Avoid
+
+«Con datos suficientes, la calibración arregla el simulador». Si el hueco no está en el modelo, más datos solo hacen que unos parámetros equivocados parezcan más seguros.

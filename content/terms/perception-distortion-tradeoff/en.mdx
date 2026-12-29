@@ -1,0 +1,32 @@
+---
+short: The limit past which bringing outputs closer to their targets on average makes them easier to tell apart from real examples.
+replaces:
+  - the error is low but it doesn't look right
+  - you can tell at once that a machine made it
+  - closer on paper, worse to look at
+---
+
+The perception-distortion tradeoff says that two goals of image restoration pull against each other once a method is good enough. Distortion is the average distance between each output and its own target. Perceptual quality is how closely the outputs, taken as a population, resemble real images: if a judge cannot tell the two apart, it is perfect. Blau and Michaeli proved in 2018 that some combinations of the two cannot be reached by any algorithm. Near that boundary, improving one makes the other worse.
+
+The reason is uncertainty. When a degraded input fits several originals, the output with the lowest squared error is their mean, and a mean is smoother than any real image. This is close to [[mode-averaging|mode averaging]]. The result holds for every distortion measure, not only squared error, although the severity varies. For squared error the price is bounded: perfect perceptual quality never needs more than twice the minimum error.
+
+It matters because a single error figure hides half the result. Papers on super-resolution and restoration therefore place each method on a plane with both axes and compare whole frontiers. A new loss may have moved along the frontier without getting any better. The theorem concerns the best possible methods, so a model far from the boundary can still improve on both axes at once. Looking real is also not the same as being right for this particular input.
+
+## Intuition
+
+A police sketch drawn from five witnesses. Blending every description gives a face that is not far from any of them, but too bland to belong to anyone. A face that looks alive has to commit to some details, and may get them wrong.
+
+## Heard in the wild
+
+— A: Best error we've ever had, and the client says it looks flat.
+— B: Perception-distortion tradeoff. How often does a judge spot ours next to the real ones?
+— A: Nine times out of ten.
+— B: Then plot both numbers for every run. We've been buying error with blandness.
+
+## Check
+
+Plot every candidate with average error on one axis and, on the other, how often a held-out judge tells its outputs from real ones. Accept a candidate only if none beats it on both. Real against real must score near chance.
+
+## Avoid
+
+"Lower error means it looks more real." Near the boundary the opposite happens, so the two have to be measured separately.

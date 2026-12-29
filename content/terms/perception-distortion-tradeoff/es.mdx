@@ -1,0 +1,33 @@
+---
+short: Límite a partir del cual acercar las salidas a su objetivo, de media, hace más fácil distinguirlas de los ejemplos reales.
+replaces:
+  - "no se parece realmente la foto que generamos y la del fotógrafo"
+  - "Es una media"
+  - el error es bajo pero no se ve bien
+  - se nota a la legua que lo ha hecho una máquina
+---
+
+El perception-distortion tradeoff (tensión entre acercarse al original y parecer real) dice que, en restauración de imágenes, dos objetivos empiezan a estorbarse cuando el método ya es bueno. La distorsión es la distancia media entre cada salida y su propio objetivo. La calidad perceptual es cuánto se parecen las salidas, en conjunto, a las imágenes reales: si un juez no distingue unas de otras, es perfecta. Blau y Michaeli demostraron en 2018 que hay combinaciones de las dos que ningún algoritmo puede alcanzar. Cerca de esa frontera, mejorar en una cuesta empeorar en la otra.
+
+La causa es la incertidumbre. Si una entrada degradada encaja con varios originales, la salida con menor error cuadrático es la media de todos, y una media es más lisa que cualquier imagen real. Se parece mucho a la [[mode-averaging|mode averaging]]. El resultado vale para cualquier medida de distorsión, no solo para el error cuadrático, aunque no siempre con la misma fuerza. Con el error cuadrático el precio tiene tope: la calidad perceptual perfecta nunca exige más del doble del error mínimo.
+
+Importa porque una sola cifra de error esconde la mitad del resultado. Por eso los artículos de superresolución y restauración colocan cada método en un plano con los dos ejes y comparan fronteras enteras. Una pérdida nueva puede haberse movido por la frontera sin mejorar nada. El teorema habla de los mejores métodos posibles, así que un modelo que esté lejos del límite aún puede mejorar en los dos ejes a la vez. Y parecer real tampoco equivale a ser lo correcto para esa entrada concreta.
+
+## Intuition
+
+Un retrato robot hecho con cinco testigos. Si se mezclan todas las descripciones, sale una cara que no se aleja mucho de ninguna, pero tan sosa que no es de nadie. Para que parezca viva hay que decidirse por algunos rasgos, a riesgo de fallar.
+
+## Heard in the wild
+
+— A: El mejor error que hemos tenido nunca, y el cliente dice que se ve plano.
+— B: Perception-distortion tradeoff. ¿Cuántas veces pilla un juez las nuestras al lado de las reales?
+— A: Nueve de cada diez.
+— B: Pues pinta los dos números en cada prueba. Estamos bajando el error a base de hacerlo todo más soso.
+
+## Check
+
+Representa cada candidato con el error medio en un eje y, en el otro, cuántas veces un juez con datos reservados distingue sus salidas de las reales. Acepta un candidato solo si ningún otro lo supera en ambos. Al enfrentar reales con reales, el juez debe acertar como si tirase una moneda.
+
+## Avoid
+
+«Si baja el error, parece más real». Cerca de la frontera pasa lo contrario, así que hay que medir las dos cosas por separado.
