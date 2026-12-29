@@ -1,0 +1,26 @@
+---
+short: Two programs read the same input and come away with different contents, so a check made by one says nothing about the other.
+replaces:
+  - the two readers give different values for the same file
+  - it loads fine in one tool and wrong in the other
+---
+
+A parser differential is a case where two parsers, the programs that turn raw bytes into structured values, read the same input and disagree on what it says. One may take the first copy of a repeated field and the other the last; one may skip an unknown unit that the other guesses. Neither has to crash. Each returns a plausible result, and the difference shows only when the two results are put side by side.
+
+The idea comes from security. Momot, Bratus, Hallberg and Patterson discuss it in their 2016 taxonomy of input-handling errors and credit earlier work on the certificates that identify websites: an authority read one name in a request, a browser using another library read a different one, and a malicious site gained trust. [[shotgun-parsing|Shotgun parsing]] makes a differential likelier, because the rules each program applies are written down nowhere.
+
+In machine learning the usual pair is a research parser that builds the training set and a production parser that feeds the deployed model. When they differ, the model is served inputs unlike those it trained on, a failure of [[dev-prod-parity|dev/prod parity]] inside the data itself. [[differential-testing|Differential testing]] finds the disagreements by running both on the same files; sharing one parser removes them.
+
+## Intuition
+
+Two people reading the same handwritten recipe, one seeing a teaspoon of salt and the other a tablespoon. Both cook without hesitating, and nobody notices until the dishes are tasted together.
+
+## Heard in the wild
+
+— A: Offline the model is great, in the app it's off, and it's the same photo.
+— B: Same photo, two parsers. Dump both outputs for that sidecar.
+— A: Ah. Research reads the crop angle, production drops it. Classic parser differential.
+
+## Check
+
+Run both parsers over the same real files and compare them field by field. No field may differ or appear on one side only, unless the difference is listed with a note saying which parser is right.

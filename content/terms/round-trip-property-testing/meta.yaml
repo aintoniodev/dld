@@ -1,0 +1,6 @@
+name: Round-trip property testing
+section: evaluation
+papers: [quickcheck]
+sources:
+  - title: The Encode/Decode invariant (Hypothesis)
+    url: https://hypothesis.works/articles/encode-decode-invariant/

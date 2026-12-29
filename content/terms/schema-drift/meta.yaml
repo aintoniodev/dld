@@ -1,0 +1,6 @@
+name: Schema drift
+section: evaluation
+papers: [data-validation-for-machine-learning]
+sources:
+  - title: Schema drift in mapping data flow (Microsoft Learn)
+    url: https://learn.microsoft.com/en-us/azure/data-factory/concepts-data-flow-schema-drift

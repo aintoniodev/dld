@@ -1,0 +1,27 @@
+---
+short: A paired reader and writer where edits to a simplified view go back into the original without losing what the view left out.
+replaces:
+  - saving the file loses the settings we don't show
+  - keep the parts we don't understand
+  - reading and writing don't match
+---
+
+A bidirectional lens is a pair of functions that connects a full document with a smaller view of it. The first, called get, extracts the view. The second, called putback, takes an edited view together with the original document and returns an updated document. The original is an input to the second function because the view alone is not enough: whatever get left out has to come from somewhere.
+
+Foster, Greenwald, Moore, Pierce and Schmitt developed lenses for tree-shaped data in 2007, building small ones that combine into larger ones. Two laws define good behaviour. Putting back a view nobody changed must return the original document exactly. Getting the view of a freshly updated document must return the view that was put in. The first law forbids side effects on hidden data; the second forbids ignoring an edit. [[round-trip-property-testing|Round-trip property testing]] is the practical way to check both on a real implementation.
+
+The idea suits software that edits files it only partly understands. A tool may show ten settings from a photo editing sidecar that holds two hundred. Written as a lens, it changes the edited settings and leaves the other fields as they were, including unknown ones. Written as a separate reader and writer, it tends to save only what it modelled, and the rest silently disappears.
+
+## Intuition
+
+Restoring one corner of a large painting through a cut-out frame. You see and retouch only what the frame shows, and when you lift it away the rest of the canvas must be exactly as it was.
+
+## Heard in the wild
+
+— A: Users say our export wipes their lens corrections.
+— B: We parse twelve fields and write twelve fields. Everything else dies on save.
+— A: So make it a lens: write into the original file, not from scratch.
+
+## Check
+
+Open each real file, change nothing and save: the document must keep every field and value, including those the view does not show. Then change one field, save and read again: the new value must appear and no other field may move.
