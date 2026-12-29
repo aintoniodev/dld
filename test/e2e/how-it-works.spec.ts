@@ -26,3 +26,19 @@ for (const { path, nav, link, heading, term } of [
     });
   });
 }
+
+test.describe("header on touch phones", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  for (const width of [320, 360, 375, 412]) {
+    test(`fits ${width}px, with every page, the other language and the settings in reach`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 700 });
+      await page.goto(`${BASE}/how-it-works/`);
+      const header = page.getByRole("banner");
+      await expect(header.getByRole("button", { name: "Ajustes" })).toBeVisible();
+      for (const name of ["Diccionario", "Artículos", "Guía", "English"]) await expect(header.getByRole("link", { name })).toBeVisible();
+      const rights = await header.locator("a:visible, button:visible").evaluateAll((all) => all.map((el) => el.getBoundingClientRect().right));
+      expect(Math.max(...rights)).toBeLessThanOrEqual(width);
+    });
+  }
+});

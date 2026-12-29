@@ -1077,3 +1077,15 @@ h2 {
     padding-inline: 0.25rem;
   }
 }
+
+/* Phones with touch: three 44px-wide links, two languages and the settings button need 410px. The language being
+   read leads nowhere, so only the other one stays, which fits one line down to where the header wraps. */
+@media (max-width: 26rem) and (pointer: coarse) {
+  .site-header {
+    gap: 0.125rem;
+  }
+
+  .language-toggle li:has([aria-current]) {
+    display: none;
+  }
+}
