@@ -20,6 +20,9 @@ export interface UiStrings {
   mainNavigation: string;
   dictionary: string;
   papers: string;
+  /** The page about the idea and the op-spells skill: its title, and its short header link. */
+  howItWorks: string;
+  howItWorksNav: string;
   /** Heading of a Term's non-Paper sources (standards, documentation, books). */
   sources: string;
   paper: string;
@@ -109,6 +112,8 @@ export const UI: Record<Lang, UiStrings> = {
     dictionary: "Diccionario",
     paper: "Artículo",
     papers: "Artículos",
+    howItWorks: "Cómo funciona",
+    howItWorksNav: "Guía",
     sources: "Fuentes",
     readPaper: "Leer el artículo",
     terms: "Términos",
@@ -181,6 +186,8 @@ export const UI: Record<Lang, UiStrings> = {
     dictionary: "Dictionary",
     paper: "Paper",
     papers: "Papers",
+    howItWorks: "How it works",
+    howItWorksNav: "Guide",
     sources: "Sources",
     readPaper: "Read the Paper",
     terms: "Terms",

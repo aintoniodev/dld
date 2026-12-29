@@ -57,6 +57,7 @@ const defaultLang = LANGS[0];
         <ul class="main-nav">
           <li><a href={getRelativeLocaleUrl(lang)} aria-current={graph && path === "" ? "page" : path.startsWith("terms/") ? "location" : undefined}>{ui.dictionary}</a></li>
           <li><a href={getRelativeLocaleUrl(lang, "papers/")} aria-current={path === "papers/" ? "page" : path.startsWith("papers/") ? "location" : undefined}>{ui.papers}</a></li>
+          <li><a href={getRelativeLocaleUrl(lang, "how-it-works/")} aria-current={path === "how-it-works/" ? "page" : undefined}>{ui.howItWorksNav}</a></li>
         </ul>
       </nav>
       <LanguageToggle lang={lang} path={path} />
