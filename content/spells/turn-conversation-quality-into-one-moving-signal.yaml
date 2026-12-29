@@ -1,0 +1,13 @@
+name: Turn conversation quality into one moving signal
+problem:
+  en: A device listens to a conversation and must turn several qualities of it into one speed that people can see and trust.
+  es: Un aparato escucha una conversación y debe convertir varias de sus cualidades en una sola velocidad que se vea y resulte creíble.
+vague:
+  - fórmula ponderada compleja
+  - todo eso
+  - en función de la calidad de la conversación
+  - cuándo una conversación tiene mayor o menor salida
+  - Convertir eso también a una salida de velocidad
+terms: [weighted-power-mean, veto-threshold, conversational-uptake, attack-and-release, speaker-normalization, bradley-terry-model]
+alsoConsidered: [selective-prediction]
+cast: 2026-12-28

@@ -1,0 +1,26 @@
+---
+short: Convierte muchos juicios del tipo «este es mejor que aquel» en una sola puntuación para cada elemento.
+replaces:
+  - cada uno puntúa a su manera
+  - cuál de los dos es mejor
+---
+
+El Bradley–Terry model (puntuaciones a partir de duelos) recupera la fuerza oculta de cada elemento a partir de comparaciones de dos en dos. Supone que la probabilidad de que uno gane a otro depende solo de la distancia entre sus fuerzas: si son iguales, las opciones están repartidas, y una gran distancia deja el resultado casi decidido. Ajustarlo consiste en buscar las fuerzas que hacen más probables las victorias y derrotas observadas.
+
+Bradley y Terry lo publicaron en 1952. No hace falta juzgar todas las parejas, pero las comparaciones deben conectar todos los elementos, porque los grupos que nunca se cruzan no caben en una misma escala. Las fuerzas también pueden escribirse como una suma ponderada de medidas, y entonces el ajuste devuelve los pesos. El Elo del ajedrez parte de la misma idea, y muchas clasificaciones de asistentes de chat hechas con votos humanos lo usan.
+
+Importa porque a la gente le cuesta menos comparar que poner nota. El siete de una persona es el cinco de otra, aunque ambas coincidan en cuál de dos respuestas es mejor. También es la base de los reward models (modelos que puntúan según preferencias humanas). Su punto débil es suponer una escala única. Si las preferencias forman un círculo, o cada juez valora cosas distintas, un número por elemento esconde el desacuerdo. Los empates y el orden de presentación se tratan aparte.
+
+## Intuition
+
+Ordenar a los socios de un club de pádel solo con los resultados de los partidos. Nadie pone notas, pero saber quién ganó a quién basta para situar a los que nunca se han enfrentado.
+
+## Heard in the wild
+
+— A: La mitad no pasa del seis y hay uno que le pone un nueve a todo.
+— B: Deja de pedir notas. Pon dos clips, que elijan el mejor y ajusta un Bradley–Terry.
+— A: Y sorteo cuál suena primero, que si no acabamos midiendo eso.
+
+## Check
+
+Reserva algunas parejas juzgadas antes de ajustar. Las puntuaciones deben acertar sus ganadores claramente más de la mitad de las veces, con un intervalo que excluya el azar. Compara el acierto con lo que coinciden dos personas en las mismas parejas.

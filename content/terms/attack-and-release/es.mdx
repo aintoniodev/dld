@@ -1,0 +1,27 @@
+---
+short: "Suaviza una señal cambiante con dos tiempos de reacción distintos: uno para empezar a actuar y otro para soltar."
+replaces:
+  - da tirones
+  - que no salte por cualquier cosa
+  - convertir eso en una velocidad
+---
+
+Attack and release (tiempos de entrada y de salida) son los dos tiempos de reacción de un compresor de audio, el aparato que baja los sonidos fuertes. El attack marca lo rápido que empieza a actuar cuando el sonido sube. El release marca lo rápido que suelta cuando el sonido vuelve a bajar. Cada tiempo se convierte en un factor de suavizado: en cada paso, la salida recorre una parte del camino hacia el valor nuevo, y esa parte depende del sentido del cambio.
+
+Una media móvil corriente tiene un solo tiempo de reacción, así que debe elegir entre ser tranquila y ser rápida. Partirlo en dos permite responder deprisa en un sentido y despacio en el otro. El truco vale para cualquier indicador o control que dependa de una medida con ruido, como un vúmetro o un piloto alimentado por un modelo. Igual que en el [[frame-rate-independent-damping|frame-rate independent damping]], el factor tiene que calcularse con el tiempo transcurrido; si no, el comportamiento cambia con la frecuencia de actualización.
+
+Importa porque esa asimetría decide qué perdona el sistema. Un attack rápido con un release lento mantiene a la vista un suceso breve después de que acabe; al revés, se ignoran los picos aislados. Los dos tiempos también desplazan el nivel medio de la salida, ya que una señal que sube rápido y baja despacio pasa más tiempo arriba. Por eso los umbrales se ajustan después del suavizado.
+
+## Intuition
+
+Un gato que se te sube al regazo. Tarda un poco en acomodarse y bastante más en marcharse, así que un ruidito no acaba con la visita.
+
+## Heard in the wild
+
+— A: Con una carcajada el indicador se va arriba y al momento se cae.
+— B: Frena un poco el attack y alarga el release. Que siga el ambiente, no la carcajada.
+— A: Vale, y repaso el umbral, que la media habrá subido.
+
+## Check
+
+Prueba con un escalón de subida, uno de bajada y un pico corto. La salida debe recorrer unos dos tercios de cada escalón en su tiempo fijado, apenas moverse con el pico y comportarse igual con dos frecuencias de actualización.

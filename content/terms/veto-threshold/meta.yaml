@@ -1,0 +1,5 @@
+name: Veto threshold
+section: decision-search
+sources:
+  - title: "Outranking methods (Bouyssou, Encyclopedia of Optimization)"
+    url: https://www.lamsade.dauphine.fr/~bouyssou/OutrankingEoO.pdf
