@@ -1,0 +1,28 @@
+---
+short: Valores de un moderador continuo en los que el efecto de otra variable se distingue de cero o de un umbral elegido.
+replaces:
+  - cuan grande debe ser el repo
+  - breakeven point
+  - a partir de qué tamaño compensa
+---
+
+El Johnson-Neyman interval (tramo del moderador en el que el efecto se distingue) es el rango de un moderador continuo en el que el efecto de otra variable se puede distinguir estadísticamente de cero. Un moderador es una variable que cambia la fuerza de un efecto, como el tamaño de un repositorio cambia lo que ahorra una herramienta. El método parte de una regresión con un [[interaction-effect|interaction effect]] entre el tratamiento y el moderador. Calcula el efecto estimado del tratamiento y su incertidumbre en cada valor del moderador, y después despeja los puntos en los que el límite de confianza cruza el cero. Si lo que interesa es un listón práctico, se despeja el cruce con ese listón, por ejemplo el [[smallest-effect-size-of-interest|smallest effect size of interest]].
+
+La alternativa es probar el efecto en unos pocos valores elegidos a mano, como pequeño y grande. Esa elección es arbitraria y puede ocultar dónde se produce el cambio. Bauer y Curran extendieron la técnica en 2005 a los modelos multinivel, en los que las observaciones están anidadas en grupos.
+
+El resultado solo tiene sentido dentro de los valores observados. Puede tener un solo lado, dos regiones separadas o ninguna, y una frontera cercana al borde de los datos tiene poco apoyo. Además, la frontera no es el cruce en sí, el valor en el que el efecto estimado iguala el listón, cuya incertidumbre describe un [[fieller-interval|Fieller interval]].
+
+## Intuition
+
+Señalar en la tabla de mareas las horas en las que hay claramente agua suficiente para tu barca, margen de seguridad incluido, en vez de mirar solo a mediodía y a medianoche.
+
+## Heard in the wild
+
+— A: Entonces, ¿en repos grandes la herramienta compensa?
+— B: El Johnson-Neyman interval empieza más o menos en el segundo más grande. Por debajo no lo podemos saber.
+— A: ¿Y en uno diez veces mayor que cualquiera de los que medimos?
+— B: Ahí no afirmamos nada. Se sale de los datos.
+
+## Check
+
+Dibuja el efecto estimado con su banda del 95 % frente al moderador, solo en los valores medidos. Di en qué valores la banda entera supera el umbral, o que en ninguno; no prolongues nunca la línea más allá de los datos.

@@ -1,0 +1,28 @@
+---
+short: The number of queries at which the time or money saved on each one has repaid the up-front cost of building an index.
+replaces:
+  - how many questions before the indexing pays for itself
+  - is it worth building the index for a one-off
+  - when do we earn back the setup cost
+---
+
+The break-even query threshold is how many queries an index must answer before building it has paid off. It is the preprocessing cost divided by the saving on each query, meaning the cost of answering without the index minus the cost with it. Below that number, searching from scratch is cheaper overall; above it, the index is.
+
+Özaslan and Özaslan use it to judge a reachability index over grid maps, where the build time is spread over later queries. Their results show how widely it moves: tens to hundreds of queries in one setting, tens of thousands in another, and no finite value where the indexed query is not faster than plain search. That last case matters, because no volume of use repays an index whose queries cost as much as the alternative.
+
+The unit can be time, tokens or money, but the same unit must be used for building and querying. Rebuilding after the data change restarts the count, so what matters is the number of queries between rebuilds. [[selectivity|Selectivity]] decides how large the saving per query is, so one threshold per kind of query says more than one overall.
+
+## Intuition
+
+Working out how many coffees at home it takes to pay off the espresso machine, which only happens if each cup is cheaper than the one at the bar.
+
+## Heard in the wild
+
+— A: Queries are five times faster with the index. Ship it.
+— B: It takes an hour to build. What's the break-even?
+— A: About 300 queries.
+— B: We run 20 between rebuilds. Then we'd lose.
+
+## Check
+
+Measure build cost and per-query cost with and without the index in one unit. Report build cost divided by the saving per query, next to the expected queries between rebuilds; with no saving, report that it never breaks even.
