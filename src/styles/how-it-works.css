@@ -1,0 +1,151 @@
+/* "How it works": the idea behind the dictionary and the op-spells skill, as one reading column. */
+
+.how-page {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 4vw, 2rem) 4rem;
+  color: var(--body);
+  line-height: 1.55;
+}
+
+.how-page h1 {
+  margin: 0 0 1.25rem;
+  color: var(--fg);
+  font-size: var(--text-title);
+  line-height: 1;
+  text-wrap: balance;
+}
+
+.how-page .how-lead {
+  color: var(--fg);
+  font-size: clamp(1.2rem, 2.4vw, 1.375rem);
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.how-page h2 {
+  margin: 3rem 0 0.75rem;
+  padding: 0;
+  border: 0;
+  color: var(--fg);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.how-page h3 {
+  margin: 0;
+  color: var(--fg);
+  font-size: 1.125rem;
+}
+
+.how-page a {
+  color: var(--fg);
+}
+
+.how-voices {
+  display: grid;
+  gap: 0.75rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.how-example {
+  margin-top: 1.25rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border-radius: var(--radius-popover);
+  background: var(--panel);
+}
+
+.how-example h3 {
+  color: var(--muted);
+  font: 500 0.875rem/1.4 var(--font-text);
+}
+
+.how-example .how-vague {
+  margin: 0.25rem 0 2rem;
+  color: var(--fg);
+  font-family: var(--font-accent);
+  font-size: clamp(1.5rem, 5vw, 2.125rem);
+  line-height: 1.2;
+}
+
+.how-example dl {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0.75rem 0 0;
+}
+
+.how-example dt {
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.how-example dd {
+  margin: 0.125rem 0 0;
+}
+
+.how-steps {
+  display: grid;
+  gap: 1.5rem;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.how-steps li {
+  display: grid;
+  grid-template-columns: 2.5rem 1fr;
+  counter-increment: step;
+}
+
+.how-steps li::before {
+  content: counter(step);
+  grid-row: span 2;
+  color: var(--accent);
+  font: 500 1.75rem/1 var(--font-accent);
+}
+
+.how-steps p {
+  margin: 0.25rem 0 0;
+}
+
+.how-page pre {
+  overflow-x: auto;
+  margin: 0.5rem 0 1.25rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--panel);
+  color: var(--fg);
+  font: 0.9375rem/1.5 var(--font-mono);
+}
+
+.how-page pre code {
+  font: inherit;
+}
+
+.how-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.how-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.how-links a:hover,
+.how-links a:focus-visible {
+  background: var(--panel);
+}
