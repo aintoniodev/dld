@@ -1,0 +1,27 @@
+---
+short: The number of independent observations that would carry as much information as the related ones you actually have.
+replaces:
+  - we have thousands of rows but they're all alike
+  - how much data do we really have
+---
+
+Effective sample size says how many independent observations your data are worth. Items from one source resemble each other, so the second one adds less than the first. The usual formula divides the number of items by a penalty that grows with two things: how many items each group holds, and how alike they are, measured by the [[intraclass-correlation-coefficient|intraclass correlation coefficient]]. With 500 items in ten groups of 50 and a coefficient of 0.5, the mean is known about as well as from 20 independent items.
+
+If items in a group are unrelated, nothing is lost. If they are identical, only the number of groups counts. Groups of unequal size lose more, because the largest dominates: squaring the total and dividing by the sum of the squared group sizes gives the number of equal groups that the collection is worth. The size also depends on the question. Data that say little about differences between groups can still say a lot about what happens inside them. The same name is used for weighted samples and for simulation chains, where other formulas apply.
+
+It matters because intervals and tests that count rows come out far too confident when rows are related. It also guides collection: a new group usually adds more than extra items from an old one. Resampling whole groups in a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] respects the same fact.
+
+## Intuition
+
+Asking one family of ten what they think of a restaurant they visited together. You get ten answers, but hardly ten opinions, and one call to a stranger would teach you more than an eleventh cousin.
+
+## Heard in the wild
+
+— A: Five hundred photos, and the interval is tiny. We're done.
+— B: How many sessions?
+— A: Seven, and one of them has three hundred.
+— B: Then your effective sample size is closer to three. Go and get sessions.
+
+## Check
+
+State the number of groups, the share held by the largest and the effective size next to the row count. Recompute the main interval by resampling whole groups; if it widens a lot, report that one.

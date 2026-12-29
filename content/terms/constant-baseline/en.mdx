@@ -1,0 +1,27 @@
+---
+short: A reference that gives every case the same fitted answer, showing how much of a score needs no reading of the input.
+replaces:
+  - is it reading each case or just shifting everything
+  - maybe a fixed number would do the same
+---
+
+A constant baseline gives the same answer for every case, whatever the input says. The answer is chosen on the training data: the mean when errors are squared, the median when they are absolute. For a model that corrects another system, the constant is one fixed correction added to every output. Its score shows how far you get without looking at the case at all, and the gap between it and the model is the part that reading the input earned.
+
+It is the simplest reference for a [[skill-score|skill score]], and libraries provide it as a dummy model. It complements the [[placebo-test|placebo test]], which keeps the model but feeds it another case's input. An [[ablation-study|ablation study]] should include it too, because a part can look useful only by moving the average. When the data come in groups, one constant per group is a harder reference, though it needs examples from each group and so cannot be used on a new one.
+
+It matters because a system with a steady bias is easy to improve. If its outputs run too bright everywhere, any correction that darkens will cut the error, and an elaborate network can take the credit for a single number. Finding this out is useful in itself: a constant is cheap, easy to explain and hard to break. The complex model has to earn its place above it, on data that chose neither.
+
+## Intuition
+
+A weather presenter who says "mild, some cloud" every single day. If the new forecasting service is right no more often than she is, it is not reading the sky.
+
+## Heard in the wild
+
+— A: The network cuts the error by 7.5 percent.
+— B: And five fixed numbers?
+— A: 7.3.
+— B: So we're defending the 0.2, not the 7.5.
+
+## Check
+
+Fit the constant on the same data used to choose the model, and score both on the same held-out groups. Report the paired difference between them with an interval; if it includes zero, ship the constant.

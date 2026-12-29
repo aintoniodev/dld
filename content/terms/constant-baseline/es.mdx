@@ -1,0 +1,27 @@
+---
+short: Referencia que da a todos los casos la misma respuesta ajustada y enseña cuánta nota se logra sin leer la entrada.
+replaces:
+  - lee cada caso o solo lo desplaza todo
+  - a lo mejor un número fijo haría lo mismo
+---
+
+Una constant baseline (referencia que responde siempre lo mismo) da la misma respuesta en todos los casos, diga lo que diga la entrada. La respuesta se elige con los datos de entrenamiento: la media si los errores se elevan al cuadrado, la mediana si se toman en valor absoluto. En un modelo que corrige a otro sistema, la constante es una corrección fija que se suma a todas las salidas. Su nota enseña hasta dónde se llega sin mirar el caso, y la distancia entre ella y el modelo es lo que se ha ganado leyendo la entrada.
+
+Es la referencia más sencilla para un [[skill-score|skill score]], y las bibliotecas de programación la ofrecen como modelo de pega. Complementa al [[placebo-test|placebo test]], que conserva el modelo pero le da la entrada de otro caso. También debe estar en un [[ablation-study|ablation study]], porque una pieza puede parecer útil solo por mover la media. Si los datos vienen en grupos, una constante por grupo es una referencia más dura, aunque necesita ejemplos de cada grupo y no sirve para uno nuevo.
+
+Importa porque un sistema con un sesgo constante es fácil de mejorar. Si todo le sale demasiado claro, cualquier corrección que oscurezca bajará el error, y una red elaborada puede llevarse el mérito de un solo número. Descubrirlo ya es útil: una constante es barata, fácil de explicar y difícil de romper. El modelo complejo tiene que ganarse el puesto por encima de ella, con datos que no hayan servido para elegir ninguno de los dos.
+
+## Intuition
+
+Un presentador del tiempo que dice todos los días «temperaturas suaves y alguna nube». Si el nuevo servicio de predicción no acierta más que él, es que no está mirando el cielo.
+
+## Heard in the wild
+
+— A: La red baja el error un 7,5 %.
+— B: ¿Y cinco números fijos?
+— A: Un 7,3.
+— B: Entonces lo que defendemos es el 0,2, no el 7,5.
+
+## Check
+
+Ajusta la constante con los mismos datos que sirvieron para elegir el modelo y puntúa los dos en los mismos grupos reservados. Da la diferencia pareada entre ambos con un intervalo; si incluye el cero, quédate con la constante.

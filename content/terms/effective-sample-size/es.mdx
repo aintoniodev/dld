@@ -1,0 +1,27 @@
+---
+short: Cuántas observaciones independientes harían falta para reunir la misma información que dan las que tienes, parecidas entre sí.
+replaces:
+  - tenemos miles de filas pero se parecen todas
+  - cuántos datos tenemos de verdad
+---
+
+El effective sample size (número de datos independientes a los que equivalen los tuyos) dice cuántas observaciones independientes valen tus datos. Los elementos de una misma fuente se parecen, así que el segundo aporta menos que el primero. La fórmula habitual divide el número de elementos entre una penalización que crece con dos cosas: cuántos elementos hay en cada grupo y cuánto se parecen, según el [[intraclass-correlation-coefficient|intraclass correlation coefficient]]. Con 500 elementos en diez grupos de 50 y un coeficiente de 0,5, la media se conoce más o menos igual que con 20 elementos independientes.
+
+Si los elementos de un grupo no guardan relación, no se pierde nada. Si son idénticos, solo cuenta el número de grupos. Con grupos desiguales se pierde más, porque manda el mayor: el cuadrado del total dividido entre la suma de los cuadrados de los tamaños da el número de grupos iguales a los que equivale el conjunto. El tamaño depende también de la pregunta. Unos datos que dicen poco de las diferencias entre grupos pueden decir mucho de lo que pasa dentro. El mismo nombre se usa con muestras ponderadas y con cadenas de simulación, que tienen otras fórmulas.
+
+Importa porque los intervalos y las pruebas que cuentan filas salen demasiado seguros cuando las filas se parecen. También orienta la recogida de datos: un grupo nuevo suele aportar más que otros elementos de uno viejo. Remuestrear grupos enteros en un [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]] tiene en cuenta lo mismo.
+
+## Intuition
+
+Preguntar a una familia de diez qué le pareció el restaurante al que fueron juntos. Tienes diez respuestas, pero no diez opiniones, y llamar a un desconocido te enseñaría más que preguntar a otro primo.
+
+## Heard in the wild
+
+— A: Quinientas fotos y un intervalo diminuto. Listo.
+— B: ¿Cuántas sesiones son?
+— A: Siete, y una tiene trescientas.
+— B: Pues tu effective sample size anda más cerca de tres. Toca buscar sesiones.
+
+## Check
+
+Pon junto al número de filas el número de grupos, la parte que se lleva el mayor y el tamaño efectivo. Recalcula el intervalo principal remuestreando grupos enteros; si se ensancha mucho, informa de ese.

@@ -1,0 +1,5 @@
+name: Constant baseline
+section: evaluation
+sources:
+  - title: "scikit-learn: DummyRegressor"
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.dummy.DummyRegressor.html

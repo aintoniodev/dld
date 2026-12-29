@@ -1,0 +1,31 @@
+---
+short: The mistake of taking a relationship seen between group averages as if it held for the individuals inside each group.
+replaces:
+  - the correlation is huge but it doesn't help on each item
+  - it tells the groups apart, not the cases
+---
+
+The ecological fallacy is concluding something about individuals from a pattern that was measured on groups. Average two variables within each group, plot the averages, and a strong correlation may appear. That correlation describes the groups. Inside any one of them the same two variables may be weakly related, unrelated or related in the opposite direction.
+
+Robinson gave the classic case in 1950 with United States census data. States with more foreign-born residents had lower illiteracy, yet foreign-born individuals were more often illiterate than natives. Immigrants had settled in states where most natives could read. A milder form appears when all the rows are pooled without averaging: the pooled correlation blends the difference between groups with the differences inside them. [[within-group-centering|Within-group centering]] separates the two, and the [[intraclass-correlation-coefficient|intraclass correlation coefficient]] tells how much of a variable lies between groups in the first place.
+
+It matters for any model that promises to adapt to each case. If a signal predicts the error mostly because it reveals which group a case came from, a correction built on it sets one level per group and does little for the cases within. It may also fail on a new group, where the link between signal and level can differ. With few groups the between-group correlation rests on few points, however many rows the table has.
+
+## Intuition
+
+Noticing that towns with more fire engines have more fires, and deciding that your street would be safer without one. The pattern belongs to big and small towns, not to what an engine does on a street.
+
+## Heard in the wild
+
+— A: Light temperature predicts the tint error at minus 0.6. We can correct each photo!
+— B: Between sessions or within them?
+— A: Minus 0.9 between, minus 0.2 within.
+— B: Then you've found a session setting, not a photo setting.
+
+## Check
+
+Report the correlation twice: between group means, and within groups after subtracting each group's mean. Claim an effect on individuals only from the second, and count in how many groups it keeps its sign.
+
+## Avoid
+
+"The groups show it, so each member does too." A group-level pattern supports claims about groups; claims about members need data compared inside the groups.
