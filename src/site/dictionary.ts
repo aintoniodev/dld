@@ -3,7 +3,7 @@ import { readEmbeddings, type Embeddings } from "../content/embeddings.ts";
 import { loadDictionary, type Dictionary } from "../content/index.ts";
 
 /** Directory holding the Dictionary's files; overridable so tests can build against fixtures. */
-const contentDir = process.env["DLD_CONTENT_DIR"] ?? "content";
+const contentDir = process.env["SINGULARITY_CONTENT_DIR"] ?? "content";
 
 /** Loads the Dictionary, or throws one error listing every validation problem (which fails the build). */
 export async function loadSiteDictionary(dir = contentDir): Promise<Dictionary> {

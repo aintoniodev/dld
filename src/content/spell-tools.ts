@@ -162,13 +162,13 @@ export async function findNeighbours(
 export interface Candidate {
   name: string;
   slug: string | null;
-  origin: "new" | "DLD";
+  origin: "new" | "singularity";
   relevance: number;
   n: number;
   vector: number[];
 }
 
-/** Gives each pool item its vector and cast count: a DLD Term uses its stored vector and n, a new item is embedded with n = 0. */
+/** Gives each pool item its vector and cast count: a dictionary Term uses its stored vector and n, a new item is embedded with n = 0. */
 export async function buildCandidates(
   pool: readonly PoolItem[],
   embeddings: Embeddings,
@@ -185,7 +185,7 @@ export async function buildCandidates(
   let next = 0;
   return pool.map((item) => {
     if (item.slug !== undefined) {
-      return { name: item.name, slug: item.slug, origin: "DLD", relevance: item.relevance, n: casts.get(item.slug) ?? 0, vector: embeddings.terms[item.slug]!.vector };
+      return { name: item.name, slug: item.slug, origin: "singularity", relevance: item.relevance, n: casts.get(item.slug) ?? 0, vector: embeddings.terms[item.slug]!.vector };
     }
     return { name: item.name, slug: null, origin: "new", relevance: item.relevance, n: 0, vector: fresher[next++]! };
   });
@@ -199,7 +199,7 @@ export function bonus(c: number, N: number, n: number): number {
 export interface RankedItem {
   name: string;
   slug: string | null;
-  origin: "new" | "DLD";
+  origin: "new" | "singularity";
   relevance: number;
   n: number;
   bonus: number;

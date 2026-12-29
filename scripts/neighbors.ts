@@ -1,5 +1,5 @@
 // `pnpm neighbors --query-file <json> [--k 8] [--content content]`: for each `{name, definition}` in the file, the k
-// DLD Terms nearest by cosine, with how many Spells have cast each (`n`). Loads the model; prints JSON to stdout.
+// dictionary Terms nearest by cosine, with how many Spells have cast each (`n`). Loads the model; prints JSON to stdout.
 import { parseArgs } from "node:util";
 import { EMBEDDING_MODEL } from "../src/content/embeddings.ts";
 import { DEFAULT_K, InputError, castCounts, findNeighbours, parsePositiveInt, parseQueries } from "../src/content/spell-tools.ts";

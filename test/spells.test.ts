@@ -65,7 +65,7 @@ describe("invalid replaces, Check and Spells", () => {
   });
 
   async function errorsAfter(mutate: () => Promise<void>) {
-    dir = await mkdtemp(join(tmpdir(), "dld-spells-"));
+    dir = await mkdtemp(join(tmpdir(), "singularity-spells-"));
     await cp(VALID, dir, { recursive: true });
     await mutate();
     const result = await loadDictionary(dir);
@@ -80,7 +80,7 @@ describe("invalid replaces, Check and Spells", () => {
   const SPELL = "spells/weigh-the-inputs.yaml";
 
   it("accepts long, literal vague words and any number of them", async () => {
-    dir = await mkdtemp(join(tmpdir(), "dld-spells-"));
+    dir = await mkdtemp(join(tmpdir(), "singularity-spells-"));
     await cp(VALID, dir, { recursive: true });
     const long = "hay mucha información en la foto que no estamos recogiendo bien";
     await edit("terms/softmax/en.mdx", (t) => t.replace(/replaces:\n(  - .*\n)+/, `replaces: [a, b, c, d, e, f, "${long}"]\n`));
@@ -167,7 +167,7 @@ describe("invalid replaces, Check and Spells", () => {
 
 describe("a content directory with no Spells yet", () => {
   it("loads without a spells folder, and a Term needs no Check", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "dld-spells-"));
+    const dir = await mkdtemp(join(tmpdir(), "singularity-spells-"));
     try {
       await cp(VALID, dir, { recursive: true });
       await rm(join(dir, "spells"), { recursive: true });
