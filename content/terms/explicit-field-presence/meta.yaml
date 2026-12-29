@@ -1,0 +1,5 @@
+name: Explicit field presence
+section: evaluation
+sources:
+  - title: "Application Note: Field Presence (Protocol Buffers Documentation)"
+    url: https://protobuf.dev/programming-guides/field_presence/

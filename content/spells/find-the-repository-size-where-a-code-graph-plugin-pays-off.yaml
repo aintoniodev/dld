@@ -1,0 +1,14 @@
+name: Find the repository size where a code-graph plugin pays off
+problem:
+  en: Find the repository size from which a code-graph plugin for a coding agent starts to save money, and check whether delegating bulk reading to a cheap subagent saves money in the same repositories.
+  es: Averiguar a partir de qué tamaño de repositorio empieza a ahorrar dinero un plugin de grafo de código para un agente de programación, y comprobar si delegar la lectura masiva a un subagente barato ahorra en los mismos repositorios.
+vague:
+  - cuan grande debe ser el repo
+  - breakeven point
+  - qué vamos a medir
+  - dale caña y saquemos
+  - con y sin
+  - nuestro approach de [a plugin]
+terms: [johnson-neyman-interval, selectivity, pseudoreplication, data-contamination, intention-to-treat-analysis, smallest-effect-size-of-interest, break-even-query-threshold, go-no-go-gate]
+alsoConsidered: [fieller-interval, 2x2-full-factorial-design, treatment-fidelity]
+cast: 2026-12-23

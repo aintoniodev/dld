@@ -1,0 +1,6 @@
+name: Strict refusal
+section: evaluation
+papers: [the-seven-turrets-of-babel]
+sources:
+  - title: "RFC 9413: Maintaining Robust Protocols (Martin Thomson and David Schinazi, 2023)"
+    url: https://www.rfc-editor.org/rfc/rfc9413

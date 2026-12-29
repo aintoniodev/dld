@@ -1,0 +1,31 @@
+---
+short: Parar con un error visible ante una entrada que la especificación no contempla, en vez de adivinar un valor y seguir.
+replaces:
+  - si nos los intentamos
+  - no sólo esto, sino todo este tipo de cosas
+  - si no lo entiende, que avise y no se lo invente
+---
+
+El strict refusal (rechazo explícito de lo que no se entiende) es la norma de no aceptar una entrada que el programa no comprende del todo y dar un error que diga qué falla y dónde. La alternativa es la tolerancia: saltarse el campo raro, forzar el valor extraño, elegir un significado probable y continuar. Con tolerancia todo sigue en marcha, pero la suposición no deja rastro y lo que viene después la da por cierta.
+
+La postura tolerante tiene una formulación famosa en los protocolos de red, el robustness principle (sé estricto al enviar y flexible al recibir). Thomson y Schinazi desaconsejan apoyarse en él en la RFC 9413, publicada en 2023. Si quien recibe se traga los errores, quien envía nunca se entera, y los fallos acaban siendo algo que todos tienen que soportar. Su documento llama virtuous intolerance (intolerancia que hace bien) a la actitud contraria: un error fatal ante una situación no prevista consigue que alguien mire el fallo. La taxonomía de 2016 que describe el [[shotgun-parsing|shotgun parsing]] también cuenta como error aparte el procesar entradas no válidas.
+
+En un proceso de datos se puede rechazar un archivo entero o un solo campo, y hace falta un contador. Una ejecución que informa de 40 archivos rechazados entre 10 000 se puede investigar; una que ha adivinado 40 veces parece perfecta. Rechazar no es borrar: la entrada va a un montón pendiente de revisión, con su motivo. Que un campo no esté es otro asunto, del que se ocupa la [[explicit-field-presence|explicit field presence]].
+
+## Intuition
+
+Un farmacéutico que no entiende la dosis de una receta y llama al médico. Adivinar sería más rápido y casi siempre acertaría, pero el día que fallara nadie sabría dónde empezó el error.
+
+## Heard in the wild
+
+— A: La importación ha petado en el archivo 312. ¿No puede saltarse los valores raros?
+— B: Es un tipo de curva que no hemos visto nunca. Si lo saltas, entrenamos con una curva plana.
+— A: Vale, pues lo rechazamos, apuntamos el motivo y guardamos el archivo.
+
+## Check
+
+Mete entradas con un campo desconocido, un valor imposible y un final cortado. Cada una tiene que dar un error que nombre el archivo y el campo, no producir ningún valor y sumar uno al recuento de rechazos que muestra la ejecución.
+
+## Avoid
+
+«Ser estricto es que se caiga todo el proceso». Lo que hay que rechazar a la vista es el elemento malo; el resto puede seguir, siempre que se informe de lo rechazado.

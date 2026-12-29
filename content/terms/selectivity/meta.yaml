@@ -1,0 +1,3 @@
+name: Selectivity
+section: decision-search
+papers: [access-path-selection-in-a-relational-database-management-system, access-path-selection-in-main-memory-optimized-data-systems]

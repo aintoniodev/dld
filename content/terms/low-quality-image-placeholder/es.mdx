@@ -1,0 +1,28 @@
+---
+short: "Versión diminuta y borrosa de una imagen que ocupa su hueco hasta que termina de cargar la buena."
+replaces:
+  - "los vídeos y las fotos de abajo tardan en cargar"
+  - "se queda el hueco en blanco un segundo"
+  - "las fotos salen de la nada"
+---
+
+El low-quality image placeholder (imagen provisional de baja calidad), o LQIP, enseña una versión tosca de una foto en el sitio donde irá la de verdad. Se prepara de antemano y va desde unos pocos píxeles por lado hasta una copia muy comprimida. Pesa tan poco que puede viajar dentro de la propia página, así que está desde el primer pintado. Cuando llega la imagen completa, la tapa.
+
+Guy Podjarny describió la técnica en 2013. Desde entonces estas imágenes han encogido: algunas son una docena de píxeles estirados hasta que se difuminan, y formatos como BlurHash las guardan en una cadena corta que el código convierte otra vez en color. Convive con lo que decida cuándo cargar el archivo bueno. Pedirlo antes reduce la [[prefetch-lateness|prefetch lateness]], y la versión borrosa cubre los casos que llegan tarde de todos modos.
+
+Importa porque la misma espera se vive de otra manera cuando hay algo que mirar. Un hueco vacío parece un error; una mancha de color anuncia lo que viene y mantiene la página llena. La técnica no hace que nada llegue antes, y cada una añade algo de peso a la página, así que compensa en las fotografías y sobra en los iconos. Con las imágenes que tienen zonas transparentes hay que tener cuidado, porque se vería la versión borrosa por detrás de la terminada.
+
+## Intuition
+
+Un pintor que mancha primero las grandes zonas de color. Sabes que es un puerto al atardecer mucho antes de poder contar las barcas.
+
+## Heard in the wild
+
+— A: Con la wifi del hotel, la galería es una cuadrícula de cajas blancas.
+— B: Ponle un LQIP. Dieciséis píxeles de ancho, inline, unos doscientos bytes cada uno.
+— A: ¿No va a quedar horrible?
+— B: Se ve medio segundo, y parece la foto, no un bug.
+
+## Check
+
+Bloquea todas las imágenes completas y recorre la página. Ningún hueco de foto puede quedar vacío, cada mancha debe coincidir con los colores y el encuadre de su imagen, y nada puede moverse al volver a permitirlas.

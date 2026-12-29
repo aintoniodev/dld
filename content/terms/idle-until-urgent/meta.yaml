@@ -1,0 +1,5 @@
+name: Idle until urgent
+section: visualization-interaction
+sources:
+  - title: "Philip Walton: Idle Until Urgent"
+    url: https://philipwalton.com/articles/idle-until-urgent/

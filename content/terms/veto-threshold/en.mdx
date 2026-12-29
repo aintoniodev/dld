@@ -1,0 +1,30 @@
+---
+short: Sets a limit on one criterion past which a good result on all the others can no longer make up for it.
+replaces:
+  - one terrible score should sink it
+  - the average hides the bad part
+---
+
+A veto threshold gives a single criterion the power to block a conclusion. It comes from the ELECTRE methods, a family of decision procedures that compare options in pairs. There, one option counts as at least as good as another when enough criteria support it and none objects too strongly. The threshold defines "too strongly": if the option falls behind on one criterion by more than that amount, the claim is rejected, whatever the other criteria say.
+
+The same idea carries over to a combined score. A [[weighted-power-mean|weighted power mean]] always lets a high score offset a low one to some degree, and changing the weights only changes the price of the trade. A veto sits outside the average: when the critical criterion passes its limit, the total is capped or the option is discarded. This borrowed form uses an absolute limit, while ELECTRE uses a difference between two options.
+
+It matters in evaluations where some failures are not for sale. A model that leaks private data does not become acceptable by writing better prose, yet an average can hide exactly that. The threshold must be set from cases people agree are unacceptable, because a veto that fires on noise overrides every other measurement. A gradual version, which tightens the cap over a range, avoids sudden jumps near the limit.
+
+## Intuition
+
+Buying a house with a perfect kitchen, garden and price, and a cracked foundation. No number of good rooms makes up for that one report.
+
+## Heard in the wild
+
+— A: The run with the insults still got a good score.
+— B: Depth and energy paid for it. Put a veto on hostility so nothing can.
+— A: Then test it on heated but friendly debates, or it will cap those too.
+
+## Check
+
+Take cases with one unacceptable failure and raise every other score to the maximum. The result must stay at or below the cap. Then confirm that acceptable cases near the limit do not trigger it.
+
+## Avoid
+
+"Give it a bigger weight and it works as a veto." A weight still lets the other criteria compensate; a veto does not.

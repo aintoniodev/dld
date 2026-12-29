@@ -1,0 +1,7 @@
+name: Cache hit ratio
+section: visualization-interaction
+sources:
+  - title: "Amazon CloudFront: Increase the proportion of requests that are served directly from the CloudFront caches (cache hit ratio)"
+    url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cache-hit-ratio.html
+  - title: "Cloudflare: Tiered Cache"
+    url: https://developers.cloudflare.com/cache/how-to/tiered-cache/

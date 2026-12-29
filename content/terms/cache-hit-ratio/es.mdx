@@ -1,0 +1,32 @@
+---
+short: "Proporción de peticiones que se responden con una copia cercana en vez de viajar hasta el servidor de origen."
+replaces:
+  - "los vídeos y las fotos de abajo tardan en cargar"
+  - "aquí va rápida y a los demás les va lenta"
+  - "todo sale de mi propio ordenador"
+---
+
+El cache hit ratio (proporción de aciertos de una caché) es la parte de las peticiones que una caché puede responder por sí sola. Si la petición encuentra una copia guardada, es un acierto. Si no, es un fallo: la caché pregunta al servidor de origen, pasa la respuesta y puede quedarse una copia para la próxima vez. Se calcula dividiendo los aciertos entre todas las peticiones.
+
+En una red de distribución de contenidos las cachés están en muchas ciudades, así que un acierto se sirve desde un sitio cercano a la visita y un fallo paga el viaje completo. El resultado depende de qué se puede guardar y durante cuánto tiempo. Los archivos cuyo nombre cambia con su contenido se pueden conservar un año. Las páginas hechas para una sola persona normalmente no se guardan. Las diferencias inútiles entre direcciones, como los parámetros de seguimiento, convierten un archivo en muchas copias y bajan la proporción.
+
+Importa porque dice si la distancia y la velocidad del origen siguen contando. Una web servida desde una máquina pequeña puede ir rápida en todo el mundo si casi todo son aciertos, y comprimir archivos no compensa que todas las peticiones vuelvan a un origen lento. La media puede engañar: una proporción alta por número de peticiones puede esconder vídeos grandes que siempre fallan, así que conviene mirarla también por bytes.
+
+## Intuition
+
+Una tienda de barrio que tiene lo que compran los vecinos. Casi todos los recados acaban ahí. Solo algún encargo raro obliga a ir al almacén de las afueras.
+
+## Heard in the wild
+
+— A: Las imágenes ya pesan poquísimo y fuera de España siguen diciendo que va lenta.
+— B: ¿Qué hit ratio tienen esas imágenes?
+— A: Cero. Sale todo del ordenador que tengo debajo de la mesa.
+— B: Pues deja de comprimir y ponlas en una CDN.
+
+## Check
+
+Pide dos veces cada archivo de la página desde la misma región y lee la cabecera de estado de la caché en la segunda pasada. Todos los archivos estáticos deben dar acierto, y el tiempo hasta el primer byte no debe depender de la distancia al origen.
+
+## Avoid
+
+«Está detrás de una CDN, así que está en caché». Muchas redes dejan pasar las peticiones hasta que el tipo de archivo y las cabeceras permiten guardarlas: mira la cabecera de estado.

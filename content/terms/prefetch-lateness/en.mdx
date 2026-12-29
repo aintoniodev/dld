@@ -1,0 +1,32 @@
+---
+short: "The share of useful prefetched items that are still on their way at the moment they are needed."
+replaces:
+  - "the photos show up after I scroll to them"
+  - "images pop in late"
+  - "there is a blank box for a second"
+---
+
+Prefetch lateness measures how often data requested ahead of time still arrives too late. A prefetcher guesses what will be needed and asks for it early. If the item has not come back when it is used, that prefetch is late: it hides part of the wait, but not all of it. The measure divides the late prefetches by all the prefetches that turned out to be useful.
+
+The term comes from computer architecture, where a processor fetches memory blocks before the program reads them. The main control is the prefetch distance, meaning how far ahead of the current position the requests go. The same trade appears in a web page. Lazy loading starts an image download when the image is within some distance of the screen, so a short distance saves data and a long one hides the wait. A fast scroll or a slow network makes the same distance too short. [[adaptive-loading|Adaptive loading]] can shorten or lengthen it for each connection.
+
+It matters because "prefetching is on" says nothing about whether it works. Lateness gives the number to look at, next to accuracy, the share of prefetched items that were used at all. A longer distance usually lowers lateness and costs accuracy, since more items are fetched and never seen. On a page, late items are the ones people notice, because the empty box is already in front of them.
+
+## Intuition
+
+Ordering bread for dinner. If the delivery arrives while everyone is already seated, you ordered ahead and still made them wait. Ordering an hour earlier fixes it, at the risk of bread nobody eats.
+
+## Heard in the wild
+
+— A: Lazy loading is on, but half the gallery is blank when I scroll on my phone.
+— B: Those requests go out too close to the screen. What's the lateness?
+— A: Eleven of twenty images were late.
+— B: Then start them once the page is idle, not when they are about to show.
+
+## Check
+
+Scroll the page at a fixed speed on a throttled connection and log, for each image, when it enters the screen and when it finishes loading. The share that finishes after entering must be zero at reading pace.
+
+## Avoid
+
+"We prefetch, so it's fast" is wrong when the requests go out too late. A prefetch only hides the whole wait if it finishes before the item is needed.

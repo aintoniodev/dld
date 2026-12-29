@@ -1,0 +1,32 @@
+---
+short: "Tiempo entre pedir que un vídeo se reproduzca y ver su primer fotograma en movimiento."
+replaces:
+  - "los vídeos y las fotos de abajo tardan en cargar"
+  - "la gente se va antes de que arranque el vídeo"
+  - "pulso y me quedo mirando una foto fija"
+---
+
+El video startup delay (espera hasta que arranca un vídeo) es lo que pasa entre pulsar el play y ver el primer fotograma en movimiento. Suma varios pasos: llegar al servidor, leer el índice del archivo, bajar suficiente vídeo para empezar y decodificarlo. Una portada fija puede esconder la espera en una captura, pero no a quien ha pulsado el botón.
+
+Es una de las medidas básicas de calidad del vídeo por internet, junto al tiempo que pasa parado una vez en marcha. Las dos tiran en sentido contrario, porque un reproductor que acumula más vídeo antes de empezar arranca más tarde y se para menos. Poner el índice al principio del archivo, bajar la calidad de la apertura y usar [[proxy-prefix-caching|proxy prefix caching]] acortan la espera sin renunciar a esa reserva.
+
+Importa porque la gente actúa en consecuencia. En un estudio sobre una gran red de vídeo, Krishnan y Sitaraman vieron que los espectadores empezaban a irse cuando la espera pasaba de dos segundos, y que cada segundo de más subía la tasa de abandono un 5,8 %. Compararon parejas de espectadores parecidos con esperas distintas, así que el resultado dice algo más que «los vídeos lentos y la gente impaciente van juntos». Había menos paciencia con los clips cortos que con las películas, y lo que llevan casi todas las webs son clips.
+
+## Intuition
+
+Girar la llave del coche. Un segundo de motor de arranque es normal. A los tres piensas que está roto, por muy bien que ande después.
+
+## Heard in the wild
+
+— A: El clip pesa solo seis megas, ¿por qué se nota lento?
+— B: Lo que notan no es el peso. ¿Cuánto pasa del clic al primer fotograma?
+— A: 2,7 segundos.
+— B: A esas alturas la gente ya se va. Bájalo de uno y luego hablamos de megas.
+
+## Check
+
+Cronometra, con la conexión limitada y en todos los vídeos, lo que pasa del clic al primer fotograma nuevo en pantalla. El más lento debe quedar por debajo de dos segundos; en clips cortos, apunta a menos de uno.
+
+## Avoid
+
+«Ha saltado el evento play, así que ya ha arrancado». Ese evento puede llegar antes de que cambie la imagen. Mide el primer fotograma que se muestra.

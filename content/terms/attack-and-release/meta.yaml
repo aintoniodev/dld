@@ -1,0 +1,7 @@
+name: Attack and release
+section: visualization-interaction
+sources:
+  - title: "Digital Dynamic Range Compressor Design: A Tutorial and Analysis (JAES)"
+    url: https://aes2.org/publications/elibrary-page/?id=16354
+  - title: Dynamic range compressor (MathWorks)
+    url: https://au.mathworks.com/help/audio/ref/compressor.html

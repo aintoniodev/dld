@@ -1,0 +1,11 @@
+name: Make a portfolio load before it is scrolled to
+problem:
+  en: On a one-page portfolio the photos and videos further down arrive after the visitor does, and the opening text changes shape just after it appears.
+  es: En un portfolio de una página, las fotos y los vídeos de más abajo llegan después que la visita, y el texto del principio cambia de forma nada más aparecer.
+vague:
+  - los vídeos y las fotos de abajo tardan en cargar
+  - al entrar en la web, parece como que se recarga de nuevo las letras o cambia la definición
+  - mejora aun mas
+terms: [prefetch-lateness, flash-of-unstyled-text, proxy-prefix-caching, cache-hit-ratio, video-startup-delay, idle-until-urgent, low-quality-image-placeholder]
+alsoConsidered: [adaptive-loading, response-time-limits]
+cast: 2026-12-23
