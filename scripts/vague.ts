@@ -1,5 +1,5 @@
 // `pnpm vague --query-file <json> [--k 8] [--content content]`: for each of the user's vague phrases (a JSON array of
-// strings, verbatim), the DLD Terms whose `replaces` or Spell `vague` phrases match it, by words and by meaning, plus
+// strings, verbatim), the dictionary Terms whose `replaces` or Spell `vague` phrases match it, by words and by meaning, plus
 // the nearest Spells and one combined ranking. Loads the multilingual model; prints JSON to stdout.
 import { parseArgs } from "node:util";
 import { DEFAULT_K, InputError, parsePositiveInt } from "../src/content/spell-tools.ts";

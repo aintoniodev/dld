@@ -30,7 +30,7 @@ export default defineConfig({
     ? undefined
     : {
         command: `pnpm build && pnpm exec wrangler dev --ip 127.0.0.1 --port ${PORT}`,
-        env: { WRANGLER_SEND_METRICS: "false", CI: "1", DLD_CONTENT_DIR: E2E_CONTENT_DIR },
+        env: { WRANGLER_SEND_METRICS: "false", CI: "1", SINGULARITY_CONTENT_DIR: E2E_CONTENT_DIR },
         url: `http://127.0.0.1:${PORT}${BASE_PATH}/`,
         reuseExistingServer: false,
         timeout: 180_000,

@@ -26,7 +26,7 @@ export async function copyFixture(): Promise<string> {
 export async function buildSite(contentDir: string, outDir: string) {
   try {
     await promisify(execFile)("pnpm", ["exec", "astro", "build", "--outDir", outDir], {
-      env: { ...process.env, DLD_CONTENT_DIR: contentDir },
+      env: { ...process.env, SINGULARITY_CONTENT_DIR: contentDir },
     });
     return { ok: true as const, output: "" };
   } catch (e) {

@@ -95,7 +95,7 @@ describe("an invalid content directory", () => {
 
   /** Copies the valid fixture, applies `mutate`, and returns the errors. */
   async function errorsAfter(mutate: (dir: string) => Promise<void>) {
-    dir = await mkdtemp(join(tmpdir(), "dld-content-"));
+    dir = await mkdtemp(join(tmpdir(), "singularity-content-"));
     await cp(VALID, dir, { recursive: true });
     await mutate(dir);
     const result = await loadDictionary(dir);
@@ -208,7 +208,7 @@ describe("an invalid content directory", () => {
     ["an inflected form of the name", "[[attention|attention heads]]"],
     ["a plural", "[[attention|attentions]]"],
   ])("accepts a Spanish link with %s", async (_label, link) => {
-    dir = await mkdtemp(join(tmpdir(), "dld-content-"));
+    dir = await mkdtemp(join(tmpdir(), "singularity-content-"));
     await cp(VALID, dir, { recursive: true });
     await edit("terms/softmax/es.mdx", (t) => t.replace("[[attention|attention]]", link));
     const result = await loadDictionary(dir);
@@ -216,7 +216,7 @@ describe("an invalid content directory", () => {
   });
 
   it("applies the link text rule to Spanish only: English links may have any text", async () => {
-    dir = await mkdtemp(join(tmpdir(), "dld-content-"));
+    dir = await mkdtemp(join(tmpdir(), "singularity-content-"));
     await cp(VALID, dir, { recursive: true });
     await edit("terms/softmax/en.mdx", (t) => t.replace("[[attention|attention layers]]", "[[attention|focus]]"));
     const result = await loadDictionary(dir);
@@ -369,7 +369,7 @@ describe("an invalid content directory", () => {
 
 describe("a content directory with no Papers yet", () => {
   it("loads without a papers folder", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "dld-content-"));
+    const dir = await mkdtemp(join(tmpdir(), "singularity-content-"));
     try {
       await cp(VALID, dir, { recursive: true });
       await rm(join(dir, "papers"), { recursive: true });

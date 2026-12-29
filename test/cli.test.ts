@@ -32,7 +32,7 @@ async function writeEmbeddings(dir: string, withVague = true) {
 
 describe("the validate CLI", () => {
   it("exits 0 and summarises valid content", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "dld-cli-"));
+    const dir = await mkdtemp(join(tmpdir(), "singularity-cli-"));
     try {
       await cp(VALID, dir, { recursive: true });
       await writeEmbeddings(dir);
@@ -45,7 +45,7 @@ describe("the validate CLI", () => {
   });
 
   it("exits 1 telling the Editor to run pnpm embed when a Term has no embedding, without loading a model", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "dld-cli-"));
+    const dir = await mkdtemp(join(tmpdir(), "singularity-cli-"));
     try {
       await cp(VALID, dir, { recursive: true });
       const missing = await validate(dir);
@@ -63,7 +63,7 @@ describe("the validate CLI", () => {
   });
 
   it("exits 1 telling the Editor to run pnpm embed when the vague-phrase index is missing or stale, by hash only", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "dld-cli-"));
+    const dir = await mkdtemp(join(tmpdir(), "singularity-cli-"));
     try {
       await cp(VALID, dir, { recursive: true });
       await writeEmbeddings(dir, false);
@@ -84,7 +84,7 @@ describe("the validate CLI", () => {
   });
 
   it("exits 1 and prints every error with its file", async () => {
-    const dir = await mkdtemp(join(tmpdir(), "dld-cli-"));
+    const dir = await mkdtemp(join(tmpdir(), "singularity-cli-"));
     try {
       await cp(VALID, dir, { recursive: true });
       await rm(join(dir, "terms/dropout/es.mdx"));

@@ -4,7 +4,7 @@
 
 *The singularity starts with naming it.*
 
-A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/singularity`. It began as the Deep Learning Dictionary (`dld`), which the repo and the Worker are still named after (ADR 0008).
+A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/singularity`. It began as the Deep Learning Dictionary (`dld`), which the Worker and the browser storage keys are still named after (ADR 0008).
 See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it. The origin of the interface sounds is in `docs/sounds.md`.
 
 Created in [T3 Code](https://t3.codes).
