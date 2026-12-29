@@ -1,0 +1,6 @@
+name: Effective sample size
+section: statistics-inference
+sources:
+  - title: Design effect (section on effective sample size)
+    url: https://en.wikipedia.org/wiki/Design_effect
+formula: 'n_{\text{eff}} = \frac{n}{1 + (m - 1)\,\rho}'

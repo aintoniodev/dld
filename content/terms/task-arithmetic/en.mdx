@@ -1,0 +1,27 @@
+---
+short: Adds, scales or subtracts saved weight changes to combine or remove behaviours in a model without training it again.
+replaces:
+  - a slider for how much of a behaviour
+  - mix two fine-tunes without retraining
+---
+
+Task arithmetic edits a model by doing sums with weight changes. Take a pretrained model and a copy that was fine-tuned, meaning trained further, on one task. Subtract the original weights from the new ones: the difference is a task vector, one number per weight. Adding it to the original brings the behaviour in, multiplying it by a factor turns the behaviour up or down, and subtracting it weakens the behaviour. Several task vectors can be added at once, each with its own factor.
+
+Ilharco and colleagues introduced it in 2022 with vectors obtained by fine-tuning. Tools that store edits as separate adapters, files of weight changes applied on top of a frozen model, offer the same operations: scale one, combine two, take one away. It differs from [[subcircuit-splicing|subcircuit splicing]], which keeps the added network apart from the host. Task vectors usually change the same weights, so they can interfere. It also differs from [[forecast-combination|forecast combination]], which averages the outputs of several models and has to run them all.
+
+It matters because it turns behaviours into parts that can be stored, mixed and undone cheaply. The sums are exact, but their effect on behaviour is not: a [[neural-network|neural network]] is nonlinear, so twice the vector is not twice the behaviour, and two edits that work alone may clash. The factors are settings, chosen on examples kept apart from the final test.
+
+## Intuition
+
+Mixing a song with one fader per instrument. You can bring the bass up or mute the drums without recording again, but two faders pushed too high will still distort.
+
+## Heard in the wild
+
+— A: Concise works, Spanish works. Together it answers in Spanglish.
+— B: Task arithmetic gives you the sum of the weights, not the sum of the behaviours.
+— A: Lower both factors?
+— B: Sweep them jointly, and keep an eye on maths accuracy.
+
+## Check
+
+Sweep each factor from zero upwards and plot the target behaviour next to an unrelated skill. The first must rise while the second stays within a set limit. Then measure every edit again in combination, on examples not used to choose the factors.

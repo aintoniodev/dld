@@ -1,0 +1,27 @@
+---
+short: Weights a network rewrites while it reads its input, serving as a short-term memory of fixed size beside its trained weights.
+replaces:
+  - it should adapt as it goes through the sequence
+  - remember earlier items without keeping them all
+---
+
+Fast weights are a set of weights that a [[neural-network|neural network]] rewrites as it processes its input. The ordinary weights, called slow weights here, are fixed once training ends. The fast ones usually form a matrix that starts empty. For each new item the network produces a key, which says where to store, and a value, which says what to store, and updates the matrix so that the key recalls the value. Later items read the matrix to use what came before.
+
+The idea dates from the early 1990s. In 2021 Schlag and colleagues showed that attention without its softmax step is the same mechanism, and replaced plain addition with a correction of the current error. Zhang and colleagues refined that rule in 2026 with step sizes scaled to the input, under the name Falcon. Unlike a [[kv-cache|KV cache]], which grows with every token, the matrix keeps its size, so old associations fade or collide. Unlike [[test-time-adaptation|test-time adaptation]], the slow weights learn in training how to write this memory.
+
+It matters for long sequences, where memory cost dominates, and for models meant to adapt as they go. The memory is only as good as what it is fed. If a model stores its own unchecked predictions, it can reinforce its mistakes, and a plain moving average is the baseline to beat.
+
+## Intuition
+
+Keeping score on a small whiteboard during a long meeting. Its size never changes, so each new note means wiping or squeezing an old one, and a wrong note misleads everyone who looks later.
+
+## Heard in the wild
+
+— A: The fast-weight memory helps across the session, half a point better.
+— B: Shuffle the order of the photos and rerun.
+— A: Shuffled does even better.
+— B: Then it isn't learning the sequence. It's just smoothing.
+
+## Check
+
+Compare the memory with no memory, with a moving average and with the same items in shuffled order. If order is what it exploits, the true order must win over all three on whole sequences that were held out.

@@ -1,0 +1,6 @@
+name: Compiled neural network
+section: training-optimization
+papers: [tracr, weight-space-programming-as-compilation]
+sources:
+  - title: wsp-compiler
+    url: https://github.com/ahmedehabb/wsp-compiler

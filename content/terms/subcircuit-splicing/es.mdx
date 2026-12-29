@@ -1,0 +1,27 @@
+---
+short: Inserta una red pequeña e independiente junto a otra y suma sus salidas, para cambiar lo que hace sin volver a entrenarla.
+replaces:
+  - arreglar un fallo sin tocar lo demás
+  - ponerle un parche al modelo
+---
+
+El subcircuit splicing (injertar una red pequeña dentro de otra) mete una red pequeña en una mayor de forma que las dos funcionen en paralelo y sus salidas se sumen. La pequeña, el parche, se ocupa de una situación y da cero en todas las demás. Para hacerle sitio, el método elige [[neuron|neurons]] de la red anfitriona que nunca se activan o que tienen los pesos más pequeños, las sobrescribe con el parche y pone a cero todas las conexiones entre ambos. Solo comparten la entrada y la suma final.
+
+Bahloul usó el nombre en 2026 para una de las operaciones de un compilador de [[weight-space-programming|weight-space programming]]: una regla de recuperación de pocas líneas se convierte en una [[compiled-neural-network|compiled neural network]] y se injerta en una [[neural-network|neural network]] entrenada que falla en un estado conocido. El número de parámetros no cambia. Si las neurons sobrescritas estaban de verdad inactivas, la anfitriona se comporta igual que antes allí donde el parche calla. Si solo eran débiles, queda una pequeña alteración.
+
+Importa porque volver a entrenar para arreglar un fallo puede estropear lo que ya funcionaba. Un parche injertado es fácil de inspeccionar, graduar o quitar. El aislamiento vale dentro de la red, no en sus resultados: dos parches que ajustan la misma salida se siguen sumando, y la suma puede pasarse. Un [[residual-hybrid-model|residual hybrid model]] comparte la idea de sumar una corrección a un modelo base, pero aprende esa corrección de los errores del base.
+
+## Intuition
+
+Conectar un timbre nuevo a un par de cables sin usar que ya había en la pared. Las luces de siempre siguen igual, porque el circuito nuevo no toca el suyo.
+
+## Heard in the wild
+
+— A: He injertado el parche de altas luces y el de sombras. Por separado ayudan, juntos se pasan.
+— B: No comparten neuronas, pero la salida sí.
+— A: ¿Entonces pruebo la suma y no cada uno?
+— B: Las dos cosas. Y ponle un tope al total.
+
+## Check
+
+Con entradas en las que el parche debe callar, compara las salidas antes y después del injerto: la mayor diferencia debe quedar por debajo de un límite fijado de antemano. En las entradas a las que apunta, el error tiene que bajar. Prueba los parches juntos además de por separado.

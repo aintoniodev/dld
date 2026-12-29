@@ -1,0 +1,20 @@
+name: Tell whether a gain reads each case or fixes a bias
+problem:
+  en: A small correction added to an existing model lowers its error; find out whether it adapts to each case or only removes a bias shared by all of them.
+  es: Una pequeña corrección añadida a un modelo existente baja su error; hay que averiguar si se adapta a cada caso o si solo quita un sesgo común a todos.
+vague:
+  - qué hemos conseguido
+  - por qué de repente hemos mejorado
+  - en qué han ayudado
+terms:
+  - constant-baseline
+  - placebo-test
+  - ablation-study
+  - ecological-fallacy
+  - within-group-centering
+  - effective-sample-size
+  - leave-one-group-out-cross-validation
+alsoConsidered:
+  - intraclass-correlation-coefficient
+  - paired-bootstrap-confidence-interval
+cast: 2026-12-29

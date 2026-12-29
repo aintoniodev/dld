@@ -1,0 +1,32 @@
+---
+short: Treats a network's weights as code that a language model reads, edits or writes directly, instead of leaving them to an optimizer.
+replaces:
+  - write the weights by hand
+  - a neural network without training
+  - let the LLM build the network itself
+---
+
+Weight-space programming treats the weights of a [[neural-network|neural network]] as a program. The programmer, usually a large language model, starts from a description of the wanted behaviour, works out which numbers produce it, and writes them. It can also read existing weights to guess what a network does, or change a few to repair a fault. No gradient descent runs on the network being written.
+
+Takehi and colleagues named the idea in November 2026. Several routes now share the name. The model can write the numbers itself; it can write ordinary code that a compiler lowers into a [[compiled-neural-network|compiled neural network]]; or it can write one step that a loop repeats, as in [[looped-weight-space-programming|looped weight-space programming]]. All of them suit behaviour that someone can state as a rule. Behaviour that nobody can state, such as recognizing a face or matching one person's taste, still needs learning from data.
+
+It matters because a written network needs little or no training data, and each weight can have a stated purpose. The claims need care, though. Srivastava and Nandwani found editors that named a network's task from familiar weight patterns after its behaviour had changed. Choosing gains or thresholds by their score on labelled examples also counts as fitting, even when no gradient is computed.
+
+## Intuition
+
+Setting the pins of a music box by hand because you already know the tune, instead of letting it shuffle its pins for weeks until the noise starts to sound right.
+
+## Heard in the wild
+
+— A: We wrote 21 weights by hand and the error dropped. Zero training!
+— B: How did you choose the gains?
+— A: We tried eight values on the labelled set and kept the best.
+— B: Then it's weight-space programming plus calibration. Report it that way.
+
+## Check
+
+Compare the written network with the same rule in plain code, with fitted constants and with a trained network of equal size, on data that played no part in choosing any weight. It must beat the constants to show that it reads its input.
+
+## Avoid
+
+"The network was written, so it learned nothing from data." If labelled examples guided the choice of any weight, they were used for fitting and cannot also serve as the test.

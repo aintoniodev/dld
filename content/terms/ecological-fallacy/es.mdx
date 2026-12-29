@@ -1,0 +1,31 @@
+---
+short: El error de tomar una relación vista entre las medias de varios grupos como si valiera para los individuos de cada grupo.
+replaces:
+  - la correlación es enorme pero luego no ayuda en cada caso
+  - distingue los grupos, no los casos
+---
+
+La ecological fallacy (atribuir a los individuos lo que se vio en los grupos) consiste en sacar conclusiones sobre individuos a partir de un patrón medido en grupos. Se calcula la media de dos variables en cada grupo, se dibujan esas medias y puede aparecer una correlación fuerte. Esa correlación describe a los grupos. Dentro de cualquiera de ellos, las mismas variables pueden tener una relación débil, ninguna o la contraria.
+
+El caso clásico lo dio Robinson en 1950 con el censo de Estados Unidos. Los estados con más residentes nacidos en el extranjero tenían menos analfabetismo, y sin embargo los nacidos fuera eran analfabetos con más frecuencia que los nativos. Los inmigrantes se habían instalado en estados donde casi todos los nativos sabían leer. Hay una versión más leve cuando se juntan todas las filas sin promediar: la correlación conjunta mezcla la diferencia entre grupos con las que hay dentro de ellos. El [[within-group-centering|within-group centering]] separa las dos, y el [[intraclass-correlation-coefficient|intraclass correlation coefficient]] dice, para empezar, qué parte de una variable está entre los grupos.
+
+Importa en cualquier modelo que prometa adaptarse a cada caso. Si una señal predice el error sobre todo porque delata de qué grupo viene el caso, la corrección que se apoye en ella fijará un nivel por grupo y hará poco por los casos de dentro. También puede fallar en un grupo nuevo, donde la relación entre señal y nivel quizá sea otra. Y con pocos grupos, la correlación entre ellos se apoya en pocos puntos, por muchas filas que tenga la tabla.
+
+## Intuition
+
+Ver que las ciudades con más camiones de bomberos tienen más incendios y decidir que tu calle estaría más segura sin ninguno. El patrón es de ciudades grandes y pequeñas, no de lo que hace un camión en una calle.
+
+## Heard in the wild
+
+— A: La temperatura de la luz predice el error de matiz con un −0,6. ¡Podemos corregir foto a foto!
+— B: ¿Entre sesiones o dentro de cada una?
+— A: −0,9 entre sesiones y −0,2 dentro.
+— B: Entonces has encontrado un ajuste de sesión, no de foto.
+
+## Check
+
+Da la correlación dos veces: entre las medias de los grupos, y dentro de los grupos tras restar a cada uno su media. Afirma un efecto sobre los individuos solo a partir de la segunda, y cuenta en cuántos grupos conserva el signo.
+
+## Avoid
+
+«Se ve en los grupos, así que le pasa a cada miembro». Un patrón de grupo permite hablar de grupos; para hablar de sus miembros hay que comparar datos dentro de cada grupo.

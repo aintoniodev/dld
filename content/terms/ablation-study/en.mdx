@@ -1,0 +1,31 @@
+---
+short: Removes the parts of a method one at a time and measures the loss each time, to find which parts produce the result.
+replaces:
+  - we changed three things at once and it improved
+  - which part is doing the work
+---
+
+An ablation study removes the parts of a method one at a time and measures how much worse the result gets each time. Start from the full method and its score. Take out one part, keep the data, the tuning effort and the test the same, and measure again. The drop is what that part contributes while the others are present. Repeat for every part, and include a version with none of them.
+
+Removing parts from the full method and adding them to the bare one can give different answers. Two parts that do the same job look useless when removed singly, since each covers for the other, and two that depend on each other look useless when added singly. A [[2x2-full-factorial-design|2x2 full factorial design]] tests every combination of two parts and shows the [[interaction-effect|interaction effect]]. A [[recursion-depth-ablation|recursion-depth ablation]] is the special case that removes repetition. If a part has settings, the reduced version must be tuned again, or it loses for the wrong reason.
+
+It matters because new methods often change several things at once. Lipton and Steinhardt noted in 2018 that sometimes only one of the changes brings the gain, while readers come to believe that all of them are needed. Ablations show which part helps, not why it helps. A part may earn its score by shifting everything by a fixed amount, which takes a [[constant-baseline|constant baseline]] or a [[placebo-test|placebo test]] to detect.
+
+## Intuition
+
+Cooking a sauce again and again, leaving out one ingredient each time. If nobody misses the saffron, it was only making the sauce expensive.
+
+## Heard in the wild
+
+— A: Stronger tone, plus whites, plus tint: 2 percent better.
+— B: Which of the three did it?
+— A: We only ran them together.
+— B: Four more runs, then. I bet one of them is hurting.
+
+## Check
+
+Report a table with the full method, the full method minus each part and the version with none, on the same test cases, with paired differences and an interval. Drop any part whose removal costs nothing.
+
+## Avoid
+
+"Removing it changed nothing, so it does nothing." Another part may be covering for it; test removing both.

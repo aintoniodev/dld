@@ -1,0 +1,31 @@
+---
+short: A network whose weights a compiler produces from a readable program, so it computes a known function without any training.
+replaces:
+  - turn my function into a network
+  - a network where I know what every part does
+---
+
+A compiled neural network gets its weights from a compiler instead of from training. Someone writes the behaviour as a readable program, and the compiler translates each operation into a small pattern of weights inside a standard [[neural-network|neural network]]. A sum becomes one row of a weight matrix. A maximum with zero becomes one [[neuron|neuron]] with a ReLU activation, the function that turns negative numbers into zero. A comparison needs two. The same program always yields the same weights.
+
+Tracr, published in 2023, compiles programs into transformers so that researchers can test interpretability tools on models whose workings they already know. The compiler wsp-compiler applies the idea to [[weight-space-programming|weight-space programming]]: a person or a language model writes the logic in Python, and no model writes raw numbers. Code without loops becomes a plain feedforward network, while loops and recursion become a [[looped-transformer|looped transformer]].
+
+It matters because it separates two questions that a written network mixes up: whether the rule is right, and whether the weights carry it out. The compiler answers the second, so review can focus on the program. It does not improve the rule. The network computes what the source code computes, up to rounding and any approximated operations, so gains in quality come from the rule. The network form pays off when the function must live inside another network, or when gradients must flow through it.
+
+## Intuition
+
+Handing a written score to a workshop that punches the roll for a player piano. The holes match the score every time, but a dull tune comes out just as dull.
+
+## Heard in the wild
+
+— A: The compiled network beats our old model. Compilation works!
+— B: Run the Python function directly and compare.
+— A: Same score to four decimals.
+— B: So the rule was the win. The compiler just let us ship it as a layer.
+
+## Check
+
+Run the source program and the compiled network on the same inputs, including edge cases and values near every threshold. The outputs must agree within a tolerance fixed beforehand. Then recompile and confirm that the weights are identical.
+
+## Avoid
+
+Saying "compiling it into a network made it more accurate". Compilation preserves the function; any gain comes from the rule that was compiled.

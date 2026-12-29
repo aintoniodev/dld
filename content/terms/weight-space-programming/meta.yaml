@@ -1,0 +1,10 @@
+name: Weight-space programming
+section: training-optimization
+papers: [looped-weight-space-programming, weight-space-programming-as-compilation, extinguishing-the-sparks-of-weight-space-programming]
+sources:
+  - title: "Sparks of Weight-Space Programming: LLMs can natively read & write neural network weights"
+    url: https://rikiyat.github.io/blog/weight-space-programming/
+  - title: WeightSmith
+    url: https://github.com/matt-quant-heads-io/weightsmith
+  - title: "Waiter: Towards Deterministic Weight Space Programming"
+    url: https://www.alphaxiv.org/abs/2612.waiter

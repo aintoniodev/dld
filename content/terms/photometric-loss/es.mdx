@@ -1,0 +1,31 @@
+---
+short: Puntúa unos parámetros por la imagen que producen, comparándola píxel a píxel con la imagen objetivo, y no por su propio valor.
+replaces:
+  - júzgalo por la foto, no por los deslizadores
+  - los números se parecen pero la foto no
+---
+
+Una photometric loss (error medido en los píxeles de una imagen) mide cuánto se aleja de una imagen objetivo la que produce la predicción de un modelo, píxel a píxel. El modelo puede predecir algo que no es una imagen, como la posición de una cámara. Con esa predicción se transforma o se genera una imagen, se compara con la objetivo y se suman las diferencias al cuadrado. Después el error recorre hacia atrás el paso que genera la imagen hasta llegar a la predicción, así que ese paso tiene que ser diferenciable: los cambios pequeños en su entrada deben dar gradientes útiles.
+
+CalibNet, de 2018, es un ejemplo. Estima cómo está colocado un escáner láser respecto a una cámara, desplaza el mapa de profundidad del escáner según esa estimación y compara las profundidades de cada píxel con las del mapa correcto. Añade a esta pérdida una distancia entre puntos 3D, porque el error de píxeles acotaba bien la rotación y mal la traslación. El mismo principio aparece en el [[inverse-rendering|inverse rendering]] y en el [[decision-focused-learning|decision-focused learning]], que también juzga una predicción por su resultado.
+
+Importa cuando parámetros distintos llevan casi a la misma imagen, un caso de [[equifinality|equifinality]]. Una pérdida sobre los parámetros castiga diferencias inofensivas y puede pasar por alto un cambio pequeño que estropea la imagen. Su punto débil es que los píxeles son literales: una leve falta de alineación sale cara, y una cara cuenta lo mismo que un trozo de pared del mismo tamaño.
+
+## Intuition
+
+Probar la sopa en vez de comparar las cucharadas del cocinero con la receta. Dos cocineros pueden medir distinto y servir la misma sopa, y lo que llega a la mesa es el sabor.
+
+## Heard in the wild
+
+— A: El error de los deslizadores ha bajado un 20 % y las fotos salen igual que antes.
+— B: ¿Qué deslizadores?
+— A: Sobre todo dos que se compensan entre ellos.
+— B: Pues entrena con una photometric loss. Compara las fotos reveladas, no los ajustes.
+
+## Check
+
+Da el error de los parámetros y el de la imagen en ejemplos reservados, con imágenes hechas por el programa de revelado o render real. El error de imagen debe bajar. Mueve poco a poco un parámetro conocido y confirma que la pérdida es mínima en su valor verdadero.
+
+## Avoid
+
+Tomar una photometric loss baja como prueba de que la imagen se ve bien. Promedia diferencias entre píxeles, así que un defecto evidente en una zona pequeña apenas la mueve.

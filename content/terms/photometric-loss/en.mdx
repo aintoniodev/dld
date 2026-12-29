@@ -1,0 +1,31 @@
+---
+short: Scores predicted parameters by the image they produce, comparing it pixel by pixel with a target image, not by the parameters.
+replaces:
+  - judge the photo, not the slider values
+  - the numbers are close but it looks wrong
+---
+
+A photometric loss measures how far an image produced by a model's prediction is from a target image, pixel by pixel. The model may predict something that is not an image, such as a camera position. That prediction is used to transform or render a picture, the picture is compared with the target, and the squared differences are added up. The error then travels back through the rendering step to the prediction, so that step has to be differentiable: small changes in its input must give usable gradients.
+
+CalibNet, from 2018, is one example. It estimates how a laser scanner is placed relative to a camera, moves the scanner's depth map by that estimate, and compares depths at each pixel with the correct map. It pairs this loss with a distance between 3D points, because pixel error constrained the rotation well and the translation poorly. The same principle appears in [[inverse-rendering|inverse rendering]] and in [[decision-focused-learning|decision-focused learning]], which also judges a prediction by its outcome.
+
+It matters when different parameters lead to almost the same picture, a case of [[equifinality|equifinality]]. A loss on the parameters punishes harmless differences and can overlook a small change that ruins the image. The weakness is that pixels are literal: a slight misalignment costs a lot, and a face counts no more than the same area of wall.
+
+## Intuition
+
+Tasting the soup instead of checking the cook's spoonfuls against the recipe. Two cooks can measure differently and serve the same soup, and the taste is what the guests get.
+
+## Heard in the wild
+
+— A: Slider error fell 20% and the renders look the same as before.
+— B: Which sliders?
+— A: Mostly two that cancel each other out.
+— B: Train on a photometric loss, then. Compare the rendered photos, not the settings.
+
+## Check
+
+Report both the parameter error and the image error on held-out examples, with images made by the real renderer. The image error must fall. Change a known parameter by small steps and confirm that the loss is lowest at its true value.
+
+## Avoid
+
+Treating a low photometric loss as proof that an image looks right. It averages pixel differences, so a clear flaw in a small area can barely move it.

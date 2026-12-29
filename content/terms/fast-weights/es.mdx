@@ -1,0 +1,27 @@
+---
+short: Pesos que una red reescribe mientras lee su entrada y que le sirven de memoria a corto plazo de tamaño fijo, junto a los entrenados.
+replaces:
+  - que se vaya adaptando a medida que avanza
+  - que recuerde lo anterior sin guardarlo todo
+---
+
+Los fast weights (pesos que cambian durante el uso) son un conjunto de pesos que una [[neural-network|neural network]] reescribe a medida que procesa su entrada. Los pesos corrientes, que aquí se llaman slow weights (pesos fijos tras el entrenamiento), ya no se mueven. Los rápidos suelen formar una matriz que empieza vacía. Con cada elemento nuevo, la red produce una key (clave), que dice dónde guardar, y un value (valor), que dice qué guardar, y actualiza la matriz para que la clave recupere el valor. Los elementos siguientes leen la matriz para aprovechar lo anterior.
+
+La idea es de principios de los noventa. En 2021, Schlag y sus coautores demostraron que la attention (mecanismo con el que unas posiciones leen otras) sin su paso de softmax (conversión en proporciones que suman uno) es el mismo mecanismo, y cambiaron la simple suma por una corrección del error del momento. Zhang y sus coautores afinaron esa regla en 2026 con pasos ajustados a la escala de la entrada, bajo el nombre de Falcon. A diferencia de una [[kv-cache|KV cache]], que crece con cada token (fragmento de texto), la matriz no cambia de tamaño, así que lo antiguo se borra o choca. Y a diferencia de la [[test-time-adaptation|test-time adaptation]], los slow weights aprenden durante el entrenamiento a escribir en esta memoria.
+
+Importa en secuencias largas, donde manda el gasto de memoria, y en modelos que deben adaptarse sobre la marcha. La memoria vale lo que valga aquello que se le da. Si un modelo guarda sus propias predicciones sin comprobar, puede reforzar sus errores, y la referencia que hay que superar es una simple media móvil.
+
+## Intuition
+
+Llevar las cuentas en una pizarra pequeña durante una reunión larga. Nunca crece, así que cada nota nueva obliga a borrar o apretar otra, y una nota equivocada confunde a quien mire después.
+
+## Heard in the wild
+
+— A: La memoria de fast weights ayuda a lo largo de la sesión, medio punto mejor.
+— B: Baraja el orden de las fotos y repítelo.
+— A: Barajadas sale todavía mejor.
+— B: Pues no está aprendiendo la secuencia. Está suavizando y ya.
+
+## Check
+
+Compara la memoria con no tener memoria, con una media móvil y con los mismos elementos barajados. Si lo que aprovecha es el orden, el orden real tiene que ganar a los tres en secuencias completas que no se hayan usado antes.

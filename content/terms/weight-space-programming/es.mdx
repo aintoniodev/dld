@@ -1,0 +1,32 @@
+---
+short: Trata los pesos de una red como código que un modelo de lenguaje lee, corrige o escribe, en vez de dejárselos a un optimizador.
+replaces:
+  - escribir los pesos a mano
+  - una red neuronal sin entrenar
+  - que el LLM construya la red él mismo
+---
+
+La weight-space programming (programar una red escribiendo sus pesos) trata los pesos de una [[neural-network|neural network]] como si fueran un programa. Quien programa suele ser un LLM (modelo de lenguaje grande): parte de una descripción del comportamiento deseado, razona qué números lo producen y los escribe. También puede leer unos pesos ya existentes para deducir qué hace la red, o cambiar unos pocos para reparar un fallo. Sobre la red que se escribe no se ejecuta ningún gradient descent (ajuste paso a paso siguiendo la pendiente del error).
+
+Takehi y sus coautores le pusieron nombre en noviembre de 2026, y hoy varios caminos lo comparten. El modelo puede escribir él mismo los números; puede escribir código corriente que un compilador convierte en una [[compiled-neural-network|compiled neural network]]; o puede escribir un solo paso que luego repite un bucle, como en la [[looped-weight-space-programming|looped weight-space programming]]. Todos sirven para comportamientos que alguien sabe enunciar como una regla. Lo que nadie sabe enunciar, como reconocer una cara o acertar con el gusto de una persona, sigue habiendo que aprenderlo de los datos.
+
+Importa porque una red escrita necesita pocos datos de entrenamiento, o ninguno, y cada peso puede tener un propósito declarado. Aun así, conviene leer los resultados con cautela. Srivastava y Nandwani vieron que los modelos nombraban la tarea de una red por patrones de pesos que les sonaban, cuando su comportamiento ya era otro. Y elegir ganancias o umbrales según su nota en ejemplos etiquetados también es ajustar, aunque no se calcule ningún gradiente.
+
+## Intuition
+
+Colocar a mano las púas de una caja de música porque ya te sabes la melodía, en lugar de dejar que las mueva al azar durante semanas hasta que el ruido empiece a sonar bien.
+
+## Heard in the wild
+
+— A: Hemos escrito 21 pesos a mano y baja el error. ¡Cero entrenamiento!
+— B: ¿Y las ganancias de dónde han salido?
+— A: Probamos ocho valores con las fotos etiquetadas y nos quedamos con el mejor.
+— B: Pues eso es weight-space programming más calibración. Cuéntalo así.
+
+## Check
+
+Compara la red escrita con la misma regla en código normal, con unas constantes ajustadas y con una red entrenada del mismo tamaño, en datos que no hayan intervenido en la elección de ningún peso. Tiene que ganar a las constantes para demostrar que de verdad lee su entrada.
+
+## Avoid
+
+«La red está escrita, así que no ha aprendido nada de los datos». Si unos ejemplos etiquetados guiaron la elección de algún peso, se usaron para ajustar y ya no valen como test.

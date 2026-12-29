@@ -1,0 +1,31 @@
+---
+short: Quita una a una las piezas de un método y mide cuánto empeora cada vez, para saber cuáles producen el resultado.
+replaces:
+  - cambiamos tres cosas a la vez y mejoró
+  - qué parte es la que hace el trabajo
+---
+
+Un ablation study (quitar piezas para ver cuál importa) retira una a una las partes de un método y mide cuánto empeora el resultado cada vez. Se parte del método completo y su nota. Se quita una pieza, se mantienen los datos, el esfuerzo de ajuste y la prueba, y se vuelve a medir. La caída es lo que aporta esa pieza cuando están las demás. Se repite con todas y se incluye una versión sin ninguna.
+
+Quitar piezas del método completo y añadirlas al método pelado puede dar respuestas distintas. Dos piezas que hacen lo mismo parecen inútiles si se quitan por separado, porque cada una tapa la falta de la otra; dos que se necesitan parecen inútiles si se añaden por separado. Un [[2x2-full-factorial-design|2x2 full factorial design]] prueba todas las combinaciones de dos piezas y enseña el [[interaction-effect|interaction effect]]. Una [[recursion-depth-ablation|recursion-depth ablation]] es el caso particular en el que se quita la repetición. Si una pieza tiene ajustes, hay que volver a ajustar la versión reducida, o perderá por el motivo equivocado.
+
+Importa porque los métodos nuevos suelen cambiar varias cosas a la vez. Lipton y Steinhardt señalaron en 2018 que a veces solo uno de los cambios trae la mejora, mientras el lector se queda con que todos hacen falta. Estas pruebas dicen qué pieza ayuda, no por qué. Una pieza puede ganarse la nota desplazándolo todo una cantidad fija, y para detectarlo hace falta una [[constant-baseline|constant baseline]] o un [[placebo-test|placebo test]].
+
+## Intuition
+
+Repetir una salsa quitando cada vez un ingrediente. Si nadie echa de menos el azafrán, lo único que hacía era encarecerla.
+
+## Heard in the wild
+
+— A: Más tono, más blancos y más matiz: un 2 % mejor.
+— B: ¿Y cuál de los tres ha sido?
+— A: Solo los hemos probado juntos.
+— B: Pues cuatro pruebas más. Me juego algo a que uno está restando.
+
+## Check
+
+Da una tabla con el método completo, el completo sin cada pieza y la versión sin ninguna, en los mismos casos de prueba, con diferencias pareadas y un intervalo. Quita cualquier pieza cuya ausencia no cueste nada.
+
+## Avoid
+
+«Al quitarla no cambió nada, así que no hace nada». Puede que otra pieza esté tapando su falta; prueba a quitar las dos.
