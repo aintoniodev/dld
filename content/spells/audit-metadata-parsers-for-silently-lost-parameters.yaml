@@ -1,0 +1,25 @@
+name: Audit metadata parsers for silently lost parameters
+problem:
+  en: Audit file parsers and data pipelines for semi-structured photo-editing metadata so no parameter is silently dropped, fabricated, or misparsed.
+  es: Auditar los parsers de archivos y tuberías de datos de metadatos semiestructurados de edición fotográfica para que ningún parámetro se pierda, se invente ni se interprete mal en silencio.
+vague:
+  - entender rigurosamente los xmp y archivos relevantes
+  - ver si nos dejamos parámetros
+  - si nos los intentamos
+  - si los estamos parseando mal
+  - no sólo esto, sino todo este tipo de cosas
+terms:
+  - parser-differential
+  - explicit-field-presence
+  - bidirectional-lens
+  - round-trip-property-testing
+  - differential-testing
+  - shotgun-parsing
+  - strict-refusal
+  - parse-dont-validate
+  - schema-drift
+  - metamorphic-testing
+  - non-identifiability
+  - dev-prod-parity
+  - datasheets-for-datasets
+cast: 2026-12-26

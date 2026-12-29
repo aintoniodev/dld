@@ -1,0 +1,31 @@
+---
+short: Convertir la entrada una vez, al recibirla, en un tipo que solo admite valores correctos, en vez de revisarla y pasarla en bruto.
+replaces:
+  - si nos los intentamos
+  - si los estamos parseando mal
+  - lo comprobamos, pero luego peta igual más adelante
+---
+
+Parse, don't validate (convertir los datos en vez de solo revisarlos) es una regla de diseño para el punto por el que los datos entran en un programa. Un validador mira la entrada, dice sí o no y tira lo que ha averiguado; el resto del código sigue manejando el mismo texto o diccionario sin garantías. Un parser (programa que lee un formato) hace las mismas comprobaciones, pero devuelve un valor nuevo y más preciso. Una lista en la que se ha comprobado que hay algo pasa a ser de un tipo «lista no vacía», y nadie tiene que volver a dudarlo.
+
+Alexis King le puso nombre en un artículo de 2019 escrito en torno a Haskell, aunque sirve en cualquier lenguaje con tipos o con clases bien protegidas. King entiende el parser en sentido amplio: una función que recibe algo con poca estructura y devuelve algo con más, o falla. De ahí salen dos costumbres: elegir tipos en los que un estado erróneo no se pueda ni escribir y hacer la conversión lo más cerca posible de la entrada. El artículo la presenta como la salida del [[shotgun-parsing|shotgun parsing]].
+
+Importa al trabajar con datos porque los metadatos suelen viajar como texto. Si una temperatura se convierte al cargarla en un número con su unidad, la confusión falla ahí mismo, con el archivo delante. Si se queda en texto, aparece mucho después como una entrada rara de una [[neural-network|neural network]]. Cuando la conversión es imposible, el [[strict-refusal|strict refusal]] dice qué hacer.
+
+## Intuition
+
+Cambiar el dinero en la frontera, y no demostrar en cada tienda que tus billetes extranjeros son buenos. Tras un solo cambio llevas moneda local y ningún tendero tiene que volver a preguntar.
+
+## Heard in the wild
+
+— A: ¿Por qué hay aquí otra comprobación de nulos, si el loader ya valida?
+— B: Valida y devuelve el mismo dict, así que no se fía nadie.
+— A: Pues que devuelva un objeto de edición con tipos y borramos las demás.
+
+## Check
+
+Mira qué devuelve la función de carga: tiene que ser un tipo incapaz de representar un registro no válido. A partir de ahí el código no puede repetir comprobaciones de los mismos campos, y construir el tipo con un valor malo tiene que fallar.
+
+## Avoid
+
+«No validar es saltarse las comprobaciones». Se hacen todas igual; la diferencia es que el resultado queda guardado en el tipo del valor.

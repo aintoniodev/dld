@@ -1,0 +1,31 @@
+---
+short: Stopping with a visible error on input the specification does not cover, instead of guessing a value and carrying on.
+replaces:
+  - don't make things up, just tell me
+  - it guesses when it doesn't understand
+  - fail loudly
+---
+
+Strict refusal is the policy of rejecting an input the program does not fully understand, with an error that says what was wrong and where. The alternative is tolerance: skip the odd field, coerce the strange value, pick a likely meaning and go on. Tolerance keeps things running, but the guess leaves no trace, and whatever comes next treats it as fact.
+
+The tolerant view has a famous wording in network protocols, usually called the robustness principle: be strict in what you send and lenient in what you accept. Thomson and Schinazi argue against relying on it in RFC 9413, published in 2023. When receivers absorb errors, senders never learn about them, and the mistakes become something everyone must support. Their document calls the opposite attitude virtuous intolerance: a fatal error for an unspecified condition makes the fault get attention. The 2016 taxonomy that describes [[shotgun-parsing|shotgun parsing]] also lists processing invalid input as an error of its own.
+
+In a data pipeline, refusal applies to whole files or to single fields, and it needs a counter. A run that reports 40 rejected files out of 10,000 can be investigated; one that guessed 40 times looks perfect. Refusing is not the same as deleting: the input goes to a review pile with its reason. A field that is merely absent is a separate matter, handled by [[explicit-field-presence|explicit field presence]].
+
+## Intuition
+
+A pharmacist who cannot read the dose on a prescription and calls the doctor. Guessing would be faster and usually right, and the one time it was wrong nobody would know where the error began.
+
+## Heard in the wild
+
+— A: The import died on file 312. Can't it just skip weird values?
+— B: It's a curve type we've never seen. Skip it and we train on a flat curve.
+— A: Okay, reject it, log the reason and keep the file.
+
+## Check
+
+Feed the program inputs with an unknown field, an impossible value and a cut-off ending. Each must produce an error naming the file and the field, no output value, and an increase in a rejection count that the run reports.
+
+## Avoid
+
+"Strict means the whole run must crash." The bad item must be refused visibly; the run may continue with the rest, as long as it reports what it refused.

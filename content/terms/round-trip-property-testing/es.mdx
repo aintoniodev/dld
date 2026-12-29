@@ -1,0 +1,27 @@
+---
+short: Comprueba con muchas entradas generadas que escribir un valor y volver a leerlo lo devuelve igual, sin preparar resultados a mano.
+replaces:
+  - si los estamos parseando mal
+  - lo que guardamos no es lo que luego leemos
+  - solo lo hemos probado con tres archivos
+---
+
+El round-trip property testing (probar que la ida y la vuelta no cambian nada) comprueba a la vez un escritor y un lector con una sola regla: escribe cualquier valor, lee el resultado y tienes que recuperar el valor de partida. La regla se prueba con muchos valores generados, no con unos pocos elegidos a mano. No hace falta preparar la salida esperada, porque la propia entrada es la respuesta, y eso convierte la ida y vuelta en un [[test-oracle|test oracle]] barato.
+
+La parte de generar viene del property-based testing (pruebas de reglas generales con datos aleatorios), que popularizó QuickCheck, la herramienta para Haskell que Claessen y Hughes presentaron en 2000. Quien programa enuncia una propiedad que debe cumplirse siempre y la herramienta busca al azar un contraejemplo. Uno de sus primeros ejemplos tiene esta misma forma: invertir una lista dos veces devuelve la lista. Los autores de Hypothesis, una biblioteca de Python, señalan las parejas que codifican y descodifican como una de las propiedades más sencillas para empezar. Lo que se encuentra depende del generador, que tiene que producir valores incómodos: números negativos, textos vacíos, campos repetidos o ausentes.
+
+La prueba tiene un punto ciego. Si el lector y el escritor comparten el mismo error, por ejemplo si los dos intercambian dos campos, la ida y vuelta sale bien. Demuestra que no se pierde nada entre ellos, no que los valores signifiquen lo que dice el formato. Ese hueco lo cubre un lector independiente, comparado mediante [[differential-testing|differential testing]].
+
+## Intuition
+
+Hacer la maleta, deshacerla en el hotel y repasar la misma lista. Si falta algo, se perdió por el camino, y no hacía falta saber de antemano qué iba a ser.
+
+## Heard in the wild
+
+— A: El round-trip pasa con diez mil archivos generados. Parser terminado.
+— B: El que lee y el que escribe son nuestros. Si cruzamos luces y sombras en los dos, también pasa.
+— A: Cierto. Meto archivos guardados con el editor original.
+
+## Check
+
+Genera al menos mil valores variados, escribe y vuelve a leer cada uno y compara todos los campos: no puede haber ninguna diferencia. Después estropea el lector a propósito para que se deje un campo; la prueba tiene que fallar.

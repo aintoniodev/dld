@@ -1,0 +1,32 @@
+---
+short: "Proporción de elementos precargados y útiles que todavía vienen de camino cuando ya hacen falta."
+replaces:
+  - "los vídeos y las fotos de abajo tardan en cargar"
+  - "las fotos aparecen cuando ya estoy encima"
+  - "se queda el hueco en blanco un segundo"
+---
+
+La prefetch lateness (retraso de lo que se pide por adelantado) mide con qué frecuencia llegan tarde los datos que se piden antes de tiempo. Un prefetcher (mecanismo que adelanta peticiones) adivina qué va a hacer falta y lo pide pronto. Si el elemento no ha vuelto cuando se usa, esa petición llega tarde: oculta parte de la espera, pero no toda. La medida divide las peticiones tardías entre todas las que acabaron siendo útiles.
+
+El término viene de la arquitectura de ordenadores, donde un procesador trae bloques de memoria antes de que el programa los lea. El mando principal es la prefetch distance (cuánto se adelantan las peticiones a la posición actual). En una página web aparece el mismo equilibrio. El lazy loading (carga al acercarse) empieza a bajar una imagen cuando está a cierta distancia de la pantalla: una distancia corta ahorra datos y una larga oculta la espera. Con un scroll rápido o una red lenta, esa misma distancia se queda corta. El [[adaptive-loading|adaptive loading]] puede acortarla o alargarla según la conexión.
+
+Importa porque decir que hay precarga no dice nada sobre si funciona. Este es el número que hay que mirar, junto a la precisión, que es la proporción de elementos precargados que se llegaron a usar. Alargar la distancia suele reducir el retraso y empeorar la precisión, porque se piden más cosas que nadie ve. En una página se notan las tardías, porque el hueco vacío ya está delante.
+
+## Intuition
+
+Encargar el pan para la cena. Si el repartidor llega con todos sentados, lo pediste con antelación y aun así hubo que esperar. Pedirlo una hora antes lo arregla, a riesgo de que sobre pan.
+
+## Heard in the wild
+
+— A: El lazy loading está puesto, pero en el móvil media galería sale en blanco al bajar.
+— B: Esas peticiones salen demasiado cerca de la pantalla. ¿Qué lateness tienes?
+— A: Once de veinte imágenes llegaban tarde.
+— B: Pues lánzalas en cuanto la página esté libre, no cuando están a punto de verse.
+
+## Check
+
+Recorre la página a velocidad fija con la conexión limitada y anota, para cada imagen, cuándo entra en pantalla y cuándo termina de cargar. A ritmo de lectura, ninguna debe terminar después de haber entrado.
+
+## Avoid
+
+«Hacemos precarga, así que va rápido» es falso si las peticiones salen tarde. Adelantar una petición solo oculta toda la espera si termina antes de que el elemento haga falta.

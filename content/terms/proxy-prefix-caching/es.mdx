@@ -1,0 +1,32 @@
+---
+short: "Guardar los primeros segundos de un vídeo cerca de quien lo ve para que arranque al momento mientras llega el resto."
+replaces:
+  - "los vídeos y las fotos de abajo tardan en cargar"
+  - "le doy al play y no pasa nada"
+  - "el vídeo tarda en arrancar pero luego va bien"
+---
+
+El proxy prefix caching (guardar cerca el principio de un vídeo) conserva la apertura de un archivo multimedia junto a quien lo ve y deja el resto en el servidor lejano. Al pulsar el play, la parte guardada sale al momento. Mientras se reproduce, se pide lo que falta al servidor de origen, así que la parte lenta del viaje queda tapada por unos segundos que ya se están viendo.
+
+Sen, Rexford y Towsley lo propusieron en 1999 para los proxies (máquinas compartidas entre muchos espectadores y un servidor). Los vídeos enteros llenarían enseguida esa memoria, así que se guarda solo el principio de los más vistos. El ajuste que importa es su longitud, que tiene que cubrir el retraso del camino hasta el servidor. La idea vale también dentro del navegador, que puede cargar uno o dos segundos de un clip antes de que nadie pulse nada. El índice del archivo tiene que ir al comienzo; si no, hay que leer hasta el final para enseñar un fotograma.
+
+Importa porque casi todo el [[video-startup-delay|video startup delay]] se va en esperar los primeros bytes, mientras que casi todo el peso viene después. Cargar un trozo pequeño quita la mayor parte de esa espera con pocos datos, y quien no pulsa el play apenas gasta. Si el trozo es demasiado corto, el vídeo arranca rápido y luego se para.
+
+## Intuition
+
+Un restaurante que te pone el pan nada más sentarte. La cocina tarda lo de siempre con el segundo, pero tú ya estás comiendo.
+
+## Heard in the wild
+
+— A: Hay tres clips en la página y dos tardan más de dos segundos en arrancar.
+— B: ¿Los precargas enteros?
+— A: No, son trece megas para algo que casi nadie abre.
+— B: Precarga dos segundos de cada uno. Medio mega en total y el clic parece instantáneo.
+
+## Check
+
+Con la conexión limitada, anota los segundos cargados antes del clic, el tiempo hasta el primer fotograma en movimiento y cada parón posterior. El primer fotograma debe salir en menos de un segundo, sin parones al agotarse el trozo guardado.
+
+## Avoid
+
+«Prefix caching» también nombra un truco para servir modelos de lenguaje, que reutiliza el trabajo hecho sobre el comienzo común de varios prompts (textos de entrada). Solo comparten la idea de guardar un principio.

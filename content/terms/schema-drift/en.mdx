@@ -1,0 +1,27 @@
+---
+short: Fields, types or allowed values in a data source change over time while the code that reads them still expects the old layout.
+replaces:
+  - the new version of the program saves different fields
+  - it used to load fine and nothing changed on our side
+  - there are columns we have never seen
+---
+
+Schema drift is the gap that opens when a data source changes its structure and its reader does not. A schema is the description of the data: which fields exist, their types, which are required and which values are allowed. Sources change it without asking. A program update adds a setting, renames another, or turns a whole number into a decimal, and the old reader ignores the new field or misreads the changed one.
+
+Breck, Polyzotis, Roy, Whang and Zinkevich described in 2019 how Google's machine learning platform handles such changes. The schema is a file kept under version control, and every new batch of data is compared with it. Among the most common anomalies they saw were columns that had appeared and columns that had gone missing. Each one leads to a decision: fix the data, or update the schema because the change is legitimate. Data tools such as Azure Data Factory use the name schema drift for these changes at the source.
+
+It matters because learning code rarely complains. A missing column filled with a default still trains, and the loss of quality is noticed weeks later. Drift in structure differs from drift in values, where the layout stays the same but the numbers move. Recording the version of the program that wrote each file, as [[datasheets-for-datasets|datasheets for datasets]] encourage for provenance, shows when a layout changed.
+
+## Intuition
+
+A supermarket that rearranges its shelves overnight while you shop from last year's map. You still come home with a full bag, only with salt where the sugar used to be.
+
+## Heard in the wild
+
+— A: Masks vanish from the dataset starting in March.
+— B: Did photographers stop using them, or did the editor update and rename the field?
+— A: Renamed. Schema drift, and we lost three months of masks without one warning.
+
+## Check
+
+Compare the fields, types and values in each new batch with a versioned schema and list whatever is new, missing or changed. Adding an invented field to one file must raise an alert, and the batch must wait until someone accepts or rejects it.

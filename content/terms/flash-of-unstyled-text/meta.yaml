@@ -1,0 +1,7 @@
+name: Flash of unstyled text
+section: visualization-interaction
+sources:
+  - title: "Paul Irish: Fighting the @font-face FOUT"
+    url: https://www.paulirish.com/2009/fighting-the-font-face-fout/
+  - title: "W3C: CSS Fonts Module Level 4"
+    url: https://www.w3.org/TR/css-fonts-4/

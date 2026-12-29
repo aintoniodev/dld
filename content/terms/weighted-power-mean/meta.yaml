@@ -1,0 +1,6 @@
+name: Weighted power mean
+section: decision-search
+sources:
+  - title: Generalized mean
+    url: https://en.wikipedia.org/wiki/Generalized_mean
+formula: 'M_p(x) = \left( \sum_{i=1}^{n} w_i \, x_i^{\,p} \right)^{1/p}, \quad \sum_{i=1}^{n} w_i = 1'

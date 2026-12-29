@@ -1,0 +1,32 @@
+---
+short: "Doing deferred work while nothing else is happening, or at once if someone needs it before that."
+replaces:
+  - "load the rest without slowing down the start"
+  - "don't load everything at once but don't make me wait"
+  - "it only starts loading when I get there"
+---
+
+Idle until urgent is a scheduling pattern for work that is needed soon but not now. The work is queued to run when the program has nothing better to do. If the result is requested before that quiet moment comes, it runs immediately. Whoever asks for the result never has to know which of the two happened.
+
+Philip Walton described it for JavaScript on web pages, as a middle way between two common choices. Doing everything at the start delays the first response to the visitor. Doing everything on demand moves the same delay to the moment of the click. The pattern applies to downloads as well: the images below the first screen can load once the opening is finished, while the browser still brings forward any that come near the screen early. Combined with [[adaptive-loading|adaptive loading]], the idle part is skipped for visitors who are saving data.
+
+It matters because its worst case is no worse than doing the work on demand, and in its best case the wait vanishes. That makes it a safe default for anything that will probably be used. The cost is work done for nothing when the visitor leaves early. Large jobs also need to be cut into pieces, since one long task started in a quiet moment still blocks the next tap.
+
+## Intuition
+
+Washing up while the pasta boils. The dishes get done in time that was free anyway. If a guest asks for a clean glass, you wash that one right now.
+
+## Heard in the wild
+
+— A: If I load the gallery up front, the first paint suffers. If I don't, it's blank on arrival.
+— B: Load it when the page goes idle.
+— A: And if they scroll straight down?
+— B: Then it's urgent, and the browser fetches those first. You get both.
+
+## Check
+
+Compare two visits. In one, wait on the first screen: everything below must finish loading without delaying the first paint. In the other, jump straight to the bottom: what is on screen there must load before the rest.
+
+## Avoid
+
+"Defer it until it's needed" is only half of the pattern. Without the idle part, the wait is still there, moved to the moment of use.

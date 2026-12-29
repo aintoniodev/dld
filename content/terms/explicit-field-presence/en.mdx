@@ -1,0 +1,27 @@
+---
+short: Storing whether a field was set alongside its value, so a missing field is never confused with one set to zero or empty.
+replaces:
+  - is it zero or was it never there
+  - it fills in a value nobody wrote
+  - missing fields turn into defaults
+---
+
+Explicit field presence is a rule for data structures: each field records whether somebody set it, as well as its value. A reader can then tell three situations apart that a bare number merges: the field is absent, the field was set to zero, and the field was set to something else. Without it, absence is filled with a default, and the default looks exactly like a choice.
+
+Protocol Buffers, a format for exchanging structured data, documents the two options by name. Under implicit presence only the value is kept, and a field holding its default is not written out at all, so whoever reads it back cannot know if it was ever set. Under explicit presence the program also stores the set or unset state and offers a way to ask for it. Many languages get the same effect with an optional type or a null value, provided nobody replaces it with zero along the way.
+
+It matters when values become training data. If a photo editing sidecar says nothing about contrast, recording a contrast of zero invents a decision the photographer never made, and a model learns from it. An absent field should stay absent until a documented default is applied on purpose, in one place, and marked as such. [[strict-refusal|Strict refusal]] covers the opposite case, where the field is there but cannot be understood.
+
+## Intuition
+
+A survey form where a blank box and a box with a zero in it are different answers. Someone who types up the forms and writes zero in every blank has answered on behalf of people who never replied.
+
+## Heard in the wild
+
+— A: Half the photographers seem to love a contrast of exactly zero.
+— B: Or the field isn't in their files and our loader writes zero. Do we track presence?
+— A: We don't. So half of that column is made up.
+
+## Check
+
+Feed the parser three files: one without the field, one with it set to its default, and one with another value. The three outputs must be distinguishable, and writing them back must not add the field to the first file.

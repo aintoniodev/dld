@@ -1,0 +1,26 @@
+---
+short: Reescala las medidas de la voz según lo habitual en cada hablante, para no confundir diferencias entre personas con estados de ánimo.
+replaces:
+  - los callados siempre salen mal
+  - se cree que una voz plana es aburrimiento
+---
+
+La speaker normalization (ajuste a la voz de cada persona) expresa cada medida de una voz en relación con quien habla. El tono, el volumen y la velocidad cambian mucho más entre dos personas que entre el habla tranquila y la animada de una sola. La receta habitual calcula la media y la dispersión de cada medida para un hablante, resta la primera y divide entre la segunda. Así, un cero significa «normal en esta persona».
+
+El paso va entre medir el audio y dar los números a un modelo. Es pariente cercano del [[within-group-centering|within-group centering]], con el hablante como grupo y corrigiendo también la dispersión. Lo difícil es elegir la referencia. Si sale de un rato en el que alguien ya estaba entusiasmado, el entusiasmo pasa a ser su normalidad. Busso y sus colegas lo resuelven detectando primero el habla neutra, calculando con ella la referencia y repitiendo hasta que la selección se estabiliza.
+
+Importa porque, sin este ajuste, un modelo puede aparentar que lee emociones cuando sobre todo reconoce quién habla. Las personas calladas salen como aburridas y las expresivas, como entusiasmadas. El precio es una espera, ya que una voz nueva necesita un rato de habla antes de que su referencia sea fiable, y el sistema debe saber a quién pertenece cada fragmento. Por eso los errores al separar voces contaminan todas las referencias.
+
+## Intuition
+
+Conocer la letra de un amigo antes de decidir que escribió una nota con prisa. Lo que en uno parece un garabato, en otro es su mejor caligrafía.
+
+## Heard in the wild
+
+— A: Ella sale aburrida en todas las grabaciones.
+— B: Es que tiene la voz grave y pareja. ¿La comparas con todo el mundo?
+— A: Con la media global, sí. Voy a usar sus primeros minutos como referencia.
+
+## Check
+
+Compara el habla neutra de una persona expresiva y otra callada. Tras el ajuste, ambas deben quedar cerca de lo neutro. A un clasificador también debe costarle más adivinar quién habla con las medidas ajustadas.

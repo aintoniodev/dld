@@ -1,0 +1,3 @@
+name: Speaker normalization
+section: statistics-inference
+papers: [iterative-feature-normalization-for-emotion-detection]

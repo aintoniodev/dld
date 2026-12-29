@@ -1,0 +1,4 @@
+name: Bradley–Terry model
+section: statistics-inference
+papers: [rank-analysis-of-incomplete-block-designs]
+formula: 'P(i \succ j) = \frac{e^{\beta_i}}{e^{\beta_i} + e^{\beta_j}}'
