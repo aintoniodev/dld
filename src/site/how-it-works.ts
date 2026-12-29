@@ -6,6 +6,7 @@ export const REPO_URL = "https://github.com/aintoniodev/singularity";
 export const INSTALL_COMMAND = "npx skills add aintoniodev/autoskilling --skill op-spells";
 export const VOICES = {
   poteto: "https://x.com/poteto/status/2128224903812006072",
+  theo: "https://www.youtube.com/watch?v=m-B3jIMMmUE&t=293s",
   pocock: "https://github.com/mattpocock/dictionary-of-ai-coding",
 } as const;
 
@@ -44,6 +45,7 @@ export const HOW_IT_WORKS: Record<Lang, HowItWorksStrings> = {
     idea: "Si pides «algo más chulo», el agente adivina y te da lo de siempre. Un término exacto lleva dentro el patrón, sus casos difíciles y la forma de comprobarlo, porque el modelo ha leído lo que hay escrito sobre él. Por eso aprender vocabulario nuevo es aprender a pedir.",
     voices: [
       { name: "Lauren Tan (@poteto)", url: VOICES.poteto, text: "recomienda aprender palabras nuevas, porque solo puedes pedir lo que eres capaz de imaginar. De ahí nació la skill." },
+      { name: "Theo (t3.gg)", url: VOICES.theo, text: "cuenta que no sabemos qué podemos pedirle a un agente, porque seguimos pensando en código." },
       { name: "Matt Pocock", url: VOICES.pocock, text: "mantiene un diccionario que explica la jerga de programar con IA. De ahí viene el diseño de este." },
     ],
     exampleTitle: "Un caso real",
@@ -74,6 +76,7 @@ export const HOW_IT_WORKS: Record<Lang, HowItWorksStrings> = {
     idea: "Ask for “something cooler” and the agent guesses, then gives you the usual. An exact term carries the pattern, its hard cases and the way to check it, because the model has read what is written about it. That is why learning new vocabulary is learning to ask.",
     voices: [
       { name: "Lauren Tan (@poteto)", url: VOICES.poteto, text: "advises learning new words, because you can only ask for what you are able to imagine. The skill started there." },
+      { name: "Theo (t3.gg)", url: VOICES.theo, text: "says we don't know what we can ask an agent for, because we are still thinking in code." },
       { name: "Matt Pocock", url: VOICES.pocock, text: "keeps a dictionary that explains the jargon of coding with AI. The design of this one comes from it." },
     ],
     exampleTitle: "A real case",
