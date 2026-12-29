@@ -1,0 +1,3 @@
+name: Fast weights
+section: architectures
+papers: [fast-weight-attention-for-continual-learning, linear-transformers-are-secretly-fast-weight-programmers]

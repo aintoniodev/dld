@@ -1,0 +1,27 @@
+---
+short: Pushes a nearly binary value back to exactly 0 or 1 on every step, so small numerical errors cannot build up over a long loop.
+replaces:
+  - tiny errors pile up after many steps
+  - it drifts the longer it runs
+---
+
+Snapping restores a value to exactly 0 or 1 before the next step uses it. It takes two [[neuron|neurons]] with ReLU, the activation that turns negative numbers into zero. The first passes the input through, the second passes the same input reduced by one, and the result is their difference. It is 0 for any input of zero or less, 1 for any input of one or more, and a straight ramp in between. The weights are chosen so that real inputs land well outside the ramp, and a small error there leaves the output unchanged.
+
+It belongs to networks whose weights are written rather than trained. In [[looped-weight-space-programming|looped weight-space programming]] a block may run thousands of times on its own output, and snapping cleans the flags on each pass. A [[compiled-neural-network|compiled neural network]] uses the same shape as a logic gate for comparisons, so a finished program stays still when the loop keeps running.
+
+It matters because a [[looped-transformer|looped transformer]] feeds every small error back into itself, and trained ones often lose accuracy when run for extra passes. The cost is a flat response. A very small change in the input changes nothing, so gradients vanish there, and interpretability tools that rely on tiny changes can miss neurons that do real work.
+
+## Intuition
+
+Climbing stairs instead of a ramp. If your foot lands a little off on a ramp you end up at the wrong height, but on a stair you are still exactly on that step.
+
+## Heard in the wild
+
+— A: The mask is perfect at 50 loops and mush at 500.
+— B: Are the flags still zeros and ones by then?
+— A: More like 0.93 and 0.08.
+— B: Add snapping, and widen the margin so noise never reaches the ramp.
+
+## Check
+
+Log the largest distance of any flag from 0 or 1 after each loop: it must stay flat, not grow. Then add noise smaller than the designed margin to the inputs and confirm that the outputs do not change.

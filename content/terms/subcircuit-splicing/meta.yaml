@@ -1,0 +1,6 @@
+name: Subcircuit splicing
+section: architectures
+papers: [weight-space-programming-as-compilation]
+sources:
+  - title: wsp-compiler
+    url: https://github.com/ahmedehabb/wsp-compiler

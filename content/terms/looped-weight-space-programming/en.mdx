@@ -1,0 +1,27 @@
+---
+short: A language model writes one step of an algorithm into a block's weights, and the network repeats that block until the task is done.
+replaces:
+  - the network should repeat the same step until it finishes
+  - it works on small inputs and breaks on big ones
+---
+
+Looped weight-space programming applies [[weight-space-programming|weight-space programming]] to a network that repeats itself. A language model writes a single step of an algorithm into the weights of one block, and a [[looped-transformer|looped transformer]] runs that block as many times as the input needs. In a maze, each cell holds a [[hidden-state|hidden state]] with flags such as "already reached". On every pass, attention copies the neighbours' flags and the rest of the block updates the cell, so the search spreads one cell per loop.
+
+Elsayed and colleagues introduced the name in December 2026. The number of loops grows with the input while the weights stay the same, which is why a block checked on mazes up to 45 cells wide also solved one 100,000 cells wide. A technique called [[snapping]] keeps small errors from building up over the passes.
+
+It matters for two reasons. It shows what an architecture can represent: with about 20,000 written weights the transformer solved every maze in a benchmark, while gradient descent on the same architecture solved none, so the obstacle was finding the weights. It also gives interpretability tools a network whose workings are known. The approach fits problems that need repetition, such as search, propagation or connected regions. A task that needs one calculation gains nothing from the loop, and a wrong step is repeated just as faithfully.
+
+## Intuition
+
+Teaching one domino how to knock over the next. The rule is tiny and never changes, and a longer line only needs more time, not a cleverer domino.
+
+## Heard in the wild
+
+— A: I ran our three-slider correction for eight loops and it got slightly worse.
+— B: What does each loop find out that the last one didn't?
+— A: Nothing, really. It sees the same two numbers.
+— B: Then drop the loop. Save it for growing masks across an image.
+
+## Check
+
+Run the network for the planned number of loops, then for two and four times as many: the answer must not change. Then test inputs far larger than those used while writing it, and compare with a single-pass version.

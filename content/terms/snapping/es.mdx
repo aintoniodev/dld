@@ -1,0 +1,27 @@
+---
+short: Devuelve un valor casi binario a 0 o 1 exactos en cada paso, para que los errores pequeños no se acumulen en un bucle largo.
+replaces:
+  - los errores pequeños se van acumulando
+  - cuanto más rato funciona, más se desvía
+---
+
+El snapping (encajar un valor en 0 o 1) deja un valor en exactamente 0 o 1 antes de que lo use el paso siguiente. Se hace con dos [[neuron|neurons]] con ReLU, la activación que deja en cero los números negativos. La primera deja pasar la entrada, la segunda deja pasar esa misma entrada menos uno, y el resultado es la diferencia entre ambas. Da 0 con cualquier entrada de cero o menos, 1 con cualquiera de uno o más, y una rampa recta entre medias. Los pesos se eligen para que las entradas reales caigan bien lejos de la rampa, donde un error pequeño no altera la salida.
+
+Es propio de redes con los pesos escritos, no entrenados. En la [[looped-weight-space-programming|looped weight-space programming]], un bloque puede ejecutarse miles de veces sobre su propia salida, y el snapping limpia las marcas en cada pasada. Una [[compiled-neural-network|compiled neural network]] usa la misma forma como puerta lógica para las comparaciones, de modo que un programa terminado se queda quieto aunque el bucle siga dando vueltas.
+
+Importa porque un [[looped-transformer|looped transformer]] se devuelve a sí mismo cada pequeño error, y los entrenados suelen perder acierto cuando se les dan pasadas de más. El precio es una respuesta plana. Un cambio muy pequeño en la entrada no cambia nada, así que ahí los gradientes desaparecen, y las herramientas de interpretabilidad que se basan en cambios diminutos pueden pasar por alto neurons que sí trabajan.
+
+## Intuition
+
+Subir por una escalera en lugar de por una rampa. Si en la rampa pisas un poco mal, quedas a otra altura; en la escalera sigues estando justo en ese peldaño.
+
+## Heard in the wild
+
+— A: La máscara sale perfecta con 50 vueltas y hecha papilla con 500.
+— B: ¿A esas alturas las marcas siguen siendo ceros y unos?
+— A: Más bien 0,93 y 0,08.
+— B: Mete snapping y ensancha el margen, que el ruido no llegue nunca a la rampa.
+
+## Check
+
+Registra tras cada vuelta la mayor distancia de una marca a 0 o a 1: debe mantenerse plana, no crecer. Luego añade a las entradas un ruido menor que el margen previsto y confirma que las salidas no cambian.

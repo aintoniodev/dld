@@ -1,0 +1,27 @@
+---
+short: Un modelo de lenguaje escribe un paso de un algoritmo en los pesos de un bloque, y la red repite ese bloque hasta terminar.
+replaces:
+  - que la red repita el mismo paso hasta acabar
+  - con entradas pequeñas va bien y con las grandes se rompe
+---
+
+La looped weight-space programming (escribir en los pesos un paso que la red repite) aplica la [[weight-space-programming|weight-space programming]] a una red que se repite a sí misma. Un modelo de lenguaje escribe un solo paso de un algoritmo en los pesos de un bloque, y un [[looped-transformer|looped transformer]] ejecuta ese bloque tantas veces como pida la entrada. En un laberinto, cada casilla guarda un [[hidden-state|hidden state]] con marcas como «ya alcanzada». En cada pasada, la attention (mecanismo con el que unas posiciones leen otras) copia las marcas de las vecinas y el resto del bloque actualiza la casilla, así que la búsqueda avanza una casilla por vuelta.
+
+El nombre lo pusieron Elsayed y sus coautores en diciembre de 2026. El número de vueltas crece con la entrada y los pesos no cambian; por eso un bloque comprobado en laberintos de hasta 45 casillas de lado resolvió también uno de 100.000. Una técnica llamada [[snapping]] evita que los errores pequeños se acumulen de una pasada a otra.
+
+Importa por dos motivos. Enseña lo que una arquitectura es capaz de representar: con unos 20.000 pesos escritos, el transformer resolvió todos los laberintos de una prueba, mientras que el gradient descent (ajuste paso a paso siguiendo la pendiente del error) no resolvió ninguno con la misma arquitectura, así que lo difícil era encontrar los pesos. Además, da a las herramientas de interpretabilidad una red cuyo funcionamiento se conoce. Encaja en problemas que piden repetición, como buscar, propagar o unir regiones. Una tarea que se resuelve con un solo cálculo no gana nada con el bucle, y un paso equivocado se repite con la misma fidelidad.
+
+## Intuition
+
+Enseñar a una ficha de dominó a tirar la siguiente. La regla es mínima y no cambia nunca, y una fila más larga solo pide más tiempo, no fichas más listas.
+
+## Heard in the wild
+
+— A: He metido la corrección de los tres deslizadores en un bucle de ocho vueltas y sale un pelín peor.
+— B: ¿Y qué descubre cada vuelta que no supiera la anterior?
+— A: La verdad es que nada, ve los mismos dos números.
+— B: Pues quita el bucle. Guárdalo para hacer crecer máscaras por la imagen.
+
+## Check
+
+Ejecuta la red con las vueltas previstas y luego con el doble y el cuádruple: la respuesta no debe cambiar. Después prueba entradas mucho mayores que las usadas al escribirla y compárala con una versión de una sola pasada.

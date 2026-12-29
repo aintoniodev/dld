@@ -1,0 +1,27 @@
+---
+short: Suma, gradúa o resta cambios de pesos guardados para combinar o quitar comportamientos de un modelo sin volver a entrenarlo.
+replaces:
+  - un deslizador para graduar un comportamiento
+  - mezclar dos modelos ajustados sin reentrenar
+---
+
+La task arithmetic (sumar y restar cambios de pesos) modifica un modelo haciendo cuentas con las diferencias entre sus pesos. Se parte de un modelo preentrenado y de una copia con fine-tuning (entrenamiento extra en una tarea). Se restan los pesos originales de los nuevos, y la diferencia es un task vector (cambio de pesos asociado a una tarea), con un número por cada peso. Sumarlo al original incorpora el comportamiento, multiplicarlo por un factor lo sube o lo baja, y restarlo lo debilita. Se pueden sumar varios a la vez, cada uno con su factor.
+
+La presentaron Ilharco y sus coautores en 2022, con vectores obtenidos por fine-tuning. Las herramientas que guardan cada cambio como un adapter (archivo de cambios que se aplica sobre un modelo congelado) ofrecen las mismas operaciones: graduar uno, combinar dos, quitar otro. Se diferencia del [[subcircuit-splicing|subcircuit splicing]], que mantiene la red añadida separada de la anfitriona. Los task vectors suelen tocar los mismos pesos, así que pueden estorbarse. También se diferencia de la [[forecast-combination|forecast combination]], que promedia las salidas de varios modelos y obliga a ejecutarlos todos.
+
+Importa porque convierte los comportamientos en piezas que se guardan, se mezclan y se deshacen con poco gasto. Las cuentas son exactas, pero su efecto en el comportamiento no: una [[neural-network|neural network]] no es lineal, así que el doble de vector no da el doble de comportamiento, y dos cambios que funcionan por separado pueden chocar. Los factores son ajustes que se eligen con ejemplos apartados de la prueba final.
+
+## Intuition
+
+Mezclar una canción con un mando de volumen por instrumento. Puedes subir el bajo o callar la batería sin volver a grabar, pero si subes demasiado dos mandos, acaba saturando.
+
+## Heard in the wild
+
+— A: El de respuestas cortas va, el de español va. Juntos me contesta en spanglish.
+— B: La task arithmetic te suma los pesos, no los comportamientos.
+— A: ¿Bajo los dos factores?
+— B: Bárrelos a la vez, y vigila que no se te hunda en mates.
+
+## Check
+
+Sube cada factor desde cero y dibuja el comportamiento buscado junto a una habilidad que no tenga que ver. El primero debe subir y la segunda no salirse de un límite fijado. Después vuelve a medir cada cambio en combinación, con ejemplos que no hayan servido para elegir los factores.

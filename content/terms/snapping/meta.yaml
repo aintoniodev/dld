@@ -1,0 +1,4 @@
+name: Snapping
+section: architectures
+papers: [looped-weight-space-programming, weight-space-programming-as-compilation]
+formula: '\tau(z) = \mathrm{ReLU}(z) - \mathrm{ReLU}(z - 1)'

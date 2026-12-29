@@ -1,0 +1,31 @@
+---
+short: Red cuyos pesos salen de compilar un programa legible, así que calcula una función conocida sin pasar por ningún entrenamiento.
+replaces:
+  - convierte mi función en una red
+  - una red en la que sepa qué hace cada parte
+---
+
+Una compiled neural network (red obtenida al compilar un programa) recibe sus pesos de un compilador y no de un entrenamiento. Alguien escribe el comportamiento como un programa legible, y el compilador traduce cada operación a un pequeño patrón de pesos dentro de una [[neural-network|neural network]] corriente. Una suma se convierte en una fila de una matriz de pesos. Un máximo con cero se convierte en una [[neuron|neuron]] con activación ReLU (función que deja en cero los números negativos). Una comparación necesita dos. El mismo programa da siempre los mismos pesos.
+
+Tracr, publicado en 2023, compila programas en transformers (arquitectura habitual de los modelos de lenguaje) para probar herramientas de interpretabilidad con modelos cuyo funcionamiento ya se conoce. El compilador wsp-compiler lleva la idea a la [[weight-space-programming|weight-space programming]]: una persona o un modelo de lenguaje escribe la lógica en Python, y ningún modelo escribe números sueltos. El código sin bucles acaba en una red sencilla de una sola pasada; los bucles y la recursión acaban en un [[looped-transformer|looped transformer]].
+
+Importa porque separa dos preguntas que una red escrita a mano mezcla: si la regla es buena y si los pesos la cumplen. De la segunda se encarga el compilador, así que la revisión puede centrarse en el programa. Lo que no hace es mejorar la regla. La red calcula lo mismo que el código fuente, salvo redondeos y operaciones aproximadas, de modo que las mejoras de calidad vienen de la regla. Darle forma de red compensa cuando la función tiene que vivir dentro de otra red o cuando los gradientes deben atravesarla.
+
+## Intuition
+
+Llevar una partitura a un taller que perfora el rollo de una pianola. Los agujeros coinciden siempre con la partitura, pero si la melodía es sosa, sosa va a sonar.
+
+## Heard in the wild
+
+— A: La red compilada gana al modelo de antes. ¡Compilar funciona!
+— B: Ejecuta la función de Python a pelo y compara.
+— A: Clavado hasta el cuarto decimal.
+— B: Entonces lo bueno era la regla. El compilador solo nos deja meterla como una capa más.
+
+## Check
+
+Ejecuta el programa original y la red compilada con las mismas entradas, incluidos los casos extremos y los valores cercanos a cada umbral. Las salidas deben coincidir dentro de una tolerancia fijada de antemano. Después, vuelve a compilar y confirma que los pesos son idénticos.
+
+## Avoid
+
+Decir que «al compilarla en una red se ha vuelto más precisa». Compilar conserva la función; cualquier mejora viene de la regla que se compiló.

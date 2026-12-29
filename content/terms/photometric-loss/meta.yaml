@@ -1,0 +1,4 @@
+name: Photometric loss
+section: vision-imaging
+papers: [calibnet]
+formula: '\mathcal{L} = \frac{1}{2} \sum_{i=1}^{N} \left( y_i - \hat{y}_i \right)^2'

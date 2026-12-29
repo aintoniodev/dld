@@ -1,0 +1,4 @@
+name: Task arithmetic
+section: training-optimization
+papers: [editing-models-with-task-arithmetic]
+formula: '\theta_{\text{new}} = \theta + \sum_i \lambda_i \left(\theta_i - \theta\right)'

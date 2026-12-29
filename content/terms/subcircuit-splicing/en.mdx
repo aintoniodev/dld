@@ -1,0 +1,27 @@
+---
+short: Inserts a small independent network beside an existing one and adds their outputs, to change its behaviour without retraining it.
+replaces:
+  - fix one mistake without touching the rest
+  - bolt a correction onto the model
+---
+
+Subcircuit splicing inserts a small network into a larger one so that both run side by side and their outputs are added. The small network, or patch, handles one situation and outputs zero everywhere else. To make room, the method picks [[neuron|neurons]] in the host that never fire or have the smallest weights, overwrites them with the patch, and sets every connection between patch and host to zero. The two share only the input and the final sum.
+
+Bahloul used the name in 2026 for one operation of a compiler for [[weight-space-programming|weight-space programming]]: a recovery rule of a few lines becomes a [[compiled-neural-network|compiled neural network]] and is spliced into a trained [[neural-network|neural network]] that fails in a known state. The parameter count stays the same. If the overwritten neurons were truly inactive, the host behaves exactly as before wherever the patch is silent. If they were merely weak, a small disturbance remains.
+
+It matters because retraining to fix one fault can damage behaviour that already worked. A spliced patch is easy to inspect, scale or remove. The isolation holds inside the network, not in its results: two patches that both adjust the same output still add up, and their sum can overshoot. A [[residual-hybrid-model|residual hybrid model]] shares the plan of adding a correction to a base model, but learns that correction from the base model's errors.
+
+## Intuition
+
+Wiring a new doorbell into an unused pair of wires already in the wall. The old lights keep working as before, because the new circuit never touches theirs.
+
+## Heard in the wild
+
+— A: I spliced in the highlights patch and the shadows patch. Each helped alone, together they overshoot.
+— B: They don't share neurons, but they do share the output.
+— A: So I should test the sum, not each one?
+— B: Both. And clamp the total.
+
+## Check
+
+On inputs where the patch should stay silent, compare the outputs before and after splicing: the largest difference must stay under a limit set beforehand. On the inputs it targets, the error must fall. Test patches together as well as alone.
