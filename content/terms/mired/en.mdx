@@ -1,0 +1,27 @@
+---
+short: A unit of colour temperature, one million divided by kelvins, in which equal steps look roughly equally large.
+replaces:
+  - the same change looks huge in one photo and invisible in another
+  - 200 kelvin is a lot indoors and nothing outside
+  - the temperature errors aren't comparable
+---
+
+The mired is a unit for colour temperature, equal to one million divided by the temperature in kelvins. A tungsten lamp at 2,500 K is 400 mireds and daylight at 5,000 K is 200. The scale runs backwards from kelvins: a warmer, more orange light has a higher number. The name is short for micro reciprocal degree.
+
+The unit exists because kelvins are uneven to the eye. Going from 2,500 K to 2,600 K changes the light by about 15 mireds, which is easy to see, while going from 9,000 K to 9,100 K changes it by about one. Irwin Priest observed in 1932 that the smallest visible difference between two lights follows the difference between the reciprocals of their temperatures. Photographers rate correction filters in mireds for a related reason: a filter shifts different lights by about the same number of mireds, but by very different numbers of kelvins.
+
+For a model that predicts white balance, the unit decides what the loss cares about. An error measured in kelvins is dominated by cool, high-temperature scenes, where large numbers mean little, and it hides visible mistakes under warm lamps. Training and scoring in mireds spreads the attention more evenly, and averaging or interpolating between two lights behaves better too. The unit covers only the warm-to-cool axis; the green-to-magenta tint needs its own number. How much of a warm cast to keep is a separate question, addressed by [[incomplete-chromatic-adaptation|incomplete chromatic adaptation]].
+
+## Intuition
+
+Timing a fixed trip instead of quoting speed. Going from 20 to 30 kilometres an hour saves far more minutes than going from 120 to 130, so minutes describe what you feel and speed does not.
+
+## Heard in the wild
+
+— A: Our white balance error is 400 kelvin on average. Is that bad?
+— B: Can't tell. At 2,800 it's awful, at 9,000 nobody notices. Give it to me in mireds.
+— A: Eighteen under tungsten, four in shade.
+
+## Check
+
+Convert predictions and targets to mireds before taking the error, then report it separately for warm and cool scenes. A fixed error in mireds should look similarly large in both when you render it.

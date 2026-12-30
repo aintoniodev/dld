@@ -1,0 +1,4 @@
+name: Graph Laplacian
+section: fundamentals
+papers: [a-tutorial-on-spectral-clustering]
+formula: 'L = D - A, \qquad x^\top L x = \tfrac{1}{2} \sum_{i,j} A_{ij} (x_i - x_j)^2'

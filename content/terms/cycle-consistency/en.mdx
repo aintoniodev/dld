@@ -1,0 +1,31 @@
+---
+short: A requirement that following a chain of mappings around a closed loop brings you back to where you started.
+replaces:
+  - going there and back should give the same thing
+  - the pairwise corrections contradict each other
+  - A matches B and B matches C but A doesn't match C
+---
+
+Cycle consistency requires that a chain of mappings that returns to its starting point changes nothing. Map an item from A to B, from B to C and from C back to A, and you should get the original item. The gap between what comes back and what went in is an error you can measure without knowing the right answer for any single mapping.
+
+The idea is used in two ways. As a test, it finds bad links: Zach and colleagues chain the estimated transformations between pairs of photos around loops, and use the loops that fail to close to infer which pairs were matched wrongly. As a training signal, it supplies supervision where no paired examples exist. CycleGAN trains one [[neural-network|neural network]] to turn horses into zebras and another to turn them back, and adds a loss for the difference between each photo and its round trip. With three items the same rule is transitivity: the change from A to C should equal the change from A to B followed by the change from B to C.
+
+It matters because pairwise estimates made independently rarely agree, and the disagreement shows up as drift or flicker. The limit is that a closed loop does not prove the steps are right. Two mappings can be wrong in ways that cancel, and mappings that do nothing pass perfectly, so papers combine it with another loss or with known references.
+
+## Intuition
+
+Changing euros into dollars, then yen, then back into euros. With honest rates and no fees you end with what you had. If money is missing, one of the rates is wrong, though the loss alone does not say which.
+
+## Heard in the wild
+
+— A: Cycle consistency loss is near zero, but the translated images look unchanged.
+— B: Doing nothing is perfectly cycle-consistent. What makes the output look like the target domain?
+— A: The adversarial loss, and I'd set its weight too low.
+
+## Check
+
+Compose the mappings around many closed loops and plot the distribution of the leftover error; it should concentrate near zero. Report a second measure against known pairs, because the identity mapping passes this test.
+
+## Avoid
+
+Saying "it is cycle-consistent, so it is correct". Consistency is necessary for a set of correct mappings, not sufficient: errors that cancel around the loop stay invisible.

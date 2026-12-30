@@ -1,0 +1,31 @@
+---
+short: A matrix built from a graph's edge weights that measures how much a value changes between connected nodes.
+replaces:
+  - neighbours should get similar values
+  - smooth it, but only between things that belong together
+  - it flickers between similar items
+---
+
+The graph Laplacian is a matrix that describes a graph through the differences between its connected nodes. It is the degree matrix, which holds each node's total edge weight on its diagonal, minus the matrix of edge weights. Give every node a number, and the Laplacian turns those numbers into one roughness score: the squared difference across each edge, times the edge's weight, added up. The score is zero when every connected group of nodes shares one value.
+
+Methods add that score to an objective as a smoothness penalty, and [[label-propagation|label propagation]] minimises it with some nodes held fixed. The number of zero eigenvalues equals the number of connected components, and spectral clustering uses the eigenvectors next to them to find groups. Two normalised versions correct for nodes with many edges. The random-walk version compares each node with the weighted average of its neighbours, so a constant signal still costs nothing. The symmetric version rescales by the square root of the degree, so a constant signal is penalised whenever degrees differ.
+
+That difference matters when the values are quantities instead of cluster memberships. Smoothing a regression output with the symmetric version can push equal neighbours apart because one has more edges. Papers often write only "the normalised Laplacian", so check which one they mean. The edges matter as much: a wrong edge smooths across a boundary that should stay sharp.
+
+## Intuition
+
+Houses joined by springs of different stiffness. Neighbours at the same height leave the springs relaxed; a tall house beside a low one stretches theirs. The total strain says how uneven the street is.
+
+## Heard in the wild
+
+— A: I turned the smoothing up and consecutive frames flicker more, not less.
+— B: Which graph Laplacian? The symmetric one pulls towards the square root of the degree, not towards a constant.
+— A: Symmetric. Switching to random-walk.
+
+## Check
+
+Multiply the matrix by a vector of ones: the unnormalised and random-walk versions must return zeros. Then count the zero eigenvalues; the count must equal the graph's connected components.
+
+## Avoid
+
+Saying "the normalised Laplacian" as if there were one. The symmetric and random-walk versions share their eigenvalues but not their eigenvectors, and only the second leaves a constant signal untouched on every graph.
