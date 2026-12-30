@@ -1,0 +1,10 @@
+name: Blend two editing models without flattening the expert
+problem:
+  en: A specialised model and a general one each capture part of an expert's edits, and a fixed half-and-half blend of the two stays close to the average and ruins a few cases, so the blend must adapt to each case and keep the expert's full range.
+  es: Un modelo especializado y otro generalista captan cada uno una parte de las ediciones de un experto, y mezclarlos siempre a medias se queda cerca de la media y estropea algunos casos, así que la mezcla tiene que adaptarse a cada caso y conservar toda la variedad del experto.
+vague:
+  - "mejoremos las métricas de un hipotético híbrido [modelo especializado] + [modelo generalista]"
+  - "editar como lo habéis hecho el fotógrafo y no una regresión/preset a la media"
+terms: [mode-averaging, kling-gupta-efficiency, mincer-zarnowitz-regression, quantile-mapping, feature-based-forecast-model-averaging, incomplete-chromatic-adaptation, innovation-gating, 2x2-full-factorial-design, nested-cross-validation]
+alsoConsidered: [perception-distortion-tradeoff]
+cast: 2026-12-30

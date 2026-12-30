@@ -3,6 +3,7 @@ short: Entrena un metamodelo con variables de cada caso para predecir pesos de c
 replaces:
   - elegir el mejor modelo para cada día
   - los pesos fijos del ensemble dejan margen sin aprovechar
+  - "mejoremos las métricas de un hipotético híbrido [modelo especializado] + [modelo generalista]"
 ---
 
 La feature-based forecast model averaging (combinación de pronósticos basada en características) entrena un metamodelo que transforma variables observables de cada instancia —como estacionalidad, clima extremo, cercanía de festivos o desacuerdo entre modelos base— en un vector de pesos que suman uno sobre un conjunto fijo de predictores. En vez de clasificar qué modelo gana de forma binaria, el metamodelo minimiza directamente la pérdida real de la media ponderada, entrenándose sobre predicciones fuera de muestra de los modelos base.

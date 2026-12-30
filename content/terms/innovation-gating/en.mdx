@@ -1,0 +1,32 @@
+---
+short: Rejects a new measurement when it lands too far from what the current estimate predicted, given how uncertain both are.
+replaces:
+  - ignore the second opinion when it goes crazy
+  - one bad reading wrecks the result
+  - don't let a single misread case through
+---
+
+Innovation gating decides whether a new measurement is believable enough to use. It comes from the Kalman filter, a method that tracks a changing quantity by predicting its next value and correcting the prediction with each measurement. The innovation is the gap between the measurement and the prediction. The gate divides that gap by the spread expected from both uncertainties. Below a limit, the measurement updates the estimate. Above it, the measurement is discarded and the prediction stands.
+
+The limit is a trade. A tight gate throws away good measurements, and a loose one lets bad ones in. The expected spread must be right too: an overconfident filter rejects the very readings that would correct it. Gated data also look cleaner than they are, because the large gaps were removed before anyone measured them.
+
+The idea can be borrowed to combine two models. Treat one model's output as the prediction and the other's as the measurement, and accept the correction only when the gap is plausible. [[feature-based-forecast-model-averaging|Feature-based averaging]] answers how much to trust each model on each case; a gate answers whether to listen at all. Like a [[veto-threshold|veto threshold]], it cannot be outvoted. Its limit has to be set on earlier data, never on the cases being scored.
+
+## Intuition
+
+A bathroom scale that says you gained twenty kilos overnight. You don't average that with yesterday's weight; you step off and ignore it. One extra kilo you would believe.
+
+## Heard in the wild
+
+— A: The second model helps on most photos, then ruins two of them.
+— B: Gate it. If its correction is far outside the usual range, keep the baseline.
+— A: And if the odd photo really needs a big change?
+— B: Then the gate eats it. Count those before you tighten the limit.
+
+## Check
+
+Fix the limit on earlier data. On held-out cases, report the share rejected, the worst single-case loss with and without the gate, and how many rejected corrections would have helped. The worst loss must shrink without losing the average gain.
+
+## Avoid
+
+"The gate cuts big corrections down to size." That is clipping. A gate accepts a correction or drops it.
