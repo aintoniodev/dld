@@ -1,0 +1,3 @@
+name: Cycle consistency
+section: training-optimization
+papers: [unpaired-image-to-image-translation-using-cycle-consistent-adversarial-networks, disambiguating-visual-relations-using-loop-constraints]

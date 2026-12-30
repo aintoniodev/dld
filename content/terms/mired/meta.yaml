@@ -1,0 +1,6 @@
+name: Mired
+section: vision-imaging
+sources:
+  - title: Mired
+    url: https://en.wikipedia.org/wiki/Mired
+formula: 'M = \frac{10^6}{T}'

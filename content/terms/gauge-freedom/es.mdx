@@ -1,0 +1,31 @@
+---
+short: Libertad para mover toda una solución a otro sistema de referencia sin cambiar nada de lo que ven las medidas.
+replaces:
+  - entre ellas cuadran, pero el conjunto está desviado
+  - se mueve todo a la vez
+  - depende de qué otras fotos metas en el lote
+---
+
+La gauge freedom (libertad de elegir el sistema de referencia) es la parte de una solución que las medidas relativas dejan abierta. Cuando cada medida compara una incógnita con otra, mover todas las incógnitas a la vez no altera ninguna comparación. Unas alturas de las que solo se conocen las diferencias pueden subir todas un metro, y una escena 3D reconstruida solo con fotos se puede desplazar, girar o reescalar entera. Un gauge es una elección concreta de referencia, y fijar el gauge es hacer esa elección.
+
+La palabra viene de la física y se asentó en la reconstrucción 3D, donde Triggs y sus coautores la tratan a fondo. Es un caso con estructura de [[non-identifiability|non-identifiability]]: las direcciones indeterminadas se conocen de antemano, porque salen de una simetría del problema. En un algoritmo de resolución aparece como una matriz singular. Lo habitual es dejar algunas incógnitas en valores conocidos, añadir una restricción, como que la media sea cero, o poner una prior débil (creencia previa sobre los valores). Un [[graph-laplacian|graph Laplacian]] tiene la misma libertad: una constante por cada componente conexa.
+
+Explica por qué una colección puede ser coherente por dentro y aun así estar mal. Igualar fotos solo entre sí fija su brillo relativo, pero no cuánto brillo debe tener el conjunto; eso lo decide una foto de referencia. También afecta a la incertidumbre que se publica: Kanatani y Morris muestran que las estimaciones de error dependen del gauge, así que dos artículos pueden dar covarianzas distintas para la misma reconstrucción.
+
+## Intuition
+
+Unos amigos que solo saben cuánto le saca cada uno al siguiente. Pueden ponerse en fila por altura sin fallar, pero nadie sabe cuánto mide nadie hasta que uno se arrima a una cinta métrica.
+
+## Heard in the wild
+
+— A: Las fotos casan de maravilla entre ellas, pero meto diez oscuras y se oscurece todo.
+— B: Es gauge freedom. Solo has atado diferencias, así que el nivel lo pone la media del lote.
+— A: Vale, clavo una foto aprobada y resuelvo las demás a partir de ella.
+
+## Check
+
+Aplica el desplazamiento sospechoso a una solución completa y recalcula el objetivo; si no cambia, la libertad existe. Con el gauge ya fijado, la matriz debe ser invertible y los resultados no deben moverse al añadir al lote elementos ajenos.
+
+## Avoid
+
+Tratarla como «ruido que se arregla con más datos». Más medidas relativas no la quitan nunca; hace falta una referencia absoluta, una restricción o una prior.

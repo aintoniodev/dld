@@ -1,0 +1,7 @@
+name: Label propagation
+section: fundamentals
+papers: [learning-from-labeled-and-unlabeled-data-with-label-propagation, semi-supervised-learning-using-gaussian-fields-and-harmonic-functions]
+sources:
+  - title: "scikit-learn: Label Propagation"
+    url: https://scikit-learn.org/stable/modules/semi_supervised.html#label-propagation
+formula: 'f_U = (D_{UU} - A_{UU})^{-1} A_{UL} \, y_L'

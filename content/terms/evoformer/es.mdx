@@ -1,0 +1,31 @@
+---
+short: Bloque de AlphaFold 2 que afina a la vez una tabla de secuencias emparentadas y otra de parejas de residuos.
+replaces:
+  - que razone por parejas y no solo por orden
+  - cosas lejanas en la lista pueden ser vecinas
+---
+
+El Evoformer (bloque que cruza secuencias y parejas) es la pieza que se repite en el núcleo de AlphaFold 2, el sistema que predice la estructura 3D de una proteína a partir de su secuencia de aminoácidos. Mantiene dos tablas. La primera guarda un multiple sequence alignment (la proteína alineada con otras emparentadas, una por fila). La segunda guarda un vector por cada pareja de residuos, los aminoácidos de la proteína, que describe cómo se relacionan en el espacio. Cada bloque actualiza las dos y las pasa al siguiente; AlphaFold 2 apila 48.
+
+La información va en los dos sentidos. El alineamiento se procesa con attention (media ponderada según la relevancia) por filas y por columnas, y la tabla de parejas orienta la de las filas. A cambio, las posiciones que varían juntas en proteínas emparentadas actualizan la tabla de parejas. Esa tabla también se afina por triángulos: la entrada de los residuos i y j se actualiza con las que unen a cada uno con un tercero. El diseño refleja que las distancias de una estructura real cumplen la desigualdad triangular, una restricción de la misma familia que la [[cycle-consistency|cycle consistency]]. Después, un módulo aparte convierte el resultado en coordenadas 3D.
+
+Los artículos lo citan como ejemplo de cómo meter la forma de un problema en una [[neural-network|neural network]]. Una proteína se escribe como una cadena, pero el bloque trata el plegamiento como inferencia sobre un grafo, donde residuos lejanos en la cadena pueden tocarse. Copiar la idea exige cuidado: AlphaFold aprendió de una colección enorme de estructuras y secuencias, y la tabla de parejas crece con el cuadrado de la longitud.
+
+## Intuition
+
+Organizar las mesas de una boda con dos cuadernos: uno con anécdotas de bodas parecidas y otro con una página por cada pareja de invitados. Cada anécdota corrige páginas, y si Ana va cerca de Luis y Luis de Eva, cambia también la de Ana y Eva.
+
+## Heard in the wild
+
+— A: Tenemos eventos en orden, pero con relaciones a distancia. ¿Montamos un Evoformer?
+— B: ¿Cuántas secuencias tienes?
+— A: Unas cuarenta.
+— B: Pues quédate con la idea del grafo y olvida los 48 bloques. Se las aprendería de memoria.
+
+## Check
+
+Quita las actualizaciones por triángulos y luego la tabla de parejas, reentrenando cada vez con un número de parámetros parecido. Si la precisión en datos reservados no baja, la estructura por parejas no compensa su coste cuadrático en memoria.
+
+## Avoid
+
+Llamarlo «un transformer sobre la secuencia de aminoácidos». Aplica attention a un alineamiento de muchas secuencias y trabaja con una tabla de parejas de residuos, que es la que lleva la geometría.

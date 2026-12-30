@@ -1,0 +1,31 @@
+---
+short: Spreads a few known labels through a similarity graph until every unlabelled node agrees with its neighbours.
+replaces:
+  - spread the few answers we have to the rest
+  - fix a few by hand and let the others follow
+  - use the unlabelled ones to connect the labelled ones
+---
+
+Label propagation assigns labels to unlabelled examples by letting known labels flow along the edges of a graph. Every example is a node, and edge weights say how similar two examples are. At each step a node takes the weighted average of its neighbours' labels, and the labelled nodes are then reset to their known values. The process settles on a state where each unlabelled node equals the average of its neighbours.
+
+Zhu and Ghahramani described it in 2002. With Lafferty they showed the next year that the final state has a closed form: it is the smoothest assignment that respects the known labels, as measured by the [[graph-laplacian|graph Laplacian]]. It is a case of [[transductive-learning|transductive learning]], because the unlabelled examples are part of the graph from the start. There are no weights to train. The choices that matter are how edges are weighted and whether the known labels stay fixed or may drift a little, as in the variant called label spreading. The same machinery carries numbers, such as the errors of a base model at a few measured points.
+
+It helps when labels are scarce and similar examples do share labels. Unlabelled examples act as stepping stones between a labelled one and others far from it. It fails when that assumption does: one strong edge between two different groups leaks labels across, and a component with no labelled node receives nothing.
+
+## Intuition
+
+A rumour crossing a village where a few people know the truth and never change their story. Everyone else repeats a blend of what their closest friends say, until nobody has a reason to revise it.
+
+## Heard in the wild
+
+— A: Label propagation gave the whole outdoor set the indoor label.
+— B: Look for a bridge. One edge between two lookalikes at the door is enough.
+— A: Found it. I'll cut edges where the light changes abruptly.
+
+## Check
+
+Hide some known labels, propagate from the rest and score the hidden ones. The result must beat the same model without the graph. Also count nodes with no path to a labelled node; they need a fallback.
+
+## Avoid
+
+Confusing it with the community detection algorithm of the same name, which starts with a different label on every node and uses no known labels. Here a few true labels are given and spread.
