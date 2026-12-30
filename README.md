@@ -4,7 +4,7 @@
 
 *The singularity starts with naming it.*
 
-A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/singularity`. It began as the Deep Learning Dictionary (`dld`), which the repo and the Worker are still named after (ADR 0008).
+A bilingual (Spanish/English) dictionary of the exact terms of AI and of what gets built with it, served at `aintonio.dev/singularity`. It began as the Deep Learning Dictionary (`dld`), which the Worker and the browser storage keys are still named after (ADR 0008).
 See `GLOSSARY.md` for the domain language and `docs/adr/` for the decisions behind it. The origin of the interface sounds is in `docs/sounds.md`.
 
 Created in [T3 Code](https://t3.codes).
@@ -37,6 +37,7 @@ Created in [T3 Code](https://t3.codes).
 - `src/pages/`, `src/layouts/`, `src/components/`: Astro pages (Spanish at `/`, English at `/en/`).
 - `worker/`: the Cloudflare Worker (`worker/index.ts`), configured by `wrangler.jsonc`.
 - `src/graph/`: the 3D graph and Term panel (React + Three.js, ADR 0006). `layout3d.ts` (positions, radii, Section clusters, a Term's 1-hop `neighbourhood`) and `camera3d.ts` (orbit camera, projection, picking) are pure; `scene.ts` draws a layout with Three.js and `GraphCanvas.tsx` mounts it (also meant for the small graph on Term pages); Three.js loads as its own chunk. `store.ts` is the public hook API (`openTerm`, `closeTerm`, `setHighlight`); URL state (`?term=`, `?q=`) lives in `src/site/url-state.ts`. Built from `/data/<lang>.json` (`src/pages/data/`).
+- `src/site/how-it-works.ts`, `src/components/HowItWorksPage.astro`: the page at `/how-it-works/` about the idea and the `op-spells` skill. Its example is a real Spell.
 - `src/search/`: search. `match.ts` is the pure matching (name and definition, accent-insensitive); `box.ts` wires the search form to the graph through `setHighlight`/`openTerm`. The index is built per language at build time (`src/site/search-index.ts`, served at `/data/search/<lang>.json`).
 - `src/scripts/`: the client-side entry points that Astro bundles (language preference, the header's settings menu, mounting the explorer, the Term page's share buttons and small graph, the Papers feed). No inline scripts.
 - `public/theme.js`: the one other client entry point. It applies the saved theme (`data-theme`) before first paint, so no other theme flashes first (Colour, white on deep purple, is the default; the old "system" choice maps to it). It has to stay a blocking external script in `<head>` (not a bundled module, which is deferred), so it is not fingerprinted; it shares the `dld-theme` key and values with `src/graph/preferences.ts`.

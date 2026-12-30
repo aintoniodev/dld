@@ -1,0 +1,76 @@
+---
+import "../styles/how-it-works.css";
+import type { Lang } from "../content/index.ts";
+import Base from "../layouts/Base.astro";
+import { loadSiteDictionary } from "../site/dictionary.ts";
+import { termPageHref } from "../site/graph-data.ts";
+import { EXAMPLE_SPELL, EXAMPLE_TERMS, HOW_IT_WORKS, INSTALL_COMMAND, REPO_URL, SKILL_URL } from "../site/how-it-works.ts";
+import { UI } from "../site/i18n.ts";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const text = HOW_IT_WORKS[lang];
+
+const { terms, spells } = await loadSiteDictionary();
+const spell = spells.find(({ slug }) => slug === EXAMPLE_SPELL) ?? spells[0];
+const cast = (spell?.terms ?? []).slice(0, EXAMPLE_TERMS).map((slug) => terms.find((term) => term.slug === slug)!);
+const [loopBefore = "", loopAfter = ""] = text.loop
+  .replace("{terms}", String(terms.length))
+  .replace("{spells}", String(spells.length))
+  .split("{llms}");
+---
+
+<Base lang={lang} path="how-it-works/" title={UI[lang].howItWorks} description={text.lead}>
+  <article class="how-page">
+    <h1>{text.title}</h1>
+    <p class="how-lead">{text.lead}</p>
+
+    <h2>{text.ideaTitle}</h2>
+    <p>{text.idea}</p>
+    <ul class="how-voices">
+      {text.voices.map((voice) => <li><a href={voice.url} rel="noopener">{voice.name}</a> {voice.text}</li>)}
+    </ul>
+
+    {
+      spell && (
+        <>
+          <h2>{text.exampleTitle}</h2>
+          <p>{text.exampleIntro}</p>
+          <div class="how-example">
+            <h3>{text.said}</h3>
+            <p class="how-vague" lang="">«{spell.vague[0]}»</p>
+            <h3>{text.asked}</h3>
+            <dl>
+              {cast.map((term) => (
+                <div>
+                  <dt><a href={termPageHref(lang, term.slug)}>{term.name}</a></dt>
+                  <dd>{term.content[lang].short}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </>
+      )
+    }
+
+    <h2>{text.stepsTitle}</h2>
+    <ol class="how-steps">
+      {text.steps.map((step) => <li><h3>{step.name}</h3><p>{step.text}</p></li>)}
+    </ol>
+
+    <h2>{text.loopTitle}</h2>
+    <p>{loopBefore}<a href={`${import.meta.env.BASE_URL}llms.txt`}>llms.txt</a>{loopAfter}</p>
+
+    <h2>{text.tryTitle}</h2>
+    <p>{text.tryIntro}</p>
+    <pre tabindex="0"><code>{INSTALL_COMMAND}</code></pre>
+    <p>{text.tryUse}</p>
+    <pre tabindex="0"><code>{text.tryPrompt}</code></pre>
+    <p class="how-links">
+      <a href={SKILL_URL} rel="noopener">{text.skillLink} <span aria-hidden="true">↗</span></a>
+      <a href={REPO_URL} rel="noopener">{text.repoLink} <span aria-hidden="true">↗</span></a>
+    </p>
+  </article>
+</Base>

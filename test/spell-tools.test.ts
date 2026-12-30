@@ -19,7 +19,7 @@ import {
 const candidate = (name: string, relevance: number, vector: number[], n = 0, slug: string | null = null): Candidate => ({
   name,
   slug,
-  origin: slug ? "DLD" : "new",
+  origin: slug ? "singularity" : "new",
   relevance,
   n,
   vector,
@@ -92,7 +92,7 @@ describe("the exploration bonus", () => {
 
   it("is reported with the score in the ranking", () => {
     const [only] = rankCandidates([candidate("x", 0.5, [1, 0], 2, "a")], { c: 1, lambda: 0.7, N: 8 }).ranked;
-    expect(only).toMatchObject({ bonus: 0.8558, score: 1.3558, n: 2, origin: "DLD", maxCosineToPrevious: null });
+    expect(only).toMatchObject({ bonus: 0.8558, score: 1.3558, n: 2, origin: "singularity", maxCosineToPrevious: null });
   });
 });
 
@@ -147,7 +147,7 @@ describe("building the pool", () => {
       embed,
     );
     expect(built).toEqual([
-      { name: "Alpha", slug: "a", origin: "DLD", relevance: 0.5, n: 3, vector: [1, 0] },
+      { name: "Alpha", slug: "a", origin: "singularity", relevance: 0.5, n: 3, vector: [1, 0] },
       { name: "New", slug: null, origin: "new", relevance: 0.4, n: 0, vector: [1, 0] },
     ]);
   });
