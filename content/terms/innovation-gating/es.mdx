@@ -1,0 +1,32 @@
+---
+short: Rechaza una medida nueva si cae demasiado lejos de lo que preveía la estimación actual, según la incertidumbre de ambas.
+replaces:
+  - que no haga caso al otro modelo cuando se le va la olla
+  - una lectura mala me estropea todo el resultado
+  - no empeorar las fotos difíciles
+---
+
+El innovation gating (filtro que descarta medidas poco creíbles) decide si una medida nueva merece confianza. Viene del Kalman filter (método que sigue una cantidad cambiante alternando predicción y corrección). La innovation (distancia entre lo medido y lo previsto) se divide entre la dispersión que cabe esperar por la incertidumbre de ambas partes. Si el resultado no llega a un límite, la medida corrige la estimación. Si lo supera, se descarta y se mantiene la predicción.
+
+Poner el límite obliga a elegir. Si es estricto, se pierden medidas buenas; si es amplio, se cuelan las malas. También hay que acertar con la dispersión esperada: un filtro demasiado seguro de sí mismo rechaza justo las lecturas que lo corregirían. Además, los datos que pasan parecen más limpios de lo que son, porque las distancias grandes se quitaron antes de medirlas.
+
+La idea sirve también para combinar dos modelos. La salida de uno hace de predicción y la del otro, de medida, y la corrección solo se acepta si la distancia es creíble. El [[feature-based-forecast-model-averaging|feature-based forecast model averaging]] responde a cuánto fiarse de cada modelo en cada caso; aquí se responde a si conviene escucharlo. Igual que con un [[veto-threshold|veto threshold]], los demás criterios no pueden compensar el rechazo. El límite se fija con datos anteriores, nunca con los casos que se van a puntuar.
+
+## Intuition
+
+Una báscula que dice que has engordado veinte kilos en una noche. No haces la media con el peso de ayer: te bajas y no le haces caso. Un kilo de más sí te lo creerías.
+
+## Heard in the wild
+
+— A: El segundo modelo mejora casi todas las fotos, pero destroza dos.
+— B: Ponle un gate. Si la corrección se sale de lo normal, te quedas con el baseline.
+— A: ¿Y si una foto rara necesita de verdad un cambio grande?
+— B: Pues te la comes. Cuenta cuántas son antes de apretar el límite.
+
+## Check
+
+Fija el límite con datos anteriores. En casos reservados, informa de qué parte se rechaza, de la peor pérdida en un solo caso con el filtro y sin él, y de cuántas correcciones rechazadas habrían ayudado. La peor pérdida debe bajar sin que se pierda la mejora media.
+
+## Avoid
+
+«El gate recorta las correcciones grandes». Eso es clipping (limitar un valor a un máximo). Un gate acepta la corrección o la descarta.

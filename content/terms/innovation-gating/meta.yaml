@@ -1,0 +1,6 @@
+name: Innovation gating
+section: statistics-inference
+papers: [selection-induced-contraction-of-innovation-statistics-in-gated-kalman-filters]
+sources:
+  - title: Extended Kalman Filter Navigation Overview and Tuning (ArduPilot)
+    url: https://ardupilot.org/dev/docs/extended-kalman-filter.html
