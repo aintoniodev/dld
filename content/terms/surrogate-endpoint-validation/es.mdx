@@ -1,0 +1,32 @@
+---
+short: Demuestra que una medida barata da el mismo veredicto que el resultado que importa antes de dejarla decidir.
+replaces:
+  - "no me convence la métrica"
+  - "¿esto mide lo que queremos?"
+  - "la nota sube y nadie lo nota"
+---
+
+La surrogate endpoint validation (comprobar que una medida sustituta sirve para decidir) pone a prueba si una medida barata puede ocupar el lugar del resultado que de verdad interesa. En un ensayo clínico ese resultado puede ser la supervivencia, que tarda años en verse, mientras que un análisis de sangre tarda semanas. El análisis es el surrogate endpoint. Antes de que elija qué tratamiento gana, alguien tiene que demostrar que llega al mismo veredicto que el resultado real.
+
+Prentice propuso en 1989 un criterio estricto. La medida sustituta debe recoger toda la relación entre el tratamiento y el resultado: una vez conocido su valor, saber qué tratamiento se dio no debe añadir nada. Que las dos cosas vayan a la par no basta. Una [[proxy-variable|proxy variable]] sustituye a una causa que no se puede observar; aquí se sustituye un resultado lento o caro. En la práctica se repasan muchas comparaciones ya hechas para ver si las diferencias en la medida coincidieron con las del resultado.
+
+Importa siempre que un equipo se guía por una nota automática. Una nota de parecido ordena dos modelos en segundos, pero quizá el objetivo sea que una persona dé el resultado por bueno. Si la nota premia algo que a esa persona le da igual, se pierden meses avanzando hacia otro sitio. La validación, además, caduca. Lo demostrado con un tipo de modelo puede fallar con otro que sube la nota por un camino distinto, así que hay que repetirla cuando el sistema cambia.
+
+## Intuition
+
+Elegir bar por la cola que hay en la puerta. Funciona hasta que alguno pone a sus primos a hacer bulto, así que de vez en cuando hay que entrar y probar las croquetas.
+
+## Heard in the wild
+
+— A: El modelo nuevo gana en la nota de parecido. ¿Nos saltamos la ronda con personas?
+— B: ¿Cuántas veces han coincidido la nota y las personas en quién gana?
+— A: Pues no lo hemos mirado nunca.
+— B: Entonces es un número que nos gusta, nada más.
+
+## Check
+
+Reúne varias comparaciones que tengan la medida barata y el resultado real. La barata debe elegir al mismo ganador en comparaciones que no se usaron para construirla. Después confirma que, a igual valor de la medida, el resultado real no depende del sistema usado.
+
+## Avoid
+
+«Van a la par, así que sirve de sustituta». Una medida puede moverse con el resultado y aun así señalar el tratamiento equivocado.

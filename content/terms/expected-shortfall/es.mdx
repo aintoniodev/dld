@@ -1,0 +1,32 @@
+---
+short: La media de los peores casos, por ejemplo el peor diez por ciento, que enseña cuánto de mal salen las cosas cuando fallan.
+replaces:
+  - "de media bien, pero algunas salen fatal"
+  - "unas pocas salen horribles"
+  - "¿cómo de mal sale cuando sale mal?"
+---
+
+El expected shortfall (media de los peores casos) es la pérdida media en la peor parte de los casos. Se ordenan todas las pérdidas, se separa el peor diez por ciento, o la proporción que se haya fijado antes, y se hace la media de esa parte. El resultado está en las mismas unidades que la pérdida, así que se lee sin traducir: cuando la cosa va mal, va así de mal. También se conoce como conditional value at risk o CVaR.
+
+Viene de las finanzas, donde antes se usaba el value at risk (pérdida que solo se supera unos pocos días). Eso es un percentil, y un percentil marca dónde empieza la zona mala sin mirar dentro. Dos sistemas pueden compartir el percentil noventa y que uno falle un poco más allá mientras el otro se estrella. Acerbi y Tasche demostraron en 2002 que el expected shortfall, además, se comporta bien al sumar riesgos, algo que el value at risk no siempre cumple.
+
+Al evaluar modelos se pone al lado de la media. Un cambio puede bajar el error medio y dejar unos pocos casos mucho peor, y esos son los que la gente recuerda. Un [[veto-threshold|veto threshold]] bloquea un caso inaceptable; el expected shortfall mide todo el extremo malo. Como usa pocos casos, tiene ruido: el peor diez por ciento de cincuenta son cinco. Si los datos vienen en grupos, uno solo difícil puede llenar toda esa cola, así que conviene mirar qué casos hay en ella. Un intervalo, como el [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]], indica si la diferencia entre sistemas es real.
+
+## Intuition
+
+Elegir línea de Cercanías por cómo son sus días malos. Dos pueden fallar uno de cada diez días, pero en una son diez minutos y en la otra acabas volviendo en taxi.
+
+## Heard in the wild
+
+— A: El error medio baja y el percentil noventa ni se mueve.
+— B: ¿Y la media del peor diez por ciento?
+— A: De 11 a 16.
+— B: Pues hemos pulido las fáciles y nos hemos cargado cinco.
+
+## Check
+
+Fija la proporción antes de mirar. Da la media de esa peor parte junto a la media general, con un intervalo que remuestree grupos enteros. Una versión nueva no debe subirla más del margen acordado. Haz la lista de los casos que caen ahí y míralos.
+
+## Avoid
+
+«El percentil noventa ya cubre los casos malos». Dice dónde empiezan; el expected shortfall dice cómo de malos son.
