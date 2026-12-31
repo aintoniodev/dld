@@ -1,0 +1,7 @@
+name: Cartographic exaggeration
+section: visualization-interaction
+sources:
+  - title: "Generalization Operators (Penn State GEOG 486: Cartography and Visualization)"
+    url: https://courses.ems.psu.edu/geog486/book/export/html/913
+  - title: "Wikipedia: Cartographic generalization"
+    url: https://en.wikipedia.org/wiki/Cartographic_generalization

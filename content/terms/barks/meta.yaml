@@ -1,0 +1,7 @@
+name: Barks
+section: visualization-interaction
+sources:
+  - title: "AI-driven Dynamic Dialog through Fuzzy Pattern Matching (Elan Ruskin, Valve, GDC 2012)"
+    url: https://cdn.fastly.steamstatic.com/apps/valve/2012/GDC2012_Ruskin_Elan_DynamicDialog.pdf
+  - title: "Adding life to worlds with dialogue barks (Game Developer)"
+    url: https://gamedeveloper.com/design/adding-life-to-worlds-with-dialogue-barks

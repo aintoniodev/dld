@@ -1,0 +1,32 @@
+---
+short: "Dibuja un elemento del mapa mayor de lo que tocaría por escala para que sirva, sin perder su forma ni sus vecinos."
+replaces:
+  - "las calles son demasiado estrechas"
+  - "a escala real no se ve nada"
+  - "que quepa sin dejar de ser el sitio"
+---
+
+La cartographic exaggeration dibuja un elemento más grande de lo que permitiría su escala porque con el tamaño real no serviría. Una carretera de diez metros desaparecería en el mapa de un país, así que se pinta con una línea que sobre el terreno mediría cientos. Entra una geometría exacta. Sale otra con las mismas curvas y el mismo orden de cruces, pero con una dimensión agrandada.
+
+Es una de las operaciones que se usan al adaptar un mapa a otra escala o a otro uso. Suele ir con el displacement (apartar los elementos vecinos), que evita que lo agrandado se coma lo que tiene al lado. Las dos respetan la topología: lo que se cruzaba, se tocaba o quedaba a la izquierda sigue igual. Se parece al [[semantic-zoom|semantic zoom]], porque ambos cambian el dibujo según quien lo lee, pero aquí se deforma un elemento en vez de cambiar su representación. Si el camino viene de un [[map-matching|map matching]], se ensancha después de encajarlo, nunca antes.
+
+Importa cuando ser fiel y ser útil tiran en direcciones opuestas. Un nivel hecho con calles de verdad necesita sitio para adelantar, y el plano de un museo, pasillos donde quepa un rótulo. Agrandarlo todo por igual no arregla nada, y redibujar a ojo pierde el lugar. Decir qué se exagera y cuánto mantiene honesto el resto.
+
+## Intuition
+
+Una caricatura que dobla el tamaño de la nariz: la medida es falsa, pero todo está en su sitio y sabes al momento quién es.
+
+## Heard in the wild
+
+— A: Los callejones miden cuatro metros. Ahí no caben seis karts.
+— B: Ensancha la calzada y echa las casas atrás. Las curvas, ni tocarlas.
+— A: ¿Y enderezo la esquina fea?
+— B: No, que entonces es otra calle.
+
+## Check
+
+Compara el mapa dibujado con el original. El orden de los cruces y el sentido de cada giro deben coincidir, no debe aparecer ningún cruce nuevo y lo agrandado debe llegar al tamaño mínimo que se fijó.
+
+## Avoid
+
+«Exagerado quiere decir inexacto». Solo se aparta de la verdad la dimensión elegida; las conexiones y el orden siguen siendo exactos.

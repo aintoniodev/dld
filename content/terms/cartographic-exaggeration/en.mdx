@@ -1,0 +1,32 @@
+---
+short: "Draws a map feature larger than its true scale so it stays usable, while its shape and neighbours stay recognisable."
+replaces:
+  - "the streets are too narrow to use"
+  - "true to scale but unreadable"
+  - "make it fit without lying"
+---
+
+Cartographic exaggeration draws a feature bigger than its real scale would allow because the true size would be useless. A road ten metres wide would vanish on a map of a whole country, so mapmakers give it a line that would be hundreds of metres wide on the ground. What goes in is accurate geometry. What comes out keeps the same bends and the same order of junctions with one dimension enlarged.
+
+It is one of several operators that cartographers use when they adapt a map to a new scale or purpose. It usually travels with displacement, which pushes neighbouring features aside so the enlarged one does not swallow them. Both respect topology: what crosses, touches or lies to the left still does. It resembles [[semantic-zoom|semantic zoom]], since both change the drawing to suit the reader, but exaggeration distorts one feature rather than swapping its representation. When the input path comes from [[map-matching|map matching]], widening happens after the match, never before.
+
+It matters when fidelity and use pull in opposite directions. A game level built from real streets needs room to overtake, and a museum plan needs corridors wide enough to label. Enlarging everything equally keeps the problem, while redrawing freely loses the place. Naming exactly what is exaggerated, and by how much, keeps the rest honest.
+
+## Intuition
+
+A caricature that doubles someone's nose: the size is false, yet everything sits in its place and you know at once who it is.
+
+## Heard in the wild
+
+— A: Real alleys are four metres wide. Six karts won't fit.
+— B: Widen the road and push the houses back. Keep the bends.
+— A: Can I straighten the ugly corner too?
+— B: No. Then it's a different street.
+
+## Check
+
+Compare the drawn map with the source. The order of junctions and the direction of every turn must match, no new crossings may appear, and the enlarged feature must meet its stated minimum size.
+
+## Avoid
+
+"Exaggerated means inaccurate." Only the chosen dimension departs from the truth; the connections and the order of features stay exact.

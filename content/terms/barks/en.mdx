@@ -1,0 +1,28 @@
+---
+short: "Very short lines that characters blurt out in reaction to what has just happened, without stopping the game."
+replaces:
+  - "the characters have no personality"
+  - "the world feels empty"
+  - "nobody reacts to what I do"
+---
+
+Barks are very short lines that a game character says in reaction to something, without opening a conversation or pausing play. A rival you overtake grumbles, a guard hears a noise and wonders aloud, a teammate announces a reload. Each line is tied to a trigger and a few conditions. When the trigger fires, the game looks for lines whose conditions hold and plays one of them.
+
+Elan Ruskin explained how Valve picks such lines by comparing the current state of the world with many small rules and preferring the most specific one that fits. That way a general complaint has a rarer cousin for the last corner of the last lap. An [[ai-director|AI Director]] supplies events for characters to comment on, and [[silhouette-first-design|silhouette-first design]] tells you who is speaking before you read a word. Written barks also have to respect [[glanceability|glanceability]], because the player's eyes are busy.
+
+They matter because they give a cast personality at a very low cost. A handful of words says more about a character than a biography nobody opens. Repetition is what ruins them: a joke heard three times in a minute becomes an irritation. So each line needs a cooldown, each character needs enough variety, and silence has to be a valid choice when nothing fresh is left.
+
+## Intuition
+
+The regulars at a village bar when you walk past: one remark each, always about what you just did, and then back to their coffee.
+
+## Heard in the wild
+
+— A: Players muted the voices after two races.
+— B: How many overtaking lines do you have?
+— A: One.
+— B: Write five, and don't let any repeat in the same race.
+
+## Check
+
+Log every line spoken across several sessions. No line may repeat within a session, each must follow its trigger almost at once, and readers shown lines without names must guess the speaker more often than chance.

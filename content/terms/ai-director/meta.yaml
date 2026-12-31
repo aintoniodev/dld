@@ -1,0 +1,7 @@
+name: AI Director
+section: visualization-interaction
+sources:
+  - title: "The AI Systems of Left 4 Dead (Valve, Michael Booth)"
+    url: https://cdn.fastly.steamstatic.com/apps/valve/2009/ai_systems_of_l4d_mike_booth.pdf
+  - title: "Replayable Cooperative Game Design: Left 4 Dead (Valve, GDC 2009)"
+    url: https://cdn.fastly.steamstatic.com/apps/valve/2009/GDC2009_ReplayableCooperativeGameDesign_Left4Dead.pdf

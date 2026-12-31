@@ -1,0 +1,6 @@
+name: Silhouette-first design
+section: visualization-interaction
+papers: [illustrative-rendering-in-team-fortress-2]
+sources:
+  - title: "Stylization with a Purpose: The Illustrative World of Team Fortress 2 (Valve, GDC 2008)"
+    url: https://cdn.steamstatic.com/apps/valve/2008/GDC2008_StylizationWithAPurpose_TF2.pdf

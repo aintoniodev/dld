@@ -1,0 +1,28 @@
+---
+short: "Elección en la que poder ganar algo va atado a poder perderlo, de modo que aceptarla pide habilidad o valor."
+replaces:
+  - "no hay nada que decidir"
+  - "ir a lo seguro siempre sale mejor"
+  - "le falta tensión"
+---
+
+El risk/reward es un patrón de diseño en el que la posibilidad de ganar algo va unida a la de perderlo. El jugador ve la oferta, la sopesa y la acepta o la deja pasar. Un atajo estrecho en un juego de carreras lo enseña bien: si pasas, ahorras dos segundos; si rozas la pared, pierdes tres. El camino seguro sigue ahí, así que el peligro siempre se elige.
+
+Björk y Holopainen lo recogen en su catálogo de patrones para juegos, y lo gobiernan dos cantidades: lo probable que es cada resultado y lo grande que es. La probabilidad tiene que depender de la habilidad, porque si no la elección es echarlo a cara o cruz. Comparte cuentas con el [[value-of-information|value of information]] y otros cálculos de ganancia esperada, pero busca otra cosa: que la opción siga siendo tentadora y dudosa, no que quede resuelta. Ayuda que el premio se vea, y el [[juice|juice]] hace que se noten tanto el acierto como el golpe.
+
+Importa porque convierte los ratos pasivos en decisiones sin añadir contenido. Falla de dos maneras. Con un premio excesivo, todos se arriesgan y el camino seguro sobra. Con un castigo excesivo, no se arriesga nadie. Ajustarlo es simular u observar las dos estrategias hasta que ninguna domine para alguien de habilidad media.
+
+## Intuition
+
+Cruzar un arroyo por piedras mojadas teniendo el puente a un paseo: llegas antes si mantienes el equilibrio, y mucho después con los zapatos empapados.
+
+## Heard in the wild
+
+— A: Todo el mundo se mete por el callejón, siempre.
+— B: Pues eso no es un riesgo. ¿Qué pasa si se dan?
+— A: Pierden medio segundo.
+— B: ¿Y ganan dos? Que el golpe duela más o que el callejón sea más estrecho.
+
+## Check
+
+Corre la misma ruta con un piloto automático que acepta todos los riesgos y otro que no acepta ninguno. Arriesgar y acertar debe ganar al seguro, arriesgar y fallar debe perder contra él, y ninguna estrategia debe ganar casi siempre.

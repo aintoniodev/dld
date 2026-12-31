@@ -1,0 +1,28 @@
+---
+short: "Turns a sparse, noisy list of locations into the most plausible path along a real road network."
+replaces:
+  - "follow the real streets"
+  - "the line cuts through buildings"
+  - "make the map true to the place"
+---
+
+Map matching takes a sequence of locations and finds the path through a road network that most plausibly produced them. The input is a list of points, often noisy and far apart, plus a graph of streets and junctions. The output is an ordered list of street segments, so a line that used to cut across buildings now turns at real corners.
+
+The obvious approach, moving each point to its closest street, breaks quickly: a point near a junction lands on the wrong road and the path jumps. Newson and Krumm treat it as a sequence problem instead. Each point has several candidate streets, scored by distance, and each pair of consecutive candidates is scored by how sensible the drive between them is. A [[hidden-state|hidden state]] model then picks the best whole sequence rather than the best street for each point. When the points are only a handful of known stops, the task shrinks to finding the shortest legal path between neighbours.
+
+It matters wherever a route must agree with a place people know: navigation, delivery logs, running apps or a game set in a real town. Results depend on the map as much as on the method, because a missing alley or a wrong one-way tag produces a confident detour. The street data also has a licence, and its attribution must be shown.
+
+## Intuition
+
+Guessing which way a friend walked home from three photos they sent: you ignore the walls and picture the pavements that join the three spots.
+
+## Heard in the wild
+
+— A: The route goes straight through the church.
+— B: You're joining stops with a spline. Match it to the street graph.
+— A: Nearest street to each stop?
+— B: No, the path between them. Nearest street alone makes it jump.
+
+## Check
+
+Overlay the result on the street map. Nearly all of its length must lie on real segments that connect, the stops must appear in order, and someone who knows the area must recognise the turns.

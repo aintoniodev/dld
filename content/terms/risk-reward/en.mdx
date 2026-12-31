@@ -1,0 +1,28 @@
+---
+short: "A choice where a chance to gain comes tied to a chance to lose, so taking it demands skill or nerve."
+replaces:
+  - "there is nothing to decide"
+  - "playing safe always wins"
+  - "it needs more tension"
+---
+
+Risk/reward is a design pattern in which a chance of gaining something is bound to a chance of losing something. The player sees an offer, weighs it and either takes it or lets it go. A narrow shortcut in a racing game is a clean example: go through and you save two seconds, clip the wall and you lose three. The safe road stays available, so the danger is always a choice.
+
+Björk and Holopainen catalogue it among their patterns for games, and two quantities control it: how likely each outcome is and how large. The likelihood should depend on skill, otherwise the choice is a coin toss. It shares its arithmetic with [[value-of-information|value of information]] and other expected-gain reasoning, but the aim is different. Here the designer wants the option to stay tempting and uncertain rather than settled. A visible payoff helps, and [[juice|juice]] makes both the win and the crash land.
+
+It matters because it turns passive stretches into decisions without adding content. It fails in two ways. If the prize is too big, everyone takes the risk and the safe path is dead space. If the penalty is too big, nobody does. Tuning means simulating or watching both strategies until neither one dominates for a player of average skill.
+
+## Intuition
+
+Crossing a stream on wet stones while the bridge is a short walk away: quicker if you keep your balance, much slower with soaked shoes.
+
+## Heard in the wild
+
+— A: Everyone takes the alley, every single time.
+— B: Then it isn't a risk. What happens if they hit the wall?
+— A: They lose half a second.
+— B: Against two gained? Make the crash cost more or the alley tighter.
+
+## Check
+
+Run the same course with a bot that takes every risk and one that never does. A clean risky run must beat the safe run, a failed one must lose to it, and neither strategy may win nearly always.

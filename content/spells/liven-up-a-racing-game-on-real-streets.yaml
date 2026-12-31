@@ -1,0 +1,11 @@
+name: Liven up a racing game on real streets
+problem:
+  en: A racing game set in a real town plays the same every time, ignores the town's actual streets and has characters nobody can tell apart.
+  es: Un juego de carreras ambientado en un pueblo real se juega siempre igual, no sigue sus calles y tiene personajes que no se distinguen.
+vague:
+  - "es como que falta actividad, sorpresa, diversión"
+  - "el mapa debería ser fiel a [la ruta], como por las calles"
+  - "los personajes mejor creados para [el evento]"
+terms: [map-matching, ai-director, silhouette-first-design, risk-reward, interest-curve, imageability, cartographic-exaggeration, barks]
+alsoConsidered: [juice]
+cast: 2026-12-31

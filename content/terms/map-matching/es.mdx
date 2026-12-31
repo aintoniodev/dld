@@ -1,0 +1,28 @@
+---
+short: "Convierte una lista de ubicaciones, escasa y con ruido, en el camino más verosímil por una red de calles real."
+replaces:
+  - "el mapa debería ser fiel a [la ruta], como por las calles"
+  - "la línea atraviesa los edificios"
+  - "que vaya por donde se va de verdad"
+---
+
+El map matching coge una secuencia de ubicaciones y busca el camino por una red de calles que mejor las explica. Entra una lista de puntos, a menudo imprecisos y separados, junto con un grafo de calles y cruces. Sale una lista ordenada de tramos, de modo que la línea que antes atravesaba edificios ahora dobla en esquinas de verdad.
+
+Lo primero que se ocurre, llevar cada punto a su calle más cercana, falla enseguida: un punto junto a un cruce cae en la calle que no es y el camino da saltos. Newson y Krumm lo tratan como un problema de secuencia. Cada punto tiene varias calles candidatas, puntuadas por distancia, y cada par de candidatas seguidas se puntúa por lo sensato que es ir de una a otra. Un modelo de [[hidden-state|hidden state]] elige entonces la mejor secuencia completa, no la mejor calle para cada punto. Si los puntos son unas pocas paradas conocidas, la tarea se reduce a hallar el camino permitido más corto entre vecinas.
+
+Importa siempre que una ruta deba coincidir con un sitio que la gente conoce: navegación, repartos, aplicaciones para correr o un juego ambientado en un pueblo real. El resultado depende tanto del mapa como del método, porque un callejón que falta o un sentido mal puesto dan un rodeo muy convencido. Los datos de calles tienen además una licencia, y hay que mostrar su atribución.
+
+## Intuition
+
+Adivinar por dónde volvió a casa un amigo a partir de tres fotos: descartas las paredes y te imaginas las aceras que unen los tres sitios.
+
+## Heard in the wild
+
+— A: La ruta pasa por mitad de la iglesia.
+— B: Estás uniendo las paradas con una curva. Encájala en el grafo de calles.
+— A: ¿La calle más cercana a cada parada?
+— B: No, el camino entre ellas. Con la más cercana va dando saltos.
+
+## Check
+
+Superpón el resultado al callejero. Casi toda su longitud debe ir por tramos reales y conectados, las paradas deben salir en orden y alguien que conozca la zona debe reconocer los giros.
