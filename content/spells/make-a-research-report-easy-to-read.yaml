@@ -1,0 +1,13 @@
+name: Make a research report easy to read
+problem:
+  en: A generated research report is tiring to read, because its typeface, page order and writing all make the reader work to follow it.
+  es: Un informe de investigación generado cansa al leerlo, porque la letra, el orden de la página y la redacción obligan a esforzarse para seguirlo.
+vague:
+  - me resulta difícil de leer el texto
+  - está disperso
+  - no sigue hilo
+  - las letras no son las más legibles
+  - "aplicar principios de la programción, que es más fa´cil de leer por los colores, tipo de letra..."
+terms: [semantic-highlighting, given-new-contract, inverted-pyramid, individuated-typography, split-attention-effect]
+alsoConsidered: [progressive-disclosure, redundant-encoding, plain-language]
+cast: 2026-12-31

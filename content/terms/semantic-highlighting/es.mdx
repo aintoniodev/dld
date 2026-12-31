@@ -1,0 +1,30 @@
+---
+short: Da color a cada palabra según lo que representa en su contexto, para que lo mismo se vea igual allí donde aparezca.
+replaces:
+  - "aplicar principios de la programción, que es más fa´cil de leer por los colores, tipo de letra..."
+  - todo va del mismo color
+  - que se lea como el código en un editor
+---
+
+El semantic highlighting (resaltado según el significado) es una forma de dar estilo al texto en la que el color de una palabra depende de su papel y no de cómo se escribe. En un editor de código, el coloreado normal busca patrones dentro de un solo archivo. Un servidor de lenguaje va más allá: averigua a qué se refiere cada nombre en el proyecto, dice si es un parámetro, una constante o una clase, y el tema asigna un estilo a cada papel. Entra un texto con una etiqueta por fragmento y sale el mismo texto con un estilo fijo para cada etiqueta.
+
+La idea sirve también para la prosa. Un informe puede marcar los nombres de métricas, las cifras, los límites y las recomendaciones, siempre que alguien ponga las etiquetas: quien escribe, un analizador o un modelo. Lo que más pesa es el número de papeles, porque hay que recordar qué significa cada estilo. Al sumar al color el grosor o el tipo de letra se consigue [[redundant-encoding|redundant encoding]], y al dejar sin marcar casi todo el texto se conserva el [[pop-out|pop-out]] de lo marcado.
+
+Importa porque el color contesta a una pregunta antes de leer la frase. Aun así, las pruebas no son concluyentes: en los experimentos con código coloreado, unas veces se termina antes la tarea y otras no se ve una mejora clara de la comprensión. Conviene probarlo con lectores, y esperar más de él cuando buscan algo concreto.
+
+## Intuition
+
+Una cocina en la que los cuchillos de mango rojo son para la carne y los de mango verde para la verdura. Cuando conoces la regla, la mano va al cuchillo correcto sin leer ninguna etiqueta.
+
+## Heard in the wild
+
+— A: He puesto en color lo importante y ahora la página entera grita.
+— B: «Importante» no es un papel. Haz semantic highlighting: un estilo para métricas, otro para límites, y lo demás sin tocar.
+
+## Check
+
+Haz una lista de los fragmentos resaltados con su papel. Cada papel debe tener un único estilo en todas partes, no puede haber más de cuatro y la mayor parte del texto debe quedar sin marcar. En escala de grises, los papeles deben seguir distinguiéndose.
+
+## Avoid
+
+Llamar «semantic highlighting» a cualquier texto con colores. Si el color marca énfasis o adorno, y no un tipo fijo de cosa, es énfasis corriente.

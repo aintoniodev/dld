@@ -1,0 +1,5 @@
+name: Semantic highlighting
+section: visualization-interaction
+sources:
+  - title: Semantic Highlight Guide (Visual Studio Code documentation)
+    url: https://code.visualstudio.com/api/language-extensions/semantic-highlight-guide

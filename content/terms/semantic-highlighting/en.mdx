@@ -1,0 +1,30 @@
+---
+short: Colours each word by what it stands for in context, so the same kind of thing looks the same wherever it appears.
+replaces:
+  - make it as easy to read as code
+  - everything is the same colour
+  - use colours like an editor does
+---
+
+Semantic highlighting is a way of styling text in which the colour of a word comes from its role, not from its spelling. In a code editor, plain syntax colouring matches patterns in a single file. A language server goes further: it resolves each name in the project, reports whether it is a parameter, a constant or a class, and the theme gives each of those roles one style. The input is text plus a label for each span, and the output is the same text with one fixed style per label.
+
+The idea carries over to prose. A report can mark metric names, figures, limits and recommendations, provided that something assigns the labels: a writer, a parser or a model. The number of roles matters most, since a reader has to remember what each style means. Pairing colour with weight or typeface gives [[redundant-encoding|redundant encoding]], and leaving most words plain keeps the [[pop-out|pop-out]] of those that are marked.
+
+It matters because colour then answers a question before the sentence is read. The evidence is mixed, though: experiments on coloured code have found faster task completion in some settings and no clear gain in comprehension in others. Treat it as a design to test with readers, and expect the most from it when they are scanning for something.
+
+## Intuition
+
+A kitchen where every red-handled knife is for meat and every green one is for vegetables. Once you know the rule, your hand finds the right knife before you read any label.
+
+## Heard in the wild
+
+— A: I coloured the important words and now the whole page shouts.
+— B: Important isn't a role. Use semantic highlighting: one style for metrics, one for limits, and leave the rest plain.
+
+## Check
+
+List every highlighted span with its role. Each role must have exactly one style everywhere, no more than four roles should exist, and most of the text must stay plain. In greyscale the roles must still be distinguishable.
+
+## Avoid
+
+Using "semantic highlighting" for any coloured text. If a colour marks emphasis or decoration, and not a fixed kind of thing, it is ordinary emphasis.
