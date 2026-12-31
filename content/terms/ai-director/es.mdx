@@ -1,0 +1,28 @@
+---
+short: "Sistema de un juego que lee cómo va la partida y elige qué pasa después, para que cada sesión sea distinta sin descontrolarse."
+replaces:
+  - "es como que falta actividad, sorpresa, diversión"
+  - "siempre pasa lo mismo"
+  - "hay ratos en los que no ocurre nada"
+---
+
+Un AI Director es un sistema que decide, mientras se juega, qué ocurre después y en qué momento. Lee unas pocas señales de la partida, como la presión que soporta el jugador o el tiempo que lleva sin pasar nada. Con eso lanza algo de una reserva de sucesos preparados o se contiene y deja respirar. El resultado es un guion que nadie ha escrito a mano.
+
+El nombre viene de Left 4 Dead, un juego cooperativo de supervivencia en el que Valve lo usó para colocar enemigos y provisiones. Sus diseñadores querían partidas imprevisibles que no fueran puro ruido, así que el azar vive dentro de unas reglas: una reserva de sucesos, un descanso mínimo entre ellos y un tope de cuántos coinciden. El director elige el momento, y una [[interest-curve|interest curve]] dice cómo debe subir y bajar la intensidad a lo largo de la sesión. Cada suceso necesita además su propia respuesta, y ahí entra el [[juice|juice]].
+
+Importa cuando el contenido es corto y se repite. Un guion fijo se gasta a la segunda, y el azar puro deja minutos muertos seguidos de atascos. Un director acota las dos cosas. Los ajustes que cuentan son el hueco más largo permitido, el descanso más corto y la variedad de la reserva: con tres sucesos, hasta el mejor planificador se repite.
+
+## Intuition
+
+El anfitrión de una fiesta que mira la sala: si la charla decae saca un juego, y si todo el mundo grita pone una canción lenta.
+
+## Heard in the wild
+
+— A: He echado dos carreras y eran la misma.
+— B: Es que los obstáculos están clavados. Mete un director y ponle tope al silencio.
+— A: ¿Y no será un caos?
+— B: Solo si te olvidas del descanso mínimo.
+
+## Check
+
+Registra los sucesos de muchas partidas simuladas. El hueco entre dos no debe pasar nunca del máximo elegido, el descanso no debe bajar del mínimo y dos partidas seguidas no deben repetir la misma secuencia.

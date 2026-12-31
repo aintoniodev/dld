@@ -1,0 +1,28 @@
+---
+short: "A game system that reads how play is going and picks what happens next, so every session differs at a controlled intensity."
+replaces:
+  - "nothing happens for long stretches"
+  - "every run is the same"
+  - "it needs surprises"
+---
+
+An AI Director is a system in a game that decides, while you play, what happens next and when. It reads a few signals about the session, such as how much pressure the player is under and how long ago the last event was. From those it either triggers something from a pool of prepared events or holds back and lets things settle. The output is a schedule nobody wrote by hand.
+
+The name comes from Left 4 Dead, a cooperative survival game in which Valve used one to place enemies and supplies. Its designers wanted sessions that stay unpredictable without becoming noise, so the randomness lives inside rules: a pool of events, a minimum rest between them and a limit on how many run at once. The director chooses the moment, and an [[interest-curve|interest curve]] says how the intensity should rise and fall across the whole session. Each event still needs its own feedback, which is where [[juice|juice]] comes in.
+
+It matters when content is short and gets replayed. A fixed script wears out on the second run, while pure chance produces dead minutes followed by pile-ups. A director bounds both. The settings that count are the longest allowed gap, the shortest rest and the variety of the pool, because a clever scheduler with three events still repeats itself.
+
+## Intuition
+
+A party host watching the room: when talk dies down they bring out a game, and when everyone is shouting they put on a slow song.
+
+## Heard in the wild
+
+— A: The second race felt identical to the first.
+— B: Your hazards sit at fixed spots. Let a director pick them, with a cap on silence.
+— A: Won't that get chaotic?
+— B: Only if you forget the minimum rest between events.
+
+## Check
+
+Log every event over many simulated sessions. The gap between events must never exceed the chosen maximum, the rest must never fall below the minimum, and consecutive sessions must not share the same event sequence.
