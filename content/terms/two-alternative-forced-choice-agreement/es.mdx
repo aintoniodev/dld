@@ -1,0 +1,32 @@
+---
+short: Cuántas veces una medida de parecido elige, entre dos candidatas, la misma que las personas ven más cercana.
+replaces:
+  - "eso de delta e00 no sé si es lo correcto"
+  - "yo me inclino más por parecido visual que por xmp"
+  - "el número dice una y mis ojos dicen la otra"
+---
+
+La two-alternative forced choice agreement (coincidencia con las personas al elegir entre dos) enfrenta una medida de parecido con el ojo humano. Se enseña una referencia y dos versiones alteradas, y hay que decir cuál se parece más; no vale contestar «ninguna». La medida responde a lo mismo calculando sus dos distancias y quedándose con la menor. La nota es la frecuencia con que ambas elecciones coinciden, promediada sobre muchos tríos.
+
+La elección forzada viene de la psicofísica, que estudia cómo percibimos las señales físicas. Pide comparar en vez de puntuar, algo que la gente contesta con más coherencia. El trabajo de 2018 que presentó la métrica LPIPS la usó para ordenar medidas con una gran colección de juicios humanos. Si los jueces se dividen, la medida recibe la proporción de personas con las que coincidió, así que ninguna llega al pleno. Lo que coinciden las personas entre sí marca el [[noise-ceiling|noise ceiling]]. Los mismos votos pueden alimentar un [[bradley-terry-model|Bradley–Terry model]] si lo que se quiere ordenar son las candidatas y no la medida.
+
+Importa porque las medidas de parecido se contradicen entre ellas, y quedarse con una por costumbre es elegir a ciegas. Al azar se acierta la mitad, de modo que una nota cercana a esa cifra indica que la medida no sabe nada de lo que la gente ve. Los tríos fáciles la inflan: si una candidata está claramente estropeada, aciertan todas. Los que informan son aquellos en los que las medidas rivales discrepan. También cuenta quién juzga, porque un experto puede fijarse en un tono de piel que a otros se les escapa.
+
+## Intuition
+
+Probar a un catador poniéndole dos quesos junto a tu favorito y preguntando cuál se le parece más. Si él y tus amigos señalan siempre platos distintos, dejas de hacerle caso.
+
+## Heard in the wild
+
+— A: ¿Qué distancia usamos, la fórmula de siempre o la aprendida?
+— B: Pásalas por los votos que ya tenemos. La de siempre coincide un 71 % y la aprendida un 73 %.
+— A: ¿Y la gente entre sí?
+— B: Un 74 %. Así que se acabó la discusión.
+
+## Check
+
+Reúne elecciones humanas sobre tríos, incluidos algunos en los que discrepen las medidas rivales. Da la coincidencia de cada medida con su intervalo, junto a la mitad que daría el azar y a lo que coinciden las personas entre sí. Calcúlala en grupos que no sirvieron para ajustar la medida.
+
+## Avoid
+
+«Coincide un 60 %, así que acierta más de lo que falla». El azar ya da un 50 %, y las personas rara vez llegan al 100 % entre ellas.

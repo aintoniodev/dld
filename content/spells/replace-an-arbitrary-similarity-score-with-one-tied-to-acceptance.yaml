@@ -1,0 +1,12 @@
+name: Replace an arbitrary similarity score with one tied to acceptance
+problem:
+  en: An automatic editor is graded by a weighted average of distances to an expert's version, with weights nobody can justify, and the score must instead say whether the expert would accept the result, whether it follows their style and how hard the case was.
+  es: Un editor automático se puntúa con una media ponderada de distancias a la versión de un experto, con pesos que nadie sabe justificar, y la nota tiene que decir si el experto aceptaría el resultado, si sigue su estilo y cómo de difícil era el caso.
+vague:
+  - "no me convence la métrica"
+  - "eso de delta e00 no sé si es lo correcto"
+  - "yo me inclino más por parecido visual que por xmp"
+  - "creemos la mejor para nuestro caso"
+terms: [kling-gupta-efficiency, skill-score, veto-threshold, acceptability-threshold, surrogate-endpoint-validation, noise-ceiling, expected-shortfall, two-alternative-forced-choice-agreement, human-targeted-translation-edit-rate]
+alsoConsidered: [non-inferiority-margin, perception-distortion-tradeoff]
+cast: 2026-12-31

@@ -1,0 +1,32 @@
+---
+short: Proves that a cheap early measure gives the same verdict as the outcome that matters before it is allowed to decide.
+replaces:
+  - "does this number mean anything"
+  - "the score went up but nobody noticed"
+  - "I'm not sure this is the right thing to measure"
+---
+
+Surrogate endpoint validation tests whether a cheap measure can stand in for the outcome people care about. In a clinical trial the true outcome may be survival, which takes years to observe, while a blood test takes weeks. The blood test is the surrogate endpoint. Before it can decide which treatment wins, someone has to show that it reaches the same verdict as the true outcome would.
+
+Prentice set out a strict criterion in 1989. The surrogate must capture the whole link between treatment and outcome: once its value is known, knowing which treatment was given must add nothing about the true outcome. Correlation alone is not enough. A [[proxy-variable|proxy variable]] stands in for a cause that cannot be observed, while a surrogate stands in for a result that is slow or expensive. In practice teams check across many past comparisons whether differences in the surrogate matched differences in the outcome.
+
+It matters wherever a team steers by an automatic score. A similarity score can rank two models within seconds, yet the goal may be that a person accepts the output. If the score rewards something the person ignores, months of progress go to the wrong place. Validation also expires. A surrogate proven on one kind of model may fail on another that improves the score by a different route, so the link needs checking again when the system changes.
+
+## Intuition
+
+Judging a restaurant by the queue outside. It works until one of them starts paying people to stand there, so now and then you have to go in and eat.
+
+## Heard in the wild
+
+— A: The new model wins on the similarity score. Can we skip the human round?
+— B: How many times have the score and the humans agreed on a winner?
+— A: We've never checked.
+— B: Then it's a number we like, not a surrogate.
+
+## Check
+
+Gather several comparisons where both the cheap measure and the true outcome exist. The cheap measure must pick the same winner in comparisons not used to build it. Then confirm that, at equal values of the measure, the true outcome does not depend on which system was used.
+
+## Avoid
+
+"They correlate, so it is a valid surrogate." A measure can correlate with the outcome and still point to the wrong treatment.

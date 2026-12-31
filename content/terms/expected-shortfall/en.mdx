@@ -1,0 +1,32 @@
+---
+short: The average of the worst cases, such as the worst tenth, which shows how bad things get when they go wrong.
+replaces:
+  - "a few of them come out terrible"
+  - "fine on average, awful now and then"
+  - "how bad is it when it goes wrong"
+---
+
+Expected shortfall is the average loss over the worst share of cases. Sort all the losses, keep the worst tenth, or whatever share was fixed beforehand, and take their mean. The result is in the same units as the loss, so it reads directly: when things go badly, this is how badly they go. It is also called conditional value at risk, or CVaR.
+
+It comes from finance, where the older measure was value at risk: the loss that only a small share of days exceed. That is a percentile, and a percentile marks where the bad zone starts without looking inside. Two systems can share the same ninetieth percentile while one fails mildly beyond it and the other fails completely. Acerbi and Tasche showed in 2002 that expected shortfall also behaves well when risks are added together, which value at risk does not always do.
+
+In model evaluation it sits next to the mean. A change can lower the average error while making a few cases much worse, and people tend to remember those few. A [[veto-threshold|veto threshold]] blocks a single unacceptable case; expected shortfall measures the whole bad end. It uses few cases, so it is noisy: the worst tenth of fifty items is five items. When data comes in groups, one hard group can supply the entire tail, so it helps to look at which cases are in it. An interval, such as a [[paired-bootstrap-confidence-interval|paired bootstrap confidence interval]], shows whether a difference between systems is real.
+
+## Intuition
+
+Choosing a train line by what its worst days are like. Two lines may both run late one day in ten, but on one that means ten minutes and on the other a night in the station.
+
+## Heard in the wild
+
+— A: Mean error is down and the ninetieth percentile hasn't moved.
+— B: And the average of the worst tenth?
+— A: Up from 11 to 16.
+— B: So we polished the easy ones and wrecked five of them.
+
+## Check
+
+Fix the tail share before looking. Report the mean of that worst share beside the overall mean, with an interval that resamples whole groups. A new version must not raise it beyond the agreed margin. List the cases in the tail and look at them.
+
+## Avoid
+
+"The ninetieth percentile covers the bad cases." It says where they begin; expected shortfall says how bad they are.

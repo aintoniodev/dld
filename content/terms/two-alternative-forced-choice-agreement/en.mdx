@@ -1,0 +1,32 @@
+---
+short: How often a similarity measure picks the same one of two candidates that people pick as closer to a reference.
+replaces:
+  - "does the score see what I see"
+  - "the number says one and my eyes say the other"
+  - "which similarity measure should we trust"
+---
+
+Two-alternative forced choice agreement tests a similarity measure against human eyes. People see a reference and two altered versions of it, and must say which version is closer; "neither" is not an option. The measure answers the same question by computing its two distances and taking the smaller. The agreement is how often both choices match, averaged over many such triplets.
+
+The forced choice comes from psychophysics, the study of how physical signals are perceived. It asks for a comparison instead of a grade, which people answer more consistently. The 2018 paper that introduced the LPIPS metric used it to rank measures on a large set of human judgements. When judges split, the measure earns the share of people it sided with, so no measure reaches a perfect score. How often people agree with one another gives the [[noise-ceiling|noise ceiling]]. The same votes can feed a [[bradley-terry-model|Bradley–Terry model]] when the goal is to rank the candidates rather than the measure.
+
+It matters because similarity measures disagree with each other, and choosing one by habit is choosing blindly. Guessing gives one half, so a score near that value means the measure carries no information about what people see. Easy triplets inflate the result: if one candidate is plainly ruined, every measure gets it right. The informative triplets are those where the measures in contention disagree. Who judges also counts, since an expert may weigh a skin tone that others overlook.
+
+## Intuition
+
+Testing a new wine critic by pouring two glasses beside a favourite and asking which tastes closer. If the critic and your friends keep pointing at different glasses, you stop reading the column.
+
+## Heard in the wild
+
+— A: Which distance do we use, the old formula or the learned one?
+— B: Run both on the votes we have. The old one agrees 71 percent of the time, the learned one 73.
+— A: And people with each other?
+— B: 74. So that argument is over.
+
+## Check
+
+Collect human choices on triplets, including ones where the candidate measures disagree. Report each measure's agreement with an interval, beside one half for guessing and beside how often people agree among themselves. Compute it on groups that played no part in tuning the measure.
+
+## Avoid
+
+"It agrees 60 percent of the time, so it is right more often than not." Guessing already gives 50, and people rarely reach 100 with each other.
