@@ -1,0 +1,32 @@
+---
+short: "Giving an answer that is good enough to move on, such as the first option or the same score for everything, to save effort."
+replaces:
+  - "people click through without thinking"
+  - "everyone gives the same score to everything"
+  - "the form is too long"
+  - "low-effort answers"
+---
+
+Satisficing is settling for an answer that will do, instead of working out the best one. Answering a question well takes several steps: understanding it, recalling what is relevant, forming a judgment and fitting it to the options. A respondent who satisfices shortens or skips some of them. Herbert Simon coined the word for decisions in general, and Jon Krosnick applied it to questionnaires in 1991. He listed the traces it leaves: taking the first reasonable option, agreeing with any statement, giving every item in a list the same rating, saying "don't know", or choosing at random.
+
+It is a source of measurement error in surveys and in human annotation. Krosnick ties it to the difficulty of the task and to the ability and motivation of the person answering, so the designer controls part of it. Short and concrete questions lower the difficulty. Long grids of identical scales raise the temptation to fill them in one sweep.
+
+In machine learning it affects any label or preference that people provide under time pressure. The answers look complete, which makes the problem easy to miss: there are no gaps, only ratings that carry little information. Papers therefore report checks such as completion time, repeated items and the share of raters who never vary their score. Adding more hurried raters does not repair the signal.
+
+## Intuition
+
+Choosing a film late at night. You meant to find the best one, but after ten minutes of scrolling you press play on whatever is on the screen.
+
+## Heard in the wild
+
+— A: Half the raters gave all twelve criteria a four.
+— B: Twelve sliders on one screen? That is satisficing, not agreement.
+— A: I will ask about three, one at a time.
+
+## Check
+
+Keep rating grids out and put the questions that matter most first. In the results, count the people who gave identical ratings throughout or finished implausibly fast, and report conclusions with and without them.
+
+## Avoid
+
+"Satisficing means the respondent is lazy." It is often a sensible response to a question that asks for too much effort.
