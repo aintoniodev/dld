@@ -1,0 +1,26 @@
+---
+short: "A change over time in how inputs relate to the outcome, which makes patterns learned earlier wrong."
+replaces:
+  - it used to work and now it doesn't
+  - the old data misleads it
+  - the market changed and the model didn't notice
+---
+
+Concept drift is a change over time in the relation between what a model sees and what it has to predict. The same inputs start to lead to different outcomes. A model trained before the change keeps applying the old rule, so its error grows even though its code and weights are untouched.
+
+The change can be sudden, gradual, or recurring, as with seasons. It differs from a shift in the inputs alone, where new kinds of cases appear but the rule linking them to the outcome still holds. Gama and colleagues surveyed the responses in 2014. Some methods adapt all the time, for instance by training on a [[rolling-window|rolling window]]. Others wait for an alarm: a detector watches the error, or a method such as [[bayesian-online-changepoint-detection|Bayesian online changepoint detection]] looks for the date of the change, and the model is then refitted.
+
+It matters for how a model is tested as well as how it is trained. An average error over several years can hide a model that was excellent at first and is failing now, so results need to be read by date. Drift is also the main argument against an [[expanding-window|expanding window]]. Not every rise in error is drift, though: a broken input or an unusually hard month looks the same at first.
+
+## Intuition
+
+Driving in a city you knew by heart after the streets became one-way. Your memory is perfect, the car is fine, and each familiar turn is now the wrong one.
+
+## Heard in the wild
+
+— A: Nothing was deployed, and the error has doubled since March.
+— B: Then the world moved. Plot the error by week and check whether the inputs or the relation changed.
+
+## Check
+
+Plot the error by date for a frozen model and for one refitted regularly, on the same test dates. Drift is supported when the frozen model gets steadily worse while the refitted one holds; check first that no input is broken.

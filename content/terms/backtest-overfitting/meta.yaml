@@ -1,0 +1,3 @@
+name: Backtest overfitting
+section: evaluation
+papers: [the-probability-of-backtest-overfitting]

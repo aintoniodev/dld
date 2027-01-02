@@ -1,0 +1,26 @@
+---
+short: "A training set of constant length that slides forward in time, dropping the oldest data as new data enters."
+replaces:
+  - train only on recent data
+  - forget the old stuff
+  - always use the last twelve months
+---
+
+A rolling window is a training set whose length stays the same while its dates move. When the forecast date advances by a month, the newest month enters and the oldest one leaves. A model refitted this way always learns from the same amount of recent history. It is also called a sliding or moving window.
+
+In a [[rolling-origin-evaluation|rolling-origin evaluation]] it is the alternative to the [[expanding-window|expanding window]], which never drops anything. Its one setting is the length, and that length is a trade-off. A short window follows change quickly but rests on few observations, so its estimates jump around. A long window is steadier and slower to react. Seasonal data adds a limit: the window should cover at least one full cycle.
+
+It matters when the process being forecast does not stay the same, as under [[concept-drift|concept drift]]. Pesaran and Timmermann showed in 2007 that the choice is less obvious than it seems, because keeping some data from before a break can lower the error even though that data is biased. Choosing the length by trying many on the test period is a common mistake, since it turns the length into one more tuned setting. When no single length is clearly right, [[forecast-combination-across-estimation-windows|forecast combination across estimation windows]] averages several instead.
+
+## Intuition
+
+A shop window with room for twelve items. Each new arrival pushes out the oldest, so passers-by always see this season and never learn what sold three years ago.
+
+## Heard in the wild
+
+— A: Three-month window? It has never seen a Christmas.
+— B: Good point. Twelve at the very least, and compare it with using everything.
+
+## Check
+
+List the start, end and size of every training set: the size must stay constant and the start must move. Report the error for at least three lengths on the same test dates, choosing the length on earlier data only.

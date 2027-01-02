@@ -1,0 +1,9 @@
+name: Test a forecaster without letting it see the future
+problem:
+  en: A forecasting model has to be tested on past data as it would have been used at the time, with a clear choice of how much history it trains on.
+  es: Hay que probar un modelo predictivo con datos pasados tal como se habría usado entonces, eligiendo con claridad con cuánto histórico se entrena.
+vague:
+  - Expanding-Window Walk-Forward
+terms: [rolling-origin-evaluation, expanding-window, purging-and-embargo, backtest-overfitting, concept-drift, rolling-window]
+alsoConsidered: [diebold-mariano-test, fluctuation-test, superior-predictive-ability-test, forecast-combination-across-estimation-windows]
+cast: 2027-01-02

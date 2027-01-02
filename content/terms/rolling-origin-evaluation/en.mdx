@@ -1,0 +1,26 @@
+---
+short: "Tests a forecaster from many successive dates, each time training only on data from before that date."
+replaces:
+  - Expanding-Window Walk-Forward
+  - test it as if we were back then
+  - don't let it see the future
+---
+
+Rolling-origin evaluation measures a forecasting model by replaying history. Pick a date, the origin; train on what came before it, forecast what comes after, and record the error. Then move the origin forward and repeat. The result is a set of errors from many dates, which can be averaged or read one date at a time. Practitioners also call it walk-forward validation or time series cross-validation.
+
+Four choices define a run: the first origin, the distance between origins, the horizon (how far ahead each forecast looks) and the training window. An [[expanding-window|expanding window]] keeps all past data, while a [[rolling-window|rolling window]] keeps a fixed length. The model is normally refitted at every origin, though a slow one may be refitted less often, and the report should say so.
+
+It matters because ordinary shuffled cross-validation trains on days that come after the test days, which a real forecaster could never do. Tashman's review in 2000 argued for several origins, since a score from a single date may reflect an unusual period. The method does not remove every form of [[leakage|leakage]]: inputs must also be limited to what was known at each origin. Nor does it protect a score from [[backtest-overfitting|backtest overfitting]] when many models are tried on the same origins.
+
+## Intuition
+
+Replaying a season of football matches one week at a time. Before each round you write down your prediction using only past results, then uncover the scores and move on.
+
+## Heard in the wild
+
+— A: Cross-validated error is half of what we see live.
+— B: Were the folds shuffled? Redo it with a rolling origin and I bet the gap closes.
+
+## Check
+
+Print, for every origin, the last training date, the first test date and the error. Each last training date must come before its first test date, and the report must show the error per origin as well as the mean.

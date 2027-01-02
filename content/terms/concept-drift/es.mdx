@@ -1,0 +1,26 @@
+---
+short: "Cambio con el tiempo en la relación entre las entradas y el resultado, que invalida los patrones ya aprendidos."
+replaces:
+  - antes funcionaba y ahora no
+  - los datos viejos lo despistan
+  - el mercado ha cambiado y el modelo no se ha enterado
+---
+
+El concept drift (la regla que unía datos y resultado deja de valer) es un cambio con el tiempo en la relación entre lo que ve un modelo y lo que tiene que predecir. Las mismas entradas empiezan a llevar a resultados distintos. Un modelo entrenado antes del cambio sigue aplicando la regla antigua, y su error crece aunque nadie haya tocado ni el código ni los pesos.
+
+El cambio puede ser brusco, gradual o repetirse, como las estaciones. No es lo mismo que un cambio solo en las entradas, en el que aparecen casos nuevos pero la regla se mantiene. Gama y sus colegas repasaron las respuestas en 2014. Algunos métodos se adaptan sin parar, por ejemplo entrenando con una [[rolling-window|rolling window]]. Otros esperan una alarma: se vigila el error, o un método como la [[bayesian-online-changepoint-detection|Bayesian online changepoint detection]] busca la fecha del cambio, y entonces se reajusta el modelo.
+
+Importa tanto al entrenar como al evaluar. Un error medio de varios años puede esconder un modelo que al principio era excelente y que ahora falla, así que conviene mirar los resultados por fecha. También es el principal argumento contra una [[expanding-window|expanding window]]. Eso sí, no toda subida del error se debe a esto: una entrada estropeada o un mes especialmente difícil se ven igual al principio.
+
+## Intuition
+
+Conducir por una ciudad que te sabías de memoria después de que cambien el sentido de las calles. Recuerdas todo, el coche va bien y cada giro de siempre es ahora el equivocado.
+
+## Heard in the wild
+
+— A: No hemos desplegado nada y el error se ha doblado desde marzo.
+— B: Entonces ha cambiado el mundo. Pinta el error por semana y mira si cambian las entradas o la relación.
+
+## Check
+
+Representa el error por fecha de un modelo congelado y de otro reajustado con regularidad, en las mismas fechas. Hay indicios de cambio si el congelado empeora sin parar y el otro aguanta; descarta antes que haya una entrada estropeada.

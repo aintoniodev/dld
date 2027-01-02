@@ -1,0 +1,5 @@
+name: Purging and embargo
+section: evaluation
+sources:
+  - title: "purgedcv: purged and embargoed cross-validation"
+    url: https://pypi.org/project/purgedcv/
