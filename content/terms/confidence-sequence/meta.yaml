@@ -1,0 +1,5 @@
+name: Confidence sequence
+section: statistics-inference
+papers:
+  - time-uniform-nonparametric-nonasymptotic-confidence-sequences
+  - comparing-sequential-forecasters

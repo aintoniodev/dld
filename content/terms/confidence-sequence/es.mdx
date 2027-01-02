@@ -1,0 +1,28 @@
+---
+short: Una serie de intervalos que vale en todo momento, se mire cuantas veces se mire y se pare cuando se pare.
+replaces:
+  - ¿ya podemos decir que gana?
+  - miramos la nota cada día hasta que salga bien
+  - con tan pocas semanas, ¿cuánto nos podemos fiar?
+---
+
+Una confidence sequence (serie de márgenes válidos a la vez) es una sucesión de intervalos, uno por cada dato nuevo, que juntos contienen el valor verdadero en todo momento con la probabilidad prometida. Un intervalo de confianza corriente hace su promesa para un tamaño de muestra elegido de antemano. Si lo miras a diario y paras el día en que excluye el cero, la probabilidad de una falsa alarma sube muy por encima del cinco por ciento anunciado. La serie cubre todas las miradas a la vez, así que cualquiera puede consultarla cuando quiera y parar por el motivo que sea.
+
+El precio es la anchura. En una fecha dada es más ancha que el intervalo corriente, y al principio lo es mucho. Howard, Ramdas, McAuliffe y Sekhon dieron construcciones que piden pocos supuestos sobre los datos y aun así se van cerrando sobre la verdad a medida que se acumulan. Choe y Ramdas llevaron la idea a las previsiones: la serie sigue la diferencia media de puntuación entre dos de ellas, emisión a emisión. Responde a la misma preocupación que la [[pre-registration|pre-registration]] con fecha de cierre, pero deja mirar antes.
+
+Importa en cualquier resultado que se actualiza en público, como una clasificación en vivo o un experimento en marcha. Cada actualización es otra mirada, y alguien citará el mejor día. Con la serie en la página, se puede decir «va por delante» el día en que el intervalo deja atrás el cero, sin tener que disculparse por haber mirado.
+
+## Intuition
+
+Un árbitro que te deja mirar el marcador cuanto quieras, pero solo da el partido por ganado cuando la ventaja ya no puede ser suerte. Si lo diera en cuanto alguien se adelanta, coronaría a muchos ganadores equivocados.
+
+## Heard in the wild
+
+— A: Por fin el intervalo excluye el cero. ¿Lo anuncio?
+— B: ¿Cuántas veces lo has mirado?
+— A: Todas las mañanas durante un mes.
+— B: Entonces uno normal no te vale. Usa una confidence sequence.
+
+## Check
+
+Simula muchas veces dos previsiones igual de buenas y mira después de cada resultado nuevo. Con el noventa y cinco por ciento prometido, el intervalo puede excluir el cero en algún momento en el cinco por ciento de las simulaciones como mucho.
