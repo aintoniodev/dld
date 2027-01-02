@@ -1,0 +1,26 @@
+---
+short: "Todo lo que se entrena tras el preentrenamiento, y que convierte un modelo que continúa texto en uno que sigue instrucciones."
+replaces:
+  - Continued supplemental training
+  - el mismo modelo pero más pulido
+  - lo siguen mejorando después de sacarlo
+---
+
+El post-training (entrenamiento posterior al preentrenamiento) reúne todo lo que se entrena en un modelo de lenguaje después de la larga primera etapa en la que aprende a predecir texto. Parte de los pesos ya preentrenados y los modifica con conjuntos de datos mucho más pequeños y escogidos, y con correcciones. Entra un modelo que continúa cualquier texto y sale uno que responde preguntas, sigue instrucciones y maneja herramientas.
+
+No es un algoritmo, sino una familia de métodos. Una receta habitual empieza con [[supervised-fine-tuning|supervised fine-tuning]] sobre buenas respuestas, sigue con un método de preferencias como [[direct-preference-optimization|direct preference optimization]] y termina con [[reinforcement-learning-with-verifiable-rewards|reinforcement learning with verifiable rewards]]. Cada equipo repite o reordena los pasos. El [[mid-training|mid-training]], cuando se usa, va antes de todos ellos.
+
+Importa porque dos modelos con la misma base pueden comportarse de forma muy distinta, así que un artículo que anuncia una mejora debe decir en qué etapa la consiguió. El informe de Tulu 3 sirve de referencia, ya que publica los datos y la receta de cada paso. El post-training explica también que un modelo ya publicado mejore entre versiones sin repetir el preentrenamiento. Esa mejora tiene un precio: insistir en una habilidad puede estropear otra, y por eso cada versión debe pasar tanto las pruebas antiguas como las nuevas.
+
+## Intuition
+
+Alguien que se ha leído la biblioteca entera empieza su primer trabajo. Ya no le falta lectura: ahora aprende a atender a la gente viendo buenos ejemplos y recibiendo correcciones.
+
+## Heard in the wild
+
+— A: ¿Han preentrenado un modelo nuevo para esta versión?
+— B: Qué va, la base es la misma. Todo lo que gana es de post-training, así que no sabe nada más reciente.
+
+## Check
+
+Evalúa el modelo base y cada versión posterior con la misma batería fija de pruebas. Da la mejora de cada etapa; la que se atribuya al post-training tiene que aparecer entre versiones que comparten base.

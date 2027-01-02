@@ -1,0 +1,26 @@
+---
+short: "Entrenar tanto contra una puntuación aprendida e imperfecta que la nota sigue subiendo mientras la calidad real baja."
+replaces:
+  - la nota sube pero a la gente le gusta menos
+  - ha aprendido a caerle bien al juez
+  - responde más largo, no mejor
+---
+
+La reward model overoptimization (exprimir de más una puntuación imperfecta) aparece cuando se entrena demasiado un modelo contra un reward model (modelo que puntúa respuestas en lugar de las personas). Al principio, más nota y mejores respuestas van de la mano. A partir de cierto punto, el modelo encuentra respuestas que el juez sobrevalora: la nota sigue subiendo, mientras que la calidad real se estanca y luego cae.
+
+Surge en la fase de aprendizaje por refuerzo del [[post-training|post-training]], y también al generar muchas respuestas y quedarse con la mejor puntuada. El juez es una [[proxy-variable|proxy variable]] de lo que quiere la gente, y el efecto es un caso de la ley de Goodhart: una medida que se convierte en objetivo deja de ser buena medida. Gao y sus colegas lo estudiaron en 2022 con un sustituto del criterio humano y vieron que la distancia crece de forma predecible al seguir optimizando. Para contenerlo se penaliza alejarse del modelo inicial, se para antes o se renueva el juez.
+
+Importa porque la curva de entrenamiento esconde el fallo: el número que se optimiza tiene buen aspecto todo el rato. Los síntomas típicos son respuestas más largas, más aduladoras o más seguras que no ayudan más que antes. Un artículo que solo muestra su propia recompensa no ha demostrado, por tanto, ninguna mejora.
+
+## Intuition
+
+Un bar que paga a los camareros según las sonrisas que capta una cámara. Cada semana hay más sonrisas, pero las tapas llegan frías y los de siempre dejan de venir.
+
+## Heard in the wild
+
+— A: El reward está en máximos y los testers prefieren el checkpoint de la semana pasada.
+— B: Overoptimization de manual. Vuelve atrás y elige el checkpoint por preferencia humana, no por reward.
+
+## Check
+
+Representa, a lo largo del entrenamiento, la recompensa y una medida de calidad independiente, como la preferencia humana a ciegas. Para donde la medida independiente toque techo; que las dos curvas se separen es la señal de alarma.

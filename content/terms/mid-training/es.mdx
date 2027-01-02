@@ -1,0 +1,26 @@
+---
+short: "Etapa entre el preentrenamiento y el post-training que refuerza ciertas habilidades con datos escogidos sin perder las generales."
+replaces:
+  - Continued supplemental training
+  - seguir entrenando la base con mejores datos
+  - reforzarle las mates antes de afinarlo
+---
+
+El mid-training (etapa intermedia con datos escogidos) sigue entrenando un modelo ya preentrenado con una mezcla de datos más selecta, antes de enseñarle a comportarse como asistente. El modelo todavía predice el siguiente token (fragmento de texto), igual que en el preentrenamiento, pero la mezcla se inclina hacia áreas concretas, como las matemáticas, el código o los documentos largos. Lo que sale sigue siendo un modelo base, más fuerte en esas áreas.
+
+Se sitúa entre el preentrenamiento general y el [[post-training|post-training]]. El continued pretraining (preentrenamiento prolongado) se le parece mucho: ese nombre suele referirse a adaptar a un dominio un modelo ya terminado, mientras que el mid-training se planifica como parte de la receta original. La mezcla suele conservar una porción de datos generales, que ayuda a evitar el [[catastrophic-forgetting|catastrophic forgetting]]. Lo que hay que decidir es qué datos se añaden, cuántos generales se conservan y cómo baja el learning rate (tamaño de cada paso de aprendizaje) durante la etapa.
+
+Importa porque las etapas posteriores se apoyan en lo que la base ya sabe hacer, y así se prepara el terreno sin pagar otro preentrenamiento completo. Cada artículo traza los límites a su manera, y algunos llaman a este mismo paso final del preentrenamiento. Conviene mirar la mezcla de datos y el modelo de partida antes que fiarse de la etiqueta.
+
+## Intuition
+
+El bachillerato de ciencias: se mantienen las asignaturas comunes, pero con más física y matemáticas. Aún no es formación para un trabajo, aunque lo que venga después se apoya en ello.
+
+## Heard in the wild
+
+— A: El RL de mates apenas mueve la nota.
+— B: La base va floja ahí. Arréglalo en el mid-training y luego vuelves al RL.
+
+## Check
+
+Aplica la misma receta posterior a la base con esta etapa y sin ella. La versión que la incluye debe ganar en las habilidades elegidas, y las pruebas generales no pueden bajar más de un margen fijado de antemano.

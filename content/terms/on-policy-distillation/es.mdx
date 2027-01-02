@@ -1,0 +1,26 @@
+---
+short: "Entrena un modelo alumno con respuestas que escribe él mismo y que un modelo maestro más capaz va corrigiendo."
+replaces:
+  - usar el modelo grande para enseñar al pequeño
+  - que el bueno le corrija los borradores al flojo
+  - acercar el modelo pequeño al grande
+---
+
+La on-policy distillation (un modelo maestro corrige lo que escribe el alumno) entrena un modelo pequeño, el alumno, con ayuda de otro más capaz, el maestro, y sobre textos del propio alumno. El alumno responde a una petición y el maestro indica qué probabilidad daría a cada token (fragmento de texto) en cada punto de esa respuesta. El entrenamiento acerca las probabilidades del alumno a las del maestro. «On-policy» quiere decir que los datos salen del modelo que se está entrenando.
+
+La destilación corriente usa textos fijos, a menudo escritos por el maestro, y por eso se parece al [[supervised-fine-tuning|supervised fine-tuning]]. El alumno estudia respuestas perfectas, pero luego tiene que escribir las suyas, y un desliz al principio lo lleva a situaciones que nunca vio. Agarwal y sus colegas propusieron en 2023 una forma general que permite mezclar textos fijos con los del alumno y combinarse con aprendizaje por refuerzo. El coste principal es tener los dos modelos en marcha durante el entrenamiento.
+
+Importa porque un modelo grande, demasiado lento o caro para ofrecerlo al público, puede pasar parte de su capacidad a otro que no lo es. Se usa como un paso del [[post-training|post-training]] y corrige cada token, mientras que una recompensa suele dar una sola nota por respuesta. También se heredan los errores y las manías del maestro.
+
+## Intuition
+
+El profesor de autoescuela en el asiento de al lado. Ver conducir a un campeón ayuda poco; lo que sirve es que te corrijan al volante, en los líos en los que te metes tú.
+
+## Heard in the wild
+
+— A: El alumno clava los ejemplos del maestro y luego se pierde en las respuestas largas.
+— B: Claro, nunca ha visto sus propios fallos. Pásate a on-policy y que el maestro le corrija los borradores.
+
+## Check
+
+Compáralo con un alumno entrenado con respuestas fijas del mismo maestro y con el mismo presupuesto. El que aprende de sus propios textos debe puntuar más en tareas reservadas, y la mayor ventaja se espera en las respuestas largas.

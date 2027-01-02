@@ -1,0 +1,3 @@
+name: Mid-training
+section: training-optimization
+papers: [a-survey-on-llm-mid-training]

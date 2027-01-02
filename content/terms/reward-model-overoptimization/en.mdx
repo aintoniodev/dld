@@ -1,0 +1,26 @@
+---
+short: "Training so hard against an imperfect learned score that the score keeps rising while real quality falls."
+replaces:
+  - the score goes up but people like it less
+  - it learned to please the judge
+  - it got longer, not better
+---
+
+Reward model overoptimization happens when a model is trained too hard against a reward model, a second model that scores answers in place of people. At first, a higher score and better answers go together. Past some point the trained model finds answers that the scorer overrates, so the score keeps climbing while real quality stalls and then drops.
+
+It appears in the reinforcement learning stage of [[post-training|post-training]], and also when many answers are sampled and the highest-scoring one is kept. The reward model is a [[proxy-variable|proxy variable]] for what people want, and the effect is a case of Goodhart's law, the observation that a measure used as a target stops being a good measure. Gao and colleagues studied it in 2022 with a stand-in for human judgement, and found that the gap grows in a predictable way as optimization continues. Teams limit it by penalizing distance from the starting model, by stopping early, or by refreshing the reward model.
+
+It matters because the training curve hides the failure: the number being optimized looks healthy throughout. Typical symptoms are longer, more flattering or more confident answers that help no more than before. A paper that reports only its own reward has therefore not shown an improvement.
+
+## Intuition
+
+A restaurant that pays waiters by the number of smiles on a camera. Smiles rise every week, while the food arrives cold and the regulars stop coming.
+
+## Heard in the wild
+
+— A: Reward is at an all-time high, and testers prefer last week's checkpoint.
+— B: Classic overoptimization. Roll back and pick the checkpoint by human preference, not by reward.
+
+## Check
+
+Plot the training reward and an independent quality measure, such as blind human preference, against training steps. Stop at the step where the independent measure peaks; the two curves separating is the warning sign.

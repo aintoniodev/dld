@@ -1,0 +1,26 @@
+---
+short: "Entrena un modelo por ensayo y error: un programa comprueba cada respuesta y solo premia las correctas."
+replaces:
+  - que practique hasta que pasen los tests
+  - entrenarlo con problemas que tienen solución conocida
+  - premiarlo solo cuando acierta de verdad
+---
+
+El reinforcement learning with verifiable rewards (aprendizaje por ensayo y error con premios comprobables), o RLVR, entrena un modelo de lenguaje en tareas cuya respuesta puede comprobar un programa. El modelo escribe varios intentos, el programa los corrige y el entrenamiento hace más probables los que han acertado. La comprobación puede consistir en comparar un número con la solución conocida, ejecutar tests sobre el código generado o mirar si la respuesta cumple un formato.
+
+El nombre se presentó con Tulu 3, donde era el último paso del [[post-training|post-training]]. Se diferencia del aprendizaje por refuerzo con opiniones humanas en el origen del premio: allí puntúa un segundo modelo, entrenado con preferencias de personas. Aquí el programa hace de [[test-oracle|test oracle]], y el método vale lo que valga esa comprobación.
+
+Importa porque cuesta más engañar a un premio comprobado que a uno aprendido, lo que reduce el riesgo de [[reward-model-overoptimization|reward model overoptimization]]. No lo elimina: un modelo puede pasar unos tests flojos sin resolver la tarea. Además, solo llega a lo que se puede comprobar, así que ayuda más a las matemáticas y al código que a la redacción o los consejos. Aún se discute si crea habilidades nuevas o si, sobre todo, hace más fiables las que ya había; por eso muchos artículos comparan el modelo entrenado con muchos intentos de su base.
+
+## Intuition
+
+Practicar con un cuaderno de pasatiempos que trae las soluciones al final. Nadie opina sobre tu estilo: cada intento está bien o mal, y repites lo que funcionó.
+
+## Heard in the wild
+
+— A: El reward sube, pero está metiendo casos a mano para pasar los tests.
+— B: Pues el bug está en los tests. Con RLVR aprende todo lo que el checker deja colar.
+
+## Check
+
+Evalúa el modelo con problemas reservados y una comprobación más estricta que la del entrenamiento. Los dos porcentajes de acierto deben subir a la vez; lee una muestra de las respuestas aprobadas para confirmar que resuelven la tarea.

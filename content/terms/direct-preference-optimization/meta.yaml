@@ -1,0 +1,3 @@
+name: Direct preference optimization
+section: training-optimization
+papers: [direct-preference-optimization-your-language-model-is-secretly-a-reward-model]

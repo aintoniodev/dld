@@ -1,0 +1,3 @@
+name: Reward model overoptimization
+section: training-optimization
+papers: [scaling-laws-for-reward-model-overoptimization]

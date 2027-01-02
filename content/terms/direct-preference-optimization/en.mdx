@@ -1,0 +1,26 @@
+---
+short: "Trains a model on pairs of a preferred and a rejected answer, with no separate scoring model."
+replaces:
+  - teach it which of two answers we like more
+  - make it prefer this kind of reply
+  - tune it with thumbs up and thumbs down
+---
+
+Direct preference optimization, or DPO, trains a language model from comparisons. Each example holds a prompt, an answer someone preferred and an answer they rejected. Training raises the probability of the preferred answer relative to the rejected one, while a frozen copy of the starting model acts as a reference that the new model should not drift too far from.
+
+It is a method of [[post-training|post-training]], usually applied after [[supervised-fine-tuning|supervised fine-tuning]]. The earlier route to the same goal first trained a reward model to predict preferences, then ran reinforcement learning against it. Rafailov and colleagues showed in 2023 that, under the same assumptions, the two steps can be folded into one loss computed directly on the pairs. One setting, called beta, controls how strongly the model is held near the reference.
+
+It matters because it is cheaper and more stable to run than the two-step route, so open models adopted it widely. It learns from a fixed set of pairs, though, and does not explore answers of its own unless new pairs are collected. It can also pick up accidental patterns in the pairs: if the preferred answers tend to be longer, the model learns to write more. Papers that use it should describe where the pairs came from.
+
+## Intuition
+
+An optician asking which of two lenses is clearer, again and again. Nobody gives a lens a mark out of ten, yet the prescription gets closer with each choice.
+
+## Heard in the wild
+
+— A: DPO made every answer twice as long.
+— B: Check the pairs. The chosen ones are probably longer, so that's what it learned.
+
+## Check
+
+Compare the model with its starting checkpoint on held-out prompts, judged blind by people who did not label the training pairs. It must win more than half the comparisons, also among pairs of similar length.
