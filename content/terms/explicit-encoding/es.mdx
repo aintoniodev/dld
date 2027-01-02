@@ -1,0 +1,24 @@
+---
+short: Dibujar la relación entre dos cosas, como su diferencia, con una marca propia en vez de enseñar ambas y dejar que el ojo reste.
+replaces: ["no se ven bien los resultados", "quien gana", "las líneas se pisan"]
+---
+
+La explicit encoding (dibujar la comparación ya hecha) es una forma de comparar en la que el gráfico calcula la relación y pinta el resultado. Con dos series no se queda en dos líneas: resta una de la otra y le da a la diferencia su propia barra, longitud o color. Gleicher y sus colegas, en un repaso de 2011 de los diseños para comparar, la ponen junto a otras dos piezas: la juxtaposition (poner los objetos uno al lado del otro) y la superposition (ponerlos uno encima del otro en el mismo espacio). Un diseño puede combinar las tres.
+
+Encaja mejor cuando se sabe de antemano qué relación interesa y esta es pequeña frente a los valores. Dos previsiones que fallan un uno o un dos por ciento parecen iguales en un eje con los valores completos, mientras que unas barras con la diferencia de cada día alrededor del cero enseñan quién se acercó más y por cuánto. Un [[dumbbell-plot|dumbbell plot]] mezcla enfoques: los dos puntos conservan los valores y la línea que los une dibuja la distancia. Dar al signo una dirección y además un color es una [[redundant-encoding|redundant encoding]].
+
+Importa porque calculamos mal a ojo la distancia entre dos curvas, sobre todo donde suben o bajan deprisa. El precio es perder contexto: la diferencia sola no dice si los dos valores eran grandes o pequeños, así que los originales tienen que quedar a un paso.
+
+## Intuition
+
+Dos niños espalda contra espalda junto a la pared. En vez de adivinar desde la otra punta del salón, marcas la distancia entre sus cabezas y mides solo eso.
+
+## Heard in the wild
+
+— A: He pintado los dos modelos contra el dato real y veo una sola línea gorda.
+— B: Claro, se llevan un uno por ciento. Tira de explicit encoding: pinta la diferencia de error de cada día alrededor del cero.
+— A: Anda. Perdemos tres días seguidos y no me había enterado.
+
+## Check
+
+Enseña el gráfico sin cifras. Quien lo mire debe decir quién gana en cada elemento y dónde está la mayor diferencia. Recalcula tres diferencias desde los datos originales y comprueba que cada marca tiene el signo y la longitud correctos.

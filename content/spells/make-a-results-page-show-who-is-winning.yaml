@@ -1,0 +1,13 @@
+name: Make a results page show who is winning
+problem:
+  en: A public page holds all its results, but visitors cannot see who is ahead, how each day went or which model is the official one.
+  es: Una página pública tiene todos sus resultados, pero quien entra no ve quién va ganando, cómo fue cada día ni cuál es el modelo oficial.
+vague:
+  - no me parece buena web
+  - anti intuitiva
+  - no se ven bien los resultados
+  - no está bien en términos de diseño
+  - la parte que necesita revisión imho es la de resultados, histórico, quien gana, cuál es nuestro modelo...
+terms: [inverted-pyramid, explicit-encoding, direct-labeling, reflow, plain-language]
+alsoConsidered: [five-second-test, pop-out, dumbbell-plot]
+cast: 2027-01-02

@@ -1,0 +1,25 @@
+---
+short: Escribir el nombre de cada serie junto a su línea, barra o área, para no tener que buscar su color en una leyenda.
+replaces: ["no está bien en términos de diseño", "no sé qué línea es cuál", "la leyenda ocupa media pantalla"]
+---
+
+El direct labeling (poner el nombre junto al dato) coloca el nombre de una serie en el propio gráfico, al lado de la marca que describe. Una línea lleva su nombre cerca del final o en un punto donde se separa de las demás, y una barra lo lleva en la base. Quien lee encuentra la marca y su significado en el mismo sitio, y la leyenda aparte sobra.
+
+Es una decisión de composición tanto como de texto. La etiqueta necesita hueco y un dueño claro, así que suele ir donde las series están más separadas; donde se juntan, una línea fina une el nombre con su marca. Tiene un límite práctico: con más de unas pocas series las etiquetas chocan, y conviene enseñar menos series o repartir el gráfico en paneles. Como la identidad ya no depende solo del color, la etiqueta sirve también de [[redundant-encoding|redundant encoding]] para quien confunde los tonos.
+
+Importa porque una leyenda obliga a recordar un color, apartar la vista, buscarlo en una lista y volver, una vez por serie. En el móvil, además, puede ocupar más alto que el gráfico. Las etiquetas hay que probarlas con datos reales: los valores de mañana pueden juntar dos líneas y dejar ilegible una posición que ayer funcionaba.
+
+## Intuition
+
+Las pegatinas con el nombre en una boda. Si cada invitado lleva la suya, saludas a la primera; si solo hay una lista numerada en la entrada, te pasas la noche yendo y viniendo.
+
+## Heard in the wild
+
+— A: En mi móvil la leyenda ocupa cuatro filas.
+— B: Fuera. Direct labeling en las tres líneas que dejamos.
+— A: Por la mañana se pisan.
+— B: Pues ponlas en el pico de la tarde, que es donde se separan, y pruébalo con los datos de la semana pasada.
+
+## Check
+
+Quita la leyenda. En escala de grises, quien mire debe poder nombrar cada serie. Genera al menos tres días distintos en la pantalla más estrecha admitida: ninguna etiqueta puede pisar otra, salirse del borde ni quedar más cerca de la línea equivocada.

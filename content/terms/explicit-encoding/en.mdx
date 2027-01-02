@@ -1,0 +1,24 @@
+---
+short: Drawing the relationship between two things, such as their difference, as its own mark instead of leaving the eye to subtract.
+replaces: ["the lines sit on top of each other", "I can't tell who is ahead", "you have to work out the difference yourself"]
+---
+
+Explicit encoding is a way to show a comparison in which the chart computes the relationship and draws that result. Given two series, it does not stop at two lines: it subtracts one from the other and gives the difference its own bar, length or colour. Gleicher and colleagues, in a 2011 survey of comparison designs, set it beside two other building blocks: juxtaposition, which puts the objects side by side, and superposition, which lays them over each other in one space. Designs can combine the three.
+
+It fits best when the relationship is known in advance and small next to the values. Two forecasts that miss by one or two percent look identical on an axis that holds the full values, while a bar chart of their daily gap around a zero line shows who was closer and by how much. A [[dumbbell-plot|dumbbell plot]] combines approaches: the two dots keep the original values and the line between them draws the gap. Giving the sign both a direction and a colour is a [[redundant-encoding|redundant encoding]].
+
+It matters because people judge the distance between two curves badly, above all where the curves are steep. The price is lost context: a difference alone hides whether both values were large or small, so the originals need to stay one step away.
+
+## Intuition
+
+Two children standing back to back against a wall. Instead of guessing from across the room, you mark the gap between their heads and measure only that.
+
+## Heard in the wild
+
+— A: I plotted both models against the truth and I see one fat line.
+— B: They differ by one percent. Go for explicit encoding: plot the error gap per day around zero.
+— A: Oh. We lose three days in a row, and I had no idea.
+
+## Check
+
+Give a viewer the chart without the numbers. They must name the winner of every item and the item with the largest gap. Recompute three differences from the source data and confirm that each mark has the right sign and length.
