@@ -1,0 +1,26 @@
+---
+short: "La pérdida de habilidades que un modelo ya tenía cuando se sigue entrenando con datos nuevos."
+replaces:
+  - ha mejorado en una cosa y empeorado en todo lo demás
+  - la actualización ha roto lo que funcionaba
+  - ya no sabe cosas que antes sabía
+---
+
+El catastrophic forgetting (olvido de lo ya aprendido) es la pérdida de habilidades anteriores que sufre una red neuronal al entrenarla con algo nuevo. El entrenamiento modifica los mismos pesos que guardan lo antiguo, y nada en los datos nuevos le pide que lo conserve. La tarea nueva mejora mientras las demás empeoran sin hacer ruido.
+
+Es un riesgo en cualquier etapa que parta de un modelo existente, como el [[mid-training|mid-training]] y el [[supervised-fine-tuning|supervised fine-tuning]]. Luo y sus colegas lo observaron en modelos de lenguaje de entre 1000 y 7000 millones de parámetros ajustados en varias tareas seguidas. Las defensas habituales son mezclar parte de los datos antiguos con los nuevos, dar menos pasos o más cortos, o entrenar solo unos pocos pesos añadidos y dejar fijos los demás. Cuánto se pierde depende de lo distintos que sean los datos nuevos y de lo que dure el entrenamiento.
+
+Importa porque, al anunciar una actualización, se suele enseñar la habilidad entrenada, y el daño queda en las que nadie ha vuelto a medir. Decir que un modelo ha mejorado se queda a medias sin los resultados de lo que ya sabía hacer. Este problema da sentido al continual learning (aprendizaje de tareas sucesivas), el área que busca enseñar tareas nuevas sin borrar las anteriores.
+
+## Intuition
+
+Pintar sobre una pared que ya tenía un mural. El dibujo nuevo queda precioso, pero ocupa la misma pared, y nadie había hecho fotos del anterior.
+
+## Heard in the wild
+
+— A: El fine-tuning de código va genial, pero ya no resume bien en español.
+— B: Forgetting. Mete otra vez datos generales en la mezcla y repite las evals antiguas.
+
+## Check
+
+Pasa todas las pruebas anteriores antes y después del entrenamiento nuevo. Ninguna habilidad previa puede caer más de un margen fijado de antemano; da la peor caída junto a la mejora en la tarea nueva.

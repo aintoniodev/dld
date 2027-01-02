@@ -1,0 +1,26 @@
+---
+short: "Entrena un modelo con parejas de respuesta preferida y respuesta descartada, sin un modelo aparte que las puntúe."
+replaces:
+  - enseñarle cuál de dos respuestas nos gusta más
+  - que prefiera este tipo de respuesta
+  - ajustarlo con me gusta y no me gusta
+---
+
+La direct preference optimization (ajuste directo con comparaciones), o DPO, entrena un modelo de lenguaje a partir de preferencias. Cada ejemplo reúne una petición, una respuesta que alguien prefirió y otra que descartó. El entrenamiento hace más probable la preferida frente a la descartada, y una copia congelada del modelo inicial sirve de referencia para que el nuevo no se aleje demasiado.
+
+Es un método de [[post-training|post-training]] que suele aplicarse después del [[supervised-fine-tuning|supervised fine-tuning]]. El camino anterior hacia el mismo objetivo entrenaba primero un reward model (modelo que puntúa respuestas) y después usaba aprendizaje por refuerzo contra él. Rafailov y sus colegas mostraron en 2023 que, con los mismos supuestos, los dos pasos caben en una sola pérdida que se calcula directamente sobre las parejas. Un ajuste llamado beta regula con cuánta fuerza se sujeta el modelo a la referencia.
+
+Importa porque resulta más barato y estable que el camino en dos pasos, y por eso se extendió entre los modelos abiertos. A cambio, aprende de un conjunto fijo de parejas y no explora respuestas propias, salvo que se recojan parejas nuevas. También puede quedarse con patrones accidentales: si las respuestas preferidas suelen ser más largas, el modelo aprende a alargarse. Un artículo que lo use debería explicar de dónde salieron las parejas.
+
+## Intuition
+
+El óptico que pregunta una y otra vez con cuál de dos lentes ves mejor. Nadie puntúa las lentes del uno al diez, pero con cada elección la graduación se acerca más.
+
+## Heard in the wild
+
+— A: Desde el DPO, las respuestas son el doble de largas.
+— B: Mira las parejas. Seguro que las elegidas eran más largas y ha aprendido eso.
+
+## Check
+
+Compara el modelo con su versión de partida en peticiones reservadas, a ciegas y con personas que no etiquetaron las parejas. Debe ganar más de la mitad de las comparaciones, también entre respuestas de longitud parecida.

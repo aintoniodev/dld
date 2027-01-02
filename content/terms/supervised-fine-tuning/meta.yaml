@@ -1,0 +1,3 @@
+name: Supervised fine-tuning
+section: training-optimization
+papers: [training-language-models-to-follow-instructions-with-human-feedback, tulu-3-pushing-frontiers-in-open-language-model-post-training]

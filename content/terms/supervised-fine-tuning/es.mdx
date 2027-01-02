@@ -1,0 +1,26 @@
+---
+short: "Sigue entrenando un modelo preentrenado con peticiones y buenas respuestas para que aprenda a imitarlas."
+replaces:
+  - Continued supplemental training
+  - enseñarle buenas respuestas hasta que las copie
+  - que conteste como nosotros
+---
+
+El supervised fine-tuning (ajuste con ejemplos ya resueltos), o SFT, sigue entrenando un modelo preentrenado con parejas formadas por una petición y una buena respuesta. El modelo lee la petición y aprende a predecir la respuesta token a token (fragmento a fragmento de texto), con la misma pérdida que en el preentrenamiento. Tras ver suficientes parejas, responde con el estilo y el formato de los ejemplos.
+
+En los modelos de lenguaje suele ser el primer paso del [[post-training|post-training]]. Las respuestas pueden venir de personas, de un modelo más capaz o del propio modelo, una vez filtradas. InstructGPT usó respuestas escritas por anotadores y después refinó el resultado con aprendizaje por refuerzo. La calidad y la variedad de los ejemplos pesan más que su número, porque el modelo copia los errores y las manías con la misma fidelidad que los aciertos. En robótica y control, esa idea de imitar un comportamiento grabado se llama [[learning-from-demonstrations|learning from demonstrations]].
+
+Importa porque es la forma más sencilla de cambiar cómo se comporta un modelo, y el punto de partida que los demás métodos tienen que superar. Su límite es la imitación: los ejemplos muestran cómo es una buena respuesta, pero el modelo nunca aprende del resultado de sus propios intentos. Además, entrenar demasiado con un conjunto muy limitado puede provocar [[catastrophic-forgetting|catastrophic forgetting]].
+
+## Intuition
+
+Aprender a escribir cartas formales copiando una carpeta de cartas excelentes. El estilo se pega enseguida, y también cualquier manía que hubiera en la carpeta.
+
+## Heard in the wild
+
+— A: Desde el SFT, todas las respuestas empiezan con la misma frasecita alegre.
+— B: Mira los datos. Me juego un café a que la mitad de los ejemplos empieza así.
+
+## Check
+
+Reserva peticiones que no compartan origen con los ejemplos de entrenamiento. El modelo ajustado debe ganar en ellas a su versión de partida en una comparación a ciegas, sin que las tareas ajenas bajen más de un margen fijado de antemano.
