@@ -1,0 +1,25 @@
+---
+short: Writing each series' name right beside its line, bar or area, so the reader does not have to match colours against a key.
+replaces: ["I keep going back to the legend", "which line is which", "the legend takes up half the screen"]
+---
+
+Direct labeling places the name of a data series on the chart itself, next to the mark it describes. A line gets its name near its end or at a point where it runs apart from the others, and a bar gets its name at its base. The reader finds the mark and its meaning in one place, and the separate colour key can go.
+
+It is a choice about layout as much as about text. The label needs free space and an unambiguous owner, so it is usually placed where the series are furthest apart; where they bunch up, a thin connecting line ties the name to its mark. It has a practical ceiling: with more than a handful of series the labels collide, and the better answer is to show fewer series or to split the chart into panels. Because identity no longer rests on colour alone, the label also acts as a [[redundant-encoding|redundant encoding]] for readers who confuse the hues.
+
+It matters because a key makes the reader hold a colour in memory, look away, find it in a list and come back, once per series. On a phone the key may also take more height than the plot. Direct labels have to be tested with real data, since tomorrow's values can move two lines together and make yesterday's good position unreadable.
+
+## Intuition
+
+Name tags at a party. With a tag on every jacket you greet people at once; with a numbered seating chart by the door you walk back and forth all evening.
+
+## Heard in the wild
+
+— A: The key wraps onto four rows on my phone.
+— B: Drop it. Direct labeling on the three lines we keep.
+— A: They overlap in the morning hours.
+— B: Then label them at the evening peak, where they separate, and check it with last week's data.
+
+## Check
+
+Remove the key. In grey-scale, a viewer must still name every series. Render at least three different days on the narrowest supported screen: no label may overlap another label, cross the edge or sit closer to the wrong line.

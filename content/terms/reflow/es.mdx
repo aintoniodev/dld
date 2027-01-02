@@ -1,0 +1,29 @@
+---
+short: Que el contenido se recoloque para caber en una pantalla estrecha o con mucho zoom y se lea desplazándose en una sola dirección.
+replaces: ["anti intuitiva", "no cabe en el móvil", "hay que mover la tabla de lado"]
+---
+
+El reflow (recolocación del contenido) es la capacidad de una página de reordenar lo que enseña cuando falta ancho, sin perder información ni funciones. Las columnas se apilan, las líneas saltan y los menús se pliegan, de modo que quien lee hacia abajo nunca tiene que moverse también de lado. Las pautas de accesibilidad web WCAG lo convierten en el criterio 1.4.10: el contenido con desplazamiento vertical debe funcionar a 320 píxeles CSS de ancho, que es también lo que muestra una ventana de 1280 con un zoom del 400 %.
+
+El criterio exime a las partes que necesitan dos dimensiones para entenderse, como los mapas y las tablas de datos. Es fácil abusar de esa excepción. Una tabla de ocho columnas puede moverse de lado y cumplir, pero en el móvil solo se ven los nombres de las filas y una cifra. Cumplir de verdad suele exigir otra forma: menos columnas, una ficha por fila o un gráfico que haga la misma comparación. Las columnas que casi nadie necesita pueden pasar a una [[progressive-disclosure|progressive disclosure]].
+
+Importa porque quien ve poco amplía mucho la pantalla, y porque un móvil es tan estrecho como un ordenador ampliado. Leer yendo y viniendo en cada línea cansa y hace perder el hilo. Las columnas ocultas son peores: nada avisa de que la cifra decisiva está fuera de la pantalla.
+
+## Intuition
+
+Pasar agua de una fuente ancha a un vaso alto. El agua toma la forma nueva y no se pierde nada; un bloque de hielo se quedaría asomando por el borde.
+
+## Heard in the wild
+
+— A: Las tablas pasan la auditoría, están exentas del reflow.
+— B: Pasar no es que se lean. En el móvil, la columna del veredicto queda a 600 píxeles.
+— A: ¿Fichas, entonces?
+— B: O un gráfico. Y cuatro columnas como mucho en lo que siga siendo tabla.
+
+## Check
+
+Abre todos los apartados a 320 píxeles CSS de ancho. Ni la página ni ningún bloque pueden moverse de lado, y no puede haber texto cortado ni faltar ningún valor de la versión ancha.
+
+## Avoid
+
+«El reflow va lento»: en rendimiento del navegador, reflow es recalcular la disposición tras un cambio. Aquí es que el contenido se adapte a un ancho estrecho.

@@ -1,0 +1,29 @@
+---
+short: Content rearranging itself to fit a narrow screen or a large zoom, so people read it by scrolling in one direction only.
+replaces: ["it doesn't fit on my phone", "I have to drag the table sideways", "half the columns are cut off"]
+---
+
+Reflow is the ability of a page to rearrange its content when the space gets narrow, without losing information or functions. Columns stack, lines wrap and menus fold, so that someone reading downwards never has to scroll sideways as well. The Web Content Accessibility Guidelines turn it into success criterion 1.4.10: vertically scrolling content must work at a width of 320 CSS pixels, which is also what a 1280-pixel window shows at 400 percent zoom.
+
+The criterion makes an exception for parts that need two dimensions to be understood, such as maps and data tables. That exception is easy to misuse. An eight-column table may scroll sideways and still pass, yet on a phone its reader sees the row names and one number. Meeting the spirit of the rule usually means changing the form: fewer columns, one card per row, or a chart that carries the same comparison. Columns that few people need can move behind [[progressive-disclosure|progressive disclosure]].
+
+It matters because people with low vision zoom in heavily, and because phones are as narrow as a zoomed desktop. Reading back and forth across every line is slow and easy to lose track of. Hidden columns are worse, since nothing tells the reader that the deciding number lies off screen.
+
+## Intuition
+
+Pouring water from a wide dish into a tall glass. The water takes the new shape and none of it is lost; a block of ice would stick out over the edge.
+
+## Heard in the wild
+
+— A: The tables pass the audit, data tables are exempt from reflow.
+— B: Passing isn't reading. On a phone the verdict column is 600 pixels off screen.
+— A: So, cards?
+— B: Or a chart. Four columns at most in whatever stays a table.
+
+## Check
+
+Open every section at a width of 320 CSS pixels. The page and each block inside it must have no sideways scroll, no clipped text and no missing value compared with the wide version.
+
+## Avoid
+
+"The reflow is slow": in browser performance, reflow means recomputing the layout after a change. Here it means content adapting to a narrow width.
