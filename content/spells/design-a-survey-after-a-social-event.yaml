@@ -1,0 +1,15 @@
+name: Design a survey after a social event
+problem:
+  en: The organizers of a yearly social event want a short anonymous survey whose answers tell them what to change next time and how people lived the day.
+  es: Quienes organizan un evento social anual quieren una encuesta corta y anónima que les diga qué cambiar la próxima vez y cómo vivió la gente el día.
+vague:
+  - la mejor encuesta posible
+  - info
+  - feedback
+  - opiniones
+  - mejoras
+  - sensaciones
+  - todo eso
+terms: [backward-market-research, peak-end-rule, item-specific-response-options, nonresponse-bias, satisficing, day-reconstruction-method, thematic-analysis, question-order-effect]
+alsoConsidered: [critical-incident-technique, cognitive-interviewing]
+cast: 2027-01-02

@@ -1,0 +1,6 @@
+name: Nonresponse bias
+section: statistics-inference
+papers: [nonresponse-rates-and-nonresponse-bias-in-household-surveys]
+sources:
+  - title: "What Low Response Rates Mean for Telephone Surveys, Pew Research Center"
+    url: https://www.pewresearch.org/methods/2017/05/15/what-low-response-rates-mean-for-telephone-surveys/
