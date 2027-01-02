@@ -1,0 +1,27 @@
+---
+short: Lo que gana alguien al decidir con una previsión en vez de sin ella, que no es lo mismo que su precisión.
+replaces:
+  - para qué me sirve esta previsión
+  - cuánto dinero me ahorra
+---
+
+El forecast value (provecho que se saca de una previsión) es lo que gana una persona cuando decide con una previsión en lugar de sin ella. Para medirlo hacen falta una decisión concreta, como qué día comprar, lo que esa persona haría por defecto y el resultado real de las dos opciones. La ganancia se puede dar en dinero o como parte de lo máximo que habría ganado alguien que conociera el futuro.
+
+Allan Murphy distinguió en 1993 tres formas de ser una buena previsión: la coherencia, si dice lo que de verdad cree quien la hace; la calidad, si coincide con lo que pasó; y el valor, si ayuda a quien la usa. Un [[skill-score|skill score]] mide la calidad. El valor depende también del usuario, así que la misma previsión puede valer mucho para una persona y nada para otra. No es lo mismo que el [[value-of-information|value of information]], que estima antes de decidir si averiguar algo compensa su coste.
+
+Importa porque calidad y valor pueden ir cada uno por su lado. Un modelo con mucho error medio puede elegir cada semana el día más barato, porque solo cuenta el orden de los días. Otro puede mejorar su error sin cambiar ni una decisión. La medida tiene mucho ruido, ya que cada periodo da una sola decisión, y puede ser negativa. Conviene puntuar a su lado una regla perezosa, porque en los periodos fáciles cualquier regla lo captura todo.
+
+## Intuition
+
+Elegir qué día ir a la playa. Una previsión que falla cinco grados todos los días compensa igual si te manda el día de sol.
+
+## Heard in the wild
+
+— A: El modelo nuevo baja el error un 10 %.
+— B: ¿Y el forecast value? ¿Alguien compra otro día?
+— A: De momento, el mismo día todas las semanas.
+— B: Entonces el cliente todavía no ha ganado ni un céntimo.
+
+## Check
+
+Nombra la decisión y lo que se haría por defecto, y puntúa casos conocidos: la mejor elección posible debe dar 100 % y una peor que el defecto, un número negativo. Puntúa también una regla perezosa en los mismos periodos.

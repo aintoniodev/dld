@@ -1,0 +1,6 @@
+name: Pairwise relative skill
+section: evaluation
+papers: [evaluation-of-individual-and-ensemble-probabilistic-forecasts-of-covid-19-mortality]
+sources:
+  - title: "scoringutils: Obtain pairwise comparisons between models"
+    url: https://epiforecasts.io/scoringutils/reference/get_pairwise_comparisons.html

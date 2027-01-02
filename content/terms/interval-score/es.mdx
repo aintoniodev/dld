@@ -1,0 +1,27 @@
+---
+short: "Una sola nota para una banda de previsión: su ancho más una multa por lo que el valor real se sale. Cuanto más baja, mejor."
+replaces:
+  - la banda acierta siempre, pero es tan ancha que no sirve
+  - cómo de bueno es el margen
+---
+
+El interval score (nota de una banda de previsión) evalúa un intervalo de predicción, es decir, una banda que debería contener el valor real una parte declarada de las veces. Suma el ancho de la banda y una multa que solo se aplica cuando el valor cae fuera, proporcional a lo que se sale. Cuanta más confianza promete la banda, mayor es la multa: en una del 80 % cada unidad de más cuesta diez, y en una del 95 %, cuarenta. Cuanto más baja, mejor.
+
+Gneiting y Raftery la presentan como una proper scoring rule (regla que premia decir lo que de verdad se cree), así que quien predice obtiene el mejor resultado esperado si da la banda en la que confía. También se llama Winkler score. Solo usa los dos extremos de una banda, mientras que el [[continuous-ranked-probability-score|continuous ranked probability score]] evalúa una distribución prevista entera. La media de varios interval scores con distintos niveles de confianza se aproxima a esa medida más amplia.
+
+Importa porque los dos números evidentes se pueden trucar. La cobertura, la parte de valores que caen dentro, es perfecta con una banda enorme. El ancho es perfecto con una banda de cero. Al sumarlos con la multa adecuada, el equilibrio queda a la vista y se pueden ordenar modelos con bandas distintas. Conviene darlo junto a la cobertura y el ancho, porque un solo total esconde si la banda es demasiado ancha o falla demasiado.
+
+## Intuition
+
+Avisar a una amiga de cuándo llegas. «En algún momento de hoy» no falla nunca, pero le fastidia la tarde; «a las 17:02» viene muy bien hasta que apareces a las seis.
+
+## Heard in the wild
+
+— A: Nuestra banda cubre el 95 % de las horas y la suya, el 70 %.
+— B: La nuestra es el triple de ancha. Compara el interval score.
+— A: Gana la suya.
+— B: Entonces no estábamos prediciendo, nos estábamos cubriendo.
+
+## Check
+
+Ensancha la banda hasta que no falle nunca: la cobertura debe llegar a todos los casos y la nota tiene que empeorar. Da la nota junto a la cobertura y el ancho medio, en los mismos puntos para todos los modelos.

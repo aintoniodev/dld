@@ -1,0 +1,27 @@
+---
+short: Ordena a quienes predicen con historiales distintos comparando cada pareja solo en los casos que predijeron los dos.
+replaces:
+  - ya podemos ir mostrando no sólo v1 sino más no?
+  - el modelo nuevo empezó más tarde y la media no es justa
+---
+
+El pairwise relative skill (acierto relativo, comparado por parejas) compara a varios predictores que no han previsto todos los mismos casos. Para cada pareja se queda solo con los casos que predijeron ambos y divide un error medio entre el otro. El resultado de cada uno es la media geométrica (la media adecuada para cocientes) de sus cocientes frente a todos los rivales. Por debajo de uno falla menos que un rival típico; por encima, más.
+
+Viene de los proyectos que reúnen previsiones de muchos equipos, donde unos llegan tarde, otros se saltan semanas y otros solo cubren algunos lugares. El que reunió las de mortalidad por COVID-19 en Estados Unidos lo usó para evaluar decenas de modelos con historiales desiguales. Si se divide entre el resultado de una referencia, queda expresado frente a ella, de forma parecida a un [[skill-score|skill score]]. Importan dos decisiones: qué rivales entran, porque añadir uno cambia todos los resultados, y cuántos casos compartidos hacen falta para que cuente el cociente de una pareja.
+
+Importa porque una media a secas premia a quien se perdió las semanas difíciles. Un modelo que llega después del temporal luce un error bajo que no se ha ganado, y el que lo sufrió parece peor de lo que es. Los casos compartidos quitan esa ventaja. El método supone que el cociente se mantendría en los demás casos y, cuando hay pocos, oscila mucho, así que no debe coronar a nadie demasiado pronto.
+
+## Intuition
+
+Comparar a dos ciclistas solo en las etapas que corrieron los dos. Quien se saltó la de montaña no presume de media rápida.
+
+## Heard in the wild
+
+— A: El modelo nuevo va primero con una semana de datos.
+— B: Claro, se libró de la peor. ¿Qué dice el pairwise relative skill?
+— A: Sigue por delante, pero por menos y con una sola semana en común.
+— B: Pues enseña el número y guárdate la medalla.
+
+## Check
+
+Añade un periodo con errores enormes que uno de los predictores no previó. Su cociente frente a cada rival y su propio resultado no deben cambiar. Enseña cuántos casos compartidos hay detrás de cada comparación.
