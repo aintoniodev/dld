@@ -1,0 +1,26 @@
+---
+short: "Trains a student model on answers it writes itself, using a stronger teacher model's feedback on each one."
+replaces:
+  - use the big model to teach the small one
+  - let the strong model correct the weak one's drafts
+  - get the small model closer to the big one
+---
+
+On-policy distillation trains a smaller model, the student, with help from a stronger one, the teacher, on text the student writes itself. The student answers a prompt, and the teacher says how likely it finds each token (chunk of text) at every point of that answer. Training then moves the student's probabilities towards the teacher's. "On-policy" means that the data comes from the model being trained.
+
+Ordinary distillation uses fixed texts, often written by the teacher, which makes it close to [[supervised-fine-tuning|supervised fine-tuning]]. The student then studies perfect answers but has to write its own later, and one early slip leads it to places it never saw in training. Agarwal and colleagues proposed a general form in 2023 that can mix fixed texts with the student's own, and that can be combined with reinforcement learning. The main cost is that both models must run during training.
+
+It matters because it lets a large model that is too slow or expensive to serve pass on part of its ability to one that is not. It is used as a step of [[post-training|post-training]], and it gives feedback on every token, where a reward usually gives a single score per answer. The teacher's errors and habits are passed on too.
+
+## Intuition
+
+A driving instructor in the passenger seat. Watching a champion's laps helps little; what helps is being corrected at the wheel, in the situations your own mistakes create.
+
+## Heard in the wild
+
+— A: The student copies the teacher's samples perfectly, then falls apart on long answers.
+— B: It never saw its own mistakes. Go on-policy and let the teacher grade its drafts.
+
+## Check
+
+Compare against a student trained on fixed teacher answers, with the same teacher and training budget. The on-policy student must score higher on held-out tasks, with the clearest gain expected on long answers.

@@ -1,0 +1,26 @@
+---
+short: "The loss of abilities a model already had when it is trained further on new data."
+replaces:
+  - it got better at one thing and worse at everything else
+  - the update broke what used to work
+  - it no longer knows things it knew before
+---
+
+Catastrophic forgetting is the loss of earlier abilities that happens when a neural network is trained on something new. Training adjusts the same weights that hold the old skills, and nothing in the new data asks the model to keep them. The new task improves while older ones quietly get worse.
+
+It is a risk in every stage that continues from an existing model, including [[mid-training|mid-training]] and [[supervised-fine-tuning|supervised fine-tuning]]. Luo and colleagues observed it in language models of 1 to 7 billion parameters that were tuned on a sequence of tasks. The usual defences are to mix some of the old data into the new, to take smaller or fewer steps, or to train only a small set of added weights and leave the rest fixed. How much is lost depends on how different the new data is and how long training lasts.
+
+It matters because the report of an update usually shows the skill that was trained, and the damage sits in skills nobody measured again. A claim that a model improved is incomplete without results on what it could do before. The same problem motivates continual learning, the research area that tries to teach models new tasks in sequence without erasing the earlier ones.
+
+## Intuition
+
+Repainting a wall that already has a mural. The new picture looks great, but it goes on the same wall, and nobody photographed what was underneath.
+
+## Heard in the wild
+
+— A: The coding fine-tune is great, but it can't summarize in Spanish any more.
+— B: Forgetting. Mix some of the general data back in and rerun the old evals.
+
+## Check
+
+Run the full set of earlier tests before and after the new training. No earlier skill may drop by more than a margin fixed in advance; report the worst drop next to the gain on the new task.

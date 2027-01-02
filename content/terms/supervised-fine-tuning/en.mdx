@@ -1,0 +1,26 @@
+---
+short: "Trains a pretrained model further on example prompts paired with good answers, so that it imitates those answers."
+replaces:
+  - Continued supplemental training
+  - show the model good answers until it copies them
+  - teach it our way of replying
+---
+
+Supervised fine-tuning, usually shortened to SFT, continues training a pretrained model on pairs of a prompt and a good answer. The model reads the prompt and is trained to predict the answer token by token (a token is a chunk of text), with the same loss as in pretraining. After enough pairs, it produces answers in the style and format of the examples.
+
+In language models it is usually the first step of [[post-training|post-training]]. The answers can come from people, from a stronger model, or from the model's own outputs after filtering. InstructGPT used answers written by labelers, then refined the result with reinforcement learning. The quality and variety of the examples matter more than their raw number, because the model copies mistakes and habits as faithfully as good answers. In robotics and control, the same idea of imitating recorded behaviour is called [[learning-from-demonstrations|learning from demonstrations]].
+
+It matters because it is the simplest way to change how a model behaves, and the baseline that later methods have to beat. Its limit is imitation: the examples show what a good answer looks like, but the model never learns from the results of its own attempts. Training too long on a narrow set also risks [[catastrophic-forgetting|catastrophic forgetting]].
+
+## Intuition
+
+Learning to write business letters by copying out a folder of excellent ones. The style sticks quickly, and so does any bad habit hidden in the folder.
+
+## Heard in the wild
+
+— A: After SFT every reply opens with the same cheerful sentence.
+— B: Check the data. I bet half the examples start that way.
+
+## Check
+
+Hold out prompts that share no source with the training examples. The fine-tuned model must beat its starting checkpoint on them in a blind comparison, while scores on unrelated tasks stay within a margin fixed beforehand.

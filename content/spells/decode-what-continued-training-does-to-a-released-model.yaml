@@ -1,0 +1,9 @@
+name: Decode what continued training does to a released model
+problem:
+  en: A public claim says a released model keeps improving through further training, without naming the method, the data or how the gain is checked.
+  es: Un anuncio dice que un modelo ya publicado sigue mejorando con más entrenamiento, sin nombrar el método, los datos ni cómo se comprueba la mejora.
+vague:
+  - Continued supplemental training
+terms: [reward-model-overoptimization, paired-bootstrap-confidence-interval, catastrophic-forgetting]
+alsoConsidered: [post-training, supervised-fine-tuning, reinforcement-learning-with-verifiable-rewards, mid-training, on-policy-distillation, direct-preference-optimization, data-contamination]
+cast: 2027-01-02

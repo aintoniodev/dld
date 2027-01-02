@@ -1,0 +1,3 @@
+name: Catastrophic forgetting
+section: training-optimization
+papers: [an-empirical-study-of-catastrophic-forgetting-in-large-language-models-during-continual-fine-tuning]

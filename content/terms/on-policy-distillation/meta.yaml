@@ -1,0 +1,3 @@
+name: On-policy distillation
+section: training-optimization
+papers: [on-policy-distillation-of-language-models-learning-from-self-generated-mistakes]

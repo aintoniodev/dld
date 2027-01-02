@@ -1,0 +1,26 @@
+---
+short: "Everything trained after pretraining, which turns a model that continues text into one that follows instructions."
+replaces:
+  - Continued supplemental training
+  - the same model but more polished
+  - they keep improving it after release
+---
+
+Post-training is all the training a language model receives after pretraining, the long first stage in which it learns to predict text. It starts from the pretrained weights and changes them with much smaller, chosen datasets and feedback. What goes in is a model that continues any text; what comes out is one that answers questions, follows instructions and uses tools.
+
+It is a family of methods rather than one algorithm. A common recipe opens with [[supervised-fine-tuning|supervised fine-tuning]] on good answers, continues with a preference method such as [[direct-preference-optimization|direct preference optimization]], and ends with [[reinforcement-learning-with-verifiable-rewards|reinforcement learning with verifiable rewards]]. Teams may repeat or reorder these steps. [[mid-training|Mid-training]], when a team uses it, sits before all of them.
+
+It matters because two models with the same pretrained base can behave very differently, so a paper that reports a gain must say which stage produced it. The Tulu 3 report is a useful reference, since it publishes the data and recipe for each step. Post-training also explains how a released model can improve between versions without a new pretraining run. That improvement is not free: pushing on one skill can damage another, so each new version needs the old tests as well as the new ones.
+
+## Intuition
+
+A graduate who has read the whole library starts a first job. The reading is done; now a mentor shows how to answer customers, and feedback shapes the habits.
+
+## Heard in the wild
+
+— A: Did they pretrain a new model for this release?
+— B: No, same base. All the gain is post-training, so the knowledge cutoff hasn't moved.
+
+## Check
+
+Evaluate the base checkpoint and every post-trained checkpoint on the same fixed test suite. Report the gain per stage; a claimed post-training gain must appear between checkpoints that share the same base.

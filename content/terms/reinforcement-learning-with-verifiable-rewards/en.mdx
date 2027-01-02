@@ -1,0 +1,26 @@
+---
+short: "Trains a model by trial and error, with a program that checks each answer and rewards only the correct ones."
+replaces:
+  - let it practise until the tests pass
+  - train it on problems with a known answer
+  - reward it only when it is actually right
+---
+
+Reinforcement learning with verifiable rewards, or RLVR, trains a language model on tasks whose answers a program can check. The model writes several attempts at a problem, the checker marks each one, and training makes the successful attempts more likely. The checker might compare a final number with the known solution, run unit tests on generated code, or confirm that a reply obeys a format rule.
+
+The name was introduced with Tulu 3, where it was the last step of [[post-training|post-training]]. It differs from reinforcement learning from human feedback in the source of the reward: there, a second model trained on human preferences gives the score. The checker here plays the part of a [[test-oracle|test oracle]], and the method is only as good as that checker.
+
+It matters because a checked reward is harder to fool than a learned one, which lowers the risk of [[reward-model-overoptimization|reward model overoptimization]]. The risk does not disappear: a model can still pass weak tests without solving the task. The method also reaches only work that can be checked, so maths and code benefit more directly than writing or advice. Whether it creates new abilities or mostly makes existing ones more reliable is still debated, so papers often compare the trained model with many attempts by its base.
+
+## Intuition
+
+Practising with a book of puzzles that has the solutions at the back. Nobody comments on your style; each try is right or wrong, and you repeat what worked.
+
+## Heard in the wild
+
+— A: Reward went up, but it's special-casing the unit tests.
+— B: Then the tests are the bug. RLVR learns whatever the checker lets through.
+
+## Check
+
+Score the model on held-out problems with a stricter checker than the one used in training. Both pass rates should rise together; read a sample of passing answers to confirm they solve the task.

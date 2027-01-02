@@ -1,0 +1,26 @@
+---
+short: "A stage between pretraining and post-training that strengthens chosen skills with curated data while keeping general ones."
+replaces:
+  - Continued supplemental training
+  - keep training the base on better data
+  - make the base stronger at maths before tuning it
+---
+
+Mid-training is a stage that continues training a pretrained model on a more selective mix of data, before it learns to behave as an assistant. The model still predicts the next token (chunk of text), as in pretraining, but the mix leans towards chosen areas such as maths, code or long documents. What comes out is still a base model, stronger in those areas.
+
+It sits between general pretraining and [[post-training|post-training]]. Continued pretraining is a close relative: that name often describes adapting a finished model to one domain, while mid-training is planned as part of the original recipe. The mix usually keeps a share of general data, which helps protect against [[catastrophic-forgetting|catastrophic forgetting]]. The main choices are which data to add, how much general data to keep, and how the learning rate falls during the stage.
+
+It matters because later stages build on what the base can already do, and a team can prepare that ground without paying for another full pretraining run. Papers draw the borders of the stage differently, and some describe the same step as the end of pretraining. Read the data mix and the starting checkpoint rather than trusting the label, especially when comparing two models that both claim to have a mid-training stage.
+
+## Intuition
+
+The last school years, when a student keeps general subjects but takes extra science. It is still school, not yet job training, and the later career leans on it.
+
+## Heard in the wild
+
+— A: RL on maths barely moves the score.
+— B: The base is weak there. Fix it in mid-training, then try RL again.
+
+## Check
+
+Apply the same post-training recipe to the base with and without the stage. The mid-trained version must win on the chosen skills, and general benchmarks must stay within a margin fixed beforehand.

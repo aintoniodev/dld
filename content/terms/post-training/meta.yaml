@@ -1,0 +1,3 @@
+name: Post-training
+section: training-optimization
+papers: [tulu-3-pushing-frontiers-in-open-language-model-post-training, training-language-models-to-follow-instructions-with-human-feedback]
