@@ -1,0 +1,28 @@
+---
+short: Juzga el margen de una previsión por dos cosas, si contiene la verdad tan a menudo como promete y lo estrecho que es.
+replaces:
+  - más información y de calidad digamos
+  - ¿la zona sombreada sirve de algo?
+  - el margen es tan ancho que no dice nada
+---
+
+La calibration and sharpness (cumplir lo prometido y ser estrecho) son las dos propiedades que hacen buena la previsión de un margen o de una distribución entera. La primera compara la previsión con la realidad: una banda que promete contener la verdad ocho veces de cada diez debe hacerlo más o menos ocho de cada diez. La segunda mira solo la previsión: lo estrecha que es la banda. Gneiting, Balabdaoui y Raftery propusieron en 2007 el orden que hoy sigue la mayoría de las evaluaciones: primero cumplir y, después, ser lo más estrecho posible.
+
+Ninguna basta por sí sola. Una banda que va de cero a infinito nunca falla y no le dice nada a nadie; una finísima parece segura y falla casi todos los días. Por eso se dan juntas las dos cifras: la parte de resultados que cayó dentro y la anchura media. Un número único como el [[continuous-ranked-probability-score|continuous ranked probability score]] premia ambas a la vez, pero esconde cuál ha fallado. Métodos como la [[adaptive-conformal-inference|adaptive conformal inference]] ensanchan o estrechan la banda con el tiempo para mantener la promesa.
+
+Importa porque un gráfico con una zona sombreada parece riguroso lo merezca o no. Además, los aciertos vienen en rachas, ya que las horas vecinas fallan juntas, y una sola semana puede quedar lejos de lo prometido por azar. Una media que cumple también puede tapar una banda demasiado ancha de noche y demasiado fina en las horas punta.
+
+## Intuition
+
+Un amigo que te dice cuándo llega. «Hoy, en algún momento» siempre es verdad y no sirve; «a las 18:02» es preciso y casi nunca se cumple. Quieres al amigo cuyo «entre las seis y las seis y cuarto» casi siempre se cumple.
+
+## Heard in the wild
+
+— A: La banda del ochenta por ciento ha pillado todas las horas del mes.
+— B: Entonces es demasiado ancha. ¿Cuánto mide de media?
+— A: El doble que el mes pasado.
+— B: Pues ni está calibrada ni es estrecha.
+
+## Check
+
+Sobre un periodo en vivo declarado, pon juntos el acierto prometido, el observado y la anchura media de cada modelo. Repítelo por hora del día: ningún grupo debería alejarse mucho de lo prometido.

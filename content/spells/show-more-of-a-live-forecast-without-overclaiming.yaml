@@ -1,0 +1,9 @@
+name: Show more of a live forecast without overclaiming
+problem:
+  en: A public page for a live forecast shows little of what is already measured, and needs to show more versions and more evidence without claiming wins too early.
+  es: Una página pública de una previsión en vivo enseña poco de lo que ya se mide, y tiene que mostrar más versiones y más pruebas sin cantar victoria antes de tiempo.
+vague:
+  - ya podemos ir mostrando no sólo v1 sino más no?
+  - más información y de calidad digamos
+terms: [champion-challenger, calibration-and-sharpness, progressive-disclosure, skill-score, confidence-sequence, real-time-data-vintage]
+cast: 2027-01-02

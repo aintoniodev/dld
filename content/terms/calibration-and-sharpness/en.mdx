@@ -1,0 +1,28 @@
+---
+short: Judges a forecast range on two counts, whether it holds the truth as often as promised and how narrow it is.
+replaces:
+  - is the shaded band any good
+  - the range is so wide it says nothing
+  - it says eighty percent but it keeps missing
+---
+
+Calibration and sharpness are the two properties that make a forecast of a range, or of a whole distribution, a good one. Calibration compares the forecast with reality: a band that promises to hold the truth eight times out of ten should do so about eight times out of ten. Sharpness looks at the forecast alone: how narrow the band is. Gneiting, Balabdaoui and Raftery proposed in 2007 the order that most evaluations now follow: first be calibrated, then be as sharp as possible.
+
+Neither is enough alone. A band that runs from zero to infinity never misses and tells nobody anything, while a very thin one looks confident and fails most days. So both figures are reported together: the share of outcomes that fell inside, and the average width. A single number such as the [[continuous-ranked-probability-score|continuous ranked probability score]] rewards both at once, but it hides which one went wrong. Methods such as [[adaptive-conformal-inference|adaptive conformal inference]] widen or narrow the band over time to keep the promise.
+
+It matters because a chart with a shaded band looks careful whether or not the band deserves trust. Hits also come in runs, since neighbouring hours miss together, so one week can land far from the promise by chance. A calibrated average can still hide a band that is too wide at night and too thin at peak hours.
+
+## Intuition
+
+A friend who says when they will arrive. "Some time today" is always true and useless; "at 6:02" is precise and usually wrong. You want the friend whose "between six and quarter past" nearly always holds.
+
+## Heard in the wild
+
+— A: Our eighty percent band caught every hour this month.
+— B: Then it's too wide. What's the average width?
+— A: Twice last month's.
+— B: So it isn't calibrated, and we paid for it in sharpness.
+
+## Check
+
+Over a stated live period, print the promised coverage, the observed coverage and the average width side by side, for each model. Repeat by hour of the day; no group should stray far from the promise.

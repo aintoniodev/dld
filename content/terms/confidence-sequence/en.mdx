@@ -1,0 +1,28 @@
+---
+short: A running series of intervals that stays valid at every moment, however often someone looks or whenever they stop.
+replaces:
+  - can we say it wins yet
+  - we check the score every day until it looks good
+  - how sure are we with so few weeks
+---
+
+A confidence sequence is a series of intervals, one for each new piece of data, that together hold the true value at every moment with the promised probability. An ordinary confidence interval makes its promise for one sample size chosen in advance. Look at it daily and stop on a day it excludes zero, and the chance of a false alarm climbs well above the stated five percent. The sequence covers all the looks at once, so anyone may check whenever they like and stop for any reason.
+
+The price is width. At any given date the sequence is wider than the ordinary interval, and it is very wide at the start. Howard, Ramdas, McAuliffe and Sekhon gave constructions that need few assumptions about the data and still shrink towards the truth as it accumulates. Choe and Ramdas applied the idea to forecasters: the sequence follows the average difference in score between two of them, issue by issue. It answers the same worry as [[pre-registration|pre-registration]] with a fixed end date, but lets the reader look early.
+
+It matters for any result that updates in public, such as a live leaderboard or a running experiment. Each refresh is another look, and someone will quote the best day. With a sequence on the page, "ahead" can be said on the day the interval leaves zero behind, and that claim needs no apology for the peeking.
+
+## Intuition
+
+A referee who lets you check the scoreboard as often as you want but only calls the match when the lead is too big to be luck. One who calls it the first time a side goes ahead would crown many wrong winners.
+
+## Heard in the wild
+
+— A: The interval finally excludes zero. Shall I announce it?
+— B: How many times have you looked?
+— A: Every morning for a month.
+— B: Then an ordinary interval won't do. Use a confidence sequence.
+
+## Check
+
+Simulate two equally good forecasters many times, looking after every new result. At the promised ninety-five percent, the interval may exclude zero at any point in at most five percent of the runs.
