@@ -1,0 +1,27 @@
+---
+short: Ranks forecasters with different track records by comparing each pair only on the cases both of them predicted.
+replaces:
+  - the new model started later so the average isn't fair
+  - some models are missing weeks
+---
+
+Pairwise relative skill compares several forecasters that did not all predict the same cases. For every pair, it keeps only the cases both predicted and divides one average error by the other. Each forecaster's result is the geometric mean (the average suited to ratios) of its ratios against all its rivals. Below one means less error than a typical rival, and above one means more.
+
+It comes from forecast hubs, where teams join late, skip weeks or cover only some places. The COVID-19 mortality hub in the United States used it to evaluate dozens of models with uneven records. Dividing the result by that of a baseline expresses it against that baseline, much like a [[skill-score|skill score]]. Two choices matter: which rivals are in the pool, since adding one changes every result, and how many shared cases each pair needs before its ratio counts.
+
+It matters because a plain average rewards whoever missed the hard weeks. A model that joins after a storm shows a low error it did not earn, and one that lived through the storm looks worse than it is. Shared cases remove that advantage. The method assumes that the ratio seen on shared cases would hold on the others, and with few of them it can swing widely, so it should not crown a winner early.
+
+## Intuition
+
+Comparing two runners only on the races both ran. The one who skipped the mountain stage gets no credit for a fast average.
+
+## Heard in the wild
+
+— A: The new model tops the table with one week of data.
+— B: It missed the worst week. What does pairwise relative skill say?
+— A: Still ahead, but by less, and on a single shared week.
+— B: Show the number, hold the medal.
+
+## Check
+
+Add a period with huge errors that one forecaster did not predict. The ratio of that forecaster against each rival, and its own result, must not change. Show how many shared cases stand behind each comparison.

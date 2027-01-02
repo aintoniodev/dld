@@ -1,0 +1,27 @@
+---
+short: The benefit someone gains by deciding with a forecast instead of without it, which is not the same as its accuracy.
+replaces:
+  - what is this forecast actually good for
+  - how much money does it save
+---
+
+Forecast value is the gain a person obtains by making decisions with a forecast rather than without it. Measuring it takes a concrete decision, such as which day to buy, a default that the person would follow otherwise, and the real outcome of both. The gain can be given in money or as a share of the most that could have been gained by someone who knew the future.
+
+Allan Murphy separated three kinds of goodness in 1993: consistency, whether the forecast matches what the forecaster believes; quality, whether it matches what happened; and value, whether it helps the people who use it. A [[skill-score|skill score]] measures quality. Value depends on the user too, so one forecast can be worth a lot to one person and nothing to another. It differs from [[value-of-information|value of information]], which estimates before deciding whether finding something out is worth its cost.
+
+It matters because quality and value can part ways. A model with a large average error may still pick the cheapest day every week, because only the order of the days counts. Another may improve its error without changing a single decision. The measure is noisy, since each period gives one decision, and it can be negative. A lazy rule should be scored alongside it, because on easy periods any rule captures everything.
+
+## Intuition
+
+Choosing which day to go to the beach. A forecast that is five degrees off every day still earns its keep if it points you to the sunny one.
+
+## Heard in the wild
+
+— A: The new model cuts the error by 10%.
+— B: And the forecast value? Does anyone buy on a different day?
+— A: Same day every week so far.
+— B: Then the customer hasn't gained a cent yet.
+
+## Check
+
+Name the decision and the default, then score known cases: the best possible choice must give 100% and a choice worse than the default must give a negative number. Score a lazy rule on the same periods.

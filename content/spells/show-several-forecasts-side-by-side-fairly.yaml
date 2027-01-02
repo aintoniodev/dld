@@ -1,0 +1,11 @@
+name: Show several forecasts side by side fairly
+problem:
+  en: A public page tells the story of one official forecast and must compare several, with different track records, without misleading anyone.
+  es: Una página pública solo cuenta una previsión oficial y tiene que comparar varias, con historiales distintos, sin engañar a nadie.
+vague:
+  - ya podemos ir mostrando no sólo v1 sino más no?
+  - más información
+  - de calidad digamos
+terms: [pairwise-relative-skill, forecast-value, relative-mae, interval-score, visual-information-seeking-mantra]
+alsoConsidered: [dumbbell-plot]
+cast: 2027-01-02

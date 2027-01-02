@@ -1,0 +1,27 @@
+---
+short: A forecast's mean absolute error divided by that of a naive forecast on the same hours, so below one means it adds something.
+replaces:
+  - is this error good or bad
+  - errors from different weeks can't be compared
+---
+
+Relative MAE divides a forecast's mean absolute error, the average size of its misses, by the error a naive forecast makes on the same points. The naive forecast costs nothing to produce, such as repeating the value from the same hour a week earlier. A result of one means the model does no better than that; 0.6 means its misses are 40% smaller on average; above one, the model is worse than copying.
+
+It is the ratio form of a [[skill-score|skill score]] with the error taken in absolute value, and one minus the relative MAE gives that score. Two details decide whether the number is honest. The naive forecast must use only values known when the real forecast was issued, and both errors must cover exactly the same points. Across several periods, sum the errors before dividing: averaging the ratios lets one quiet period dominate.
+
+It matters because an error in natural units cannot be read alone. A miss of 30 may be excellent in a turbulent week and poor in a calm one. Reviews of electricity price forecasting recommend it over percentage errors, which explode when the real value approaches zero, as prices do. It does not say whether a gain could be luck, so it still needs an interval or a test.
+
+## Intuition
+
+Judging a taxi by comparing its time with walking the same route on the same day. Forty minutes says little until you know that walking took an hour.
+
+## Heard in the wild
+
+— A: The error jumped from 33 to 40. Did we break something?
+— B: Relative MAE went from 0.54 to 0.70, so partly us, partly a harder week.
+— A: And the rival?
+— B: 0.79. Copying last week would still have been far worse.
+
+## Check
+
+Score the naive forecast with the same code: it must come out at exactly one. Confirm that it only uses values known at issue time and that both errors count the same points.

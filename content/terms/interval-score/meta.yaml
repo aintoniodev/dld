@@ -1,0 +1,4 @@
+name: Interval score
+section: evaluation
+papers: [strictly-proper-scoring-rules-prediction-and-estimation]
+formula: '(u - l) + \frac{2}{\alpha}(l - y)\,\mathbf{1}\{y < l\} + \frac{2}{\alpha}(y - u)\,\mathbf{1}\{y > u\}'

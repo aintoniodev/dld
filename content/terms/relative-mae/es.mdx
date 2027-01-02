@@ -1,0 +1,27 @@
+---
+short: Divide el error absoluto medio de una previsión entre el de otra ingenua en las mismas horas; por debajo de uno, aporta algo.
+replaces:
+  - de calidad digamos
+  - no sé si este error es mucho o poco
+---
+
+El relative MAE (error medio comparado con el de una previsión sin esfuerzo) divide el error absoluto medio de una previsión, es decir, cuánto falla de media, entre el que comete una previsión ingenua en los mismos puntos. Esa previsión ingenua sale gratis: por ejemplo, repetir el valor de la misma hora de la semana anterior. Un resultado de uno significa que el modelo no la mejora; 0,6, que sus fallos son de media un 40 % menores; por encima de uno, que copiar habría sido mejor.
+
+Es la versión en cociente de un [[skill-score|skill score]] con el error en valor absoluto: uno menos el relative MAE da esa puntuación. Dos detalles deciden si el número es honrado. La previsión ingenua solo puede usar valores conocidos cuando se emitió la de verdad, y los dos errores tienen que cubrir exactamente los mismos puntos. Si hay varios periodos, se suman los errores antes de dividir: al promediar cocientes, un periodo tranquilo puede mandar sobre los demás.
+
+Importa porque un error en sus unidades no se entiende solo. Fallar por 30 puede ser excelente en una semana revuelta y malo en una tranquila. Las revisiones sobre predicción de precios eléctricos lo recomiendan frente a los errores en porcentaje, que se disparan cuando el valor real se acerca a cero, como les pasa a los precios. No dice si la mejora pudo ser suerte, así que sigue necesitando un intervalo o una prueba.
+
+## Intuition
+
+Juzgar un taxi comparando lo que tarda con ir andando por el mismo camino y el mismo día. Cuarenta minutos dicen poco hasta que sabes que a pie era una hora.
+
+## Heard in the wild
+
+— A: El error ha pasado de 33 a 40. ¿Hemos roto algo?
+— B: El relative MAE ha ido de 0,54 a 0,70: parte es nuestra y parte, que la semana era más difícil.
+— A: ¿Y el rival?
+— B: 0,79. Y copiar la semana pasada habría salido muchísimo peor.
+
+## Check
+
+Puntúa la previsión ingenua con el mismo código: tiene que salir exactamente uno. Confirma que solo usa valores conocidos en el momento de emitir y que los dos errores cuentan los mismos puntos.

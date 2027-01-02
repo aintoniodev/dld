@@ -1,0 +1,3 @@
+name: Relative MAE
+section: evaluation
+papers: [forecasting-day-ahead-electricity-prices]

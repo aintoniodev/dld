@@ -1,0 +1,27 @@
+---
+short: "One number for a prediction band: its width plus a penalty for how far the real value falls outside it. Lower is better."
+replaces:
+  - the band always contains the value but it's uselessly wide
+  - how good is the margin of error
+---
+
+The interval score grades a prediction interval, a band that should contain the real value a stated share of the time. It adds the width of the band to a penalty that applies only when the value falls outside, in proportion to the distance missed. The more confident the band claims to be, the heavier the penalty: for an 80% band each unit missed costs ten, and for a 95% band it costs forty. Lower is better.
+
+Gneiting and Raftery set it out as a proper scoring rule, which means a forecaster gets the best expected result by stating the band they truly believe. It is also called the Winkler score. It uses only the two ends of a band, while the [[continuous-ranked-probability-score|continuous ranked probability score]] grades a whole predicted distribution. Averaging interval scores over several confidence levels approximates that wider measure.
+
+It matters because the two obvious numbers can each be gamed. Coverage, the share of values inside, is perfect for an enormous band. Width is perfect for a band of zero. Adding them with the right penalty makes the trade explicit, so models with different bands can be ordered. Report it next to coverage and width, since one total hides whether a band is too wide or misses too often.
+
+## Intuition
+
+Telling a friend when you will arrive. "Some time today" is never wrong but ruins their afternoon; "at 5:02" is handy until you turn up at six.
+
+## Heard in the wild
+
+— A: Our band covers 95% of hours. Theirs covers 70%.
+— B: Ours is three times wider. Compare the interval score.
+— A: Theirs wins.
+— B: Then ours was hedging, not forecasting.
+
+## Check
+
+Widen the band until it never misses: coverage must rise to all cases and the score must get worse. Report the score with coverage and average width beside it, on the same points for every model.
