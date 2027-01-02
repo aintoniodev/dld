@@ -1,0 +1,26 @@
+---
+short: "Conjunto de entrenamiento con inicio fijo que crece en cada paso, de modo que no se descarta ningún dato pasado."
+replaces:
+  - Expanding-Window Walk-Forward
+  - usar todo el histórico que tengamos
+  - ir sumando los meses nuevos al entrenamiento
+---
+
+La expanding window (histórico que empieza siempre el mismo día y va creciendo) es una forma de elegir con qué datos se entrena un modelo predictivo que se reajusta con el tiempo. La fecha de inicio no se mueve. Cada vez que avanza la fecha de predicción se añaden los datos más recientes, así que cada conjunto de entrenamiento contiene a todos los anteriores.
+
+Es una de las dos opciones habituales en una [[rolling-origin-evaluation|rolling-origin evaluation]]; la otra es la [[rolling-window|rolling window]], que suelta lo antiguo a medida que llega lo nuevo. El ajuste principal es la longitud mínima del primer entrenamiento. Si se queda corta, las primeras predicciones salen de un modelo casi sin entrenar y deforman la media. Con patrones anuales hace falta al menos un año entero, y es más seguro tener dos o más.
+
+Importa porque con más datos las estimaciones suelen ser más estables, y eso la hace razonable de partida cuando hay poco histórico y el proceso no cambia. A cambio, se adapta despacio: tras un cambio, las observaciones viejas siguen siendo mayoría durante mucho tiempo, y por eso sufre con el [[concept-drift|concept drift]]. Hay otro efecto que conviene recordar al leer los resultados: las últimas predicciones se entrenan con más datos que las primeras, así que un error que baja con los años puede deberse a la cantidad de datos y no a un método mejor.
+
+## Intuition
+
+La libreta de recetas de la abuela, que solo gana páginas. Cada plato aprovecha todas las notas, también las que se escribieron para un horno que ya no existe.
+
+## Heard in the wild
+
+— A: El error baja cada año: el modelo cada vez es más listo.
+— B: O cada año tiene más datos, sin más. Con una expanding window no puedes distinguirlo.
+
+## Check
+
+Lista el inicio, el final y el tamaño de cada entrenamiento. El inicio no debe moverse y el tamaño debe crecer en cada paso; compara los errores con los de una ventana de longitud fija en las mismas fechas de prueba.

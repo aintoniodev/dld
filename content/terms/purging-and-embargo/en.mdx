@@ -1,0 +1,26 @@
+---
+short: "Removes training examples whose outcomes overlap the test period, and skips a further gap after that period."
+replaces:
+  - the training rows already know the test month
+  - leave a gap between training and test
+  - the labels overlap
+---
+
+Purging and embargo are two safeguards for splitting data ordered in time. Purging removes each training example whose outcome is measured over dates that overlap the test period. Embargo also skips the examples that start just after the test period, because they still resemble it. Marcos López de Prado set out the pair in his 2018 book on machine learning in finance.
+
+The overlap comes from outcomes that take time. If each row predicts sales over the next 30 days, a row dated 20 March contains sales from April. With April as the test month, that row carries part of the answer, even though its date looks safe. In a [[rolling-origin-evaluation|rolling-origin evaluation]] only the purge is usually needed, since training data never comes after the test. Embargo matters in schemes that also train on later data, such as cross-validation over blocks of time.
+
+It matters because splitting by row date alone leaves a quiet form of [[leakage|leakage]], and the effect grows with the length of the outcome. Many libraries offer a single gap setting, which works as a purge when it is at least as long as that outcome. The cost is fewer training rows next to every boundary, a real loss when the history is short.
+
+## Intuition
+
+Marking an exam while some pupils are still in the room. You send out everyone who has glimpsed the answers, then wait a little before letting the next group in.
+
+## Heard in the wild
+
+— A: The split is by date, so there can't be any leakage.
+— B: Your target spans 30 days. The last month of training already contains the test.
+
+## Check
+
+For every split, count the training rows whose outcome period overlaps the test period; the count must be zero. Rerun without the safeguard and report how much the score improves, which is the size of the leak.

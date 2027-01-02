@@ -1,0 +1,26 @@
+---
+short: "Sigue cuál de dos pronósticos va por delante a lo largo del tiempo y comprueba si esa ventaja es real en algún momento."
+replaces:
+  - fue mejor durante años, ¿lo sigue siendo?
+  - la media esconde cuándo dejó de funcionar
+  - ¿cuándo lo adelantó el otro modelo?
+---
+
+El fluctuation test (comparación de dos pronósticos a lo largo del tiempo) no enfrenta a dos modelos una sola vez, sino en cada momento. Toma la diferencia entre sus pérdidas en cada fecha y la promedia sobre un tramo que se desliza por el periodo de prueba. Sale una curva que indica quién va por delante en cada punto. Se dibujan dos límites horizontales y, si la curva cruza alguno, se descarta que ambos hayan rendido igual durante todo el periodo.
+
+Giacomini y Rossi lo presentaron en 2010 para entornos inestables, en los que el mejor modelo puede cambiar. Complementa al [[diebold-mariano-test|Diebold–Mariano test]], que resume todo el periodo en una media. Los límites son más amplios que los de una sola comparación, porque la curva se mira en muchas fechas y alguna los cruzaría por azar. El ajuste principal es la longitud del promedio: si es corto, reacciona antes y es más ruidoso.
+
+Importa porque dos modelos pueden empatar de media aunque uno gane la primera mitad y el otro la segunda. Con [[concept-drift|concept drift]], eso es lo que decide cuál usar mañana. El test describe el pasado y no promete que el último líder siga delante. Además, necesita una serie larga de predicciones: con unas pocas decenas de fechas rara vez sale una curva útil.
+
+## Intuition
+
+Seguir una etapa de la Vuelta por la gráfica de diferencias y no por el tiempo final. Se ve quién iba delante en cada puerto y cuándo cambió, aunque lleguen juntos a meta.
+
+## Heard in the wild
+
+— A: De media empatan, así que nos quedamos con el barato.
+— B: Mira la curva. El nuevo va por delante desde el verano pasado.
+
+## Check
+
+Representa la media deslizante de la diferencia de pérdida con los límites críticos del test. Indica en qué fechas los cruza; si nunca lo hace, no afirmes que alguno fuera mejor en ningún periodo.

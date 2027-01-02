@@ -1,0 +1,26 @@
+---
+short: "Quita del entrenamiento los ejemplos cuyo resultado se solapa con la prueba y salta además un margen posterior."
+replaces:
+  - las filas de entrenamiento ya saben lo del mes de prueba
+  - dejar un hueco entre entrenamiento y prueba
+  - los resultados se solapan
+---
+
+Purging and embargo (limpieza y margen de seguridad alrededor de la prueba) son dos precauciones para dividir datos ordenados en el tiempo. La primera quita del entrenamiento cada ejemplo cuyo resultado se mide en fechas que coinciden con el periodo de prueba. La segunda descarta también los que empiezan justo después de ese periodo, porque todavía se le parecen. Marcos López de Prado las presentó juntas en su libro de 2018 sobre machine learning en finanzas.
+
+El solape nace de los resultados que tardan en conocerse. Si cada fila predice las ventas de los 30 días siguientes, la del 20 de marzo contiene ventas de abril. Con abril como mes de prueba, esa fila lleva parte de la solución, aunque su fecha parezca inofensiva. En una [[rolling-origin-evaluation|rolling-origin evaluation]] suele bastar con la limpieza, pues nunca se entrena con datos posteriores a la prueba. El margen hace falta cuando también se entrena con ellos, como en la validación cruzada por bloques de tiempo.
+
+Importa porque dividir solo por la fecha de la fila deja una [[leakage|leakage]] silenciosa, mayor cuanto más tarda en conocerse el resultado. Muchas bibliotecas ofrecen un único hueco configurable, que sirve de limpieza si dura al menos lo mismo que ese resultado. El precio es perder filas de entrenamiento junto a cada frontera, algo que se nota cuando hay poco histórico.
+
+## Intuition
+
+Corregir un examen con alumnos todavía en el aula. Mandas fuera a quien haya visto las respuestas y esperas un rato antes de dejar entrar al grupo siguiente.
+
+## Heard in the wild
+
+— A: He partido por fecha, así que leakage no puede haber.
+— B: Tu target abarca 30 días. El último mes de train ya lleva dentro el test.
+
+## Check
+
+En cada división, cuenta las filas de entrenamiento cuyo resultado se mide en fechas del periodo de prueba; deben ser cero. Repite sin la precaución e informa de cuánto mejora la nota: ese es el tamaño de la fuga.

@@ -1,0 +1,8 @@
+name: Rolling-origin evaluation
+section: evaluation
+papers: [out-of-sample-tests-of-forecasting-accuracy]
+sources:
+  - title: "Forecasting: Principles and Practice, time series cross-validation"
+    url: https://otexts.com/fpp3/tscv.html
+  - title: "scikit-learn TimeSeriesSplit"
+    url: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.TimeSeriesSplit.html

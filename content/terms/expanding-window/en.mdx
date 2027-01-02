@@ -1,0 +1,26 @@
+---
+short: "A training set with a fixed start date that grows at each step, so that no past data is thrown away."
+replaces:
+  - Expanding-Window Walk-Forward
+  - use all the history we have
+  - keep adding the new months to the training data
+---
+
+An expanding window is a way to choose training data for a forecaster that is refitted over time. The start date never moves. Each time the forecast date advances, the newest data is added at the end, so every training set contains all the earlier ones. Some tools call it an anchored or recursive window.
+
+It is one of the two standard choices in a [[rolling-origin-evaluation|rolling-origin evaluation]]; the other is the [[rolling-window|rolling window]], which drops old data as new data arrives. The main setting is the minimum length of the first training set. When it is too short, the earliest forecasts come from a barely trained model and distort the average. For yearly patterns, at least one full year is needed, and two or more are safer.
+
+It matters because more data usually gives steadier estimates, which makes this window a sensible default when history is short and the process is stable. The price is slow adaptation: after a change, old observations still outnumber the new ones, and the share of outdated data falls only gradually. That makes it weak under [[concept-drift|concept drift]]. There is also a side effect to remember when reading the results: later forecasts are trained on more data than earlier ones, so an error that falls over time may reflect data size rather than a better method.
+
+## Intuition
+
+A cook's notebook that only ever gains pages. Every dish benefits from all earlier notes, including those written for an oven that was replaced years ago.
+
+## Heard in the wild
+
+— A: The error drops every year, so the model keeps getting smarter.
+— B: Or it just has more data each year. With an expanding window you can't tell those apart.
+
+## Check
+
+List the start, end and size of every training set. The start must stay the same and the size must grow at each step; compare the errors with a fixed-length window on exactly the same test dates.

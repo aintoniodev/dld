@@ -1,0 +1,26 @@
+---
+short: "Follows which of two forecasters is ahead over time and tests whether that lead is real at any point."
+replaces:
+  - it was better for years, is it still
+  - the average hides when it stopped working
+  - when did the other model overtake it
+---
+
+The fluctuation test compares two forecasting models through time instead of once. It takes the difference between their losses on each date and averages it over a window that slides along the test period. The result is a curve showing which model is ahead at each moment. Two horizontal limits are drawn, and when the curve crosses one of them, equal performance over the whole period is rejected.
+
+Giacomini and Rossi introduced it in 2010 for unstable settings, where the better model can change. It complements the [[diebold-mariano-test|Diebold–Mariano test]], which condenses the whole period into one average. The limits are wider than those of a single comparison, because the curve is inspected at many dates and some crossings would otherwise occur by chance. The main setting is the length of the sliding average: a short one reacts faster and is noisier.
+
+It matters because two models can tie on average while one wins the first half and the other the second. Under [[concept-drift|concept drift]], that is the finding that decides which model to use tomorrow. The test describes the past and does not promise that the latest leader will stay ahead. It also needs a long run of forecasts, so a few dozen dates are rarely enough to draw a useful curve.
+
+## Intuition
+
+Following a cycling race on the gap chart rather than the final time. The chart shows who led on each climb and when the lead changed, even if both riders finish together.
+
+## Heard in the wild
+
+— A: On average the two models are tied, so keep the cheap one.
+— B: Look at the curve. The new one has been ahead since last summer.
+
+## Check
+
+Plot the sliding mean of the loss difference with the test's critical limits. Name the dates where it crosses them; if it never does, do not claim that either model was better in any period.

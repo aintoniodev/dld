@@ -1,0 +1,26 @@
+---
+short: "Comprueba si dos pronósticos difieren en su pérdida media, aunque sus errores estén relacionados de una fecha a otra."
+replaces:
+  - ¿esta predicción es mejor de verdad que la otra?
+  - gana por poquísimo, ¿eso cuenta?
+  - comparar dos predicciones de forma justa
+---
+
+El Diebold–Mariano test (contraste entre los errores de dos pronósticos) pregunta si uno de ellos es más preciso que el otro o si la distancia podría ser casualidad. En cada fecha toma la pérdida de cada uno, por ejemplo el error absoluto, y las resta. Después mira si la media de esas diferencias queda lejos de cero en comparación con su incertidumbre.
+
+Esa incertidumbre es lo delicado. Los errores de fechas vecinas suelen parecerse, sobre todo al predecir varios pasos por delante, así que las diferencias no son independientes. El test usa una varianza que tiene en cuenta esa relación; sin ella, el resultado parecería más seguro de lo que es. Lo normal es aplicarlo a los errores de una [[rolling-origin-evaluation|rolling-origin evaluation]], con los dos pronósticos medidos en las mismas fechas. Diebold y Mariano lo publicaron en 1995, y admite casi cualquier pérdida.
+
+Importa porque un error medio más bajo no demuestra por sí solo que un modelo sea mejor. El test sirve para una pareja elegida de antemano. Si uno de los dos es el ganador entre muchos, lo adecuado es el [[superior-predictive-ability-test|Superior Predictive Ability test]]. Además, solo habla de la media de todo el periodo, de modo que puede pasar por alto una ventaja que cambió de manos a mitad de camino, justo lo que muestra un [[fluctuation-test|fluctuation test]].
+
+## Intuition
+
+Dos amigos que apuestan todo el año por la temperatura de mañana. Para saber quién acierta más, los comparas día a día, y una semana de tiempo raro cuenta como una sorpresa, no como siete.
+
+## Heard in the wild
+
+— A: El nuestro tiene menos MAE: 3,1 frente a 3,2.
+— B: ¿Con sesenta días y horizonte semanal? Pasa un Diebold–Mariano antes de ponerlo en la diapositiva.
+
+## Check
+
+Mide los dos pronósticos en las mismas fechas y da la diferencia media de pérdida, su intervalo y el p-valor, con una varianza que admita errores relacionados. Declara un ganador solo si el intervalo excluye el cero.

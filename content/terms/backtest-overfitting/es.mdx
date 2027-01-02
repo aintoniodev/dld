@@ -1,0 +1,26 @@
+---
+short: "Elegir la mejor de muchas configuraciones con el mismo histórico, de modo que parte de su ventaja es suerte."
+replaces:
+  - en las pruebas era el mejor y luego se ha desinflado
+  - lo fuimos tocando hasta que cuadró con el histórico
+  - probamos cientos y nos quedamos con el ganador
+---
+
+El backtest overfitting (ajustarse de más a la prueba con datos pasados) aparece al comparar muchas versiones de un modelo sobre el mismo tramo de historia y quedarse con la mejor. Un backtest es una simulación de cómo lo habría hecho el modelo en el pasado. La nota de cada versión mezcla habilidad y suerte, y elegir la más alta favorece a las afortunadas. Después, la ganadora rinde peor con datos nuevos de lo que prometía.
+
+Puede ocurrir aunque cada prueba esté bien hecha. Una [[rolling-origin-evaluation|rolling-origin evaluation]] cuidadosa impide entrenar con el futuro, pero quien elige entre versiones ya ha visto todos los resultados. Bailey y sus colegas propusieron cómo estimar la probabilidad de este problema: dividir el histórico muchas veces, elegir la ganadora en una mitad y ver con qué frecuencia queda por debajo de la mediana en la otra. El [[superior-predictive-ability-test|Superior Predictive Ability test]] plantea una pregunta cercana: si la mejor candidata supera de verdad a una referencia.
+
+Importa porque casi nunca se dice cuántos intentos hubo, y sin ese dato la nota significa poco. Cuantas más versiones y menos histórico, más se infla. Las defensas habituales son anotar todos los intentos, racionar las consultas a los datos de prueba, como hace el [[ladder-mechanism|ladder mechanism]], y guardar un periodo final que se use una sola vez.
+
+## Intuition
+
+Pedir a mil personas que adivinen diez lanzamientos de moneda y fichar a la que los acertó todos. El mérito es real, pero en los diez siguientes acertará como cualquiera.
+
+## Heard in the wild
+
+— A: Esta configuración gana al baseline por un 4 % en el backtest.
+— B: ¿De cuántas? Si es la mejor de 300, una así me la espero por pura suerte.
+
+## Check
+
+Da el número de configuraciones probadas junto a la nota ganadora. Después evalúa la ganadora una sola vez en un periodo final que no se haya usado para elegir, e indica cuánta ventaja conserva sobre la referencia.

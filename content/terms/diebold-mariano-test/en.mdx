@@ -1,0 +1,26 @@
+---
+short: "Tests whether two forecasters differ in average loss, allowing for errors that are related from one date to the next."
+replaces:
+  - is this forecast really better than the other
+  - it wins by a hair, does that count
+  - compare two forecasts fairly
+---
+
+The Diebold–Mariano test asks whether one of two forecasts is more accurate than the other, or whether the gap could be chance. For every date, it takes the loss of each forecast, such as the absolute error, and subtracts one from the other. It then checks whether the average of those differences is far from zero compared with its uncertainty.
+
+The uncertainty is the delicate part. Forecast errors on neighbouring dates tend to be alike, above all when forecasting several steps ahead, so the differences are not independent. The test uses a variance estimate that accounts for that link; without it, the result would look more certain than it is. The input is usually the errors of a [[rolling-origin-evaluation|rolling-origin evaluation]], with both forecasts scored on the same dates. Diebold and Mariano published it in 1995, and it accepts almost any loss.
+
+It matters because a lower average error alone does not show a better forecaster. The test covers one pair chosen in advance. When the better forecast is the winner among many, the [[superior-predictive-ability-test|Superior Predictive Ability test]] is the right tool. It also speaks only about the average over the whole period, so it can miss an advantage that changed hands halfway, which a [[fluctuation-test|fluctuation test]] is built to show.
+
+## Intuition
+
+Two friends guess tomorrow's temperature all year. To name the better one, you compare them day by day and remember that a week of odd weather is one surprise, not seven.
+
+## Heard in the wild
+
+— A: Ours has a lower MAE, 3.1 against 3.2.
+— B: Over sixty days with a weekly horizon? Run Diebold–Mariano before you put that on a slide.
+
+## Check
+
+Score both forecasts on the same dates and report the mean loss difference, its interval and the p-value, with a variance that allows for correlated errors. Claim a winner only if the interval excludes zero.

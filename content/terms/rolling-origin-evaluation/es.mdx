@@ -1,0 +1,26 @@
+---
+short: "Prueba un modelo predictivo desde muchas fechas sucesivas y en cada una entrena solo con los datos anteriores."
+replaces:
+  - Expanding-Window Walk-Forward
+  - probarlo como si estuviéramos en aquel momento
+  - que no vea el futuro
+---
+
+La rolling-origin evaluation (prueba que avanza por el calendario) mide un modelo predictivo volviendo a recorrer el pasado. Se elige una fecha, el origen; se entrena con lo anterior, se predice lo que viene después y se anota el error. Luego se adelanta el origen y se repite. Queda una colección de errores de muchas fechas, que se puede promediar o mirar fecha a fecha. También se la conoce como walk-forward validation o time series cross-validation.
+
+La definen cuatro decisiones: el primer origen, la distancia entre orígenes, el horizonte (con cuánta antelación se predice) y los datos de entrenamiento. Una [[expanding-window|expanding window]] conserva todo el pasado y una [[rolling-window|rolling window]] mantiene una longitud fija. Lo normal es reajustar el modelo en cada origen; si es lento y se hace menos a menudo, hay que decirlo.
+
+Importa porque la validación cruzada corriente, con los datos barajados, entrena con días posteriores a los de prueba, algo imposible en la realidad. Tashman defendió en 2000 el uso de varios orígenes, ya que una sola fecha puede caer en un periodo raro. El método no evita toda [[leakage|leakage]]: las variables también deben limitarse a lo que se sabía en cada origen. Tampoco protege del [[backtest-overfitting|backtest overfitting]] cuando se prueban muchos modelos con los mismos orígenes.
+
+## Intuition
+
+Volver a jugar una liga ya terminada, jornada a jornada. Antes de cada una apuntas tu pronóstico con los resultados anteriores, destapas los marcadores y pasas a la siguiente.
+
+## Heard in the wild
+
+— A: En validación cruzada el error es la mitad que en producción.
+— B: ¿Barajaste los folds? Repítelo con rolling origin y verás como se acaba el misterio.
+
+## Check
+
+Muestra, para cada origen, la última fecha de entrenamiento, la primera de prueba y el error. La primera fecha siempre debe ser anterior a la segunda, y el informe tiene que dar el error de cada origen además de la media.

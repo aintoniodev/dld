@@ -1,0 +1,26 @@
+---
+short: "Picking the best of many configurations on the same past data, so its winning score is partly luck."
+replaces:
+  - it was the best in the tests and then flopped
+  - we kept tweaking until the history looked good
+  - we tried hundreds and kept the winner
+---
+
+Backtest overfitting happens when many versions of a model are compared on the same stretch of history and the best one is kept. A backtest is a simulation of how a model would have done in the past. Each version's score mixes real skill with luck, and picking the maximum favours the lucky ones. The winner then does worse on new data than its backtest promised.
+
+It can happen even when every single test is clean. A careful [[rolling-origin-evaluation|rolling-origin evaluation]] prevents training on the future, but the person choosing between versions has seen all the results. Bailey and colleagues proposed a way to estimate the probability of this problem: split the history many times, pick the winner on one half and see how often it lands below the median on the other. The [[superior-predictive-ability-test|Superior Predictive Ability test]] asks a related question, whether the best candidate truly beats a benchmark.
+
+It matters because the number of attempts is rarely reported, and a score means little without it. The more versions tried and the shorter the history, the larger the inflation. The usual defences are to log every attempt, to ration how often the test data is consulted, as the [[ladder-mechanism|ladder mechanism]] does, and to keep a final period that is used once.
+
+## Intuition
+
+Asking a thousand people to call ten coin flips and hiring the one who got them all. The record is genuine, and the next ten calls will be as random as anyone's.
+
+## Heard in the wild
+
+— A: This configuration beats the baseline by 4% on the backtest.
+— B: Out of how many? If it's the best of 300, I'd expect one like that by luck.
+
+## Check
+
+Report the number of configurations tried next to the winning score. Then score the winner once on a final period never used for choosing, and state how much of its advantage over the baseline survives.

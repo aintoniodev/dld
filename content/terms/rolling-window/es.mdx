@@ -1,0 +1,26 @@
+---
+short: "Conjunto de entrenamiento de longitud constante que avanza en el tiempo: entran datos nuevos y salen los más antiguos."
+replaces:
+  - entrenar solo con lo reciente
+  - que se olvide de lo viejo
+  - usar siempre los últimos doce meses
+---
+
+Una rolling window (tramo de histórico que se desplaza) es un conjunto de entrenamiento cuya longitud no cambia, aunque sí sus fechas. Cuando la fecha de predicción avanza un mes, entra el mes más reciente y sale el más antiguo. Un modelo que se reajusta así aprende siempre de la misma cantidad de historia cercana.
+
+En una [[rolling-origin-evaluation|rolling-origin evaluation]] es la alternativa a la [[expanding-window|expanding window]], que nunca suelta nada. Su único ajuste es la longitud, y obliga a elegir. Si es corta, sigue pronto los cambios, pero se apoya en pocas observaciones y sus estimaciones dan bandazos. Si es larga, resulta más estable y reacciona más tarde. Los datos estacionales ponen un mínimo: debe abarcar al menos un ciclo completo.
+
+Importa cuando lo que se predice no se mantiene igual, como ocurre con el [[concept-drift|concept drift]]. Pesaran y Timmermann mostraron en 2007 que la elección es menos evidente de lo que parece, porque conservar parte de los datos previos a una ruptura puede reducir el error aunque estén sesgados. Un fallo frecuente es probar muchas longitudes sobre el periodo de prueba y quedarse con la mejor, pues la convierte en otro parámetro ajustado a esos datos. Si ninguna destaca, la [[forecast-combination-across-estimation-windows|forecast combination across estimation windows]] promedia varias.
+
+## Intuition
+
+Un escaparate en el que caben doce artículos. Cada novedad echa al más antiguo, así que quien pasa ve siempre la temporada actual y no sabe qué se vendía hace tres años.
+
+## Heard in the wild
+
+— A: ¿Ventana de tres meses? Pero si no ha visto ni una Navidad.
+— B: Cierto. Doce como mínimo, y la comparamos con usar todo el histórico.
+
+## Check
+
+Lista el inicio, el final y el tamaño de cada entrenamiento: el tamaño debe ser constante y el inicio, avanzar. Da el error de al menos tres longitudes en las mismas fechas de prueba y elige la longitud solo con datos anteriores.
